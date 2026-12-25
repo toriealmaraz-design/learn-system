@@ -52,6 +52,10 @@ const LandingPage = lazy(() =>
   import('./features/landing/landing').then((module) => ({ default: module.LandingPage })),
 )
 
+const CurriculumPage = lazy(() =>
+  import('./features/curriculum/curriculum-page').then((module) => ({ default: module.CurriculumPage })),
+)
+
 function RouteLoading() {
   return (
     <div className="page">
@@ -107,6 +111,7 @@ export default function App() {
                   <Route path="/" element={<LandingPage />} />
                   <Route path="/start" element={<ProfilePicker />} />
                   <Route path="/account" element={<AuthScreen />} />
+                  <Route path="/curriculum" element={<CurriculumPage />} />
                   <Route path="/home" element={guard(<Dashboard />)} />
                   <Route path="/subject/:subjectId" element={guard(<LessonPath />)} />
                   <Route path="/lesson/:lessonId" element={guard(<LessonPlayer />)} />

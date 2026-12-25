@@ -13,9 +13,9 @@ export default defineConfig({
       manifest: {
         name: 'Study Portal',
         short_name: 'Study',
-        description: 'Short lessons, practice and read-aloud for Basic 4 and JHS 1 learners in Ghana.',
-        theme_color: '#0A0F1E',
-        background_color: '#0A0F1E',
+        description: 'Short lessons, practice and read-aloud for Ghana Basic Education learners (Basic 1–9).',
+        theme_color: '#F3F5FB',
+        background_color: '#F3F5FB',
         display: 'standalone',
         orientation: 'any',
         start_url: '/',
@@ -27,18 +27,28 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest,json}'],
-        // Pyodide is several megabytes and is only fetched when Python is opened.
-        // Unused font subsets and the large source icon stay out of the install cache too.
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+        // Lesson JSON is cached on demand (runtime) to keep install size small on mobile data.
         globIgnores: [
           'pyodide/**',
           'icons/icon-1024.png',
           '**/plus-jakarta-sans-cyrillic-ext-wght-normal.woff2',
           '**/plus-jakarta-sans-vietnamese-wght-normal.woff2',
           '**/plus-jakarta-sans-latin-ext-wght-normal.woff2',
+          'assets/b[1-9]-*.js',
         ],
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => /\/assets\/b[1-9]-.*\.js$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'lesson-chunks',
+              expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
+        ],
       },
       devOptions: { enabled: false },
     }),

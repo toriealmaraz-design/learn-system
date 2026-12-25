@@ -1,0 +1,31 @@
+name: Daily curriculum sync
+
+on:
+  schedule:
+    - cron: '15 5 * * *' # daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run curriculum discovery
+        run: node scripts/daily-curriculum-sync.mjs
+      - name: Commit feed update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/content/discovery/feed.json
+          if git diff --staged --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: daily curriculum discovery feed"
+            git push
+          fi

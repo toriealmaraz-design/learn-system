@@ -63,8 +63,15 @@ export const TECH_TOOLS: TechToolInfo[] = [
     icon: 'keyboard',
     path: '/tech/typing',
     levels: {
+      B1: 'Find letters and simple keys with guided practice.',
+      B2: 'Type short words with both hands.',
+      B3: 'Build confidence on the home row.',
       B4: 'Home row first, then the rows above and below it.',
+      B5: 'Type longer words and short sentences.',
+      B6: 'Improve accuracy with punctuation and numbers.',
       B7: 'Build speed with capitals, punctuation and whole sentences.',
+      B8: 'Build speed with longer paragraphs and symbols.',
+      B9: 'Practise exam-style typing with accuracy and speed.',
     },
   },
   {
@@ -73,8 +80,15 @@ export const TECH_TOOLS: TechToolInfo[] = [
     icon: 'code',
     path: '/tech/coding',
     levels: {
+      B1: 'Give clear step-by-step instructions.',
+      B2: 'Use simple blocks to make actions happen.',
+      B3: 'Order commands to solve small puzzles.',
       B4: 'Move a robot with blocks: sequences, loops and conditions.',
+      B5: 'Use loops and conditions in block puzzles.',
+      B6: 'Plan and debug simple block programs.',
       B7: 'Build a web page with HTML and CSS, then write JavaScript and Python.',
+      B8: 'Solve problems with JavaScript and Python.',
+      B9: 'Build small projects with code and debugging skills.',
     },
   },
   {
@@ -83,8 +97,15 @@ export const TECH_TOOLS: TechToolInfo[] = [
     icon: 'chart',
     path: '/tech/data-lab',
     levels: {
+      B1: 'Sort objects and count groups.',
+      B2: 'Make simple tallies and picture charts.',
+      B3: 'Read simple tables and bar charts.',
       B4: 'Sort, tally and draw simple tables and bar charts.',
+      B5: 'Compare data using tables and bar charts.',
+      B6: 'Interpret charts and answer questions from data.',
       B7: 'Pie charts, averages and mode, plus questions to ask about a chart.',
+      B8: 'Analyse charts and spot misleading data.',
+      B9: 'Use data to make and explain decisions.',
     },
   },
 ]

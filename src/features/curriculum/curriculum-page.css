@@ -1,0 +1,12 @@
+.curriculum-page__head { margin-bottom: var(--space-6); }
+.curriculum-page__head h1 { margin: var(--space-2) 0; }
+.curriculum-page__section { margin-top: var(--space-8); }
+.curriculum-page__section h2 { margin-bottom: var(--space-4); }
+.curriculum-page__classes { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.curriculum-page__weeks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); }
+.curriculum-week ul { margin: var(--space-3) 0 0; padding-left: 18px; color: var(--text-muted); }
+.curriculum-page__section-head { display: flex; justify-content: space-between; gap: var(--space-3); align-items: start; margin-bottom: var(--space-4); flex-wrap: wrap; }
+.curriculum-page__feed { display: grid; gap: var(--space-4); margin-bottom: var(--space-4); }
+.feed-card__head { display: flex; justify-content: space-between; gap: var(--space-2); align-items: start; }
+.feed-card__url { margin: var(--space-2) 0; word-break: break-word; }
+.feed-card__highlights { margin: var(--space-3) 0 0; padding-left: 18px; color: var(--text-muted); display: grid; gap: 8px; }

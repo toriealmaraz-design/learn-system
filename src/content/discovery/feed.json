@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-12-25T17:12:16.612Z",
+  "note": "Auto-discovered public references for parent/admin review. Not auto-published to learners.",
+  "analysis": {
+    "sourcesChecked": 3,
+    "sourcesReachable": 2,
+    "highlightsExtracted": 4,
+    "recommendation": "Review extracted highlights and map them to draft lessons for the relevant class/week."
+  },
+  "sources": [
+    {
+      "id": "nacca-curriculum",
+      "name": "NaCCA Curriculum (Ghana)",
+      "url": "https://nacca.gov.gh/curriculum/",
+      "ok": false,
+      "status": 0,
+      "error": "TypeError: fetch failed",
+      "highlights": [],
+      "fetchedAt": "2026-12-25T17:12:10.645Z"
+    },
+    {
+      "id": "ges",
+      "name": "Ghana Education Service",
+      "url": "https://ges.gov.gh/",
+      "ok": true,
+      "status": 200,
+      "highlights": [
+        "QUICK LINKS HOME ABOUT GES LEADERSHIP SCHOOL DIRECTORY NEWS & ARTICLES CONTACT US RESOURCES POLICIES & GUIDELINES CIRCULARS & NOTICES CURRICULUM MATERIALS TEACHER RESOURCES DOWNLOADS CONTACT INFO P.O.",
+        "Learn More Organizational Structure Understand our organizational structure and how we coordinate education delivery across Ghana.",
+        "Issahaque Munawaru is the Deputy Director-General for Quality and Access of the Ghana Education ...",
+        "Box M.45, Ministries Post Office, Accra 030 297 7663 | 030 297 7667 | 030 297 7668 info@ges.gov.gh &copy; 2026 GHANA EDUCATION SERVICE."
+      ],
+      "fetchedAt": "2026-12-25T17:12:11.438Z"
+    },
+    {
+      "id": "moe",
+      "name": "Ministry of Education Ghana",
+      "url": "https://moe.gov.gh/",
+      "ok": true,
+      "status": 200,
+      "highlights": [],
+      "fetchedAt": "2026-12-25T17:12:16.612Z"
+    }
+  ],
+  "suggestedActions": [
+    "Review highlights and map relevant topics to class/term/week.",
+    "Create or update draft lessons from approved curriculum topics.",
+    "Keep child-facing content ad-free and free of external links."
+  ]
+}

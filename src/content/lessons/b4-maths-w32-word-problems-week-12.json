@@ -1,0 +1,129 @@
+{
+  "id": "b4-maths-w32-word-problems-week-12",
+  "classId": "B4",
+  "area": "school",
+  "subjectId": "maths",
+  "unit": {
+    "id": "maths-operations",
+    "title": "Operations"
+  },
+  "order": 32,
+  "title": "Word problems (Week 12)",
+  "objective": "Solve real-life number problems.",
+  "curriculumRef": "",
+  "status": "draft",
+  "estimatedMinutes": 8,
+  "sections": [
+    {
+      "id": "learn",
+      "heading": "Word problems (Week 12)",
+      "text": "Solve real-life number problems. In Basic 4, learners practise this with examples from home, school and community life in Ghana. Take your time, read carefully, and notice the key idea before you answer."
+    },
+    {
+      "id": "practice-steps",
+      "heading": "Try it step by step",
+      "text": "Start with the easy question first. If a question feels hard, read the lesson again, use the hint, and try once more. Mistakes help you learn."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b4-maths-w32-word-problems-week-12-q1",
+      "sectionId": "learn",
+      "type": "multiple_choice",
+      "prompt": "What is the main focus of this lesson: Word problems (Week 12)?",
+      "options": [
+        "Solve real-life number problems.",
+        "To skip practice",
+        "To memorise without understanding",
+        "To avoid reading"
+      ],
+      "answer": "Solve real-life number problems.",
+      "explanation": "This lesson focuses on: Solve real-life number problems.",
+      "hint": "Look at the lesson objective."
+    },
+    {
+      "id": "b4-maths-w32-word-problems-week-12-q2",
+      "sectionId": "learn",
+      "type": "true_false",
+      "prompt": "This lesson helps you practise: Word problems (Week 12).",
+      "answer": true,
+      "explanation": "Yes. The lesson is about Word problems (Week 12).",
+      "hint": "Read the lesson title again."
+    },
+    {
+      "id": "b4-maths-w32-word-problems-week-12-q3",
+      "sectionId": "practice-steps",
+      "type": "fill_in_blank",
+      "prompt": "Complete the idea: This lesson is about _____. (word problems (week 12))",
+      "answers": [
+        "word problems (week 12)",
+        "Word problems (Week 12)"
+      ],
+      "explanation": "The missing word is word problems (week 12).",
+      "hint": "Use the lesson title."
+    },
+    {
+      "id": "b4-maths-w32-word-problems-week-12-q4",
+      "sectionId": "practice-steps",
+      "type": "multiple_choice",
+      "prompt": "What should you do when an answer is wrong?",
+      "options": [
+        "Read the hint and try again",
+        "Stop learning",
+        "Guess without reading",
+        "Skip every question"
+      ],
+      "answer": "Read the hint and try again",
+      "explanation": "Trying again helps you understand.",
+      "hint": "Learning means improving."
+    },
+    {
+      "id": "b4-maths-w32-word-problems-week-12-q5",
+      "sectionId": "learn",
+      "type": "match_pairs",
+      "prompt": "Match each learning action with what it helps you do.",
+      "pairs": [
+        {
+          "left": "Read the lesson",
+          "right": "Understand the idea"
+        },
+        {
+          "left": "Use a hint",
+          "right": "Get help when stuck"
+        },
+        {
+          "left": "Try again",
+          "right": "Improve your answer"
+        }
+      ],
+      "explanation": "Reading, hints and retrying help you learn.",
+      "hint": "Think about what each action gives you."
+    },
+    {
+      "id": "b4-maths-w32-word-problems-week-12-q6",
+      "sectionId": "practice-steps",
+      "type": "put_in_order",
+      "prompt": "Put these learning steps in order.",
+      "items": [
+        {
+          "id": "read",
+          "text": "Read the lesson"
+        },
+        {
+          "id": "answer",
+          "text": "Answer a question"
+        },
+        {
+          "id": "check",
+          "text": "Check the feedback"
+        },
+        {
+          "id": "retry",
+          "text": "Try again if needed"
+        }
+      ],
+      "explanation": "A good learning loop is read, answer, check, then retry.",
+      "hint": "Start by reading first."
+    }
+  ]
+}

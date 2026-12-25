@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "check:content": "node scripts/check-content.ts",
+    "sync:curriculum": "node scripts/daily-curriculum-sync.mjs",
     "postinstall": "node scripts/copy-pyodide.mjs"
   },
   "dependencies": {

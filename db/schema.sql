@@ -51,13 +51,17 @@ create table if not exists child_profiles (
   parent_id text not null references parent_accounts(id) on delete cascade,
   nickname text not null check (char_length(nickname) between 1 and 20),
   avatar_id text not null,
-  class_id text not null check (class_id in ('B4', 'B7')),
+  class_id text not null check (class_id in ('B1','B2','B3','B4','B5','B6','B7','B8','B9')),
   passcode_hash text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
 
 create index if not exists child_profiles_parent_idx on child_profiles (parent_id, created_at);
+
+-- Migration for existing installs (only if child_profiles already existed with B4/B7 only):
+-- alter table child_profiles drop constraint if exists child_profiles_class_id_check;
+-- alter table child_profiles add constraint child_profiles_class_id_check check (class_id in ('B1','B2','B3','B4','B5','B6','B7','B8','B9'));
 
 -- One family snapshot per parent (all children + learning history + settings).
 -- Kept separate from the older profile-level `sync_snapshots` table for compatibility.

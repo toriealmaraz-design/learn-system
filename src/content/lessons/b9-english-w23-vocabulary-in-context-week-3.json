@@ -1,0 +1,129 @@
+{
+  "id": "b9-english-w23-vocabulary-in-context-week-3",
+  "classId": "B9",
+  "area": "school",
+  "subjectId": "english",
+  "unit": {
+    "id": "english-grammar-and-writing",
+    "title": "Grammar and writing"
+  },
+  "order": 23,
+  "title": "Vocabulary in context (Week 3)",
+  "objective": "Work out word meaning from a sentence.",
+  "curriculumRef": "",
+  "status": "draft",
+  "estimatedMinutes": 8,
+  "sections": [
+    {
+      "id": "learn",
+      "heading": "Vocabulary in context (Week 3)",
+      "text": "Work out word meaning from a sentence. In JHS 3 (Basic 9), learners practise this with examples from home, school and community life in Ghana. Take your time, read carefully, and notice the key idea before you answer."
+    },
+    {
+      "id": "practice-steps",
+      "heading": "Try it step by step",
+      "text": "Start with the easy question first. If a question feels hard, read the lesson again, use the hint, and try once more. Mistakes help you learn."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b9-english-w23-vocabulary-in-context-week-3-q1",
+      "sectionId": "learn",
+      "type": "multiple_choice",
+      "prompt": "What is the main focus of this lesson: Vocabulary in context (Week 3)?",
+      "options": [
+        "Work out word meaning from a sentence.",
+        "To skip practice",
+        "To memorise without understanding",
+        "To avoid reading"
+      ],
+      "answer": "Work out word meaning from a sentence.",
+      "explanation": "This lesson focuses on: Work out word meaning from a sentence.",
+      "hint": "Look at the lesson objective."
+    },
+    {
+      "id": "b9-english-w23-vocabulary-in-context-week-3-q2",
+      "sectionId": "learn",
+      "type": "true_false",
+      "prompt": "This lesson helps you practise: Vocabulary in context (Week 3).",
+      "answer": true,
+      "explanation": "Yes. The lesson is about Vocabulary in context (Week 3).",
+      "hint": "Read the lesson title again."
+    },
+    {
+      "id": "b9-english-w23-vocabulary-in-context-week-3-q3",
+      "sectionId": "practice-steps",
+      "type": "fill_in_blank",
+      "prompt": "Complete the idea: This lesson is about _____. (vocabulary in context (week 3))",
+      "answers": [
+        "vocabulary in context (week 3)",
+        "Vocabulary in context (Week 3)"
+      ],
+      "explanation": "The missing word is vocabulary in context (week 3).",
+      "hint": "Use the lesson title."
+    },
+    {
+      "id": "b9-english-w23-vocabulary-in-context-week-3-q4",
+      "sectionId": "practice-steps",
+      "type": "multiple_choice",
+      "prompt": "What should you do when an answer is wrong?",
+      "options": [
+        "Read the hint and try again",
+        "Stop learning",
+        "Guess without reading",
+        "Skip every question"
+      ],
+      "answer": "Read the hint and try again",
+      "explanation": "Trying again helps you understand.",
+      "hint": "Learning means improving."
+    },
+    {
+      "id": "b9-english-w23-vocabulary-in-context-week-3-q5",
+      "sectionId": "learn",
+      "type": "match_pairs",
+      "prompt": "Match each learning action with what it helps you do.",
+      "pairs": [
+        {
+          "left": "Read the lesson",
+          "right": "Understand the idea"
+        },
+        {
+          "left": "Use a hint",
+          "right": "Get help when stuck"
+        },
+        {
+          "left": "Try again",
+          "right": "Improve your answer"
+        }
+      ],
+      "explanation": "Reading, hints and retrying help you learn.",
+      "hint": "Think about what each action gives you."
+    },
+    {
+      "id": "b9-english-w23-vocabulary-in-context-week-3-q6",
+      "sectionId": "practice-steps",
+      "type": "put_in_order",
+      "prompt": "Put these learning steps in order.",
+      "items": [
+        {
+          "id": "read",
+          "text": "Read the lesson"
+        },
+        {
+          "id": "answer",
+          "text": "Answer a question"
+        },
+        {
+          "id": "check",
+          "text": "Check the feedback"
+        },
+        {
+          "id": "retry",
+          "text": "Try again if needed"
+        }
+      ],
+      "explanation": "A good learning loop is read, answer, check, then retry.",
+      "hint": "Start by reading first."
+    }
+  ]
+}

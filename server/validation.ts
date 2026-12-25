@@ -44,7 +44,7 @@ export const changePasswordSchema = z.object({
 })
 
 export const nicknameSchema = z.string().trim().min(1).max(20)
-export const classIdSchema = z.enum(['B4', 'B7'])
+export const classIdSchema = z.enum(['B1','B2','B3','B4','B5','B6','B7','B8','B9'])
 export const avatarIdSchema = z.enum(['sun', 'sea', 'leaf', 'sky', 'plum', 'clay'])
 
 export const assignmentSchema = z.object({
@@ -64,7 +64,7 @@ export const syncEnvelopeSchema = z.object({
   version: z.literal(1),
   exportedAt: z.string().datetime(),
   data: z.looseObject({
-    profiles: z.array(z.looseObject({ id: z.string().min(1).max(80), nickname: z.string().max(20), avatarId: z.string().max(40), classId: z.enum(['B4', 'B7']) })),
+    profiles: z.array(z.looseObject({ id: z.string().min(1).max(80), nickname: z.string().max(20), avatarId: z.string().max(40), classId: z.enum(['B1','B2','B3','B4','B5','B6','B7','B8','B9']) })),
     progress: z.array(z.unknown()),
     attempts: z.array(z.unknown()),
     review: z.array(z.unknown()),

@@ -1,0 +1,129 @@
+{
+  "id": "b8-english-w27-story-sequence-week-7",
+  "classId": "B8",
+  "area": "school",
+  "subjectId": "english",
+  "unit": {
+    "id": "english-communication",
+    "title": "Communication"
+  },
+  "order": 27,
+  "title": "Story sequence (Week 7)",
+  "objective": "Put events in order.",
+  "curriculumRef": "",
+  "status": "draft",
+  "estimatedMinutes": 8,
+  "sections": [
+    {
+      "id": "learn",
+      "heading": "Story sequence (Week 7)",
+      "text": "Put events in order. In JHS 2 (Basic 8), learners practise this with examples from home, school and community life in Ghana. Take your time, read carefully, and notice the key idea before you answer."
+    },
+    {
+      "id": "practice-steps",
+      "heading": "Try it step by step",
+      "text": "Start with the easy question first. If a question feels hard, read the lesson again, use the hint, and try once more. Mistakes help you learn."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b8-english-w27-story-sequence-week-7-q1",
+      "sectionId": "learn",
+      "type": "multiple_choice",
+      "prompt": "What is the main focus of this lesson: Story sequence (Week 7)?",
+      "options": [
+        "Put events in order.",
+        "To skip practice",
+        "To memorise without understanding",
+        "To avoid reading"
+      ],
+      "answer": "Put events in order.",
+      "explanation": "This lesson focuses on: Put events in order.",
+      "hint": "Look at the lesson objective."
+    },
+    {
+      "id": "b8-english-w27-story-sequence-week-7-q2",
+      "sectionId": "learn",
+      "type": "true_false",
+      "prompt": "This lesson helps you practise: Story sequence (Week 7).",
+      "answer": true,
+      "explanation": "Yes. The lesson is about Story sequence (Week 7).",
+      "hint": "Read the lesson title again."
+    },
+    {
+      "id": "b8-english-w27-story-sequence-week-7-q3",
+      "sectionId": "practice-steps",
+      "type": "fill_in_blank",
+      "prompt": "Complete the idea: This lesson is about _____. (story sequence (week 7))",
+      "answers": [
+        "story sequence (week 7)",
+        "Story sequence (Week 7)"
+      ],
+      "explanation": "The missing word is story sequence (week 7).",
+      "hint": "Use the lesson title."
+    },
+    {
+      "id": "b8-english-w27-story-sequence-week-7-q4",
+      "sectionId": "practice-steps",
+      "type": "multiple_choice",
+      "prompt": "What should you do when an answer is wrong?",
+      "options": [
+        "Read the hint and try again",
+        "Stop learning",
+        "Guess without reading",
+        "Skip every question"
+      ],
+      "answer": "Read the hint and try again",
+      "explanation": "Trying again helps you understand.",
+      "hint": "Learning means improving."
+    },
+    {
+      "id": "b8-english-w27-story-sequence-week-7-q5",
+      "sectionId": "learn",
+      "type": "match_pairs",
+      "prompt": "Match each learning action with what it helps you do.",
+      "pairs": [
+        {
+          "left": "Read the lesson",
+          "right": "Understand the idea"
+        },
+        {
+          "left": "Use a hint",
+          "right": "Get help when stuck"
+        },
+        {
+          "left": "Try again",
+          "right": "Improve your answer"
+        }
+      ],
+      "explanation": "Reading, hints and retrying help you learn.",
+      "hint": "Think about what each action gives you."
+    },
+    {
+      "id": "b8-english-w27-story-sequence-week-7-q6",
+      "sectionId": "practice-steps",
+      "type": "put_in_order",
+      "prompt": "Put these learning steps in order.",
+      "items": [
+        {
+          "id": "read",
+          "text": "Read the lesson"
+        },
+        {
+          "id": "answer",
+          "text": "Answer a question"
+        },
+        {
+          "id": "check",
+          "text": "Check the feedback"
+        },
+        {
+          "id": "retry",
+          "text": "Try again if needed"
+        }
+      ],
+      "explanation": "A good learning loop is read, answer, check, then retry.",
+      "hint": "Start by reading first."
+    }
+  ]
+}
