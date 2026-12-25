@@ -239,3 +239,29 @@ create table if not exists lms_events (
 create index if not exists lms_events_learner_time_idx on lms_events (learner_id, created_at desc);
 create index if not exists lms_submissions_status_idx on lms_submissions (status, created_at desc);
 create index if not exists lms_attempts_learner_idx on lms_attempts (learner_id, created_at desc);
+
+-- Pupil accounts / join codes (v1 alignment: admin approves pupils)
+create table if not exists school_classes (
+  id text primary key,
+  name text not null,
+  level text not null check (level in ('B1','B2','B3','B4','B5','B6','B7','B8','B9')),
+  join_code text not null unique,
+  created_by text references parent_accounts(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists pupil_accounts (
+  id text primary key,
+  class_id text references school_classes(id) on delete set null,
+  full_name text not null,
+  username text not null unique,
+  password_hash text not null,
+  status text not null default 'pending' check (status in ('pending','approved','active','disabled')),
+  guardian_consented_at timestamptz,
+  approved_at timestamptz,
+  approved_by text references parent_accounts(id) on delete set null,
+  created_at timestamptz not null default now(),
+  last_login_at timestamptz
+);
+
+create index if not exists pupil_accounts_status_idx on pupil_accounts (status, created_at desc);

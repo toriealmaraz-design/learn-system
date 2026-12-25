@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Button, ButtonLink } from '../../components/button'
 import { Card } from '../../components/card'
@@ -22,6 +22,14 @@ export function AuthScreen() {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [recoveryCodes, setRecoveryCodes] = useState<string[] | null>(null)
+  const [hasAdmin, setHasAdmin] = useState<boolean | null>(null)
+
+  useEffect(() => {
+    void fetch('/api/auth/status', { credentials: 'same-origin' })
+      .then((r) => r.json())
+      .then((d) => setHasAdmin(Boolean(d?.hasAdmin)))
+      .catch(() => setHasAdmin(null))
+  }, [])
 
   function switchMode(next: Mode) {
     setMode(next)
@@ -177,12 +185,14 @@ export function AuthScreen() {
   return (
     <div className="page auth-page">
       <Card className="auth-card stack">
-        <p className="eyebrow">Grown-ups only</p>
-        <h1>{mode === 'signin' ? 'Parent sign in' : mode === 'signup' ? 'Create parent account' : 'Reset password'}</h1>
+        <p className="eyebrow">Admin / instructor</p>
+        <h1>{mode === 'signin' ? 'Admin sign in' : mode === 'signup' ? (hasAdmin ? 'Account setup unavailable' : 'Create admin account') : 'Reset password'}</h1>
         <p className="muted">
           {mode === 'recover'
             ? 'Use your email and one unused recovery code to choose a new password.'
-            : 'One account for the family. Children keep using nicknames and never need an email address.'}
+            : hasAdmin
+              ? 'Sign in to manage classes, pupils, content, and reports. Pupil accounts are created/approved by the admin.'
+              : 'First-time setup: create the admin account. After this, only the admin can manage pupil access.'}
         </p>
 
         <form className="stack" onSubmit={(event) => void handleSubmit(event)}>
@@ -284,9 +294,11 @@ export function AuthScreen() {
         <div className="auth-links">
           {mode === 'signin' ? (
             <>
-              <button className="link-btn" onClick={() => switchMode('signup')}>
-                Create a parent account
-              </button>
+              {hasAdmin === false ? (
+                <button className="link-btn" onClick={() => switchMode('signup')}>
+                  Create admin account (first setup)
+                </button>
+              ) : null}
               <button className="link-btn" onClick={() => switchMode('recover')}>
                 Forgot password?
               </button>
