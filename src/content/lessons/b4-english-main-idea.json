@@ -1,0 +1,100 @@
+{
+  "id": "b4-english-main-idea",
+  "classId": "B4",
+  "area": "school",
+  "subjectId": "english",
+  "unit": { "id": "reading-for-meaning", "title": "Reading for meaning" },
+  "order": 1,
+  "title": "Find the main idea",
+  "objective": "You can say what a short paragraph is mostly about and point to the details that support it.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 8,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "One big idea in every paragraph",
+      "text": "A paragraph tells you one big thing. That big thing is called the main idea. The other sentences give details that explain it. When you read, ask yourself: what is this mostly about? The answer to that question is the main idea."
+    },
+    {
+      "id": "s2",
+      "heading": "Spot it in a short passage",
+      "text": "Read this: 'Kofi cares for his bicycle. Every Saturday he washes it. He oils the chain and checks the brakes.' The main idea is that Kofi takes care of his bicycle. Washing it, oiling the chain and checking the brakes are the details that prove it."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which question helps you find the main idea of a paragraph?",
+      "options": [
+        "What is this paragraph mostly about?",
+        "How many words are in the paragraph?",
+        "Who printed the book?"
+      ],
+      "answer": "What is this paragraph mostly about?",
+      "explanation": "The main idea is the big point of a paragraph, so asking what it is mostly about leads you straight to it.",
+      "hint": "Think about the question that asks for the big thing, not a small fact."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "A paragraph usually has one main idea.",
+      "answer": true,
+      "explanation": "Yes. A well-written paragraph sticks to one big idea and uses the other sentences to explain it.",
+      "hint": "Think about the 'one big thing' a paragraph tells you."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "The small facts that explain the main idea are called ______.",
+      "answers": ["details", "detail"],
+      "explanation": "Details are the small facts that support the main idea, like the Saturday washing in the bicycle passage.",
+      "hint": "The word begins with 'd'."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "What is the main idea of the passage about Kofi?",
+      "options": [
+        "Kofi takes care of his bicycle.",
+        "Kofi rides to school every day.",
+        "Kofi bought a new bicycle."
+      ],
+      "answer": "Kofi takes care of his bicycle.",
+      "explanation": "Washing, oiling and checking are all ways of caring for the bicycle, so that is the big idea.",
+      "hint": "Which idea do all the other sentences explain?"
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "match_pairs",
+      "prompt": "Match each detail to what it shows about Kofi's bicycle.",
+      "pairs": [
+        { "left": "He washes it", "right": "keeps it clean" },
+        { "left": "He oils the chain", "right": "keeps it moving smoothly" },
+        { "left": "He checks the brakes", "right": "keeps him safe" }
+      ],
+      "explanation": "Each detail shows a different way Kofi cares for the bicycle. All of them support the main idea.",
+      "hint": "Think about what each job is for."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the steps for finding a main idea in order.",
+      "items": [
+        { "id": "read", "text": "Read the whole paragraph" },
+        { "id": "ask", "text": "Ask what it is mostly about" },
+        { "id": "pick", "text": "Say the big idea in your own words" },
+        { "id": "check", "text": "Check that the details support it" }
+      ],
+      "explanation": "First you read, then you ask the big question, put the idea in your own words, and finally check it against the details.",
+      "hint": "You cannot ask about a paragraph before you read it."
+    }
+  ]
+}

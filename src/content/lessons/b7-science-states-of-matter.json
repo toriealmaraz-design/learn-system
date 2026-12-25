@@ -1,0 +1,92 @@
+{
+  "id": "b7-science-states-of-matter",
+  "classId": "B7",
+  "area": "school",
+  "subjectId": "science",
+  "unit": { "id": "matter", "title": "Matter and its states" },
+  "order": 1,
+  "title": "Solids, liquids and gases",
+  "objective": "You can describe the three states of matter, give examples, and explain melting, freezing, evaporation and condensation.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 10,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Three states of matter",
+      "text": "A solid has a fixed shape and a fixed volume; its particles are packed closely and only vibrate. A liquid has a fixed volume but takes the shape of its container, because its particles can slide past each other. A gas has no fixed shape and spreads out to fill any space, because its particles move quickly in all directions."
+    },
+    {
+      "id": "s2",
+      "heading": "Changes of state",
+      "text": "When a solid is heated it melts into a liquid, and when a liquid is cooled it freezes back into a solid. A liquid becomes a gas by evaporating, and a gas becomes a liquid by condensing. Ice, water and steam are all the same substance, water, in different states, and the mass stays the same when ice melts."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which state has a fixed shape and a fixed volume?",
+      "options": ["Solid", "Liquid", "Gas"],
+      "answer": "Solid",
+      "explanation": "In a solid the particles are packed tightly in fixed positions, so both shape and volume stay the same.",
+      "hint": "Which state keeps its shape when you move it?"
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "match_pairs",
+      "prompt": "Match each state of matter to what it does.",
+      "pairs": [
+        { "left": "Solid", "right": "Keeps its own shape" },
+        { "left": "Liquid", "right": "Takes the shape of its container" },
+        { "left": "Gas", "right": "Spreads out to fill a room" }
+      ],
+      "explanation": "The arrangement of particles decides how each state behaves.",
+      "hint": "Think of ice, water in a cup, and steam from a kettle."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "When water boils it turns into a ______.",
+      "answers": ["gas", "steam", "water vapour", "water vapor"],
+      "explanation": "Boiling turns liquid water into steam, which is water as a gas.",
+      "hint": "What rises from a boiling pot?"
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the water cycle in order.",
+      "items": [
+        { "id": "heat", "text": "The sun heats water in rivers and the sea" },
+        { "id": "evap", "text": "Water evaporates and rises as vapour" },
+        { "id": "cond", "text": "The vapour cools and condenses into clouds" },
+        { "id": "rain", "text": "Rain falls back to the ground" }
+      ],
+      "explanation": "The sun causes evaporation, the vapour condenses into clouds, and water returns as rain.",
+      "hint": "Rain falls after the clouds have formed."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "Ice and water are the same substance in different states.",
+      "answer": true,
+      "explanation": "Yes. Both are water; only the arrangement and energy of the particles are different.",
+      "hint": "What happens to an ice cube in the sun?"
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Steam fogs up a cold mirror and turns into droplets. Which change is that?",
+      "options": ["Evaporation", "Condensation", "Melting"],
+      "answer": "Condensation",
+      "explanation": "Condensation is a gas cooling into a liquid, which is exactly what happens when steam touches a cold mirror.",
+      "hint": "The steam goes from gas to liquid."
+    }
+  ]
+}

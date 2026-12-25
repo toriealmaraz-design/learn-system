@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated at install time: Pyodide runtime copied from node_modules
+public/pyodide
+
+# PWA service worker build output and test reports
+dev-dist
+playwright-report
+test-results

@@ -1,0 +1,114 @@
+.picker {
+  max-width: 880px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.picker__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+}
+
+.picker__title {
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.05;
+}
+
+.picker__lead {
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+
+.picker__setup {
+  padding: var(--space-6);
+}
+
+.picker__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+.picker__profile {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  text-align: left;
+  box-shadow: var(--shadow);
+  transition:
+    border-color var(--transition),
+    transform var(--transition);
+}
+
+.picker__profile:hover {
+  border-color: var(--brand);
+  transform: translateY(-2px);
+}
+
+.picker__profile--add {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.picker__plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-pill);
+  border: 2px dashed var(--border-strong);
+  color: var(--text-muted);
+}
+
+.picker__name {
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.picker__class {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.picker__go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.picker__footer {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.picker__note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-subtle);
+  font-size: var(--text-sm);
+}

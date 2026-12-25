@@ -1,124 +1,112 @@
 /* ==========================================================================
-   Study Portal — Design Tokens
-   Colours, spacing, typography and theme support
+   Study Portal design tokens
+   Navy + yellow palette after the StudyNotion reference, tuned for children:
+   large type, 44px targets, high contrast in both themes.
    ========================================================================== */
 
-/* --- Light Mode (default for classroom) --- */
 :root {
-  /* Colour palette — muted, professional, not cartoonish */
-  --color-bg: #f8f9fa;
-  --color-bg-subtle: #e9ecef;
-  --color-fg: #212529;
-  --color-fg-secondary: #6c757d;
-  --color-accent: #0066ff;
-  --color-accent-hover: #0052cc;
-  --color-success: #28a745;
-  --color-warning: #ffc107;
-  --color-error: #dc3545;
+  --font-sans:
+    'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, monospace;
 
-  /* Surface / card colours */
-  --color-card: #ffffff;
-  --color-card-hover: #f8f9fa;
-  --color-border: #dee2e6;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
 
-  /* Semantic colours for progress/feedback */
-  --color-positive: #28a745;
-  --color-negative: #dc3545;
-  --color-info: #17a2b8;
-  --color-muted: #6c757d;
-
-  /* Typography scale — clamped for readability without breaking layout */
-  --font-size-xs: 12px;
-  --font-size-sm: 14px;
-  --font-size-md: 16px;
-  --font-size-lg: 18px;
-  --font-size-xl: 20px;
-
-  --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, "Noto Sans", sans-serif;
-
-  /* spacing scale (4px unit, consistent with 44px minimum tap target) */
+  --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
 
-  /* Border radius — subtle, not rounded pill for children */
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-hero: 3rem;
 
-  /* Shadow for elevated elements */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.15);
-
-  /* Transition speeds */
-  --transition-fast: 150ms ease;
-  --transition-normal: 250ms ease;
+  --tap: 44px;
+  --content-max: 1200px;
+  --transition: 160ms ease;
 }
 
-/* --- Dark Mode (for evening/low-light) --- */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #111827;
-    --color-bg-subtle: #1f2937;
-    --color-fg: #f9fafb;
-    --color-fg-secondary: #d1d5db;
-    --color-accent: #3b82f6;
-    --color-accent-hover: #2563eb;
-    --color-success: #10b981;
-    --color-warning: #f59e0b;
-    --color-error: #f87171;
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a0f1e;
+  --bg-elevated: #101728;
+  --surface: #141c31;
+  --surface-2: #1b2540;
+  --surface-3: #24304f;
+  --border: #26314f;
+  --border-strong: #364566;
 
-    --color-card: #1f2937;
-    --color-card-hover: #374151;
-    --color-border: #3f3f46;
+  --text: #f3f6ff;
+  --text-muted: #a9b4cd;
+  --text-subtle: #7f8ba8;
 
-    --color-positive: #10b981;
-    --color-negative: #f87171;
-    --color-info: #3b82f6;
-    --color-muted: #9ca3af;
-  }
+  --brand: #ffd60a;
+  --brand-hover: #ffe04d;
+  --brand-soft: rgba(255, 214, 10, 0.12);
+  --brand-border: transparent;
+  --on-brand: #0a0f1e;
+
+  --accent: #6ccdff;
+  --accent-soft: rgba(108, 205, 255, 0.14);
+
+  --success: #3ddc97;
+  --success-soft: rgba(61, 220, 151, 0.14);
+  --danger: #ff8585;
+  --danger-soft: rgba(255, 133, 133, 0.14);
+
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 18px 40px -26px rgba(0, 0, 0, 0.9);
+  --focus-ring: #8fe0ff;
 }
 
-/* --- Reduced Motion --- */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3f5fb;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #edf1f9;
+  --surface-3: #e1e8f5;
+  --border: #d6deee;
+  --border-strong: #b4c1da;
+
+  --text: #0d1527;
+  --text-muted: #48566d;
+  --text-subtle: #64718a;
+
+  --brand: #ffd60a;
+  --brand-hover: #ffe04d;
+  --brand-soft: rgba(255, 214, 10, 0.28);
+  --brand-border: #8a7400;
+  --on-brand: #0d1527;
+
+  --accent: #0a63b8;
+  --accent-soft: rgba(10, 99, 184, 0.1);
+
+  --success: #0b7a4f;
+  --success-soft: rgba(11, 122, 79, 0.1);
+  --danger: #b42336;
+  --danger-soft: rgba(180, 35, 54, 0.09);
+
+  --shadow: 0 1px 2px rgba(13, 21, 39, 0.06), 0 12px 30px -24px rgba(13, 21, 39, 0.4);
+  --focus-ring: #0a63b8;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0s !important;
-    animation-duration: 0s !important;
-    transition-timing-function: instant !important;
+  :root {
+    --transition: 0ms linear;
   }
-}
-
-/* --- Focus visible for keyboard navigation --- */
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-/* --- Skip link for accessibility --- */
-.skip-link {
-  position: absolute;
-  left: -999px;
-  top: auto;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  background: transparent;
-}
-
-.skip-link:focus {
-  position: absolute;
-  left: 20px;
-  top: 20px;
-  width: auto;
-  height: auto;
-  background: var(--color-bg);
-  padding: var-space-4;
-  color: var(--color-fg);
-  z-index: 100;
 }
