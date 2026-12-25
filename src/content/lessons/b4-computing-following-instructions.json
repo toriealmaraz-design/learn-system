@@ -1,0 +1,113 @@
+{
+  "id": "b4-computing-following-instructions",
+  "classId": "B4",
+  "area": "school",
+  "subjectId": "computing",
+  "unit": { "id": "algorithms", "title": "Algorithms and instructions" },
+  "order": 3,
+  "title": "Following instructions",
+  "objective": "You can follow and write clear step-by-step instructions, and spot steps that are missing or out of order.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 8,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Steps in the right order",
+      "text": "An algorithm is a set of clear steps for finishing a task. We use algorithms every day: to plant a bean seed, fill a cup with soil, make a small hole, drop in the seed, cover it, water it gently, and put it where it gets sunlight. A computer follows instructions in the exact order you give them. If a step is missing or in the wrong order, the result will not be what you wanted."
+    },
+    {
+      "id": "s2",
+      "heading": "Make every step clear",
+      "text": "Write short, exact actions. 'Press the blue Save button at the top left' is much clearer than 'Do it quickly'. Check your list from start to finish: what comes first, what comes next, and how will you know you are done? Try your instructions with a friend. If your friend gets stuck or asks a question, you have found a step that needs fixing."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "A set of clear steps for completing a task is called an ______.",
+      "answers": ["algorithm"],
+      "explanation": "An algorithm is an ordered list of steps that leads to a finished task.",
+      "hint": "It begins with 'a' and is the word in the section heading's topic."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "A computer can guess a missing step in your instructions.",
+      "answer": false,
+      "explanation": "No. A computer follows only the steps you give it, so missing or vague steps cause mistakes.",
+      "hint": "Think about what happens if a recipe leaves out an ingredient."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "put_in_order",
+      "prompt": "Put the steps for planting a bean seed in order.",
+      "items": [
+        { "id": "soil", "text": "Fill a cup with soil" },
+        { "id": "hole", "text": "Make a small hole in the soil" },
+        { "id": "seed", "text": "Drop in the bean seed and cover it" },
+        { "id": "water", "text": "Water the soil gently" },
+        { "id": "sun", "text": "Place the cup where it gets sunlight" }
+      ],
+      "explanation": "The soil and hole come before the seed, then the seed is covered, watered and given sunlight to grow.",
+      "hint": "You cannot put a seed in a hole before you dig it."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Which instruction is clearest for a friend using a computer?",
+      "options": [
+        "Click the button",
+        "Press the blue 'Save' button at the top left",
+        "Do it quickly",
+        "Finish the work"
+      ],
+      "answer": "Press the blue 'Save' button at the top left",
+      "explanation": "It names the exact button and where to find it, so the friend knows precisely what to do.",
+      "hint": "Which option tells you both which button and where it is?"
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Why should you test your instructions with a friend?",
+      "options": [
+        "To find missing or confusing steps",
+        "To make the task take longer",
+        "To use more paper",
+        "To change the computer's colour"
+      ],
+      "answer": "To find missing or confusing steps",
+      "explanation": "A friend follows your steps literally, which quickly shows up anything you forgot or explained poorly.",
+      "hint": "Think about what happens when someone follows your list without knowing your plan."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "match_pairs",
+      "prompt": "Match each task to a sensible first step.",
+      "pairs": [
+        { "left": "Send a message", "right": "Open the messaging app" },
+        { "left": "Draw a picture", "right": "Open the drawing app" },
+        { "left": "Save a document", "right": "Choose Save from the menu" },
+        { "left": "Find a fact", "right": "Open a browser and type a search" }
+      ],
+      "explanation": "A good first step gets you into the right tool before you do the rest of the task.",
+      "hint": "Ask which app or menu you need before you begin."
+    },
+    {
+      "id": "q7",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "The order of steps does not matter as long as all the steps are there.",
+      "answer": false,
+      "explanation": "Order does matter. Watering the seed before putting it in the soil would not help it grow in the right place.",
+      "hint": "Could you bake a cake by mixing the eggs before getting the bowl?"
+    }
+  ]
+}

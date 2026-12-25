@@ -9,6 +9,8 @@ import { useToast } from '../../components/toast'
 import { subjectById } from '../../content/catalog-meta'
 import type { Lesson } from '../../content/schema'
 import { useProfile } from '../../lib/profile-context'
+import { useAuth } from '../../lib/auth/context'
+import { changePassword, deleteAccount } from '../../lib/auth/client'
 import {
   backupFileName,
   downloadBackup,
@@ -20,11 +22,13 @@ import { useCatalog } from '../../lib/storage/hooks'
 import { deleteCustomLesson, saveCustomLesson, setStatusOverride } from '../../lib/storage/lessons'
 import { listMaterials, saveMaterial } from '../../lib/storage/materials'
 import { saveAppSettings } from '../../lib/storage/settings'
-import { pullProfileFromCloud, pushProfileToCloud } from '../../lib/sync/cloud'
+import { deleteCloudBackup, pullFamilyFromCloud, pushFamilyToCloud } from '../../lib/sync/cloud'
+import { pullAssignmentsFromCloud, pushAssignmentsToCloud } from '../../lib/sync/assignments'
 import { ChildCard } from './child-card'
 import { LessonEditor, newLessonTemplate } from './lesson-editor'
 import { MaterialStudio, type DraftMaterial } from './material-studio'
 import { PinGate, isParentUnlocked, setParentUnlocked } from './pin-gate'
+import { AssignmentsPanel } from './assignments-panel'
 import './parent.css'
 
 type EditorState = { lesson: Lesson; isNew: boolean; banner?: string }
@@ -40,9 +44,15 @@ export function ParentArea() {
   const [pendingDelete, setPendingDelete] = useState<{ id: string; title: string } | null>(null)
   const [pendingImport, setPendingImport] = useState<Awaited<ReturnType<typeof parseBackupText>> | null>(null)
   const [backupMessage, setBackupMessage] = useState('')
-  const [syncProfileId, setSyncProfileId] = useState('')
-  const [syncBusy, setSyncBusy] = useState<'push' | 'pull' | null>(null)
+  const { parent, snapshot, cloudConfigured, refresh: refreshAuth, signOut } = useAuth()
+  const [syncBusy, setSyncBusy] = useState<'push' | 'pull' | 'delete' | null>(null)
   const [syncMessage, setSyncMessage] = useState('')
+  const [currentPassword, setCurrentPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmNewPassword, setConfirmNewPassword] = useState('')
+  const [passwordMessage, setPasswordMessage] = useState('')
+  const [deletePassword, setDeletePassword] = useState('')
+  const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
 
   function unlock() {
@@ -189,29 +199,72 @@ export function ParentArea() {
   }
 
   async function handleCloudPush() {
-    const target = (profiles ?? []).find((p) => p.id === (syncProfileId || profile?.id || '')) ?? profile
-    if (!target) { setSyncMessage('Choose a child profile to sync.'); return }
+    if (!parent) return
     setSyncBusy('push'); setSyncMessage('')
     try {
-      const result = await pushProfileToCloud(target)
+      const result = await pushFamilyToCloud()
       setSyncMessage(result.message)
-      if (result.ok) toast.push('Cloud backup saved.', 'success')
+      if (result.ok) {
+        toast.push('Family backup saved to cloud.', 'success')
+        await pushAssignmentsToCloud()
+        await refreshAuth()
+      }
     } catch (e) {
       setSyncMessage(e instanceof Error ? e.message : 'Cloud sync failed.')
     } finally { setSyncBusy(null) }
   }
 
   async function handleCloudPull() {
-    const target = (profiles ?? []).find((p) => p.id === (syncProfileId || profile?.id || '')) ?? profile
-    if (!target) { setSyncMessage('Choose a child profile to restore.'); return }
+    if (!parent) return
     setSyncBusy('pull'); setSyncMessage('')
     try {
-      const result = await pullProfileFromCloud(target.id)
+      const result = await pullFamilyFromCloud()
       setSyncMessage(result.message)
-      if (result.ok) toast.push('Cloud backup restored.', 'success')
+      if (result.ok) {
+        await pullAssignmentsFromCloud()
+        toast.push('Cloud backup restored.', 'success')
+        await refreshAuth()
+      }
     } catch (e) {
       setSyncMessage(e instanceof Error ? e.message : 'Cloud restore failed.')
     } finally { setSyncBusy(null) }
+  }
+
+  async function handleDeleteCloudBackup() {
+    if (!parent) return
+    setSyncBusy('delete'); setSyncMessage('')
+    const result = await deleteCloudBackup()
+    setSyncMessage(result.message)
+    if (result.ok) await refreshAuth()
+    setSyncBusy(null)
+  }
+
+  async function handleChangePassword() {
+    setPasswordMessage('')
+    if (newPassword !== confirmNewPassword) {
+      setPasswordMessage('The two new passwords do not match.')
+      return
+    }
+    const result = await changePassword(currentPassword, newPassword)
+    setPasswordMessage(result.ok ? result.message : result.error)
+    if (result.ok) {
+      setCurrentPassword('')
+      setNewPassword('')
+      setConfirmNewPassword('')
+      await signOut()
+    }
+  }
+
+  async function handleDeleteAccount() {
+    const result = await deleteAccount(deletePassword)
+    if (!result.ok) {
+      setSyncMessage(result.error)
+      return
+    }
+    setConfirmDeleteAccount(false)
+    setDeletePassword('')
+    await signOut()
+    navigate('/')
   }
 
   return (
@@ -243,8 +296,9 @@ export function ParentArea() {
             icon: <Icon name="book" size={18} />,
             badge: drafts.length > 0 ? <span className="parent__count">{drafts.length}</span> : null,
           },
+          { id: 'assignments', label: 'Assignments', icon: <Icon name="target" size={18} /> },
           { id: 'material', label: 'Material', icon: <Icon name="upload" size={18} /> },
-          { id: 'settings', label: 'Settings & backup', icon: <Icon name="sliders" size={18} /> },
+          { id: 'settings', label: 'Settings & account', icon: <Icon name="sliders" size={18} /> },
         ]}
       />
 
@@ -391,6 +445,21 @@ export function ParentArea() {
         </section>
       ) : null}
 
+      {tab === 'assignments' ? (
+        <section className="parent__panel" aria-label="Assignments">
+          <h2>Assignments</h2>
+          <p className="muted">
+            Choose a lesson for a child with an optional due date and a short note. It appears at
+            the top of their home screen. No child can see another child's assignments.
+          </p>
+          <AssignmentsPanel
+            profiles={profiles ?? []}
+            entries={entries}
+            signedIn={Boolean(parent)}
+          />
+        </section>
+      ) : null}
+
       {tab === 'material' ? (
         <section className="parent__panel" aria-label="Material">
           <div className="parent__panel-head">
@@ -476,41 +545,81 @@ export function ParentArea() {
           </div>
 
           <div className="editor-card">
-            <h2>Cloud sync (Neon, optional)</h2>
-            <p className="muted">
-              Keep learning data on this device by default. If you configure a Neon database on the
-              server (DATABASE_URL), you can back up or restore a child profile across devices.
-            </p>
-            <label className="field">
-              <span className="field__label">Child profile</span>
-              <select
-                className="input"
-                value={syncProfileId || profile?.id || ''}
-                onChange={(e) => setSyncProfileId(e.target.value)}
-              >
-                {(profiles ?? []).map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.nickname} ({p.classId})
-                  </option>
-                ))}
-              </select>
-            </label>
-            <div className="editor-actions">
-              <Button onClick={() => void handleCloudPush()} disabled={syncBusy !== null} icon={<Icon name="upload" size={16} />}>
-                Save profile to cloud
-              </Button>
-              <Button variant="secondary" onClick={() => void handleCloudPull()} disabled={syncBusy !== null} icon={<Icon name="download" size={16} />}>
-                Restore profile from cloud
-              </Button>
-            </div>
-            {syncMessage ? (
-              <p className="lesson-editor__message" role="status">
-                {syncMessage}
-              </p>
-            ) : null}
-            <p className="subtle">
-              Setup: create a Neon DB, run <code>db/schema.sql</code>, then set <code>DATABASE_URL</code> in Vercel.
-            </p>
+            <h2>Parent account &amp; cloud sync</h2>
+            {!cloudConfigured ? (
+              <>
+                <p className="muted">
+                  Cloud accounts are not configured on this deployment. Local backups above still
+                  work. To enable accounts and multi-device sync, run <code>db/schema.sql</code> on
+                  Neon and set <code>DATABASE_URL</code> in Vercel.
+                </p>
+              </>
+            ) : !parent ? (
+              <>
+                <p className="muted">
+                  Create a parent account with an email and password to back up all children and
+                  restore them on another device. Your password is stored only as a salted, slow
+                  hash; children never need an email address or password.
+                </p>
+                <ButtonLink to="/account" icon={<Icon name="user" size={16} />}>
+                  Sign in or create parent account
+                </ButtonLink>
+              </>
+            ) : (
+              <>
+                <p className="muted">
+                  Signed in as <strong>{parent.email}</strong>.
+                  {snapshot
+                    ? ` Last cloud backup: ${new Date(snapshot.updatedAt).toLocaleString()} (${snapshot.profileCount} profile${snapshot.profileCount === 1 ? '' : 's'}).`
+                    : ' No cloud backup saved yet.'}
+                </p>
+                <div className="editor-actions">
+                  <Button onClick={() => void handleCloudPush()} disabled={syncBusy !== null} icon={<Icon name="upload" size={16} />}>
+                    Save family to cloud
+                  </Button>
+                  <Button variant="secondary" onClick={() => void handleCloudPull()} disabled={syncBusy !== null} icon={<Icon name="download" size={16} />}>
+                    Restore from cloud
+                  </Button>
+                  <Button variant="ghost" onClick={() => void handleDeleteCloudBackup()} disabled={syncBusy !== null}>
+                    Delete cloud backup
+                  </Button>
+                </div>
+                {syncMessage ? (
+                  <p className="lesson-editor__message" role="status">
+                    {syncMessage}
+                  </p>
+                ) : null}
+
+                <h3 style={{ marginTop: 24 }}>Change password</h3>
+                <div className="stack">
+                  <label className="field">
+                    <span className="field__label">Current password</span>
+                    <input className="input" type="password" autoComplete="current-password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} />
+                  </label>
+                  <label className="field">
+                    <span className="field__label">New password (10+ characters)</span>
+                    <input className="input" type="password" autoComplete="new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
+                  </label>
+                  <label className="field">
+                    <span className="field__label">Repeat new password</span>
+                    <input className="input" type="password" autoComplete="new-password" value={confirmNewPassword} onChange={(e) => setConfirmNewPassword(e.target.value)} />
+                  </label>
+                  <Button onClick={() => void handleChangePassword()} variant="secondary">
+                    Update password
+                  </Button>
+                  {passwordMessage ? <p className="lesson-editor__message" role="status">{passwordMessage}</p> : null}
+                </div>
+
+                <h3 style={{ marginTop: 24 }}>Delete parent account</h3>
+                <p className="subtle">
+                  Removes your account, sessions, recovery codes, cloud backup and assignments. Local
+                  data on this device is kept until you clear the browser storage yourself.
+                </p>
+                <Button variant="danger" onClick={() => setConfirmDeleteAccount(true)}>
+                  Delete account…
+                </Button>
+              </>
+            )}
           </div>
 
           <div className="editor-card">
@@ -518,8 +627,9 @@ export function ParentArea() {
             <ul className="parent__facts">
               <li>By default everything is stored in this browser on this device (offline-first).</li>
               <li>
-                Optional cloud sync uses your Neon database only when configured (DATABASE_URL). It
-                backs up/restores the selected child profile for multi-device use.
+                Optional cloud sync uses your Neon database only when configured (DATABASE_URL).
+                Parent passwords are stored as salted PBKDF2-HMAC-SHA256 hashes (600,000 iterations),
+                never as plain text.
               </li>
               <li>
                 Uploaded material (PDFs, notes and pasted text) is read and saved on this device
@@ -593,6 +703,35 @@ export function ParentArea() {
               : null}
           </ul>
         )}
+      </Modal>
+
+      <Modal
+        open={confirmDeleteAccount}
+        onClose={() => setConfirmDeleteAccount(false)}
+        title="Delete your parent account?"
+        size="sm"
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setConfirmDeleteAccount(false)}>
+              Keep account
+            </Button>
+            <Button variant="danger" onClick={() => void handleDeleteAccount()}>
+              Delete account permanently
+            </Button>
+          </>
+        }
+      >
+        <p>This cannot be undone. Enter your password to confirm.</p>
+        <label className="field">
+          <span className="field__label">Password</span>
+          <input
+            className="input"
+            type="password"
+            autoComplete="current-password"
+            value={deletePassword}
+            onChange={(e) => setDeletePassword(e.target.value)}
+          />
+        </label>
       </Modal>
     </div>
   )

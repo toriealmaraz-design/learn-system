@@ -153,6 +153,18 @@ export interface MaterialRecord {
   updatedAt: string
 }
 
+/** A lesson a parent asked a child to do, optionally with a due date and a short note. */
+export interface AssignmentRecord {
+  id: string
+  childProfileId: string
+  lessonId: string
+  dueDate: string | null
+  note: string
+  completed: boolean
+  createdAt: string
+  updatedAt: string
+}
+
 export const db = new Dexie('study-portal') as Dexie & {
   profiles: EntityTable<Profile, 'id'>
   progress: EntityTable<LessonProgress, 'id'>
@@ -168,6 +180,7 @@ export const db = new Dexie('study-portal') as Dexie & {
   datalab: EntityTable<DataLabProgress, 'id'>
   surveys: EntityTable<SurveyRecord, 'id'>
   materials: EntityTable<MaterialRecord, 'id'>
+  assignments: EntityTable<AssignmentRecord, 'id'>
 }
 
 db.version(1).stores({
@@ -188,6 +201,10 @@ db.version(1).stores({
 
 db.version(2).stores({
   materials: 'id, updatedAt',
+})
+
+db.version(3).stores({
+  assignments: 'id, childProfileId, dueDate, lessonId',
 })
 
 export function progressId(profileId: string, lessonId: string): string {

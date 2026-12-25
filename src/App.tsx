@@ -5,6 +5,7 @@ import { ToastProvider } from './components/toast'
 import { ButtonLink } from './components/button'
 import { Card } from './components/card'
 import { ProfileProvider, useProfile } from './lib/profile-context'
+import { AuthProvider } from './lib/auth/context'
 
 // Each big screen loads on demand, keeping the first download small on slow connections.
 const ProfilePicker = lazy(() =>
@@ -43,6 +44,9 @@ const ParentLessonPreview = lazy(() =>
   import('./features/parent/lesson-preview').then((module) => ({
     default: module.ParentLessonPreview,
   })),
+)
+const AuthScreen = lazy(() =>
+  import('./features/auth/auth-screen').then((module) => ({ default: module.AuthScreen })),
 )
 
 function RouteLoading() {
@@ -91,28 +95,31 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <ProfileProvider>
-        <ToastProvider>
-          <AppShell>
-            <Suspense fallback={<RouteLoading />}>
-              <Routes>
-                <Route path="/" element={<ProfilePicker />} />
-                <Route path="/home" element={guard(<Dashboard />)} />
-                <Route path="/subject/:subjectId" element={guard(<LessonPath />)} />
-                <Route path="/lesson/:lessonId" element={guard(<LessonPlayer />)} />
-                <Route path="/review" element={guard(<ReviewSession />)} />
-                <Route path="/tech" element={guard(<TechTrack />)} />
-                <Route path="/tech/typing" element={guard(<TypingTrainer />)} />
-                <Route path="/tech/coding" element={guard(<CodingPlayground />)} />
-                <Route path="/tech/data-lab" element={guard(<DataLab />)} />
-                <Route path="/parent" element={<ParentArea />} />
-                <Route path="/parent/preview/:lessonId" element={<ParentLessonPreview />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
-          </AppShell>
-        </ToastProvider>
-      </ProfileProvider>
+      <AuthProvider>
+        <ProfileProvider>
+          <ToastProvider>
+            <AppShell>
+              <Suspense fallback={<RouteLoading />}>
+                  <Routes>
+                  <Route path="/" element={<ProfilePicker />} />
+                  <Route path="/account" element={<AuthScreen />} />
+                  <Route path="/home" element={guard(<Dashboard />)} />
+                  <Route path="/subject/:subjectId" element={guard(<LessonPath />)} />
+                  <Route path="/lesson/:lessonId" element={guard(<LessonPlayer />)} />
+                  <Route path="/review" element={guard(<ReviewSession />)} />
+                  <Route path="/tech" element={guard(<TechTrack />)} />
+                  <Route path="/tech/typing" element={guard(<TypingTrainer />)} />
+                  <Route path="/tech/coding" element={guard(<CodingPlayground />)} />
+                  <Route path="/tech/data-lab" element={guard(<DataLab />)} />
+                  <Route path="/parent" element={<ParentArea />} />
+                  <Route path="/parent/preview/:lessonId" element={<ParentLessonPreview />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </AppShell>
+          </ToastProvider>
+        </ProfileProvider>
+      </AuthProvider>
     </BrowserRouter>
   )
 }

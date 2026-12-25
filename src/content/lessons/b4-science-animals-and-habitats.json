@@ -1,0 +1,103 @@
+{
+  "id": "b4-science-animals-and-habitats",
+  "classId": "B4",
+  "area": "school",
+  "subjectId": "science",
+  "unit": { "id": "living-things", "title": "Living things" },
+  "order": 3,
+  "title": "Animals and their habitats",
+  "objective": "You can name different habitats, explain how animals are suited to them, and suggest ways to protect them.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 9,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "What is a habitat?",
+      "text": "A habitat is the natural home of a living thing. A good habitat gives an animal food, water, shelter and a safe place to raise its young. Around us we can find many habitats: rivers and ponds, forests, grassy savannas, rocky seashores, and the soil under a compound. Fish live in rivers, birds nest in trees, crabs shelter among coastal rocks, and ants build tunnels in the soil. Each animal lives where it can find what it needs."
+    },
+    {
+      "id": "s2",
+      "heading": "Built for their home",
+      "text": "Animals have body features that help them survive in their habitat. Water birds have webbed feet for swimming; a lizard's sandy colour helps it blend into the ground and hide from enemies; a snail carries a hard shell for protection; a bat rests in a cool cave by day and flies out at night to find food. When people cut down trees or drop rubbish into streams, habitats are damaged and animals lose food and shelter. Planting trees and keeping water clean are simple ways to help."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "The natural home of an animal is called its ______.",
+      "answers": ["habitat"],
+      "explanation": "A habitat is where an animal lives and finds food, water, shelter and safety.",
+      "hint": "It starts with 'h' and has eight letters."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "match_pairs",
+      "prompt": "Match each animal to a habitat where it is commonly found.",
+      "pairs": [
+        { "left": "Fish", "right": "a river" },
+        { "left": "Crab", "right": "rocky seashore" },
+        { "left": "Bird", "right": "a tree" },
+        { "left": "Ant", "right": "soil" }
+      ],
+      "explanation": "Each of these habitats supplies the food, water and shelter that the animal needs.",
+      "hint": "Think about where each animal finds its food and shelter."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "A habitat provides food, water and shelter for the animals living in it.",
+      "answer": true,
+      "explanation": "Yes. Without food, water and shelter, an animal cannot survive or raise its young there.",
+      "hint": "Think about what a living thing needs every day."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Why do many water birds have webbed feet?",
+      "options": ["To help them swim", "To help them climb trees", "To keep them warm at night", "To store food"],
+      "answer": "To help them swim",
+      "explanation": "Webbed feet work like paddles, pushing water backwards so the bird can move easily.",
+      "hint": "Think about what a swimmer uses to push through water."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "A lizard's sandy colour helps it blend into the ground. What does this help it do?",
+      "answer": "Hide from predators",
+      "options": ["Hide from predators", "Breathe underwater", "Fly between trees", "Make its own food"],
+      "explanation": "Blending in makes the lizard hard to spot, so predators are less likely to catch it.",
+      "hint": "Why would an animal want to be hard to see?"
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "Cutting down trees can take away shelter from birds.",
+      "answer": true,
+      "explanation": "Yes. Many birds build nests and hide from predators in trees, so losing trees destroys their habitat.",
+      "hint": "Where do most birds build their nests?"
+    },
+    {
+      "id": "q7",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the steps for studying a habitat safely in order.",
+      "items": [
+        { "id": "safe", "text": "Choose a safe place to watch from" },
+        { "id": "quiet", "text": "Look and listen quietly so animals are not disturbed" },
+        { "id": "record", "text": "Write down what the animal eats and where it rests" },
+        { "id": "draw", "text": "Draw or describe the habitat" },
+        { "id": "leave", "text": "Leave the habitat as you found it" }
+      ],
+      "explanation": "Stay safe first, observe without disturbing, record what you notice, and leave the place untouched.",
+      "hint": "You must be quiet and safe before you can observe well."
+    }
+  ]
+}

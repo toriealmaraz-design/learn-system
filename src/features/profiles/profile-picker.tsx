@@ -6,12 +6,14 @@ import { Modal } from '../../components/modal'
 import { Icon } from '../../components/icon'
 import { CLASS_LABELS } from '../../content/classes'
 import { useProfile } from '../../lib/profile-context'
+import { useAuth } from '../../lib/auth/context'
 import { createProfile } from '../../lib/storage/profiles'
 import { ProfileForm, type ProfileFormValues } from './profile-form'
 import './profile-picker.css'
 
 export function ProfilePicker() {
   const { profiles, selectProfile, ready } = useProfile()
+  const { parent, cloudConfigured } = useAuth()
   const navigate = useNavigate()
   const [adding, setAdding] = useState(false)
 
@@ -37,8 +39,20 @@ export function ProfilePicker() {
         </h1>
         <p className="picker__lead">
           {isEmpty
-            ? 'Add the first learner. Everything is saved on this device only, so no account is needed.'
-            : 'Pick a learner to carry on. Progress is saved on this device only.'}
+            ? 'Add the first learner. Everything is saved on this device, and a parent account is optional.'
+            : 'Pick a learner to carry on. Progress is saved on this device; a parent account adds cloud backup.'}
+        </p>
+        <p className="subtle">
+          {parent ? (
+            <>
+              Cloud account: <strong>{parent.email}</strong> · <Link to="/account">Manage account</Link>
+            </>
+          ) : cloudConfigured ? (
+            <>
+              Learning works offline. <Link to="/account">Parent sign in / create account</Link> for
+              multi-device backup.
+            </>
+          ) : null}
         </p>
       </div>
 
@@ -104,7 +118,7 @@ export function ProfilePicker() {
 
       <div className="picker__note">
         <Icon name="lock" size={16} />
-        <span>No personal details, no adverts, no tracking. Works without internet once opened.</span>
+        <span>No adverts, no tracking. Child profiles use nicknames only. Works without internet once opened.</span>
       </div>
 
       {profiles && profiles.length > 0 ? (

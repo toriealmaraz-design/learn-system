@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
 import { Icon } from '../../components/icon'
 import { ButtonLink } from '../../components/button'
 import { Card, CardLink } from '../../components/card'
@@ -9,6 +10,7 @@ import { datalabActivitiesForClass } from '../../content/datalab'
 import { CLASS_LABELS } from '../../content/classes'
 import { stagesForClass } from '../../content/typing'
 import { todayKey } from '../../lib/dates'
+import { db } from '../../lib/db'
 import { BADGES, badgeById } from '../../lib/learning/badges'
 import { buildPath, summariseSubjectProgress, type PathLessonNode } from '../../lib/learning/path'
 import { useActiveProfile } from '../../lib/profile-context'
@@ -52,6 +54,12 @@ export function Dashboard() {
   const typing = useTypingProgress(profileId)
   const coding = useCodingProgress(profileId)
   const datalab = useDataLabProgress(profileId)
+  const assignments =
+    useLiveQuery(
+      () => db.assignments.where('childProfileId').equals(profileId).toArray(),
+      [profileId],
+    ) ?? []
+  const openAssignments = assignments.filter((item) => !item.completed)
 
   const today = todayKey()
   const todayActivity = activity.find((day) => day.date === today)
@@ -159,6 +167,34 @@ export function Dashboard() {
           </p>
         </Card>
       </section>
+
+      {openAssignments.length > 0 ? (
+        <section className="dashboard__section" aria-labelledby="assignments-heading">
+          <div className="dashboard__section-head">
+            <div>
+              <p className="eyebrow">From your grown-up</p>
+              <h2 id="assignments-heading">Assigned for you</h2>
+            </div>
+          </div>
+          <div className="card-grid">
+            {openAssignments.map((item) => {
+              const lesson = entries.find((entry) => entry.id === item.lessonId)
+              return (
+                <Card key={item.id}>
+                  <div className="stack">
+                    <p className="eyebrow">{item.dueDate ? `Due ${item.dueDate}` : 'Any time'}</p>
+                    <h3>{lesson?.title ?? item.lessonId}</h3>
+                    {item.note ? <p className="muted">{item.note}</p> : null}
+                    <ButtonLink to={`/lesson/${item.lessonId}`} variant="secondary" icon={<Icon name="play" size={16} />}>
+                      Open lesson
+                    </ButtonLink>
+                  </div>
+                </Card>
+              )
+            })}
+          </div>
+        </section>
+      ) : null}
 
       <section className="dashboard__section" aria-labelledby="school-heading">
         <div className="dashboard__section-head">

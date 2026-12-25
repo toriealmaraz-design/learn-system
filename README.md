@@ -231,18 +231,28 @@ offline use; the 14 MB Pyodide runtime is excluded and fetched only for Python.
   a parent reviews every draft before learners can see it. Material is drafted four reading parts
   at a time; longer material is split into several lessons from the Material tab.
 
-## Optional Neon cloud sync (multi-device backup)
+## Neon database (accounts + cloud sync)
 
 The app is local-first: IndexedDB on the device is the source of truth and works offline.
-If you want to move a child's progress to another device using your own Neon Postgres database:
+When `DATABASE_URL` is configured, the app also supports parent accounts and cloud backup.
 
+### What the database stores
+- **Parent accounts** (`parent_accounts`): email, `password_hash` (PBKDF2-HMAC-SHA256, 600,000 iterations, per-user random salt; optional `PASSWORD_PEPPER`), consent timestamp, login lockout counters.
+- **Sessions** (`parent_sessions`): SHA-256 hashes of random 256-bit session tokens (raw tokens are only in HttpOnly cookies).
+- **Recovery codes** (`recovery_codes`): hashed one-time codes shown once at signup.
+- **Child profiles** (`child_profiles`): nickname, avatar, class id, timestamps — no real names, birth dates, or school details.
+- **Family snapshots** (`family_snapshots`): encrypted-in-transit JSON backup of learning data for multi-device restore.
+- **Assignments** (`assignments`): parent-assigned lessons/due dates/notes.
+- **Audit log** (`audit_log`): minimal account/sync actions (no child content, no IPs).
+
+**Passwords are never stored in plain text.** Plaintext passwords are never logged or returned by the API.
+
+### Setup
 1. Create a Neon project and run [`db/schema.sql`](db/schema.sql) in the Neon SQL editor.
-2. Deploy the app to Vercel (or another host that runs `/api/sync.ts` as a serverless/edge function).
-3. Set `DATABASE_URL` (your Neon connection string) in the host's environment variables.
-   Optionally set `SYNC_SECRET` and the matching `VITE_SYNC_KEY` at build time to protect the endpoint.
-4. In **Parent area → Settings & backup → Cloud sync**, choose a child and use
-   **Save profile to cloud** or **Restore profile from cloud**.
+2. Deploy to Vercel (or another host that runs the `/api/*` edge functions).
+3. Set environment variables:
+   - `DATABASE_URL` (required)
+   - `PASSWORD_PEPPER` (recommended, long random secret)
+4. In the app: **Parent sign in / create account** (`/account`) → then **Parent area → Settings & account** to save/restore the family backup.
 
-Restoring a single profile replaces only that child's records on the current device; the other
-child profiles are left untouched. If `DATABASE_URL` is not set, the app continues to work offline
-and the cloud buttons report that sync is not configured.
+If `DATABASE_URL` is not set, learning still works fully offline on the device.

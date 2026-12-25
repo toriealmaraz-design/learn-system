@@ -1,0 +1,121 @@
+{
+  "id": "b7-science-electric-circuits-and-safety",
+  "classId": "B7",
+  "area": "school",
+  "subjectId": "science",
+  "unit": { "id": "electricity", "title": "Electricity and safety" },
+  "order": 4,
+  "title": "Electric circuits and safety",
+  "objective": "You can name the parts of a simple circuit, explain open and closed circuits, and follow safety rules around electricity.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 10,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "A complete path for electricity",
+      "text": "A simple circuit has four main parts: a battery (the source of electrical energy), a load such as a bulb or buzzer, connecting wires, and a switch. Electricity flows when there is a complete, unbroken path from the battery through the load and back again. This is a closed circuit, and the bulb lights. If the switch is open or a wire is loose, the path is broken: this is an open circuit, and the bulb stays off. Never connect a wire straight across the two ends of a battery without a load; that short circuit can make the battery hot and damaged. For school experiments, use low-voltage batteries only, never mains electricity."
+    },
+    {
+      "id": "s2",
+      "heading": "Stay safe with electricity",
+      "text": "Water and electricity are a dangerous combination, so keep drinks away from sockets and devices and use dry hands when plugging things in. Hold the plug itself, not the wire, when unplugging. Never push metal objects into a socket, and do not plug too many appliances into one socket. If you see sparks, a burning smell or a damaged cord, switch off the power only if you can do so safely, keep others away, and tell a teacher or another adult at once."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "A circuit is ______ when there is a complete path for electricity to flow.",
+      "answers": ["closed"],
+      "explanation": "In a closed circuit the path is unbroken, so electricity flows and the bulb lights.",
+      "hint": "It is the opposite of 'open'."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "match_pairs",
+      "prompt": "Match each part of a simple circuit to its job.",
+      "pairs": [
+        { "left": "Battery", "right": "supplies the electrical energy" },
+        { "left": "Bulb", "right": "uses electricity to give light" },
+        { "left": "Switch", "right": "opens or closes the circuit" },
+        { "left": "Wires", "right": "carry electricity around the path" }
+      ],
+      "explanation": "Every part has a role: source, load, controller and path.",
+      "hint": "Ask whether the part gives energy, uses it, controls it or carries it."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "A bulb in a battery circuit does not light. Which could be the reason?",
+      "options": [
+        "The switch is open",
+        "The wires are connected tightly",
+        "The battery is new",
+        "The bulb is fitted properly"
+      ],
+      "answer": "The switch is open",
+      "explanation": "An open switch breaks the path, making it an open circuit so electricity cannot flow.",
+      "hint": "Look for the option that breaks the complete path."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "For a school circuit experiment, you should use a low-voltage battery, not mains electricity.",
+      "answer": true,
+      "explanation": "Yes. Low-voltage batteries are much safer for learners to experiment with than wall sockets.",
+      "hint": "Which power source is safer to handle in a classroom?"
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "You see sparks coming from a damaged electrical cord. What should you do?",
+      "options": [
+        "Tell an adult and switch off the power only if it is safe",
+        "Touch the cord with wet hands",
+        "Pull the wire hard to unplug it",
+        "Put tape over the sparks while the power is on"
+      ],
+      "answer": "Tell an adult and switch off the power only if it is safe",
+      "explanation": "Get help and avoid touching damaged equipment or taking risks with water and electricity.",
+      "hint": "Safety first: do not touch it yourself, and get a responsible adult."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "It is safe to plug many appliances into one socket.",
+      "answer": false,
+      "explanation": "Overloading a socket can make wires overheat and cause a fire, so spread appliances across sockets safely.",
+      "hint": "Think about how much electricity one socket was made to carry."
+    },
+    {
+      "id": "q7",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the safety steps in order if you notice sparks from a wall socket.",
+      "items": [
+        { "id": "avoid", "text": "Do not touch the socket" },
+        { "id": "move", "text": "Move other people away from the area" },
+        { "id": "switch", "text": "Switch off the mains only if you can do so safely" },
+        { "id": "report", "text": "Tell a teacher or another adult at once" }
+      ],
+      "explanation": "Avoid contact first, keep others clear, cut the power only when safe, and report the danger immediately.",
+      "hint": "Never touch the socket, and tell an adult as soon as possible."
+    },
+    {
+      "id": "q8",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "Always unplug a device by holding the ______, not the wire.",
+      "answers": ["plug"],
+      "explanation": "Pulling the wire can damage the connection and expose live wires; holding the plug keeps it safe.",
+      "hint": "It is the part you put into the socket."
+    }
+  ]
+}

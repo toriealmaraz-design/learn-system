@@ -1,71 +1,37 @@
-import { neon } from '@neondatabase/serverless'
-
-type SyncPayload = {
-  profileId: string
-  nickname?: string
-  classId?: string
-  exportedAt: string
-  data: unknown
-}
-
-function json(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store',
-    },
-  })
-}
-
-function getDbUrl() {
-  return process.env.DATABASE_URL || process.env.NEON_DATABASE_URL || ''
-}
-
-async function readBody(request: Request): Promise<SyncPayload | null> {
-  try {
-    return (await request.json()) as SyncPayload
-  } catch {
-    return null
-  }
-}
+import { audit } from '../server/audit'
+import { getSessionParent } from '../server/auth'
+import { databaseMissing, getSql } from '../server/db'
+import { checkOrigin, error, json } from '../server/http'
+import { MAX_SYNC_BYTES, syncEnvelopeSchema } from '../server/validation'
 
 export const config = { runtime: 'edge' }
 
+/** Authenticated family snapshot: one JSON backup for all children under a parent account. */
 export default async function handler(request: Request): Promise<Response> {
-  const dbUrl = getDbUrl()
-  if (!dbUrl) {
-    return json({ ok: false, error: 'Database not configured. Set DATABASE_URL in Vercel/ environment.' }, 503)
-  }
+  const originError = checkOrigin(request)
+  if (originError) return originError
 
-  const requiredSecret = process.env.SYNC_SECRET || ''
-  if (requiredSecret) {
-    const provided = request.headers.get('x-sync-key') || ''
-    if (provided !== requiredSecret) return json({ ok: false, error: 'Unauthorized' }, 401)
-  }
+  const sql = getSql()
+  if (!sql) return databaseMissing()
 
-  const sql = neon(dbUrl)
+  const session = await getSessionParent(sql, request)
+  if (!session) return error('Please sign in to use cloud sync.', 401)
+  const parentId = session.parent.id
 
   if (request.method === 'GET') {
-    const url = new URL(request.url)
-    const profileId = url.searchParams.get('profileId')?.trim()
-    if (!profileId) return json({ ok: false, error: 'profileId is required' }, 400)
-
     const rows = await sql`
-      select profile_id, nickname, class_id, payload, exported_at, updated_at
-      from sync_snapshots
-      where profile_id = ${profileId}
-      limit 1
+      select payload, profile_count, exported_at, updated_at
+      from family_snapshots where parent_id = ${parentId} limit 1
     `
-    const row = rows[0] as Record<string, unknown> | undefined
+    const row = rows[0] as
+      | { payload: unknown; profile_count: number; exported_at: string; updated_at: string }
+      | undefined
     if (!row) return json({ ok: true, snapshot: null })
     return json({
       ok: true,
       snapshot: {
-        profileId: row.profile_id,
-        nickname: row.nickname,
-        classId: row.class_id,
         payload: row.payload,
+        profileCount: row.profile_count,
         exportedAt: row.exported_at,
         updatedAt: row.updated_at,
       },
@@ -73,32 +39,52 @@ export default async function handler(request: Request): Promise<Response> {
   }
 
   if (request.method === 'POST') {
-    const body = await readBody(request)
-    if (!body?.profileId || !body.exportedAt || body.data === undefined) {
-      return json({ ok: false, error: 'profileId, exportedAt and data are required' }, 400)
+    const raw = await request.text()
+    if (raw.length > MAX_SYNC_BYTES) return error('Backup is too large (8 MB limit).', 413)
+    let parsedJson: unknown
+    try {
+      parsedJson = JSON.parse(raw)
+    } catch {
+      return error('Invalid JSON body')
     }
+    const parsed = syncEnvelopeSchema.safeParse(parsedJson)
+    if (!parsed.success) return error(parsed.error.issues[0]?.message ?? 'Invalid backup')
+    const snapshot = parsed.data
+    const profiles = snapshot.data.profiles
+    const payloadJson = JSON.stringify(snapshot)
 
-    await sql`
-      insert into sync_snapshots (profile_id, nickname, class_id, payload, exported_at, updated_at)
-      values (${body.profileId}, ${body.nickname ?? ''}, ${body.classId ?? ''}, ${JSON.stringify(body.data)}::jsonb, ${body.exportedAt}, now())
-      on conflict (profile_id) do update set
-        nickname = excluded.nickname,
-        class_id = excluded.class_id,
-        payload = excluded.payload,
-        exported_at = excluded.exported_at,
-        updated_at = now()
-    `
-
-    return json({ ok: true, profileId: body.profileId, savedAt: new Date().toISOString() })
+    await sql.transaction([
+      sql`
+        insert into family_snapshots (parent_id, profile_count, payload, exported_at, updated_at)
+        values (${parentId}, ${profiles.length}, ${payloadJson}::jsonb, ${snapshot.exportedAt}, now())
+        on conflict (parent_id) do update set
+          profile_count = excluded.profile_count,
+          payload = excluded.payload,
+          exported_at = excluded.exported_at,
+          updated_at = now()
+      `,
+      ...profiles.map((profile) =>
+        sql`
+          insert into child_profiles (id, parent_id, nickname, avatar_id, class_id, updated_at)
+          values (${profile.id}, ${parentId}, ${profile.nickname}, ${profile.avatarId}, ${profile.classId}, now())
+          on conflict (id) do update set
+            nickname = excluded.nickname,
+            avatar_id = excluded.avatar_id,
+            class_id = excluded.class_id,
+            updated_at = now()
+          where child_profiles.parent_id = excluded.parent_id
+        `,
+      ),
+    ])
+    await audit(sql, parentId, 'sync.push', { profiles: profiles.length })
+    return json({ ok: true, profileCount: profiles.length, savedAt: new Date().toISOString() })
   }
 
   if (request.method === 'DELETE') {
-    const url = new URL(request.url)
-    const profileId = url.searchParams.get('profileId')?.trim()
-    if (!profileId) return json({ ok: false, error: 'profileId is required' }, 400)
-    await sql`delete from sync_snapshots where profile_id = ${profileId}`
+    await sql`delete from family_snapshots where parent_id = ${parentId}`
+    await audit(sql, parentId, 'sync.delete_backup')
     return json({ ok: true })
   }
 
-  return json({ ok: false, error: 'Method not allowed' }, 405)
+  return error('Method not allowed', 405)
 }

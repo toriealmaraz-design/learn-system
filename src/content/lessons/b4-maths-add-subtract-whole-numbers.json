@@ -1,0 +1,108 @@
+{
+  "id": "b4-maths-add-subtract-whole-numbers",
+  "classId": "B4",
+  "area": "school",
+  "subjectId": "maths",
+  "unit": { "id": "addition-and-subtraction", "title": "Addition and subtraction" },
+  "order": 3,
+  "title": "Add and subtract whole numbers",
+  "objective": "You can add and subtract 2- and 3-digit numbers with carrying and borrowing, and check your answers.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 10,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Adding with carrying",
+      "text": "Set out the numbers with ones under ones, tens under tens and hundreds under hundreds. Start with the ones column. Suppose a market stall has 248 oranges and gets 176 more: 8 + 6 = 14, so write 4 in the ones place and carry 1 ten. Then 4 + 7 + 1 = 12, so write 2 and carry 1 hundred. Finally 2 + 1 + 1 = 4. The total is 424 oranges. Carrying simply moves a group of ten to the next place."
+    },
+    {
+      "id": "s2",
+      "heading": "Subtracting with borrowing",
+      "text": "Now take 158 from 403. In the ones column you cannot take 8 from 3, and the tens column shows 0. Borrow 1 hundred from the 4 hundreds: 403 becomes 3 hundreds and 10 tens. Borrow 1 ten for the ones: 9 tens and 13 ones. Now 13 - 8 = 5, 9 - 5 = 4, and 3 - 1 = 2, so 403 - 158 = 245. Borrowing renames the same number; it does not change its value. Check by adding back: 245 + 158 = 403."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "What is 248 + 176?",
+      "options": ["424", "414", "324", "4,240"],
+      "answer": "424",
+      "explanation": "8 + 6 = 14 (write 4, carry 1); 4 + 7 + 1 = 12 (write 2, carry 1); 2 + 1 + 1 = 4, giving 424.",
+      "hint": "Start in the ones column and remember to carry."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "When 8 + 6 = 14, you write 4 in the ones column and carry ______ ten.",
+      "answers": ["1", "one"],
+      "explanation": "14 is 1 ten and 4 ones, so the 1 ten is carried to the tens column.",
+      "hint": "How many tens are in 14?"
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "You should line up the ones digits before adding 2- and 3-digit numbers.",
+      "answer": true,
+      "explanation": "Yes. Lining up the places makes sure you add ones to ones, tens to tens and hundreds to hundreds.",
+      "hint": "What would happen if you added a tens digit to a ones digit?"
+    },
+    {
+      "id": "q4",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "A shop has 56 pencils and receives 78 more. How many pencils does it have now?",
+      "options": ["134", "124", "144", "1,340"],
+      "answer": "134",
+      "explanation": "56 + 78: 6 + 8 = 14 (write 4, carry 1); 5 + 7 + 1 = 13, so the total is 134 pencils.",
+      "hint": "'Receives more' means you should add."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "What is 403 - 158?",
+      "options": ["245", "255", "345", "2,450"],
+      "answer": "245",
+      "explanation": "Borrow through the zero: 403 becomes 3 hundreds, 9 tens and 13 ones, giving 13 - 8 = 5, 9 - 5 = 4, 3 - 1 = 2.",
+      "hint": "You will need to borrow from the hundreds before you can borrow for the ones."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "To check 403 - 158 = 245, add 245 + ______ and you should get 403.",
+      "answers": ["158"],
+      "explanation": "Subtraction and addition undo each other: difference + number subtracted = starting number, so 245 + 158 = 403.",
+      "hint": "Add the answer to the number you took away."
+    },
+    {
+      "id": "q7",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the steps for subtracting 403 - 158 with borrowing in order.",
+      "items": [
+        { "id": "set", "text": "Set out 403 and 158 with the places lined up" },
+        { "id": "borrow-h", "text": "Borrow 1 hundred to make 10 tens" },
+        { "id": "borrow-t", "text": "Borrow 1 ten to make 13 ones" },
+        { "id": "subtract", "text": "Subtract the ones, then the tens, then the hundreds" },
+        { "id": "check", "text": "Check the answer by adding 245 + 158" }
+      ],
+      "explanation": "You must create tens from the hundreds before you can create ones, subtract column by column, and then check with addition.",
+      "hint": "Deal with the ones column first, but borrow from the hundreds before the tens."
+    },
+    {
+      "id": "q8",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "Borrowing changes the value of the number you start with.",
+      "answer": false,
+      "explanation": "No. Borrowing only renames 403 as 3 hundreds, 9 tens and 13 ones; it is still 403.",
+      "hint": "Think of exchanging one big note for ten smaller ones."
+    }
+  ]
+}
