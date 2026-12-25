@@ -196,6 +196,27 @@ const paths = {
       <path d="M20 4v5h-5" />
     </>
   ),
+  wifiOff: (
+    <>
+      <path d="M2 2l20 20" />
+      <path d="M8.5 8.5A7.9 7.9 0 0 0 4.9 12" />
+      <path d="M2 8.8A12 12 0 0 1 7 5.2" />
+      <path d="M11.3 4.1A12 12 0 0 1 22 8.8" />
+      <path d="M15.5 8.5A8 8 0 0 1 19.1 12" />
+      <path d="M12 20h.01" />
+    </>
+  ),
+  cloud: (
+    <>
+      <path d="M7 18a4 4 0 0 1-.6-8 5.5 5.5 0 0 1 10.7-1.7A3.5 3.5 0 1 1 17 18z" />
+    </>
+  ),
+  checkCircle: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M8 12l3 3 5-6" />
+    </>
+  ),
 } as const
 
 export type IconName = keyof typeof paths

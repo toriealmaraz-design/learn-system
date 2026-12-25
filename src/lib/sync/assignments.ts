@@ -35,14 +35,22 @@ export async function deleteAssignment(id: string): Promise<void> {
   await db.assignments.delete(id)
 }
 
-/** Pushes local assignments to the parent's cloud account (best effort, offline-safe). */
+export async function deleteAssignmentFromCloud(id: string): Promise<boolean> {
+  try {
+    const res = await fetch(`/api/assignments?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      credentials: 'same-origin',
+    })
+    return res.ok
+  } catch {
+    return false
+  }
+}
+
+/** Pushes local assignments to the parent's cloud account (upsert only; deletions are explicit). */
 export async function pushAssignmentsToCloud(): Promise<boolean> {
   try {
     const rows = await db.assignments.toArray()
-    const res = await fetch('/api/assignments', { method: 'GET', credentials: 'same-origin' })
-    if (!res.ok) return false
-    const remote = (await res.json()) as { assignments?: AssignmentRecord[] }
-    const remoteIds = new Set((remote.assignments ?? []).map((a) => a.id))
     for (const row of rows) {
       const saveRes = await fetch('/api/assignments', {
         method: 'POST',
@@ -51,14 +59,6 @@ export async function pushAssignmentsToCloud(): Promise<boolean> {
         body: JSON.stringify(row),
       })
       if (!saveRes.ok) return false
-    }
-    for (const kept of remote.assignments ?? []) {
-      if (!rows.some((r) => r.id === kept.id) && remoteIds.has(kept.id)) {
-        await fetch(`/api/assignments?id=${encodeURIComponent(kept.id)}`, {
-          method: 'DELETE',
-          credentials: 'same-origin',
-        })
-      }
     }
     return true
   } catch {

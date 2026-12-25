@@ -48,6 +48,9 @@ const ParentLessonPreview = lazy(() =>
 const AuthScreen = lazy(() =>
   import('./features/auth/auth-screen').then((module) => ({ default: module.AuthScreen })),
 )
+const LandingPage = lazy(() =>
+  import('./features/landing/landing').then((module) => ({ default: module.LandingPage })),
+)
 
 function RouteLoading() {
   return (
@@ -62,7 +65,7 @@ function RouteLoading() {
 function RequireProfile({ children }: { children: ReactNode }) {
   const { profile, ready } = useProfile()
   if (!ready) return <RouteLoading />
-  if (!profile) return <Navigate to="/" replace />
+  if (!profile) return <Navigate to="/start" replace />
   return <>{children}</>
 }
 
@@ -101,7 +104,8 @@ export default function App() {
             <AppShell>
               <Suspense fallback={<RouteLoading />}>
                   <Routes>
-                  <Route path="/" element={<ProfilePicker />} />
+                  <Route path="/" element={<LandingPage />} />
+                  <Route path="/start" element={<ProfilePicker />} />
                   <Route path="/account" element={<AuthScreen />} />
                   <Route path="/home" element={guard(<Dashboard />)} />
                   <Route path="/subject/:subjectId" element={guard(<LessonPath />)} />

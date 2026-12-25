@@ -6,7 +6,7 @@ import { Icon } from '../../components/icon'
 import { useToast } from '../../components/toast'
 import { CLASS_LABELS } from '../../content/classes'
 import { db, type Profile } from '../../lib/db'
-import { deleteAssignment, pullAssignmentsFromCloud, pushAssignmentsToCloud, saveAssignment } from '../../lib/sync/assignments'
+import { deleteAssignment, deleteAssignmentFromCloud, pullAssignmentsFromCloud, pushAssignmentsToCloud, saveAssignment } from '../../lib/sync/assignments'
 import type { CatalogEntry } from '../../lib/learning/path'
 
 function todayPlus(days: number): string {
@@ -59,7 +59,7 @@ export function AssignmentsPanel({
 
   async function handleRemove(id: string) {
     await deleteAssignment(id)
-    if (signedIn) void pushAssignmentsToCloud()
+    if (signedIn) void deleteAssignmentFromCloud(id)
     toast.push('Assignment removed.')
   }
 
