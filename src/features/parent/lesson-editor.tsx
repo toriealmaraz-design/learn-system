@@ -103,11 +103,13 @@ function downloadJson(lesson: Lesson) {
 type LessonEditorProps = {
   initial: Lesson
   isNew: boolean
+  /** Optional note shown above the form, e.g. when a draft came from uploaded material. */
+  banner?: string
   onSaved: (lesson: Lesson) => void
   onCancel?: () => void
 }
 
-export function LessonEditor({ initial, isNew, onSaved, onCancel }: LessonEditorProps) {
+export function LessonEditor({ initial, isNew, banner, onSaved, onCancel }: LessonEditorProps) {
   const [draft, setDraft] = useState<Lesson>(initial)
   const [issues, setIssues] = useState<ContentIssue[]>([])
   const [message, setMessage] = useState('')
@@ -306,6 +308,12 @@ export function LessonEditor({ initial, isNew, onSaved, onCancel }: LessonEditor
           </Button>
         </div>
       </div>
+
+      {banner ? (
+        <p className="lesson-editor__banner" role="status">
+          <Icon name="sparkles" size={16} /> {banner}
+        </p>
+      ) : null}
 
       {message ? (
         <p className="lesson-editor__message" role="status">

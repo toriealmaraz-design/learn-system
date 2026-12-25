@@ -1,3 +1,4 @@
+import { writeFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import {
   answerMainIdeaLesson,
@@ -6,7 +7,42 @@ import {
   clickNext,
   createFirstProfile,
   openPractice,
+  tap,
 } from './helpers'
+
+const WATER_CYCLE_NOTES = `# The water cycle
+
+Water is always moving between the land, the sea and the sky. The sun heats water in the sea and rivers.
+
+## Evaporation
+
+Evaporation: when water changes into water vapour and rises into the air
+Condensation: when water vapour cools down and turns into tiny drops
+Precipitation: when the drops join together and fall as rain
+
+## The order of the water cycle
+
+1. The sun heats the water in the sea.
+2. Water turns into vapour and rises.
+3. The vapour cools and forms clouds.
+4. The drops fall back to the ground as rain.`
+
+/** A tiny one-page PDF with an uncompressed text stream, enough for the on-device reader. */
+function simplePdf(content: string): Buffer {
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 /Resources << /Font << /F1 5 0 R >> >> >>',
+    '<< /Type /Page /Parent 2 0 R /Contents 4 0 R >>',
+    `<< /Length ${Buffer.byteLength(content, 'latin1')} >>\nstream\n${content}\nendstream`,
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+  ]
+  let body = '%PDF-1.7\n'
+  objects.forEach((object, index) => {
+    body += `${index + 1} 0 obj\n${object}\nendobj\n`
+  })
+  body += 'trailer\n<< /Root 1 0 R >>\n%%EOF\n'
+  return Buffer.from(body, 'latin1')
+}
 
 test.describe('study flow', () => {
   test('first run: a learner profile is created and the dashboard shows the way in', async ({ page }) => {
@@ -171,5 +207,84 @@ test.describe('study flow', () => {
     await expect(page.getByRole('heading', { name: 'Living and non-living things' })).toBeVisible()
     await openPractice(page)
     await expect(page.getByRole('heading', { name: /Which of these is living/ })).toBeVisible()
+  })
+
+  test('parent area: upload material, draft a lesson, check it and play it', async ({ page }, testInfo) => {
+    await createFirstProfile(page, { nickname: 'Adjoa', classId: 'B4' })
+
+    await page.goto('/parent')
+    await expect(page.getByRole('heading', { name: 'Set a parent PIN' })).toBeVisible()
+    await page.getByLabel('New PIN').fill('1357')
+    await page.getByLabel('Type the PIN again').fill('1357')
+    await page.getByRole('button', { name: 'Save PIN' }).click()
+    await expect(page.getByRole('heading', { name: 'Parent area', exact: true })).toBeVisible()
+
+    await page.getByRole('tab', { name: 'Material' }).click()
+    await expect(page.getByRole('heading', { name: 'Material to lessons' })).toBeVisible()
+
+    // A PDF is read on the device and its text lands in the box.
+    const pdfPath = testInfo.outputPath('plants.pdf')
+    await writeFile(
+      pdfPath,
+      simplePdf('BT /F1 12 Tf 72 720 Td (Roots hold the plant in the soil and take in water.) Tj ET'),
+    )
+    await page.getByLabel('Upload learning material').setInputFiles(pdfPath)
+    await expect(page.getByText('Read 11 words from plants.pdf.')).toBeVisible()
+    await expect(page.getByLabel('Paste the text, or check what was read from the file')).toHaveValue(
+      'Roots hold the plant in the soil and take in water.',
+    )
+
+    // Text notes with headings, key words and steps give a richer draft.
+    const notesPath = testInfo.outputPath('water_cycle.txt')
+    await writeFile(notesPath, WATER_CYCLE_NOTES)
+    await page.getByLabel('Upload learning material').setInputFiles(notesPath)
+    await expect(page.getByText(/Read \d+ words from water_cycle\.txt/)).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Plan the lesson' })).toBeVisible()
+    await expect(page.getByLabel('Lesson title')).toHaveValue('The water cycle')
+
+    await page.getByLabel('Lesson title').fill('Water in motion')
+    await tap(page, page.getByRole('button', { name: 'Draft lesson from material' }))
+
+    // The lesson editor opens with the drafted parts and questions ready to refine.
+    await expect(page.getByText(/Drafted from your material/)).toBeVisible()
+    await expect(page.getByLabel('Lesson id (used in the web address)')).toHaveValue(
+      'b4-science-water-in-motion',
+    )
+    await expect(page.getByLabel('Heading').first()).toHaveValue('The water cycle')
+    await expect(page.getByLabel('Question type').first()).toHaveValue('fill_in_blank')
+
+    await tap(page, page.getByRole('button', { name: 'Save lesson' }))
+    await expect(page.getByRole('heading', { name: 'Editing: Water in motion' })).toBeVisible()
+    await tap(page, page.getByRole('button', { name: 'Close' }))
+
+    // The draft waits for review until a parent marks it checked.
+    const reviewRow = page
+      .locator('.lesson-row')
+      .filter({ hasText: 'Water in motion' })
+      .filter({ has: page.getByRole('button', { name: 'Mark checked' }) })
+    await expect(reviewRow).toBeVisible()
+    await tap(page, reviewRow.getByRole('button', { name: 'Mark checked' }))
+    await expect(reviewRow).toHaveCount(0)
+    const savedRow = page.locator('.lesson-row').filter({ hasText: 'Water in motion' })
+    await expect(savedRow.getByText('Checked')).toBeVisible()
+
+    // The material is kept on the device so more lessons can be made from it.
+    await tap(page, page.getByRole('tab', { name: 'Material' }))
+    await expect(page.locator('.material-row').filter({ hasText: 'Water in motion' })).toContainText(
+      'water_cycle.txt',
+    )
+
+    // Open the new lesson from its own address and answer its first question.
+    await tap(page, page.getByRole('tab', { name: 'Children' }))
+    const unlockEveryLesson = page.getByRole('checkbox', { name: /Unlock every lesson/i })
+    await unlockEveryLesson.locator('..').click()
+    await expect(unlockEveryLesson).toBeChecked()
+
+    await page.goto('/lesson/b4-science-water-in-motion')
+    await expect(page.getByRole('heading', { name: 'Water in motion' }).first()).toBeVisible()
+    await openPractice(page)
+    await page.getByLabel('Your answer').fill('always')
+    await checkAnswer(page)
+    await expect(page.getByText('Yes, that is right!')).toBeVisible()
   })
 })

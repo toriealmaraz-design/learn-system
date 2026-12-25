@@ -10,6 +10,7 @@ import {
   type DataLabProgress,
   type DayActivity,
   type LessonProgress,
+  type MaterialRecord,
   type Profile,
   type ReviewCard,
   type SettingRecord,
@@ -38,6 +39,7 @@ export interface BackupFile {
     settings: SettingRecord[]
     customLessons: CustomLesson[]
     statusOverrides: StatusOverride[]
+    materials: MaterialRecord[]
   }
 }
 
@@ -69,6 +71,21 @@ const backupSchema = z.object({
     settings: z.array(z.looseObject({ key: z.string().min(1), value: z.unknown() })),
     customLessons: z.array(z.looseObject({ id: z.string().min(1), lesson: z.unknown() })),
     statusOverrides: z.array(z.object({ id: z.string().min(1), status: z.enum(['draft', 'checked']) })),
+    // Added later: older backups do not have it and must still restore.
+    materials: z
+      .array(
+        z.looseObject({
+          id: z.string().min(1),
+          title: z.string(),
+          fileName: z.string(),
+          format: z.enum(['text', 'markdown', 'html', 'pdf', 'pasted']),
+          text: z.string(),
+          wordCount: z.number(),
+          createdAt: z.string(),
+          updatedAt: z.string(),
+        }),
+      )
+      .optional(),
   }),
 })
 
@@ -92,7 +109,9 @@ export function validateBackup(value: unknown): BackupCheck {
     }
   })
   if (errors.length > 0) return { ok: false, errors }
-  return { ok: true, backup: parsed.data as unknown as BackupFile }
+  const backup = parsed.data as unknown as BackupFile
+  backup.data.materials ??= []
+  return { ok: true, backup }
 }
 
 export function parseBackupText(text: string): BackupCheck {
@@ -120,6 +139,7 @@ export async function exportBackup(): Promise<BackupFile> {
     settings,
     customLessons,
     statusOverrides,
+    materials,
   ] = await Promise.all([
     db.profiles.toArray(),
     db.progress.toArray(),
@@ -134,6 +154,7 @@ export async function exportBackup(): Promise<BackupFile> {
     db.settings.toArray(),
     db.customLessons.toArray(),
     db.statusOverrides.toArray(),
+    db.materials.toArray(),
   ])
 
   return {
@@ -154,6 +175,7 @@ export async function exportBackup(): Promise<BackupFile> {
       settings,
       customLessons,
       statusOverrides,
+      materials,
     },
   }
 }
@@ -178,6 +200,7 @@ export async function importBackup(backup: BackupFile): Promise<void> {
       db.settings,
       db.customLessons,
       db.statusOverrides,
+      db.materials,
     ],
     async () => {
       await db.profiles.clear()
@@ -193,6 +216,7 @@ export async function importBackup(backup: BackupFile): Promise<void> {
       await db.settings.clear()
       await db.customLessons.clear()
       await db.statusOverrides.clear()
+      await db.materials.clear()
 
       await db.profiles.bulkPut(data.profiles)
       await db.progress.bulkPut(data.progress)
@@ -207,6 +231,7 @@ export async function importBackup(backup: BackupFile): Promise<void> {
       await db.settings.bulkPut(data.settings)
       await db.customLessons.bulkPut(data.customLessons)
       await db.statusOverrides.bulkPut(data.statusOverrides)
+      await db.materials.bulkPut(data.materials ?? [])
     },
   )
 }

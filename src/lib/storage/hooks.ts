@@ -2,7 +2,7 @@ import { useCallback, useMemo } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { loadLesson, mergeCatalog } from '../../content/catalog'
 import type { Lesson } from '../../content/schema'
-import { db, type LessonProgress } from '../db'
+import { db, type LessonProgress, type MaterialRecord } from '../db'
 import { APP_SETTINGS_KEY, mergeAppSettings, mergeProfileSettings, profileSettingsKey } from './settings'
 
 export function useProfiles() {
@@ -102,6 +102,13 @@ export function useProfileSettings(profileId: string | null) {
   return useMemo(() => mergeProfileSettings(record?.value), [record?.value])
 }
 
+/** Uploaded material kept on this device, newest first. */
+export function useMaterials(): MaterialRecord[] {
+  return (
+    useLiveQuery(async () => db.materials.orderBy('updatedAt').reverse().toArray(), []) ?? []
+  )
+}
+
 /** Built-in lessons merged with parent-added lessons and status changes. */
 export function useCatalog() {
   const data = useLiveQuery(async () => {
@@ -120,8 +127,18 @@ export function useCatalog() {
     [custom, overrides],
   )
 
+  // Screens load a lesson as soon as they open, which can be before the live query above has
+  // returned. In that case read the saved lessons straight from the database so a lesson added
+  // on this device is never reported as missing on the first load.
   const loadLessonById = useCallback(
-    async (id: string): Promise<Lesson | null> => loadLesson(id, custom ?? [], overrides ?? []),
+    async (id: string): Promise<Lesson | null> => {
+      if (custom && overrides) return loadLesson(id, custom, overrides)
+      const [savedLessons, savedOverrides] = await Promise.all([
+        db.customLessons.toArray(),
+        db.statusOverrides.toArray(),
+      ])
+      return loadLesson(id, savedLessons, savedOverrides)
+    },
     [custom, overrides],
   )
 

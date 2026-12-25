@@ -139,6 +139,20 @@ export interface SurveyRecord {
   updatedAt: string
 }
 
+export type MaterialFormat = 'text' | 'markdown' | 'html' | 'pdf' | 'pasted'
+
+/** Reading material uploaded in the parent area, kept so lessons can be drafted from it again. */
+export interface MaterialRecord {
+  id: string
+  title: string
+  fileName: string
+  format: MaterialFormat
+  text: string
+  wordCount: number
+  createdAt: string
+  updatedAt: string
+}
+
 export const db = new Dexie('study-portal') as Dexie & {
   profiles: EntityTable<Profile, 'id'>
   progress: EntityTable<LessonProgress, 'id'>
@@ -153,6 +167,7 @@ export const db = new Dexie('study-portal') as Dexie & {
   coding: EntityTable<CodingProgress, 'id'>
   datalab: EntityTable<DataLabProgress, 'id'>
   surveys: EntityTable<SurveyRecord, 'id'>
+  materials: EntityTable<MaterialRecord, 'id'>
 }
 
 db.version(1).stores({
@@ -169,6 +184,10 @@ db.version(1).stores({
   coding: 'id, profileId',
   datalab: 'id, profileId',
   surveys: 'id, profileId',
+})
+
+db.version(2).stores({
+  materials: 'id, updatedAt',
 })
 
 export function progressId(profileId: string, lessonId: string): string {

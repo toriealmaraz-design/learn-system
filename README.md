@@ -40,11 +40,15 @@ src/
   lib/
     db.ts           Dexie (IndexedDB) tables: profiles, progress, attempts, review, activity, badges…
     storage/        all reads and writes, one module per concern, plus backup/restore
-    learning/       pure rules: marking, mastery & XP, streaks, Leitner boxes, path unlocking
+    learning/       pure rules: marking, mastery & XP, streaks, Leitner boxes, path unlocking,
+                    and material-lesson.ts (turns uploaded text into a lesson draft)
+    material/       read-material.ts (PDF, text, Markdown, HTML, lesson JSON intake) and
+                    pdf-text.ts (on-device PDF text reader)
     coding/         block-puzzle engine, HTML/CSS checks, JS worker runner, Python (Pyodide) worker
     datalab/        chart geometry, mean/mode/range and text descriptions for charts
     tts.ts          read-aloud controller (Web Speech API)
-  features/         screens: profiles, dashboard, lesson path, lesson player, review, tech track, parent area
+  features/         screens: profiles, dashboard, lesson path, lesson player, review, tech track,
+                    parent area (lesson editor, lesson preview, material studio)
   components/       design-system pieces: Button, Card, ProgressBar, Modal, Tabs, Toast, Icon, AppShell
   styles/           tokens.css (colours, type, spacing, light/dark themes), base.css and forms.css
                     (shared field and input styles used on every screen)
@@ -79,14 +83,18 @@ and the text stays fully usable.
 
 ## Adding lessons
 
-Three ways, no code required:
+Four ways, no code required for the first three:
 
-1. **Parent area → Lessons → New lesson** — a form for reading parts and all five question types
+1. **Parent area → Material → upload or paste material** — upload a PDF, text, Markdown, HTML or
+   saved lesson (.json) file, or paste notes into the box. The system reads the material on this
+   device, splits it into reading parts and drafts questions from it, then opens the lesson editor
+   so a parent can refine and save the draft. See the next section.
+2. **Parent area → Lessons → New lesson** — a form for reading parts and all five question types
    (multiple choice, true or false, fill the blank, match pairs, put in order), with validation
    messages, save, export/import JSON and preview.
-2. **Import a lesson JSON file** from the editor. Invalid files are rejected with the exact field
-   that needs fixing.
-3. **Add a file to `src/content/lessons/`** (for developers) — copy the shape of an existing file,
+3. **Import a lesson JSON file** from the editor (or from the Material tab). Invalid files are
+   rejected with the exact field that needs fixing.
+4. **Add a file to `src/content/lessons/`** (for developers) — copy the shape of an existing file,
    then run `npm run check:content`. Errors name the file and field.
 
 Lessons are **draft** until a parent marks them **checked**; learners only see checked lessons.
@@ -94,12 +102,42 @@ Two lessons ship as drafts on purpose, ready for a parent to check:
 `b4-science-living-and-non-living` and `b7-computing-input-output`. `curriculumRef` is left empty
 rather than guessing an official code.
 
+## Uploading material (Material tab)
+
+Parent area → **Material** turns notes or a textbook page into a lesson draft, fully offline and
+on the device:
+
+- **What it reads:** `.pdf`, `.txt`, `.md`, `.markdown`, `.html` / `.htm`, `.json` (a saved lesson
+  opens in the editor), and pasted text. PDFs are read with a small built-in reader (Flate streams,
+  literal and hex strings, and fonts with a ToUnicode map — the usual Word/Google Docs export).
+  Scanned image-only or password-locked PDFs show a clear message asking for the text to be pasted
+  instead. Files over 25 MB are refused and material is capped at 120,000 characters.
+- **How it plans:** Markdown headings, ALL-CAPS or short title lines split the material into
+  reading parts. Consecutive numbered lines become an ordered list; bullet lists, lines like
+  `Roots: hold the plant in the soil` become key words to match. Very long parts are split at
+  sentence boundaries (about 140 words per part). One lesson uses up to four parts; when the
+  material has more, choose **Start from reading part** to draft the next lesson from the rest.
+- **Questions it drafts:** matching pairs from `Term: meaning` lines (2–5 pairs), multiple choice
+  from those definitions (when there are at least three), put-the-steps-in-order from numbered
+  lists (3–6 steps), and fill-in-the-blank from sentences (never the first word, never a common
+  stop word). If a part has too little text for any of those, it falls back to a "true or false"
+  statement quoted from the reading. Every draft is validated with the same schema as built-in
+  lessons before it reaches the editor.
+- **What a parent does next:** the draft opens in the lesson editor with a note explaining where it
+  came from. Check every answer, edit anything, **Save lesson**, then **Mark checked** in the
+  Lessons tab. The material itself is kept in **Saved material** on this device so more lessons can
+  be made from it later, and it can be removed there at any time.
+
+Material and lesson drafts stay in IndexedDB; nothing is uploaded to the internet and no AI service
+is called.
+
 ## Backing up
 
 Parent area → **Settings & backup** → *Export backup* writes one JSON file with every child's
-progress, review queue, badges, parent-added lessons and settings. *Restore from backup* replaces
-what is on the device after validating the file. The backup includes the parent PIN hash, so keep
-it somewhere safe.
+progress, review queue, badges, parent-added lessons, uploaded material and settings. *Restore from
+backup* replaces what is on the device after validating the file; backups made before material
+existed still restore (the materials list starts empty). The backup includes the parent PIN hash,
+so keep it somewhere safe.
 
 The parent PIN is a casual lock: it keeps children out of the settings by accident, nothing more.
 The parent area says so on the PIN screen and in its facts list.
@@ -118,7 +156,8 @@ never pre-cached) only when a learner opens a Python challenge. That first run n
 
 The build is a static site in `dist/`. `vercel.json` adds the SPA rewrite (so `/lesson/…` deep
 links work) and baseline security headers (including a report-only CSP starter). No environment
-variables are needed.
+variables are needed. Reading uploaded PDFs and drafting lessons from material run offline too;
+the PDF reader uses the browser's built-in `DecompressionStream`, so no extra library is bundled.
 
 ```bash
 npm run build
@@ -127,15 +166,18 @@ npx vercel deploy --prebuilt   # or connect the repo and let Vercel build with `
 
 ## Testing
 
-- **Unit (Vitest, 135 tests)** — marking for all five question types, mastery and XP rules
+- **Unit (Vitest, 163 tests)** — marking for all five question types, mastery and XP rules
   (including that mastered lessons cannot be farmed), streaks across month ends and leap days,
   Leitner scheduling with fixed dates, path unlocking, content validation, block-puzzle solutions
   for every puzzle, HTML/CSS checks, JS test evaluation, Python script building, chart geometry,
-  and the full storage flow against a fake IndexedDB (lessons, review, profiles, reset, backup).
+  PDF text reading (plain, Flate, ToUnicode, locked, image-only), material intake and the
+  material-to-lesson drafting rules, and the full storage flow against a fake IndexedDB (lessons,
+  review, profiles, reset, backup with materials).
 - **Browser (Playwright)** — first-run profile creation, finishing a lesson with hint → retry →
   worked answer, mastering on a second try, review session, parent PIN gate, draft approval,
-  unlock-all, block puzzle, typing stage and a data-lab activity; each test runs on both a 1280×800
-  laptop window and a 360×740 touch phone window.
+  unlock-all, uploading a PDF and text notes to draft, check and play a lesson, block puzzle,
+  typing stage and a data-lab activity; each test runs on both a 1280×800 laptop window and a
+  360×740 touch phone window.
 
 ```bash
 npm test            # unit
@@ -148,8 +190,8 @@ From `npm run build` (gzip in brackets):
 
 | Chunk | Size |
 | --- | --- |
-| `index` (React, router, Dexie, app shell) | 393 kB (124 kB) |
-| `parent-area` (includes Zod, loaded only for parents) | 124 kB (34 kB) |
+| `index` (React, router, Dexie, app shell) | 384 kB (120 kB) |
+| `parent-area` (includes Zod, the PDF reader and lesson drafting, loaded only for parents) | 158 kB (45 kB) |
 | `coding-playground` + `coding` + workers | ~34 kB (10 kB) |
 | `lesson-player` + `exercise-pane` | ~30 kB (10 kB) |
 | `data-lab` | 18 kB (5 kB) |
@@ -182,3 +224,9 @@ offline use; the 14 MB Pyodide runtime is excluded and fetched only for Python.
 - Python runs in a web worker with a 5-second time limit; a program that never ends is stopped by
   terminating the worker, so the next run reloads the Python engine.
 - The parent PIN protects against casual access only.
+- The PDF reader handles text-based PDFs, not scans. If a PDF uses an unusual font encoding and the
+  text comes out garbled, the app says so and asks for the text to be pasted instead.
+- Drafted questions are generated by rules from the material, not by an AI model: matching,
+  multiple choice, ordering and fill-in-the-blank appear when the material has the right shape, and
+  a parent reviews every draft before learners can see it. Material is drafted four reading parts
+  at a time; longer material is split into several lessons from the Material tab.

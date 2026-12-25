@@ -7,6 +7,7 @@ import { completeLessonAttempt, recordExerciseAttempt } from './sessions'
 import { recordReviewAnswer } from './review'
 import { createProfile, deleteProfile, resetProfileProgress } from './profiles'
 import { saveCustomLesson } from './lessons'
+import { deleteMaterial, listMaterials, saveMaterial } from './materials'
 import { exportBackup, importBackup, parseBackupText, validateBackup } from './backup'
 import { listActivity } from './activity'
 import { getProfileSettings, saveProfileSettings } from './settings'
@@ -283,6 +284,12 @@ describe('backup', () => {
     await answerAll(profile.id, allFirstTry)
     await completeLessonAttempt(profile.id, lesson)
     await saveCustomLesson(lesson)
+    await saveMaterial({
+      title: 'Plants notes',
+      fileName: 'plants.txt',
+      format: 'text',
+      text: 'Plants need water, air and sunlight.',
+    })
 
     const backup = await exportBackup()
     expect(validateBackup(backup).ok).toBe(true)
@@ -296,7 +303,45 @@ describe('backup', () => {
     expect(await db.progress.count()).toBe(1)
     expect(await db.customLessons.count()).toBe(1)
     expect(await db.attempts.count()).toBe(4)
+    expect(await db.materials.count()).toBe(1)
     expect((await getProfileSettings(profile.id)).dailyGoal).toBe(2)
+  })
+
+  it('restores an older backup that has no materials section', async () => {
+    const backup = await exportBackup()
+    delete (backup.data as { materials?: unknown }).materials
+    const parsed = validateBackup(JSON.parse(JSON.stringify(backup)))
+    expect(parsed.ok).toBe(true)
+    if (!parsed.ok) return
+    expect(parsed.backup.data.materials).toEqual([])
+    await importBackup(parsed.backup)
+    expect(await db.materials.count()).toBe(0)
+  })
+
+  it('keeps uploaded material on the device until it is removed', async () => {
+    const saved = await saveMaterial({
+      title: '  Water cycle notes  ',
+      fileName: 'water-cycle.pdf',
+      format: 'pdf',
+      text: 'Water evaporates from the sea and rises into the air.',
+    })
+    expect(saved.title).toBe('Water cycle notes')
+    expect(saved.wordCount).toBe(10)
+    expect(saved.id.startsWith('mat-')).toBe(true)
+
+    const again = await saveMaterial({
+      title: 'Second material',
+      format: 'pasted',
+      text: 'Clouds form when water vapour cools down.',
+    })
+    const listed = await listMaterials()
+    expect(listed.map((material) => material.id)).toContain(saved.id)
+    expect(listed.map((material) => material.id)).toContain(again.id)
+
+    await deleteMaterial(saved.id)
+    const after = await listMaterials()
+    expect(after.map((material) => material.id)).not.toContain(saved.id)
+    expect(after.map((material) => material.id)).toContain(again.id)
   })
 
   it('rejects files that are not backups, with clear errors', () => {

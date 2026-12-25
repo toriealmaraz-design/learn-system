@@ -18,13 +18,15 @@ import {
 } from '../../lib/storage/backup'
 import { useCatalog } from '../../lib/storage/hooks'
 import { deleteCustomLesson, saveCustomLesson, setStatusOverride } from '../../lib/storage/lessons'
+import { listMaterials, saveMaterial } from '../../lib/storage/materials'
 import { saveAppSettings } from '../../lib/storage/settings'
 import { ChildCard } from './child-card'
 import { LessonEditor, newLessonTemplate } from './lesson-editor'
+import { MaterialStudio, type DraftMaterial } from './material-studio'
 import { PinGate, isParentUnlocked, setParentUnlocked } from './pin-gate'
 import './parent.css'
 
-type EditorState = { lesson: Lesson; isNew: boolean }
+type EditorState = { lesson: Lesson; isNew: boolean; banner?: string }
 
 export function ParentArea() {
   const { appSettings, profile } = useProfile()
@@ -113,6 +115,42 @@ export function ParentArea() {
     setEditor({ lesson: newLessonTemplate(classId, subjectId, nextOrder), isNew: true })
   }
 
+  async function handleDraftFromMaterial(lesson: Lesson, material: DraftMaterial) {
+    const existing = await listMaterials()
+    const text = material.text.trim()
+    const alreadySaved = existing.some(
+      (record) => record.text === text && record.fileName === material.fileName && record.title === material.title,
+    )
+    if (!alreadySaved) {
+      await saveMaterial({
+        title: material.title,
+        fileName: material.fileName,
+        format: material.format,
+        text,
+      })
+    }
+    setEditor({
+      lesson,
+      isNew: true,
+      banner:
+        'Drafted from your material. Check every reading part and answer, change what you like, then save it. Learners only see it after you mark it checked.',
+    })
+    setTab('lessons')
+    toast.push('Lesson draft ready to check.', 'success')
+  }
+
+  function handleOpenImportedLesson(lesson: Lesson) {
+    const exists = entries.some((entry) => entry.id === lesson.id)
+    setEditor({
+      lesson,
+      isNew: !exists,
+      banner: exists
+        ? 'This lesson is already on this device. Saving will replace it.'
+        : 'Imported from a lesson file. Check it, then save it to add it to the library.',
+    })
+    setTab('lessons')
+  }
+
   async function confirmDelete() {
     if (!pendingDelete) return
     await deleteCustomLesson(pendingDelete.id)
@@ -175,6 +213,7 @@ export function ParentArea() {
             icon: <Icon name="book" size={18} />,
             badge: drafts.length > 0 ? <span className="parent__count">{drafts.length}</span> : null,
           },
+          { id: 'material', label: 'Material', icon: <Icon name="upload" size={18} /> },
           { id: 'settings', label: 'Settings & backup', icon: <Icon name="sliders" size={18} /> },
         ]}
       />
@@ -197,13 +236,24 @@ export function ParentArea() {
             <div>
               <h2>Lessons waiting for review</h2>
               <p className="muted">
-                Draft lessons are hidden from learners until you mark them as checked.
+                Draft lessons are hidden from learners until you mark them as checked. Write one
+                with “New lesson”, import a lesson JSON file inside the editor, or draft one from
+                your notes in the Material tab.
               </p>
             </div>
             {editor ? null : (
-              <Button onClick={startNew} icon={<Icon name="plus" size={16} />}>
-                New lesson
-              </Button>
+              <div className="row">
+                <Button
+                  variant="secondary"
+                  onClick={() => setTab('material')}
+                  icon={<Icon name="upload" size={16} />}
+                >
+                  From material
+                </Button>
+                <Button onClick={startNew} icon={<Icon name="plus" size={16} />}>
+                  New lesson
+                </Button>
+              </div>
             )}
           </div>
 
@@ -212,6 +262,7 @@ export function ParentArea() {
               key={`${editor.lesson.id}:${editor.isNew ? 'new' : 'edit'}`}
               initial={editor.lesson}
               isNew={editor.isNew}
+              banner={editor.banner}
               onSaved={(lesson) => setEditor({ lesson, isNew: false })}
               onCancel={() => setEditor(null)}
             />
@@ -310,6 +361,27 @@ export function ParentArea() {
         </section>
       ) : null}
 
+      {tab === 'material' ? (
+        <section className="parent__panel" aria-label="Material">
+          <div className="parent__panel-head">
+            <div>
+              <h2>Material to lessons</h2>
+              <p className="muted">
+                Turn notes, textbook pages or a PDF into a draft lesson. The system reads the
+                material, writes the reading parts and questions, and you check everything before
+                learners see it.
+              </p>
+            </div>
+          </div>
+          <MaterialStudio
+            entries={entries}
+            defaultClassId={profile?.classId ?? 'B4'}
+            onDraftLesson={(lesson, material) => void handleDraftFromMaterial(lesson, material)}
+            onOpenLesson={handleOpenImportedLesson}
+          />
+        </section>
+      ) : null}
+
       {tab === 'settings' ? (
         <section className="parent__panel" aria-label="Settings and backup">
           <div className="editor-card">
@@ -342,9 +414,9 @@ export function ParentArea() {
           <div className="editor-card">
             <h2>Backup</h2>
             <p className="muted">
-              A backup is one file holding every child’s progress, the lessons added here, and the
-              settings on this device. Restoring replaces what is on this device. The file includes
-              the parent PIN, so keep it somewhere safe.
+              A backup is one file holding every child’s progress, the lessons added here, uploaded
+              material, and the settings on this device. Restoring replaces what is on this device.
+              The file includes the parent PIN, so keep it somewhere safe.
             </p>
             <div className="row">
               <Button onClick={() => void handleExportBackup()} icon={<Icon name="download" size={16} />}>
@@ -377,6 +449,10 @@ export function ParentArea() {
             <h2>How this app handles data</h2>
             <ul className="parent__facts">
               <li>Everything is stored in this browser on this device. Nothing is sent anywhere.</li>
+              <li>
+                Uploaded material (PDFs, notes and pasted text) is read and saved on this device
+                only. Remove it any time in the Material tab.
+              </li>
               <li>There are no accounts, no adverts and no trackers, and no personal details are asked for.</li>
               <li>
                 The parent PIN is a casual lock only. Anyone who can use this browser’s developer
