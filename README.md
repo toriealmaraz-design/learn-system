@@ -230,3 +230,19 @@ offline use; the 14 MB Pyodide runtime is excluded and fetched only for Python.
   multiple choice, ordering and fill-in-the-blank appear when the material has the right shape, and
   a parent reviews every draft before learners can see it. Material is drafted four reading parts
   at a time; longer material is split into several lessons from the Material tab.
+
+## Optional Neon cloud sync (multi-device backup)
+
+The app is local-first: IndexedDB on the device is the source of truth and works offline.
+If you want to move a child's progress to another device using your own Neon Postgres database:
+
+1. Create a Neon project and run [`db/schema.sql`](db/schema.sql) in the Neon SQL editor.
+2. Deploy the app to Vercel (or another host that runs `/api/sync.ts` as a serverless/edge function).
+3. Set `DATABASE_URL` (your Neon connection string) in the host's environment variables.
+   Optionally set `SYNC_SECRET` and the matching `VITE_SYNC_KEY` at build time to protect the endpoint.
+4. In **Parent area → Settings & backup → Cloud sync**, choose a child and use
+   **Save profile to cloud** or **Restore profile from cloud**.
+
+Restoring a single profile replaces only that child's records on the current device; the other
+child profiles are left untouched. If `DATABASE_URL` is not set, the app continues to work offline
+and the cloud buttons report that sync is not configured.

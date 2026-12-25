@@ -20,6 +20,7 @@ import { useCatalog } from '../../lib/storage/hooks'
 import { deleteCustomLesson, saveCustomLesson, setStatusOverride } from '../../lib/storage/lessons'
 import { listMaterials, saveMaterial } from '../../lib/storage/materials'
 import { saveAppSettings } from '../../lib/storage/settings'
+import { pullProfileFromCloud, pushProfileToCloud } from '../../lib/sync/cloud'
 import { ChildCard } from './child-card'
 import { LessonEditor, newLessonTemplate } from './lesson-editor'
 import { MaterialStudio, type DraftMaterial } from './material-studio'
@@ -29,7 +30,7 @@ import './parent.css'
 type EditorState = { lesson: Lesson; isNew: boolean; banner?: string }
 
 export function ParentArea() {
-  const { appSettings, profile } = useProfile()
+  const { appSettings, profile, profiles } = useProfile()
   const { entries, loadLessonById } = useCatalog()
   const toast = useToast()
   const navigate = useNavigate()
@@ -39,6 +40,9 @@ export function ParentArea() {
   const [pendingDelete, setPendingDelete] = useState<{ id: string; title: string } | null>(null)
   const [pendingImport, setPendingImport] = useState<Awaited<ReturnType<typeof parseBackupText>> | null>(null)
   const [backupMessage, setBackupMessage] = useState('')
+  const [syncProfileId, setSyncProfileId] = useState('')
+  const [syncBusy, setSyncBusy] = useState<'push' | 'pull' | null>(null)
+  const [syncMessage, setSyncMessage] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
 
   function unlock() {
@@ -182,6 +186,32 @@ export function ParentArea() {
     setPendingImport(null)
     setBackupMessage('Backup restored on this device.')
     toast.push('Backup restored.', 'success')
+  }
+
+  async function handleCloudPush() {
+    const target = (profiles ?? []).find((p) => p.id === (syncProfileId || profile?.id || '')) ?? profile
+    if (!target) { setSyncMessage('Choose a child profile to sync.'); return }
+    setSyncBusy('push'); setSyncMessage('')
+    try {
+      const result = await pushProfileToCloud(target)
+      setSyncMessage(result.message)
+      if (result.ok) toast.push('Cloud backup saved.', 'success')
+    } catch (e) {
+      setSyncMessage(e instanceof Error ? e.message : 'Cloud sync failed.')
+    } finally { setSyncBusy(null) }
+  }
+
+  async function handleCloudPull() {
+    const target = (profiles ?? []).find((p) => p.id === (syncProfileId || profile?.id || '')) ?? profile
+    if (!target) { setSyncMessage('Choose a child profile to restore.'); return }
+    setSyncBusy('pull'); setSyncMessage('')
+    try {
+      const result = await pullProfileFromCloud(target.id)
+      setSyncMessage(result.message)
+      if (result.ok) toast.push('Cloud backup restored.', 'success')
+    } catch (e) {
+      setSyncMessage(e instanceof Error ? e.message : 'Cloud restore failed.')
+    } finally { setSyncBusy(null) }
   }
 
   return (
@@ -446,20 +476,62 @@ export function ParentArea() {
           </div>
 
           <div className="editor-card">
+            <h2>Cloud sync (Neon, optional)</h2>
+            <p className="muted">
+              Keep learning data on this device by default. If you configure a Neon database on the
+              server (DATABASE_URL), you can back up or restore a child profile across devices.
+            </p>
+            <label className="field">
+              <span className="field__label">Child profile</span>
+              <select
+                className="input"
+                value={syncProfileId || profile?.id || ''}
+                onChange={(e) => setSyncProfileId(e.target.value)}
+              >
+                {(profiles ?? []).map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.nickname} ({p.classId})
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="editor-actions">
+              <Button onClick={() => void handleCloudPush()} disabled={syncBusy !== null} icon={<Icon name="upload" size={16} />}>
+                Save profile to cloud
+              </Button>
+              <Button variant="secondary" onClick={() => void handleCloudPull()} disabled={syncBusy !== null} icon={<Icon name="download" size={16} />}>
+                Restore profile from cloud
+              </Button>
+            </div>
+            {syncMessage ? (
+              <p className="lesson-editor__message" role="status">
+                {syncMessage}
+              </p>
+            ) : null}
+            <p className="subtle">
+              Setup: create a Neon DB, run <code>db/schema.sql</code>, then set <code>DATABASE_URL</code> in Vercel.
+            </p>
+          </div>
+
+          <div className="editor-card">
             <h2>How this app handles data</h2>
             <ul className="parent__facts">
-              <li>Everything is stored in this browser on this device. Nothing is sent anywhere.</li>
+              <li>By default everything is stored in this browser on this device (offline-first).</li>
+              <li>
+                Optional cloud sync uses your Neon database only when configured (DATABASE_URL). It
+                backs up/restores the selected child profile for multi-device use.
+              </li>
               <li>
                 Uploaded material (PDFs, notes and pasted text) is read and saved on this device
                 only. Remove it any time in the Material tab.
               </li>
-              <li>There are no accounts, no adverts and no trackers, and no personal details are asked for.</li>
+              <li>There are no adverts and no trackers, and no personal details are asked for.</li>
               <li>
                 The parent PIN is a casual lock only. Anyone who can use this browser’s developer
                 tools can get around it.
               </li>
               <li>
-                To move to a new device or browser, export a backup here and restore it there.
+                You can also move data manually: export a backup here and restore it on another device.
               </li>
             </ul>
             <Link to="/home">Back to the learner home</Link>

@@ -142,6 +142,55 @@ export function ChildCard({ profile, entries }: { profile: Profile; entries: Cat
         )}
       </section>
 
+      <div className="child-card__section">
+        <p className="child-card__section-title">Subject progress</p>
+        <div className="table-wrap">
+          <table className="table">
+            <thead>
+              <tr><th>Subject</th><th>Done</th><th>Mastered</th></tr>
+            </thead>
+            <tbody>
+              {(['english','maths','science','computing'] as const).map((sid) => {
+                const subjectEntries = entries.filter((e) => e.subjectId === sid && e.status !== 'draft')
+                const done = subjectEntries.filter((e) => progress.some((p) => p.lessonId === e.id && p.completed)).length
+                const mastered = subjectEntries.filter((e) => progress.some((p) => p.lessonId === e.id && p.mastered)).length
+                const label = sid === 'english' ? 'English' : sid === 'maths' ? 'Maths' : sid === 'science' ? 'Science' : 'Computing'
+                return (
+                  <tr key={sid}>
+                    <td>{label}</td>
+                    <td>{done}/{subjectEntries.length}</td>
+                    <td>{mastered}/{subjectEntries.length}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="child-card__section">
+        <p className="child-card__section-title">Recent activity (last 7 days)</p>
+        <div className="kpi-grid">
+          {Array.from({ length: 7 }).map((_, i) => {
+            const d = new Date()
+            d.setDate(d.getDate() - (6 - i))
+            const key = d.toISOString().slice(0, 10)
+            const row = activity.find((a) => a.date === key)
+            return (
+              <div key={key} className="kpi">
+                <span className="kpi__label">{key.slice(5)}</span>
+                <strong>{row?.lessonsCompleted ?? 0}</strong>
+                <span className="subtle"> lessons</span>
+                <div className="subtle">{formatDuration(row?.activeMs ?? 0)}</div>
+              </div>
+            )
+          })}
+        </div>
+        <p className="subtle" style={{ marginTop: 8 }}>
+          Tip: Use “Save profile to cloud” in Settings & backup to sync this child to another device.
+        </p>
+      </div>
+
       <section className="child-card__section" aria-label="Settings for this child">
         <h4>Settings for {profile.nickname}</h4>
         <div className="child-settings">

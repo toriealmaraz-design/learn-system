@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@neondatabase/serverless": "^1.2.2",
     "dexie": "^4.4.7",
     "dexie-react-hooks": "^4.4.0",
     "pyodide": "^314.0.8",

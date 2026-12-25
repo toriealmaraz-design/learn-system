@@ -1,7 +1,8 @@
 # AGENTS.md — Study Portal Rules
 
 ## Data & Storage
-- **No backend**; all data stays in the browser (IndexedDB/localStorage).
+- **Local-first**: data stays in the browser (IndexedDB/localStorage) by default and works offline.
+- **Optional cloud sync**: Neon Postgres can be used via `/api/sync` when `DATABASE_URL` is configured (for backup/multi-device). No trackers/ads.
 - Lesson content lives in data files under `src/content/`, never inside components.
 - Never put children's real names, school name or birth dates in code or commits.
 
