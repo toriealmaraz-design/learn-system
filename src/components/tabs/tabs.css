@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Tabs — Segmented control for category switching
+   ========================================================================== */
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  background-color: var(--color-bg-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: var(--space-3) var(--space-4);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--color-fg-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--color-fg);
+}
+
+.tab-btn-active {
+  color: var(--color-accent);
+  background-color: var(--color-card);
+}
+
+/* Description below tabs */
+.tab-description {
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-fg-secondary);
+  font-size: var(--font-size-sm);
+  border-top: 1px solid var(--color-border);
+}

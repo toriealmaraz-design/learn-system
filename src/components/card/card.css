@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Card — Content container with subtle elevation
+   ========================================================================== */
+.card {
+  width: 100%;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* Elevated card with shadow */
+.card.elevated {
+  box-shadow: var(--shadow-md);
+}
+
+/* Card header */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+  color: var(--color-fg-secondary);
+  font-weight: 500;
+}
+
+/* Card body */
+.card-body {
+  padding: var(--space-5);
+}
+
+/* Card footer */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+  gap: var(--space-3);
+}

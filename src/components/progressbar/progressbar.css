@@ -1,0 +1,52 @@
+/* ==========================================================================
+   ProgressBar — Visual progress indicator
+   ========================================================================== */
+.progress {
+  width: 100%;
+  height: var(--progress-height, 16px);
+  background-color: var(--color-bg-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-size: 80%;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: var(--color-positive);
+  transition: width var(--transition-fast);
+}
+
+.progress-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  text-align: center;
+  line-height: var(--progress-height, 16px);
+  color: white;
+  pointer-events: none;
+}
+
+/* Variant colours */
+.progress-bar-positive {
+  background-color: var(--color-positive);
+}
+
+.progress-bar-negative {
+  background-color: var(--color-negative);
+}
+
+.progress-bar-info {
+  background-color: var(--color-info);
+}
+
+/* Small height variation */
+.progress--sm {
+  --progress-height: 8px;
+}
+
+.progress--lg {
+  --progress-height: 24px;
+}
