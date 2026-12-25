@@ -1,0 +1,88 @@
+{
+  "id": "b4-maths-comparing-ordering",
+  "classId": "B4",
+  "area": "school",
+  "subjectId": "maths",
+  "unit": { "id": "compare-and-order", "title": "Compare and order numbers" },
+  "order": 2,
+  "title": "Compare, order and round numbers",
+  "objective": "You can compare numbers with < and >, order them, and round to the nearest ten or hundred.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 9,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "More than, less than",
+      "text": "To compare two numbers, look at the biggest place first. Compare thousands, then hundreds, then tens, then ones. The wider end of the sign opens towards the greater number: 3,402 < 3,420, and 4,988 > 4,899."
+    },
+    {
+      "id": "s2",
+      "heading": "Rounding to estimate",
+      "text": "Rounding gives you a nearby number that is easier to work with. For the nearest ten, look at the ones digit: 47 is closer to 50 than to 40. For the nearest hundred, look at the tens digit: 281 is closer to 300 than to 200. In the market, rounding helps you check quickly that a total looks sensible."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which number is greater than 4,899?",
+      "options": ["4,988", "4,890", "4,879"],
+      "answer": "4,988",
+      "explanation": "4,988 has 9 hundreds, which is more than the 8 hundreds in 4,899.",
+      "hint": "Both numbers start with 4 thousand. Compare the hundreds."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "3,402 is less than 3,420.",
+      "answer": true,
+      "explanation": "3,402 has 0 tens and 3,420 has 2 tens, so 3,402 < 3,420.",
+      "hint": "Compare the tens digits after checking the hundreds."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "The number just after 2,999 is ______.",
+      "answers": ["3000", "3,000"],
+      "explanation": "Adding one more to 2,999 turns the nines into zeros and makes 3,000.",
+      "hint": "What happens when all the nines roll over?"
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Round 47 to the nearest ten.",
+      "options": ["40", "47", "50", "60"],
+      "answer": "50",
+      "explanation": "The ones digit is 7, which is 5 or more, so round up to 50.",
+      "hint": "Look at the ones digit. Is it 5 or more?"
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "match_pairs",
+      "prompt": "Match each number to its nearest hundred.",
+      "pairs": [
+        { "left": "236", "right": "200" },
+        { "left": "281", "right": "300" },
+        { "left": "149", "right": "100" },
+        { "left": "352", "right": "400" }
+      ],
+      "explanation": "For the nearest hundred, look at the tens digit: 4 or less rounds down, 5 or more rounds up.",
+      "hint": "Check the tens digit of each number."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "Rounding to the nearest ten can help you check if an answer is sensible.",
+      "answer": true,
+      "explanation": "Yes. If 47 + 52 is about 50 + 50 = 100, then an answer of 99 makes sense and 990 does not.",
+      "hint": "Think about estimating a total at the market."
+    }
+  ]
+}

@@ -4,8 +4,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
-    coverage: {
-      enabled: false,
-    },
+    include: ['src/**/*.test.{ts,tsx}'],
+    setupFiles: ['src/test/setup.ts'],
   },
 })

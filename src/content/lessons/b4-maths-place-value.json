@@ -1,0 +1,88 @@
+{
+  "id": "b4-maths-place-value",
+  "classId": "B4",
+  "area": "school",
+  "subjectId": "maths",
+  "unit": { "id": "numbers-to-10000", "title": "Numbers to 10,000" },
+  "order": 1,
+  "title": "Place value of numbers to 10,000",
+  "objective": "You can name the value of each digit in a four-digit number and write numbers in expanded form.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 9,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Thousands, hundreds, tens and ones",
+      "text": "In the number 3,452 the digit 3 is in the thousands place, 4 is in the hundreds place, 5 is in the tens place and 2 is in the ones place. Each place is worth ten times the place on its right."
+    },
+    {
+      "id": "s2",
+      "heading": "Writing the same number in different ways",
+      "text": "Expanded form stretches a number out to show each value: 3,452 = 3000 + 400 + 50 + 2. We can also write it in words: three thousand, four hundred and fifty-two. Both ways still describe the same amount."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "In 2,631, which digit is in the hundreds place?",
+      "options": ["6", "2", "3", "1"],
+      "answer": "6",
+      "explanation": "Reading from the right: 1 is ones, 3 is tens, 6 is hundreds, 2 is thousands.",
+      "hint": "Count places from the right: ones, tens, hundreds."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "In 5,048, the digit in the tens place is ______.",
+      "answers": ["4"],
+      "explanation": "5,048 has 5 thousands, 0 hundreds, 4 tens and 8 ones.",
+      "hint": "The tens place is the second place from the right."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "In 7,500 the digit 7 is in the thousands place.",
+      "answer": true,
+      "explanation": "7,500 is seven thousand five hundred, so 7 sits in the thousands place.",
+      "hint": "Which place is worth 1000?"
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Which number is 4,000 + 200 + 30 + 5?",
+      "options": ["4,235", "4,325", "4,253"],
+      "answer": "4,235",
+      "explanation": "4000 + 200 + 30 + 5 gives 4 thousands, 2 hundreds, 3 tens and 5 ones: 4,235.",
+      "hint": "Write each value into its own place: thousands, hundreds, tens, ones."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Order these numbers from smallest to largest.",
+      "items": [
+        { "id": "n3009", "text": "3,009" },
+        { "id": "n3099", "text": "3,099" },
+        { "id": "n3109", "text": "3,109" },
+        { "id": "n3190", "text": "3,190" }
+      ],
+      "explanation": "All start with 3 thousand, so compare the hundreds: 0, 0, 1, 1. Then compare the tens to break the ties.",
+      "hint": "Compare the hundreds digit first, then the tens."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "6,000 + 300 + 20 + 7 = ______",
+      "answers": ["6327", "6,327"],
+      "explanation": "6 thousands, 3 hundreds, 2 tens and 7 ones make 6,327.",
+      "hint": "Put each of the four values into its place."
+    }
+  ]
+}

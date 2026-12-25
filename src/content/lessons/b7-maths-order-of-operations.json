@@ -1,0 +1,88 @@
+{
+  "id": "b7-maths-order-of-operations",
+  "classId": "B7",
+  "area": "school",
+  "subjectId": "maths",
+  "unit": { "id": "order-of-operations", "title": "Number: order of operations" },
+  "order": 2,
+  "title": "BODMAS: order of operations",
+  "objective": "You can work out a calculation in the right order using brackets, orders, division, multiplication, addition and subtraction.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 10,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Why the order matters",
+      "text": "In maths we agree on one order so everyone gets the same answer. Brackets first, then Orders (powers and roots), then Division and Multiplication from left to right, then Addition and Subtraction from left to right. Without the rule, 3 + 4 × 2 could be 14 or 10. The rule says multiply first, so the answer is 11."
+    },
+    {
+      "id": "s2",
+      "heading": "Working through an example",
+      "text": "Work out 24 ÷ (3 + 3) × 2² − 5. Brackets first: 3 + 3 = 6. Then the order: 2² = 4. Now 24 ÷ 6 × 4 − 5. Division and multiplication go left to right: 24 ÷ 6 = 4, then 4 × 4 = 16. Finally 16 − 5 = 11."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Work out 3 + 4 × 2.",
+      "options": ["11", "14", "10"],
+      "answer": "11",
+      "explanation": "Multiply first: 4 × 2 = 8. Then add: 3 + 8 = 11.",
+      "hint": "Multiplication comes before addition."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "(8 − 3) × 2 = ______",
+      "answers": ["10"],
+      "explanation": "Brackets first: 8 − 3 = 5. Then 5 × 2 = 10.",
+      "hint": "Deal with the bracket before multiplying."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "put_in_order",
+      "prompt": "Put the steps of BODMAS in the order you use them.",
+      "items": [
+        { "id": "b", "text": "Brackets" },
+        { "id": "o", "text": "Orders: powers and roots" },
+        { "id": "dm", "text": "Division and multiplication, left to right" },
+        { "id": "as", "text": "Addition and subtraction, left to right" }
+      ],
+      "explanation": "BODMAS lists the order: Brackets, Orders, Division and Multiplication, Addition and Subtraction.",
+      "hint": "The first letter of BODMAS tells you what comes first."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Work out 20 − 12 ÷ 4 + 2.",
+      "options": ["4", "19", "21"],
+      "answer": "19",
+      "explanation": "Divide first: 12 ÷ 4 = 3. Then work left to right: 20 − 3 = 17, and 17 + 2 = 19.",
+      "hint": "Division comes before subtraction and addition."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "Addition always comes before multiplication.",
+      "answer": false,
+      "explanation": "No. Multiplication comes before addition unless brackets say otherwise.",
+      "hint": "Remember the order in 3 + 4 × 2."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "2 + 3 × (4 − 1) = ______",
+      "answers": ["11"],
+      "explanation": "Brackets: 4 − 1 = 3. Multiply: 3 × 3 = 9. Add: 2 + 9 = 11.",
+      "hint": "Bracket first, then multiply, then add."
+    }
+  ]
+}

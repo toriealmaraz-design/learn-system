@@ -1,0 +1,101 @@
+{
+  "id": "b7-english-main-idea",
+  "classId": "B7",
+  "area": "school",
+  "subjectId": "english",
+  "unit": { "id": "reading-comprehension", "title": "Reading comprehension" },
+  "order": 1,
+  "title": "Main idea and supporting details",
+  "objective": "You can pick out the main idea of a passage and explain how each supporting detail holds it up.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 10,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Topic, main idea and details",
+      "text": "The topic is what a passage is about, usually in one or two words. The main idea is the writer's point about that topic, written as a full sentence. Supporting details are the examples, reasons and facts that make the main idea believable. Sometimes the main idea is stated in a topic sentence; sometimes you have to work it out yourself."
+    },
+    {
+      "id": "s2",
+      "heading": "Read this passage",
+      "text": "Reading every day builds a strong mind. First, it widens your vocabulary, because you meet new words in real sentences. Second, it improves concentration, since you must follow a story from start to finish. Third, it opens doors to new places and ideas without leaving your seat. A few pages a day is all it takes."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "How is a main idea different from a topic?",
+      "options": [
+        "A main idea is a full sentence about the topic; a topic is just what it is about",
+        "A topic is longer than a main idea",
+        "They are exactly the same thing"
+      ],
+      "answer": "A main idea is a full sentence about the topic; a topic is just what it is about",
+      "explanation": "The topic can be one or two words, like 'daily reading'. The main idea is the writer's point, like 'Reading every day builds a strong mind'.",
+      "hint": "Which one can you say in two words?"
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "The examples, reasons and facts that hold up the main idea are called supporting ______.",
+      "answers": ["details"],
+      "explanation": "Supporting details give the evidence for the main idea.",
+      "hint": "The word begins with 'd'."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "A main idea is always written in the first sentence of a passage.",
+      "answer": false,
+      "explanation": "Not always. A writer may put the main idea at the start, in the middle, at the end, or leave you to work it out.",
+      "hint": "Can a writer leave the main idea for you to work out?"
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "What is the main idea of the passage about reading?",
+      "options": [
+        "Reading every day builds a strong mind",
+        "Stories are always better than films",
+        "You should finish a book in one day"
+      ],
+      "answer": "Reading every day builds a strong mind",
+      "explanation": "Every detail in the passage lists a benefit of daily reading, so that sentence is the main idea.",
+      "hint": "Which idea do all three details support?"
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "match_pairs",
+      "prompt": "Match each supporting detail to the benefit it proves.",
+      "pairs": [
+        { "left": "You meet new words in real sentences", "right": "It widens your vocabulary" },
+        { "left": "You must follow a story from start to finish", "right": "It improves concentration" },
+        { "left": "You visit new places without leaving your seat", "right": "It opens doors to new ideas" }
+      ],
+      "explanation": "Each detail explains one benefit, and all three together support the main idea.",
+      "hint": "The passage pairs each reason with a word like 'because' or 'since'."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put these steps for summarising a passage in order.",
+      "items": [
+        { "id": "read", "text": "Read the passage carefully" },
+        { "id": "topic", "text": "Say the topic in a few words" },
+        { "id": "idea", "text": "Write the main idea as one sentence" },
+        { "id": "details", "text": "List two or three supporting details" },
+        { "id": "check", "text": "Check that the details really support your sentence" }
+      ],
+      "explanation": "Summarising moves from the whole passage to the topic, then the main idea, then the details that support it.",
+      "hint": "You need the main idea before you can choose supporting details for it."
+    }
+  ]
+}
