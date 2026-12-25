@@ -57,7 +57,6 @@ export function markExerciseAnswer(
   workedAnswer: string;
   newTries: number;
 } {
-  const type = getExerciseType(exercise);
   const correctAnswer = exercise.correctAnswer || exercise.answer;
 
   let correct = false;
@@ -111,8 +110,8 @@ export function markExerciseAnswer(
     }
 
     case "match_pairs": {
-      const userPairs = (userAnswer || "").split("||").map(s => s.trim());
-      const correctPairs = (correctAnswer || "").split("||").map(s => s.trim());
+      const userPairs = (userAnswer || "").split("||").map((s: string) => s.trim());
+      const correctPairs = (correctAnswer || "").split("||").map((s: string) => s.trim());
       correct =
         userPairs.length === correctPairs.length &&
         userPairs.every((u: string, i: number) => u === correctPairs[i]);
@@ -128,8 +127,8 @@ export function markExerciseAnswer(
 
     case "put_in_order": {
       // Compare items in order (not sorted) - user must get the sequence right
-      const userItems = (userAnswer || "").split(",").map(s => s.trim()).filter(s => s.length > 0);
-      const correctItems = (correctAnswer || "").split(",").map(s => s.trim()).filter(s => s.length > 0);
+      const userItems = (userAnswer || "").split(",").map((s: string) => s.trim()).filter((s: string) => s.length > 0);
+      const correctItems = (correctAnswer || "").split(",").map((s: string) => s.trim()).filter((s: string) => s.length > 0);
       correct =
         userItems.length === correctItems.length &&
         userItems.every((v: string, i: number) => v === correctItems[i]);
@@ -167,8 +166,6 @@ export function markExerciseAnswer(
 
 /** Get hint text for an exercise type */
 export function getHint(exercise: any, attempt: { hintGiven: boolean }): string | null {
-  const type = getExerciseType(exercise);
-
   switch (getExerciseType(exercise)) {
     case "multiple_choice":
       if (!attempt.hintGiven) {
