@@ -126,6 +126,10 @@ export function useCatalog() {
     () => mergeCatalog(custom ?? [], overrides ?? []),
     [custom, overrides],
   )
+  const publishedEntries = useMemo(
+    () => entries.filter((entry) => entry.status !== 'draft'),
+    [entries],
+  )
 
   // Screens load a lesson as soon as they open, which can be before the live query above has
   // returned. In that case read the saved lessons straight from the database so a lesson added
@@ -142,5 +146,5 @@ export function useCatalog() {
     [custom, overrides],
   )
 
-  return { entries, loadLessonById, ready: data !== undefined }
+  return { entries, publishedEntries, loadLessonById, ready: data !== undefined }
 }

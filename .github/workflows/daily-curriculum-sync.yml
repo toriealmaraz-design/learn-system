@@ -1,8 +1,8 @@
-name: Daily curriculum sync
+name: Weekly curriculum sync
 
 on:
   schedule:
-    - cron: '15 5 * * *' # daily
+    - cron: '15 5 * * 1' # weekly (Monday)
   workflow_dispatch:
 
 permissions:

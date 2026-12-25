@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: {
         name: 'Study Portal',
         short_name: 'Study',
-        description: 'Short lessons, practice and read-aloud for Ghana Basic Education learners (Basic 1–9).',
+        description: 'Short lessons, practice and read-aloud for Ghana Basic 4 and JHS 1 learners.',
         theme_color: '#F3F5FB',
         background_color: '#F3F5FB',
         display: 'standalone',

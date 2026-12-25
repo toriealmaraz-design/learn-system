@@ -70,7 +70,8 @@ export function LessonPlayer() {
     return { record: record ?? null }
   }, [profileId, lessonId])
 
-  const lesson = loaded?.id === lessonId ? loaded.lesson : undefined
+  const loadedLesson = loaded?.id === lessonId ? loaded.lesson : undefined
+  const lesson = loadedLesson && loadedLesson.status === 'draft' ? null : loadedLesson
   const record =
     progressQuery?.record && progressQuery.record.lessonId === lessonId ? progressQuery.record : null
 
@@ -124,7 +125,7 @@ function LessonSession({
   initialRecord: LessonProgress | null
 }) {
   const { profile, profileId, settings } = useActiveProfile()
-  const { entries } = useCatalog()
+  const { publishedEntries: entries } = useCatalog()
   const progressMap = useProgressMap(profileId)
   const { state: ttsState } = useReadAloud()
 

@@ -46,7 +46,7 @@ function pickContinue(
 
 export function Dashboard() {
   const { profile, profileId, settings } = useActiveProfile()
-  const { entries, ready } = useCatalog()
+  const { publishedEntries: entries, ready } = useCatalog()
   const progressMap = useProgressMap(profileId)
   const activity = useActivity(profileId)
   const reviewCards = useReviewCards(profileId)

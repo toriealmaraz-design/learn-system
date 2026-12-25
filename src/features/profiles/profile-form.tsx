@@ -1,7 +1,7 @@
 import { useId, useState, type FormEvent } from 'react'
 import { Button } from '../../components/button'
 import { Avatar, AVATARS } from '../../components/avatar'
-import { CLASS_IDS, CLASS_LABELS, type ClassId } from '../../content/classes'
+import { ACTIVE_CLASS_IDS, CLASS_LABELS, type ClassId } from '../../content/classes'
 import { MAX_NICKNAME_LENGTH } from '../../lib/storage/profiles'
 import './profile-form.css'
 
@@ -72,7 +72,7 @@ export function ProfileForm({
       <fieldset className="field">
         <legend>Class</legend>
         <div className="choice-row">
-          {CLASS_IDS.map((id) => (
+          {ACTIVE_CLASS_IDS.map((id) => (
             <label key={id} className={`choice-card${classId === id ? ' choice-card--selected' : ''}`}>
               <input
                 type="radio"

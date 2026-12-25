@@ -24,7 +24,7 @@ const STATE_LABEL: Record<PathLessonNode['state'], string> = {
 export function LessonPath() {
   const { subjectId = '' } = useParams()
   const { profile, profileId, settings } = useActiveProfile()
-  const { entries, ready } = useCatalog()
+  const { publishedEntries: entries, ready } = useCatalog()
   const progressMap = useProgressMap(profileId)
   const subject = subjectById(subjectId)
 

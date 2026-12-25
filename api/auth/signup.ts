@@ -25,6 +25,10 @@ export default async function handler(request: Request): Promise<Response> {
   }
 
   const { email, password } = parsed.data
+  const existingAdmin = await sql`select id from parent_accounts limit 1`
+  if (existingAdmin.length > 0) {
+    return error('Admin account already exists. Sign in instead. New pupil accounts are created by admin approval.', 403)
+  }
   const existing = await sql`select 1 from parent_accounts where email = ${email} limit 1`
   if (existing.length > 0) return error('An account with this email already exists.', 409)
 

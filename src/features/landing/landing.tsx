@@ -16,7 +16,7 @@ const FEATURES: { icon: IconName; title: string; text: string }[] = [
   {
     icon: 'target',
     title: 'Made for two learners',
-    text: 'Separate learner profiles across Basic 1–9, with progress, streaks, badges and assignments that stay separate.',
+    text: 'Separate learner profiles for Basic 4 and JHS 1, with progress, streaks, badges and assignments that stay separate.',
   },
   {
     icon: 'wifiOff',
@@ -59,7 +59,7 @@ export function LandingPage() {
             A calm place for children to <span className="landing-hero__accent">learn every day</span>.
           </h1>
           <p className="landing-hero__lead">
-            Short lessons, practice, read-aloud, and progress tracking across Ghana Basic Education (Basic 1–9).
+            Short lessons, practice, read-aloud, and progress tracking for Ghana Basic 4 and JHS 1 (with the system ready to expand).
             Built to work offline, respect privacy, and help parents stay involved.
           </p>
           <div className="row landing-hero__actions">
@@ -134,7 +134,7 @@ export function LandingPage() {
           <p className="eyebrow">Learning areas</p>
           <h2 id="subjects-heading">School subjects and tech skills</h2>
           <p className="muted">
-            Structured 3-month term plans for B1–B9, plus practical tech tracks for typing, coding, and data.
+            Structured 3-month term plans (starting with B4 and JHS 1), plus practical tech tracks for typing, coding, and data.
           </p>
           <div className="landing-subjects">
             {SUBJECTS.map((subject) => (
