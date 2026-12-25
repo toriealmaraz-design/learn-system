@@ -110,3 +110,132 @@ create index if not exists audit_log_parent_at_idx on audit_log (parent_id, at d
 -- select id, email, created_at, last_login_at from parent_accounts order by created_at desc;
 -- select parent_id, profile_count, exported_at, updated_at from family_snapshots;
 -- delete from parent_accounts where email = 'parent@example.com';  -- cascades to sessions & snapshots
+
+-- ---------------------------------------------------------------------------
+-- LMS expansion (single instructor, many learners) — additive/idempotent
+-- ---------------------------------------------------------------------------
+
+create table if not exists lms_cohorts (
+  id text primary key,
+  name text not null,
+  level text not null check (level in ('B1','B2','B3','B4','B5','B6','B7','B8','B9')),
+  track text not null default 'core',
+  academic_year text not null default '',
+  term text not null default '',
+  created_by text references parent_accounts(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists lms_enrollments (
+  id text primary key,
+  cohort_id text not null references lms_cohorts(id) on delete cascade,
+  child_profile_id text not null references child_profiles(id) on delete cascade,
+  status text not null default 'active' check (status in ('active','archived')),
+  enrolled_at timestamptz not null default now(),
+  unique (cohort_id, child_profile_id)
+);
+
+create table if not exists lms_courses (
+  id text primary key,
+  title text not null,
+  subject text not null,
+  level text not null check (level in ('B1','B2','B3','B4','B5','B6','B7','B8','B9')),
+  track text not null default 'core',
+  description text not null default '',
+  published boolean not null default false,
+  version integer not null default 1,
+  created_by text references parent_accounts(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists lms_modules (
+  id text primary key,
+  course_id text not null references lms_courses(id) on delete cascade,
+  title text not null,
+  order_index integer not null,
+  unique (course_id, order_index)
+);
+
+create table if not exists lms_lessons (
+  id text primary key,
+  module_id text not null references lms_modules(id) on delete cascade,
+  title text not null,
+  objective text not null default '',
+  order_index integer not null,
+  status text not null default 'draft' check (status in ('draft','published','archived')),
+  version integer not null default 1,
+  estimated_minutes integer not null default 8,
+  content_json jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (module_id, order_index)
+);
+
+create table if not exists lms_activities (
+  id text primary key,
+  lesson_id text not null references lms_lessons(id) on delete cascade,
+  type text not null,
+  order_index integer not null,
+  prompt text not null,
+  config_json jsonb not null default '{}'::jsonb,
+  answer_json jsonb,
+  max_score integer not null default 1,
+  passing_score integer not null default 1,
+  auto_gradable boolean not null default true
+);
+
+create table if not exists lms_lesson_progress (
+  learner_id text not null references child_profiles(id) on delete cascade,
+  lesson_id text not null references lms_lessons(id) on delete cascade,
+  status text not null default 'not_started' check (status in ('not_started','in_progress','completed','mastered')),
+  completion_pct integer not null default 0,
+  mastery_pct integer not null default 0,
+  last_activity_at timestamptz,
+  completed_at timestamptz,
+  mastered_at timestamptz,
+  primary key (learner_id, lesson_id)
+);
+
+create table if not exists lms_attempts (
+  id text primary key,
+  learner_id text not null references child_profiles(id) on delete cascade,
+  activity_id text not null references lms_activities(id) on delete cascade,
+  lesson_id text not null references lms_lessons(id) on delete cascade,
+  attempt_number integer not null default 1,
+  response_json jsonb not null default '{}'::jsonb,
+  score integer not null default 0,
+  max_score integer not null default 1,
+  status text not null default 'auto_graded' check (status in ('auto_graded','pending_review','reviewed')),
+  feedback text not null default '',
+  reviewed_by text references parent_accounts(id) on delete set null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists lms_submissions (
+  id text primary key,
+  attempt_id text references lms_attempts(id) on delete set null,
+  learner_id text not null references child_profiles(id) on delete cascade,
+  lesson_id text not null references lms_lessons(id) on delete cascade,
+  activity_id text references lms_activities(id) on delete set null,
+  note text not null default '',
+  file_url text,
+  status text not null default 'pending_review' check (status in ('pending_review','approved','needs_changes')),
+  instructor_feedback text not null default '',
+  reviewed_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists lms_events (
+  id bigserial primary key,
+  learner_id text references child_profiles(id) on delete set null,
+  lesson_id text,
+  activity_id text,
+  event_type text not null,
+  meta_json jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists lms_events_learner_time_idx on lms_events (learner_id, created_at desc);
+create index if not exists lms_submissions_status_idx on lms_submissions (status, created_at desc);
+create index if not exists lms_attempts_learner_idx on lms_attempts (learner_id, created_at desc);

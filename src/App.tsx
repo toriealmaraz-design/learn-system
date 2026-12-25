@@ -56,6 +56,10 @@ const CurriculumPage = lazy(() =>
   import('./features/curriculum/curriculum-page').then((module) => ({ default: module.CurriculumPage })),
 )
 
+const LmsAdmin = lazy(() =>
+  import('./features/lms/lms-admin').then((module) => ({ default: module.LmsAdmin })),
+)
+
 function RouteLoading() {
   return (
     <div className="page">
@@ -112,6 +116,7 @@ export default function App() {
                   <Route path="/start" element={<ProfilePicker />} />
                   <Route path="/account" element={<AuthScreen />} />
                   <Route path="/curriculum" element={<CurriculumPage />} />
+                  <Route path="/lms" element={<LmsAdmin />} />
                   <Route path="/home" element={guard(<Dashboard />)} />
                   <Route path="/subject/:subjectId" element={guard(<LessonPath />)} />
                   <Route path="/lesson/:lessonId" element={guard(<LessonPlayer />)} />

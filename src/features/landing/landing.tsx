@@ -210,6 +210,7 @@ export function LandingPage() {
           <Link to="/curriculum">Curriculum plan</Link>
           <Link to="/account">Parent account</Link>
           <Link to="/parent">Parent area</Link>
+          <Link to="/lms">Instructor LMS</Link>
         </div>
       </footer>
     </div>
