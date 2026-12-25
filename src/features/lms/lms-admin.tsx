@@ -6,17 +6,20 @@ import './lms-admin.css'
 
 type Cohort = { id: string; name: string; level: string; term: string; academic_year: string; learner_count: number }
 type Learner = { id: string; nickname: string; class_id: string }
+type QueueItem = { id: string; nickname: string; lesson_id: string; status: string; note?: string }
 
 export function LmsAdmin() {
   const { parent } = useAuth()
   const [cohorts, setCohorts] = useState<Cohort[]>([])
   const [learners, setLearners] = useState<Learner[]>([])
   const [summary, setSummary] = useState<{ learners: number; cohorts: number; assignments: number; pendingSubmissions: number } | null>(null)
-  const [queue, setQueue] = useState<Array<{id:string; nickname:string; lesson_id:string; status:string}>>([])
+  const [queue, setQueue] = useState<QueueItem[]>([])
   const [name, setName] = useState('')
   const [level, setLevel] = useState('B4')
   const [term, setTerm] = useState('Term 1')
   const [message, setMessage] = useState('')
+  const [enrollCohort, setEnrollCohort] = useState('')
+  const [enrollLearner, setEnrollLearner] = useState('')
 
   async function load() {
     const [c, a, q] = await Promise.all([
@@ -39,6 +42,19 @@ export function LmsAdmin() {
     setName(''); setMessage('Cohort created.'); await load()
   }
 
+  async function enroll() {
+    if (!enrollCohort || !enrollLearner) { setMessage('Select a cohort and learner.'); return }
+    const res = await fetch('/api/lms/cohorts', { method:'POST', credentials:'same-origin', headers:{'content-type':'application/json'}, body: JSON.stringify({ action:'enroll', cohortId: enrollCohort, childProfileId: enrollLearner }) })
+    const data = await res.json().catch(() => ({}))
+    setMessage(res.ok && data.ok ? 'Learner enrolled.' : (data.error || 'Could not enroll learner.'))
+    await load()
+  }
+
+  async function review(id: string, status: 'approved' | 'needs_changes') {
+    await fetch('/api/lms/review-queue', { method:'POST', credentials:'same-origin', headers:{'content-type':'application/json'}, body: JSON.stringify({ id, status, feedback: status === 'approved' ? 'Good work.' : 'Please try again with more detail.' }) })
+    await load()
+  }
+
   if (!parent) {
     return (
       <div className="page">
@@ -59,7 +75,10 @@ export function LmsAdmin() {
           <h1>Instructor console</h1>
           <p className="muted">Manage cohorts, track learners, review submissions, and run the 3-month curriculum at scale.</p>
         </div>
-        <ButtonLink to="/curriculum" variant="secondary">Curriculum plan</ButtonLink>
+        <div className="row">
+          <ButtonLink to="/curriculum" variant="secondary">Curriculum plan</ButtonLink>
+          <ButtonLink to="/parent" variant="ghost">Parent area</ButtonLink>
+        </div>
       </header>
 
       <div className="lms-admin__kpis">
@@ -84,6 +103,26 @@ export function LmsAdmin() {
         </Card>
 
         <Card className="stack">
+          <h2>Enroll learner</h2>
+          <label className="field"><span className="field__label">Cohort</span>
+            <select className="input" value={enrollCohort} onChange={e=>setEnrollCohort(e.target.value)}>
+              <option value="">Select cohort</option>
+              {cohorts.map(c => <option key={c.id} value={c.id}>{c.name} ({c.level})</option>)}
+            </select>
+          </label>
+          <label className="field"><span className="field__label">Learner</span>
+            <select className="input" value={enrollLearner} onChange={e=>setEnrollLearner(e.target.value)}>
+              <option value="">Select learner</option>
+              {learners.map(l => <option key={l.id} value={l.id}>{l.nickname} ({l.class_id})</option>)}
+            </select>
+          </label>
+          <Button variant="secondary" onClick={() => void enroll()}>Enroll learner</Button>
+          <p className="subtle">Learners appear after they are saved in the cloud-synced family profile.</p>
+        </Card>
+      </section>
+
+      <section className="lms-admin__grid">
+        <Card className="stack">
           <h2>Cohorts</h2>
           {cohorts.length === 0 ? <p className="muted">No cohorts yet. Create one to group learners by class/term.</p> : (
             <div className="table-wrap"><table className="table"><thead><tr><th>Name</th><th>Level</th><th>Term</th><th>Learners</th></tr></thead><tbody>
@@ -91,22 +130,21 @@ export function LmsAdmin() {
             </tbody></table></div>
           )}
         </Card>
-      </section>
-
-      <section className="lms-admin__grid">
-        <Card className="stack">
-          <h2>Learners</h2>
-          {learners.length === 0 ? <p className="muted">No learner profiles synced yet. Learners use profiles on device; sign in and save family to cloud to manage them here.</p> : (
-            <div className="table-wrap"><table className="table"><thead><tr><th>Nickname</th><th>Class</th></tr></thead><tbody>
-              {learners.map(l => <tr key={l.id}><td>{l.nickname}</td><td>{l.class_id}</td></tr>)}
-            </tbody></table></div>
-          )}
-        </Card>
 
         <Card className="stack">
           <h2>Grading queue</h2>
           {queue.length === 0 ? <p className="muted">No pending submissions. Open-ended work submitted by learners will appear here for review.</p> : (
-            <ul className="lms-admin__list">{queue.map((item) => <li key={item.id}><strong>{item.nickname}</strong> — {item.lesson_id} <span className="subtle">({item.status})</span></li>)}</ul>
+            <div className="table-wrap"><table className="table"><thead><tr><th>Learner</th><th>Lesson</th><th>Status</th><th>Action</th></tr></thead><tbody>
+              {queue.map((item) => (
+                <tr key={item.id}>
+                  <td>{item.nickname}</td><td>{item.lesson_id}</td><td>{item.status}</td>
+                  <td className="row">
+                    <Button size="sm" onClick={() => void review(item.id,'approved')}>Approve</Button>
+                    <Button size="sm" variant="secondary" onClick={() => void review(item.id,'needs_changes')}>Needs changes</Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody></table></div>
           )}
         </Card>
       </section>
