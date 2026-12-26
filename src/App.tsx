@@ -4,6 +4,7 @@ import { AppShell } from './components/app-shell'
 import { ToastProvider } from './components/toast'
 import { ButtonLink } from './components/button'
 import { Card } from './components/card'
+import { Loader } from './components/loader'
 import { ProfileProvider, useProfile } from './lib/profile-context'
 import { AuthProvider } from './lib/auth/context'
 
@@ -79,13 +80,7 @@ const LmsAdmin = lazy(() =>
 )
 
 function RouteLoading() {
-  return (
-    <div className="page">
-      <p className="muted" role="status">
-        Loading…
-      </p>
-    </div>
-  )
+  return <Loader full label="Loading..." />
 }
 
 function RequireProfile({ children }: { children: ReactNode }) {

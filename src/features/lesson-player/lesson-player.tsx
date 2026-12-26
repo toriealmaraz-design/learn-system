@@ -12,6 +12,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { ButtonLink } from '../../components/button'
 import { Card } from '../../components/card'
 import { Icon } from '../../components/icon'
+import { Loader } from '../../components/loader'
 import { ProgressBar } from '../../components/progress-bar'
 import { Tabs } from '../../components/tabs'
 import { subjectById } from '../../content/catalog-meta'
@@ -78,9 +79,7 @@ export function LessonPlayer() {
   if (lesson === undefined || (lesson !== null && progressQuery === undefined)) {
     return (
       <div className="player player--message">
-        <p className="muted" role="status">
-          Loading lesson…
-        </p>
+        <Loader label="Loading lesson..." />
       </div>
     )
   }
