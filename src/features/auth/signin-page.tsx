@@ -26,7 +26,7 @@ export function SignInPage() {
         return
       }
       // ✅ Redirect to pupil portal/dashboard after successful sign-in
-      window.location.href = '/'
+      window.location.href = '/home'
     } catch (e) {
       setBusy(false)
       setError('Error signing in. Please try again.')
