@@ -23,14 +23,16 @@ function validatePassword(password) {
   return null
 }
 
+/** Must match the format verified by server/password.ts (verifyPassword). */
 async function hashPassword(password) {
   const salt = randomBytes(SALT_BYTES)
   const pepper = process.env.PASSWORD_PEPPER || ''
+  const material = pepper ? `${password}\u0000${pepper}` : password
   const key = await new Promise((resolve, reject) => {
-    crypto.pbkdf2(password + pepper, salt, PBKDF2_ITERATIONS, KEY_BITS / 8, 'sha256', (e, k) => e ? reject(e) : resolve(k))
+    crypto.pbkdf2(material, salt, PBKDF2_ITERATIONS, KEY_BITS / 8, 'sha256', (e, k) => e ? reject(e) : resolve(k))
   })
-  const pepperVersion = process.env.PASSWORD_PEPPER ? (process.env.PASSWORD_PEPPER_VERSION || '1') : '0'
-  return `pbkdf2$sha256$i=${PBKDF2_ITERATIONS},p=${pepperVersion}$${b64url(salt)}$${b64url(key)}`
+  const pepperVersion = process.env.PEPPER_VERSION || 'v1'
+  return `pbkdf2-sha256$${PBKDF2_ITERATIONS}$${b64url(salt)}$${b64url(key)}$${pepperVersion}`
 }
 
 const databaseUrl = process.env.DATABASE_URL

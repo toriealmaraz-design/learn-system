@@ -131,27 +131,6 @@ export function AuthScreen() {
     )
   }
 
-  if (parent) {
-    return (
-      <div className="page auth-page">
-        <Card className="auth-card stack">
-          <p className="eyebrow">Parent account</p>
-          <h1>Signed in</h1>
-          <p className="muted">
-            Signed in as <strong>{parent.email}</strong>. Your password is stored only as a salted,
-            slow hash in the database.
-          </p>
-          <div className="row">
-            <ButtonLink to="/parent">Open parent area</ButtonLink>
-            <Button variant="secondary" onClick={() => void signOut()}>
-              Sign out
-            </Button>
-          </div>
-        </Card>
-      </div>
-    )
-  }
-
   if (recoveryCodes) {
     return (
       <div className="page auth-page">
@@ -176,6 +155,27 @@ export function AuthScreen() {
             <ButtonLink to="/home" variant="secondary">
               Start learning
             </ButtonLink>
+          </div>
+        </Card>
+      </div>
+    )
+  }
+
+  if (parent) {
+    return (
+      <div className="page auth-page">
+        <Card className="auth-card stack">
+          <p className="eyebrow">Parent account</p>
+          <h1>Signed in</h1>
+          <p className="muted">
+            Signed in as <strong>{parent.email}</strong>. Your password is stored only as a salted,
+            slow hash in the database.
+          </p>
+          <div className="row">
+            <ButtonLink to="/parent">Open parent area</ButtonLink>
+            <Button variant="secondary" onClick={() => void signOut()}>
+              Sign out
+            </Button>
           </div>
         </Card>
       </div>
