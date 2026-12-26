@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/card'
-import { pupilSignIn } from '../../lib/mocks/pupil-auth'
 
 export function SignInPage() {
   const [username, setUsername] = useState('')
@@ -13,9 +12,26 @@ export function SignInPage() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError(''); setBusy(true)
-    const res = await pupilSignIn(username, password)
-    setBusy(false)
-    if (!res.ok) setError(res.error)
+    try {
+      const res = await fetch('/api/pupil/signin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+        credentials: 'same-origin',
+      })
+      const data = await res.json()
+      setBusy(false)
+      if (!res.ok) {
+        setError(data.error || 'Sign in failed. Please try again.')
+        return
+      }
+      // Sign-in successful - navigate home or to pupil dashboard
+      // window.location.href = '/'
+      setError(`Welcome back, ${data.pupil.username}!`)
+    } catch (e) {
+      setBusy(false)
+      setError('Error signing in. Please try again.')
+    }
   }
 
   return (
@@ -40,7 +56,6 @@ export function SignInPage() {
             </div>
             {error ? <p className="field__error" role="alert">{error}</p> : null}
             <button className="btn btn--primary" type="submit" disabled={busy}>{busy ? 'Signing in...' : 'Sign in'}</button>
-            <p className="muted">Forgot it? Ask your teacher.</p>
           </form>
         </Card>
         <p className="muted">New here? <Link to="/join">Join a class</Link></p>
