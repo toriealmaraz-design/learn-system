@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Icon } from '../../components/icon'
 import { ButtonLink } from '../../components/button'
@@ -112,9 +112,27 @@ export function Dashboard() {
     .filter((badge): badge is (typeof BADGES)[number] => Boolean(badge))
 
   const goalMet = lessonsToday >= settings.dailyGoal
+  const [showTour, setShowTour] = useState(() => !localStorage.getItem(`tour:${profileId}`))
+
+  function dismissTour() {
+    localStorage.setItem(`tour:${profileId}`, '1')
+    setShowTour(false)
+  }
 
   return (
     <div className="page dashboard">
+      {showTour ? (
+        <Card className="stack" role="dialog" aria-labelledby="tour-title">
+          <p className="eyebrow">Welcome</p>
+          <h2 id="tour-title">A quick start</h2>
+          <p className="muted">Choose a subject, read the lesson, then practise. Use <strong>Read aloud</strong> if you want to listen. You can change voice and speed in Settings.</p>
+          <div className="row">
+            <ButtonLink to="/settings" variant="secondary" onClick={dismissTour}>Test read-aloud</ButtonLink>
+            <button className="btn btn--primary" type="button" onClick={dismissTour}>Start learning</button>
+            <button className="btn btn--ghost" type="button" onClick={dismissTour}>Skip</button>
+          </div>
+        </Card>
+      ) : null}
       <section className="hero" aria-labelledby="dashboard-greeting">
         <div className="hero__text">
           <p className="eyebrow">
@@ -165,6 +183,18 @@ export function Dashboard() {
           <p className="subtle">
             {xp} XP so far · {earnedBadges.length} badge{earnedBadges.length === 1 ? '' : 's'}
           </p>
+        </Card>
+      </section>
+
+      <section className="dashboard__section" aria-labelledby="announce-heading">
+        <div className="dashboard__section-head">
+          <div>
+            <p className="eyebrow">Announcements</p>
+            <h2 id="announce-heading">For you</h2>
+          </div>
+        </div>
+        <Card>
+          <p className="muted">{dueCount > 0 ? `You have ${dueCount} review question${dueCount === 1 ? '' : 's'} waiting.` : 'No new announcements. When your teacher posts one, you will see it here.'}</p>
         </Card>
       </section>
 

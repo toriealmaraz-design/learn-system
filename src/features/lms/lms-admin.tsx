@@ -32,7 +32,9 @@ export function LmsAdmin() {
     if (q?.ok) setQueue(q.items || [])
   }
 
-  useEffect(() => { void load() }, [])
+  useEffect(() => {
+    void (async () => { await load() })()
+  }, [])
 
   async function createCohort() {
     setMessage('')

@@ -1,0 +1,7 @@
+.admin-page__head { display:flex; justify-content:space-between; gap:var(--space-4); align-items:flex-start; flex-wrap:wrap; }
+.admin-kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-4); }
+.admin-grid { display:grid; gap: var(--space-4); }
+.admin-list-row { display:flex; justify-content:space-between; gap:var(--space-3); align-items:flex-start; padding: var(--space-3) 0; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+.admin-list-row:last-child { border-bottom:none; padding-bottom:0; }
+.admin-page .page { padding-left:0; padding-right:0; max-width:none; }
+@media (min-width: 900px) { .admin-grid { grid-template-columns: 1fr 1fr; } }

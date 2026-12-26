@@ -8,9 +8,27 @@ import { ProfileProvider, useProfile } from './lib/profile-context'
 import { AuthProvider } from './lib/auth/context'
 
 // Each big screen loads on demand, keeping the first download small on slow connections.
-const ProfilePicker = lazy(() =>
-  import('./features/profiles/profile-picker').then((module) => ({ default: module.ProfilePicker })),
+const JoinPage = lazy(() =>
+  import('./features/auth/join-page').then((module) => ({ default: module.JoinPage })),
 )
+const SignInPage = lazy(() =>
+  import('./features/auth/signin-page').then((module) => ({ default: module.SignInPage })),
+)
+const AdminSignInPage = lazy(() =>
+  import('./features/auth/admin-signin-page').then((module) => ({ default: module.AdminSignInPage })),
+)
+const PrivacyPage = lazy(() =>
+  import('./features/info/simple-page').then((module) => ({ default: module.PrivacyPage })),
+)
+const HelpPage = lazy(() =>
+  import('./features/info/simple-page').then((module) => ({ default: module.HelpPage })),
+)
+const ProgressPage = lazy(() => import('./features/profiles/learner-pages').then(m => ({ default: m.ProgressPage })))
+const BadgesPage = lazy(() => import('./features/profiles/learner-pages').then(m => ({ default: m.BadgesPage })))
+const ProfilePage = lazy(() => import('./features/profiles/learner-pages').then(m => ({ default: m.ProfilePage })))
+const SettingsPage = lazy(() => import('./features/profiles/learner-pages').then(m => ({ default: m.SettingsPage })))
+const AdminPage = lazy(() => import('./features/admin/admin-page').then(m => ({ default: m.AdminPage })))
+
 const Dashboard = lazy(() =>
   import('./features/dashboard/dashboard').then((module) => ({ default: module.Dashboard })),
 )
@@ -113,7 +131,13 @@ export default function App() {
               <Suspense fallback={<RouteLoading />}>
                   <Routes>
                   <Route path="/" element={<LandingPage />} />
-                  <Route path="/start" element={<ProfilePicker />} />
+                  <Route path="/start" element={<Navigate to="/join" replace />} />
+                  <Route path="/join" element={<JoinPage />} />
+                  <Route path="/signin" element={<SignInPage />} />
+                  <Route path="/admin/signin" element={<AdminSignInPage />} />
+                  <Route path="/admin" element={<AdminPage />} />
+                  <Route path="/privacy" element={<PrivacyPage />} />
+                  <Route path="/help" element={<HelpPage />} />
                   <Route path="/account" element={<AuthScreen />} />
                   <Route path="/curriculum" element={<CurriculumPage />} />
                   <Route path="/lms" element={<LmsAdmin />} />
@@ -121,6 +145,10 @@ export default function App() {
                   <Route path="/subject/:subjectId" element={guard(<LessonPath />)} />
                   <Route path="/lesson/:lessonId" element={guard(<LessonPlayer />)} />
                   <Route path="/review" element={guard(<ReviewSession />)} />
+                  <Route path="/progress" element={guard(<ProgressPage />)} />
+                  <Route path="/badges" element={guard(<BadgesPage />)} />
+                  <Route path="/profile" element={guard(<ProfilePage />)} />
+                  <Route path="/settings" element={guard(<SettingsPage />)} />
                   <Route path="/tech" element={guard(<TechTrack />)} />
                   <Route path="/tech/typing" element={guard(<TypingTrainer />)} />
                   <Route path="/tech/coding" element={guard(<CodingPlayground />)} />

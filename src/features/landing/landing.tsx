@@ -1,216 +1,226 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ButtonLink } from '../../components/button'
-import { Card } from '../../components/card'
-import { Icon, type IconName } from '../../components/icon'
+import { Icon } from '../../components/icon'
 import { SUBJECTS, TECH_TOOLS } from '../../content/catalog-meta'
-import { useAuth } from '../../lib/auth/context'
-import { useProfile } from '../../lib/profile-context'
 import './landing.css'
 
-const FEATURES: { icon: IconName; title: string; text: string }[] = [
-  {
-    icon: 'book',
-    title: 'Read, practise, remember',
-    text: 'Short lessons explain a concept, then check understanding with friendly practice and spaced review.',
-  },
-  {
-    icon: 'target',
-    title: 'Made for two learners',
-    text: 'Separate learner profiles for Basic 4 and JHS 1, with progress, streaks, badges and assignments that stay separate.',
-  },
-  {
-    icon: 'wifiOff',
-    title: 'Offline-first',
-    text: 'Lessons and progress live on the device. The app works without internet after the first load.',
-  },
-  {
-    icon: 'shield',
-    title: 'Safe by default',
-    text: 'No ads, no trackers, no public leaderboards. Children use nicknames only — no real names or school details.',
-  },
-  {
-    icon: 'sliders',
-    title: 'Parent controls',
-    text: 'A parent area lets you review lessons, assign work, set goals, export backups and manage the account.',
-  },
-  {
-    icon: 'cloud',
-    title: 'Optional cloud sync',
-    text: 'Connect your own Neon database for parent accounts and multi-device backup. Passwords are stored only as salted hashes.',
-  },
+const STEPS = [
+  { icon: 'checkCircle' as const, title: 'Join', text: 'Your teacher gives you a class code. You create your own username and password.' },
+  { icon: 'book' as const, title: 'Learn', text: 'Read a short lesson with pictures, examples, and read-aloud support.' },
+  { icon: 'target' as const, title: 'Practise', text: 'Answer questions, get gentle feedback, and try again until it makes sense.' },
 ]
 
-const STEPS = [
-  { title: 'Pick a learner', text: 'Choose Malvin or Mordecai (or add a learner) with a nickname and class.' },
-  { title: 'Do one small lesson', text: 'Read/listen, answer practice questions, get feedback, and try again.' },
-  { title: 'Grow over time', text: 'Daily goals, review reminders, badges and parent assignments keep learning steady.' },
-]
+const SAMPLE = {
+  prompt: 'A farmer has 12 mangoes. She puts them into 3 equal baskets. How many mangoes are in each basket?',
+  options: ['3', '4', '6', '9'],
+  answer: '4',
+  hint: 'Try sharing 12 into 3 equal groups.',
+  explanation: '12 divided by 3 is 4. Each basket gets 4 mangoes.',
+}
 
 export function LandingPage() {
-  const { profile } = useProfile()
-  const { parent } = useAuth()
+  const [choice, setChoice] = useState<string | null>(null)
+  const [checked, setChecked] = useState(false)
+
+  const correct = choice === SAMPLE.answer
 
   return (
     <div className="landing">
-      <section className="landing-hero">
-        <div className="landing-hero__copy">
-          <p className="eyebrow">Study Portal · Ghana Basic Education</p>
-          <h1 className="landing-hero__title">
-            A calm place for children to <span className="landing-hero__accent">learn every day</span>.
-          </h1>
-          <p className="landing-hero__lead">
-            Short lessons, practice, read-aloud, and progress tracking for Ghana Basic 4 and JHS 1 (with the system ready to expand).
-            Built to work offline, respect privacy, and help parents stay involved.
-          </p>
-          <div className="row landing-hero__actions">
-            <ButtonLink to={profile ? '/home' : '/start'} size="lg" icon={<Icon name="play" size={18} />}>
-              {profile ? `Continue as ${profile.nickname}` : 'Start learning'}
-            </ButtonLink>
-            <ButtonLink to="/start" variant="secondary" size="lg">
-              Choose a learner
-            </ButtonLink>
-          </div>
-          <div className="landing-hero__trust">
-            <span><Icon name="wifiOff" size={16} /> Works offline</span>
-            <span><Icon name="shield" size={16} /> No ads or trackers</span>
-            <span><Icon name="checkCircle" size={16} /> Parent-managed</span>
-          </div>
+      <header className="landing-header">
+        <div className="landing-header__inner">
+          <Link className="brand" to="/" aria-label="Study Portal home">
+            <span className="brand__mark" aria-hidden="true">S</span>
+            <span className="brand__word">Study <span className="brand__word-accent">Portal</span></span>
+          </Link>
+          <nav className="landing-header__nav" aria-label="Main">
+            <Link className="btn btn--ghost btn--sm" to="/signin">Sign in</Link>
+            <Link className="btn btn--primary btn--sm" to="/join">Join a class</Link>
+          </nav>
         </div>
+      </header>
 
-        <div className="landing-hero__panel" aria-hidden="true">
-          <div className="landing-mock">
-            <div className="landing-mock__top">
-              <span className="landing-mock__dot" />
-              <span className="landing-mock__dot" />
-              <span className="landing-mock__dot" />
-              <span className="landing-mock__label">Today’s lesson</span>
+      <main id="main">
+        <section className="landing-hero page">
+          <div className="landing-hero__copy">
+            <p className="eyebrow">For Basic 4 and Basic 7 learners in Ghana</p>
+            <h1 className="landing-hero__title">Learn it. Try it. <span className="landing-hero__accent">Remember it.</span></h1>
+            <p className="landing-hero__lead">
+              Short lessons, practice with feedback, and review that helps you remember. Built for phone screens and slow connections.
+            </p>
+            <div className="landing-hero__actions">
+              <Link className="btn btn--primary btn--lg" to="/join">Join a class</Link>
+              <Link className="btn btn--secondary btn--lg" to="/signin">Sign in</Link>
             </div>
-            <div className="landing-mock__body">
-              <p className="landing-mock__eyebrow">Basic 4 · Science</p>
-              <h2>Living and non-living things</h2>
-              <p className="landing-mock__text">Read a short explanation, then answer 6 practice questions.</p>
-              <div className="landing-mock__progress">
-                <div className="landing-mock__progress-bar"><span style={{ width: '68%' }} /></div>
-                <span>68% mastered</span>
+            <p className="subtle">Free to use. Your teacher sets up the class.</p>
+          </div>
+
+          <div className="landing-sample card" aria-labelledby="sample-title">
+            <div className="landing-sample__head">
+              <span className="pill pill--brand">Try a question</span>
+              <span className="subtle">Maths • Basic 4</span>
+            </div>
+            <h2 id="sample-title" className="card__title">Practice with feedback</h2>
+            <p className="landing-sample__prompt">{SAMPLE.prompt}</p>
+            <div className="landing-sample__options" role="radiogroup" aria-label="Sample answer choices">
+              {SAMPLE.options.map((option) => (
+                <label key={option} className={`landing-sample__option ${choice === option ? 'is-selected' : ''} ${checked && option === SAMPLE.answer ? 'is-correct' : ''} ${checked && choice === option && !correct ? 'is-wrong' : ''}`}>
+                  <input
+                    type="radio"
+                    name="sample"
+                    value={option}
+                    checked={choice === option}
+                    onChange={() => { setChoice(option); setChecked(false) }}
+                  />
+                  <span>{option} mangoes</span>
+                </label>
+              ))}
+            </div>
+            <div className="row">
+              <button className="btn btn--primary btn--sm" type="button" onClick={() => setChecked(true)} disabled={!choice}>
+                Check answer
+              </button>
+              {choice && !checked ? <span className="subtle">Choose an answer, then check.</span> : null}
+            </div>
+            {checked ? (
+              <div className={`landing-sample__feedback ${correct ? 'is-correct' : 'is-wrong'}`} role="status" aria-live="polite">
+                <p className="landing-sample__feedback-title">{correct ? 'Correct. Well done.' : 'Not quite. Try again.'}</p>
+                <p>{correct ? SAMPLE.explanation : SAMPLE.hint}</p>
               </div>
-              <div className="landing-mock__cards">
-                <div className="landing-mock__card">
-                  <strong>Read</strong>
-                  <span>Clear, child-friendly notes</span>
+            ) : null}
+          </div>
+        </section>
+
+        <section className="page landing-section" aria-labelledby="how-title">
+          <p className="eyebrow">How it works</p>
+          <h2 id="how-title">Three simple steps</h2>
+          <div className="landing-steps">
+            {STEPS.map((step, index) => (
+              <div key={step.title} className="card landing-step">
+                <div className="landing-step__top">
+                  <span className="landing-step__num">{index + 1}</span>
+                  <Icon name={step.icon} size={24} />
                 </div>
-                <div className="landing-mock__card">
-                  <strong>Practice</strong>
-                  <span>Feedback after every try</span>
-                </div>
-                <div className="landing-mock__card">
-                  <strong>Review</strong>
-                  <span>Come back at the right time</span>
-                </div>
+                <h3 className="card__title">{step.title}</h3>
+                <p className="muted">{step.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="page landing-section landing-preview" aria-labelledby="preview-title">
+          <div className="landing-preview__copy">
+            <p className="eyebrow">A lesson that makes sense</p>
+            <h2 id="preview-title">Read on one side. Practise on the other.</h2>
+            <p className="muted">
+              Each lesson explains the idea in small steps, then asks you to try it. On a phone, you can switch between Learn and Practise.
+            </p>
+            <ul className="landing-checks">
+              <li><Icon name="checkCircle" size={20} /><span>Short explanations with examples</span></li>
+              <li><Icon name="checkCircle" size={20} /><span>Read-aloud support for every lesson</span></li>
+              <li><Icon name="checkCircle" size={20} /><span>Hints and retry, without shame</span></li>
+              <li><Icon name="checkCircle" size={20} /><span>Reviews to help you remember</span></li>
+            </ul>
+          </div>
+          <div className="card landing-preview__card">
+            <div className="landing-preview__tabs" aria-hidden="true">
+              <span className="landing-preview__tab is-active">Learn</span>
+              <span className="landing-preview__tab">Practise</span>
+            </div>
+            <div className="landing-preview__lesson">
+              <p className="eyebrow">Science • Basic 7</p>
+              <h3 className="card__title">What is a cell?</h3>
+              <p className="muted">A cell is the smallest part of a living thing that can carry out life processes.</p>
+              <div className="landing-preview__note">
+                <strong>Example</strong>
+                <p className="muted">Your body is made of many cells working together, like bricks in a building.</p>
+              </div>
+              <div className="landing-preview__question">
+                <p className="landing-preview__qtitle">Quick check</p>
+                <p>Which statement is true?</p>
+                <p className="landing-preview__answer"><Icon name="checkCircle" size={18} /> A cell is the smallest living part of an organism.</p>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="landing-section" aria-labelledby="features-heading">
-        <div className="landing-section__head">
-          <p className="eyebrow">Why it works</p>
-          <h2 id="features-heading">Built for real learning, not distractions</h2>
-          <p className="muted">Everything needed for a small home learning routine, with privacy and simplicity first.</p>
-        </div>
-        <div className="landing-grid">
-          {FEATURES.map((feature) => (
-            <Card key={feature.title} className="landing-feature">
-              <div className="landing-feature__icon"><Icon name={feature.icon} size={22} /></div>
-              <h3>{feature.title}</h3>
-              <p className="muted">{feature.text}</p>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      <section className="landing-section landing-section--split" aria-labelledby="subjects-heading">
-        <div>
-          <p className="eyebrow">Learning areas</p>
-          <h2 id="subjects-heading">School subjects and tech skills</h2>
-          <p className="muted">
-            Structured 3-month term plans (starting with B4 and JHS 1), plus practical tech tracks for typing, coding, and data.
-          </p>
+        <section className="page landing-section" aria-labelledby="subjects-title">
+          <p className="eyebrow">Subjects</p>
+          <h2 id="subjects-title">Start with the subjects that matter</h2>
+          <p className="muted landing-section__lead">Basic 4 and Basic 7 lessons are the first focus. More classes can be added later.</p>
           <div className="landing-subjects">
             {SUBJECTS.map((subject) => (
-              <div key={subject.id} className="landing-subject">
-                <Icon name={subject.icon} size={18} />
-                <div>
-                  <strong>{subject.name}</strong>
-                  <p className="subtle">{subject.blurb}</p>
-                </div>
+              <div key={subject.id} className="card landing-subject">
+                <div className="landing-subject__icon"><Icon name={subject.icon} size={24} /></div>
+                <h3 className="card__title">{subject.name}</h3>
+                <p className="muted">{subject.blurb}</p>
               </div>
             ))}
           </div>
-        </div>
-        <Card className="landing-tech">
+        </section>
+
+        <section className="page landing-section" aria-labelledby="tech-title">
           <p className="eyebrow">Tech track</p>
-          <h3>Learn by doing</h3>
-          <ul className="landing-tech__list">
+          <h2 id="tech-title">Skills for the computer room</h2>
+          <div className="landing-subjects">
             {TECH_TOOLS.map((tool) => (
-              <li key={tool.id}>
-                <Icon name={tool.icon} size={18} />
-                <span>
-                  <strong>{tool.name}</strong>
-                  <span className="subtle"> — {tool.levels.B4}</span>
-                </span>
-              </li>
+              <div key={tool.id} className="card landing-subject">
+                <div className="landing-subject__icon landing-subject__icon--gold"><Icon name={tool.icon} size={24} /></div>
+                <h3 className="card__title">{tool.name}</h3>
+                <p className="muted">{tool.levels.B4}</p>
+              </div>
             ))}
-          </ul>
-          <ButtonLink to="/start" variant="secondary">Explore the app</ButtonLink>
-        </Card>
-      </section>
+          </div>
+        </section>
 
-      <section className="landing-section" aria-labelledby="how-heading">
-        <div className="landing-section__head">
-          <p className="eyebrow">How it works</p>
-          <h2 id="how-heading">Simple routine, steady progress</h2>
-        </div>
-        <div className="landing-steps">
-          {STEPS.map((step, index) => (
-            <div key={step.title} className="landing-step">
-              <div className="landing-step__num">{index + 1}</div>
-              <h3>{step.title}</h3>
-              <p className="muted">{step.text}</p>
+        <section className="page landing-section landing-guardians" aria-labelledby="guardians-title">
+          <div>
+            <p className="eyebrow">For guardians</p>
+            <h2 id="guardians-title">Safe, simple, and clear</h2>
+            <p className="muted landing-section__lead">
+              Study Portal is made for learning. It does not show adverts, and pupils do not chat with strangers.
+            </p>
+          </div>
+          <div className="landing-guardians__grid">
+            <div className="card">
+              <h3 className="card__title">What data is collected</h3>
+              <ul className="landing-checks landing-checks--plain">
+                <li><span>Pupil name or nickname, username, and class (provided by the school/teacher).</span></li>
+                <li><span>Lesson progress, practice answers, and review schedule.</span></li>
+                <li><span>A class code used to join the right class.</span></li>
+              </ul>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="landing-section landing-cta" aria-labelledby="cta-heading">
-        <div>
-          <p className="eyebrow">Ready when you are</p>
-          <h2 id="cta-heading">Start with one lesson today</h2>
-          <p className="muted">
-            No adverts. No tracking. Local-first by default. Optional parent account for cloud backup.
-          </p>
-        </div>
-        <div className="row">
-          <ButtonLink to="/start" size="lg" icon={<Icon name="arrowRight" size={18} />}>
-            Open Study Portal
-          </ButtonLink>
-          <ButtonLink to="/account" variant="ghost" size="lg">
-            {parent ? 'Manage account' : 'Parent account'}
-          </ButtonLink>
-        </div>
-      </section>
+            <div className="card">
+              <h3 className="card__title">Why we collect it</h3>
+              <ul className="landing-checks landing-checks--plain">
+                <li><span>To sign the pupil in and show the right lessons.</span></li>
+                <li><span>To save progress and know what to review next.</span></li>
+                <li><span>To help the teacher see who needs support.</span></li>
+              </ul>
+            </div>
+            <div className="card">
+              <h3 className="card__title">Your choices</h3>
+              <ul className="landing-checks landing-checks--plain">
+                <li><span>A guardian must agree before a pupil account is approved.</span></li>
+                <li><span>You can ask the teacher to correct or remove a pupil's account.</span></li>
+                <li><span>Contact: ask your class teacher or school administrator.</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
 
       <footer className="landing-footer">
-        <div>
-          <strong>Study Portal</strong>
-          <p className="subtle">For Ghana Basic Education learners. Built with care.</p>
-        </div>
-        <div className="landing-footer__links">
-          <Link to="/start">Start learning</Link>
-          <Link to="/curriculum">Curriculum plan</Link>
-          <Link to="/account">Parent account</Link>
-          <Link to="/parent">Parent area</Link>
-          <Link to="/lms">Instructor LMS</Link>
+        <div className="landing-footer__inner page">
+          <div>
+            <p className="landing-footer__brand">Study Portal</p>
+            <p className="muted">Learn it. Try it. Remember it.</p>
+          </div>
+          <div className="landing-footer__links">
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/help">Help</Link>
+            <Link to="/admin/signin">Admin sign in</Link>
+          </div>
+          <p className="subtle landing-footer__note">Made for learning in Ghana. No adverts. No pupil chat.</p>
         </div>
       </footer>
     </div>

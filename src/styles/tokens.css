@@ -1,13 +1,11 @@
 /* ==========================================================================
    Study Portal design tokens
-   Navy + yellow palette after the StudyNotion reference, tuned for children:
-   large type, 44px targets, high contrast in both themes.
+   Identity: deep green + gold, warm paper background. Clear, calm, child-friendly.
    ========================================================================== */
 
 :root {
   --font-sans:
-    'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
-    sans-serif;
+    'Plus Jakarta Sans Variable', 'Noto Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, monospace;
 
   --radius-sm: 8px;
@@ -27,13 +25,13 @@
   --space-12: 48px;
 
   --text-xs: 0.8125rem;
-  --text-sm: 0.875rem;
+  --text-sm: 0.9375rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
   --text-2xl: 1.75rem;
   --text-3xl: 2.25rem;
-  --text-hero: 3rem;
+  --text-hero: clamp(2rem, 5vw, 3.25rem);
 
   --tap: 44px;
   --content-max: 1200px;
@@ -41,72 +39,76 @@
 }
 
 :root,
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --bg: #0a0f1e;
-  --bg-elevated: #101728;
-  --surface: #141c31;
-  --surface-2: #1b2540;
-  --surface-3: #24304f;
-  --border: #26314f;
-  --border-strong: #364566;
-
-  --text: #f3f6ff;
-  --text-muted: #a9b4cd;
-  --text-subtle: #7f8ba8;
-
-  --brand: #ffd60a;
-  --brand-hover: #ffe04d;
-  --brand-soft: rgba(255, 214, 10, 0.12);
-  --brand-border: transparent;
-  --on-brand: #0a0f1e;
-
-  --accent: #6ccdff;
-  --accent-soft: rgba(108, 205, 255, 0.14);
-
-  --success: #3ddc97;
-  --success-soft: rgba(61, 220, 151, 0.14);
-  --danger: #ff8585;
-  --danger-soft: rgba(255, 133, 133, 0.14);
-
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 18px 40px -26px rgba(0, 0, 0, 0.9);
-  --focus-ring: #8fe0ff;
-}
-
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f3f5fb;
-  --bg-elevated: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #edf1f9;
-  --surface-3: #e1e8f5;
-  --border: #d6deee;
-  --border-strong: #b4c1da;
+  --bg: #FAF8F2;
+  --bg-elevated: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F2EEE4;
+  --surface-3: #E8E2D4;
+  --border: #D7DCCF;
+  --border-strong: #AEB8A5;
 
-  --text: #0d1527;
-  --text-muted: #48566d;
-  --text-subtle: #64718a;
+  --text: #16231D;
+  --text-muted: #42544B;
+  --text-subtle: #5C6D63;
 
-  --brand: #ffd60a;
-  --brand-hover: #ffe04d;
-  --brand-soft: rgba(255, 214, 10, 0.28);
-  --brand-border: #8a7400;
-  --on-brand: #0d1527;
+  --brand: #0F5132;
+  --brand-hover: #0B3F27;
+  --brand-soft: #E7F1EB;
+  --brand-border: #B9D3C6;
+  --on-brand: #FAF8F2;
 
-  --accent: #0a63b8;
-  --accent-soft: rgba(10, 99, 184, 0.1);
+  --accent: #F2B705;
+  --accent-hover: #D9A404;
+  --accent-soft: #FBF1D0;
+  --on-accent: #16231D;
 
-  --success: #0b7a4f;
-  --success-soft: rgba(11, 122, 79, 0.1);
-  --danger: #b42336;
-  --danger-soft: rgba(180, 35, 54, 0.09);
+  --success: #1F7A4D;
+  --success-soft: #E7F3EC;
+  --danger: #B3261E;
+  --danger-soft: #FBEAE8;
+  --danger-border: #E7B9B6;
+  --warning: #A15C00;
+  --warning-soft: #FFF4D6;
 
-  --shadow: 0 1px 2px rgba(13, 21, 39, 0.06), 0 12px 30px -24px rgba(13, 21, 39, 0.4);
-  --focus-ring: #0a63b8;
+  --shadow: 0 1px 2px rgba(22, 35, 29, 0.04), 0 10px 24px -18px rgba(22, 35, 29, 0.28);
+  --focus-ring: #1F7A4D;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --transition: 0ms linear;
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121A17;
+  --bg-elevated: #18221E;
+  --surface: #18221E;
+  --surface-2: #1F2C27;
+  --surface-3: #263530;
+  --border: #31423B;
+  --border-strong: #4A6258;
+
+  --text: #F4F6F2;
+  --text-muted: #C7D3CC;
+  --text-subtle: #9FB0A7;
+
+  --brand: #7BC89A;
+  --brand-hover: #97D8B1;
+  --brand-soft: #1D332A;
+  --brand-border: #355B49;
+  --on-brand: #102019;
+
+  --accent: #F2B705;
+  --accent-hover: #FFCA2E;
+  --accent-soft: #3A3114;
+  --on-accent: #16231D;
+
+  --success: #7BC89A;
+  --success-soft: #1D332A;
+  --danger: #F2A6A1;
+  --danger-soft: #3A2322;
+  --danger-border: #6A3A38;
+  --warning: #F2C45A;
+  --warning-soft: #3A3114;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 16px 36px -24px rgba(0, 0, 0, 0.6);
+  --focus-ring: #F2B705;
 }

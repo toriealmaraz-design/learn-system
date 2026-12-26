@@ -28,6 +28,10 @@ export function isLearnerRoute(pathname: string): boolean {
     pathname === '/home' ||
     pathname.startsWith('/subject/') ||
     pathname === '/review' ||
+    pathname === '/progress' ||
+    pathname === '/badges' ||
+    pathname === '/profile' ||
+    pathname === '/settings' ||
     pathname.startsWith('/tech')
   )
 }
@@ -55,34 +59,10 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const navItems = useMemo<NavItem[]>(
     () => [
-      {
-        to: '/home',
-        label: 'Home',
-        shortLabel: 'Home',
-        icon: 'home',
-        match: (pathname) => pathname === '/home' || pathname.startsWith('/subject/'),
-      },
-      {
-        to: '/review',
-        label: dueCount > 0 ? `Review (${dueCount})` : 'Review',
-        shortLabel: 'Review',
-        icon: 'review',
-        match: (pathname) => pathname === '/review',
-      },
-      {
-        to: '/tech',
-        label: 'Tech track',
-        shortLabel: 'Tech',
-        icon: 'terminal',
-        match: (pathname) => pathname.startsWith('/tech'),
-      },
-      {
-        to: '/parent',
-        label: 'Parent area',
-        shortLabel: 'Parent',
-        icon: 'shield',
-        match: (pathname) => pathname.startsWith('/parent'),
-      },
+      { to: '/home', label: 'Home', shortLabel: 'Home', icon: 'home', match: (p) => p === '/home' || p.startsWith('/subject/') },
+      { to: '/review', label: dueCount > 0 ? `Review (${dueCount})` : 'Review', shortLabel: 'Review', icon: 'review', match: (p) => p === '/review' },
+      { to: '/progress', label: 'Progress', shortLabel: 'Progress', icon: 'target', match: (p) => p === '/progress' || p === '/badges' },
+      { to: '/settings', label: 'Settings', shortLabel: 'Settings', icon: 'info', match: (p) => p === '/settings' || p === '/profile' },
     ],
     [dueCount],
   )
