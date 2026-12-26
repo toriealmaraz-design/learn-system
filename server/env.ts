@@ -2,7 +2,13 @@
 declare const process: { env: Record<string, string | undefined> }
 
 export function getDatabaseUrl(): string {
-  return process.env.DATABASE_URL || process.env.NEON_DATABASE_URL || ''
+  const direct = process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.NEON_DATABASE_URL
+  if (direct) return direct
+  const { PGHOST, PGUSER, PGPASSWORD, PGDATABASE } = process.env
+  if (PGHOST && PGUSER && PGPASSWORD && PGDATABASE) {
+    return `postgresql://${encodeURIComponent(PGUSER)}:${encodeURIComponent(PGPASSWORD)}@${PGHOST}/${PGDATABASE}?sslmode=require`
+  }
+  return ''
 }
 
 export function getPasswordPepper(): string {

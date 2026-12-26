@@ -213,11 +213,12 @@ create table if not exists lms_attempts (
   created_at timestamptz not null default now()
 );
 
+-- lesson_id is the app's lesson id (src/content/lessons), not an lms_lessons row, so no FK there.
 create table if not exists lms_submissions (
   id text primary key,
   attempt_id text references lms_attempts(id) on delete set null,
   learner_id text not null references child_profiles(id) on delete cascade,
-  lesson_id text not null references lms_lessons(id) on delete cascade,
+  lesson_id text not null,
   activity_id text references lms_activities(id) on delete set null,
   note text not null default '',
   file_url text,

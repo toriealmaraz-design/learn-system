@@ -248,11 +248,15 @@ When `DATABASE_URL` is configured, the app also supports parent accounts and clo
 **Passwords are never stored in plain text.** Plaintext passwords are never logged or returned by the API.
 
 ### Setup
-1. Create a Neon project and run [`db/schema.sql`](db/schema.sql) in the Neon SQL editor.
+1. Create a Neon project and run [`db/schema.sql`](db/schema.sql) in the Neon SQL editor, then any files in [`db/migrations/`](db/migrations) (newest last).
 2. Deploy to Vercel (or another host that runs the `/api/*` edge functions).
 3. Set environment variables:
-   - `DATABASE_URL` (required)
+   - `DATABASE_URL` (required; `POSTGRES_URL` or `PGHOST`/`PGUSER`/`PGPASSWORD`/`PGDATABASE` are also accepted)
    - `PASSWORD_PEPPER` (recommended, long random secret)
-4. In the app: **Parent sign in / create account** (`/account`) → then **Parent area → Settings & account** to save/restore the family backup.
+4. In the app: open `/account` → **Create admin account (first setup)**. This works only while no parent account exists; afterwards the endpoint refuses new accounts and only the admin can sign in. The same admin can be created from a terminal with
+   `DATABASE_URL=... ADMIN_EMAIL=... ADMIN_PASSWORD=... node scripts/create-admin.mjs`.
+5. Then **Parent area → Settings & account** saves/restores the family backup, and `/lms` manages cohorts.
+
+Locally, `npm run dev` serves the same `/api/*` handlers through a small Vite middleware, reading `DATABASE_URL` from `.env.development.local`.
 
 If `DATABASE_URL` is not set, learning still works fully offline on the device.

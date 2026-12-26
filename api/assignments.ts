@@ -6,6 +6,13 @@ import { assignmentInputSchema } from '../server/validation'
 
 export const config = { runtime: 'edge' }
 
+/** Postgres `date` values arrive as Date objects, so format them back to YYYY-MM-DD. */
+function toDateOnly(value: unknown): string | null {
+  if (!value) return null
+  if (value instanceof Date) return value.toISOString().slice(0, 10)
+  return String(value).slice(0, 10)
+}
+
 /** Optional cloud share for parent-assigned lessons; local Dexie keeps working offline. */
 export default async function handler(request: Request): Promise<Response> {
   const originError = checkOrigin(request)
@@ -31,7 +38,7 @@ export default async function handler(request: Request): Promise<Response> {
         id: row.id,
         childProfileId: row.child_profile_id,
         lessonId: row.lesson_id,
-        dueDate: row.due_date ? String(row.due_date).slice(0, 10) : null,
+        dueDate: toDateOnly(row.due_date),
         note: row.note,
         completed: row.completed,
         createdAt: row.created_at,
