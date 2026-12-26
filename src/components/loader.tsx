@@ -5,11 +5,11 @@ import './loader.css'
 
 type LoaderProps = {
   label?: string
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'xl' | 'lg' | 'md' | 'sm'
   full?: boolean
 }
 
-export function Loader({ label = 'Loading...', size = 'md', full = false }: LoaderProps) {
+export function Loader({ label = 'Loading...', size = 'xl', full = false }: LoaderProps) {
   const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -35,9 +35,21 @@ export function Loader({ label = 'Loading...', size = 'md', full = false }: Load
   }, [])
 
   return (
-    <div className={`loader ${full ? 'loader--full' : ''} loader--${size}`} role="status" aria-live="polite">
-      <div ref={containerRef} className="loader__scene" aria-hidden="true" />
-      <p className="loader__label">{label}</p>
+    <div
+      className={`loader ${full ? 'loader--full' : ''} loader--${size}`}
+      role="status"
+      aria-live="polite"
+      aria-label={label}
+      style={{
+        position: 'fixed',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        zIndex: 9999,
+      }}
+    >
+      <div ref={containerRef} className="loader__scene" aria-hidden="true" style={{ width: '100%', height: '100%' }} />
+      <p className="loader__label" style={{ position: 'absolute', bottom: 20, left: '50%', transform: 'translateX(-50)', color: 'var(--on-brand)' }}>{label}</p>
     </div>
   )
 }
