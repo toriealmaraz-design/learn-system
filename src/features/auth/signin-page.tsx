@@ -25,9 +25,8 @@ export function SignInPage() {
         setError(data.error || 'Sign in failed. Please try again.')
         return
       }
-      // Sign-in successful - navigate home or to pupil dashboard
-      // window.location.href = '/'
-      setError(`Welcome back, ${data.pupil.username}!`)
+      // ✅ Redirect to pupil portal/dashboard after successful sign-in
+      window.location.href = '/'
     } catch (e) {
       setBusy(false)
       setError('Error signing in. Please try again.')
