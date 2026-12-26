@@ -1,5 +1,5 @@
 import { audit } from '../../server/audit'
-import { getSessionParent } from '../../server/auth'
+import { requireAdmin } from '../../server/auth'
 import { databaseMissing, getSql } from '../../server/db'
 import { checkOrigin, clearSessionCookie, error, json, readJson } from '../../server/http'
 import { verifyPassword } from '../../server/password'
@@ -15,8 +15,8 @@ export default async function handler(request: Request): Promise<Response> {
   const sql = getSql()
   if (!sql) return databaseMissing()
 
-  const session = await getSessionParent(sql, request)
-  if (!session) return error('Please sign in first.', 401)
+  const session = await requireAdmin(sql, request)
+  if (session instanceof Response) return session
 
   const body = (await readJson(request)) as { password?: string } | null
   if (!body?.password || !(await verifyPassword(body.password, session.parent.password_hash))) {

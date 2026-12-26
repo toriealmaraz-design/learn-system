@@ -1,4 +1,4 @@
-import { getSessionParent } from '../../server/auth'
+import { requireAdmin } from '../../server/auth'
 import { databaseMissing, getSql } from '../../server/db'
 import { checkOrigin, error, json, readJson } from '../../server/http'
 
@@ -9,8 +9,8 @@ export default async function handler(request: Request): Promise<Response> {
   if (originError) return originError
   const sql = getSql()
   if (!sql) return databaseMissing()
-  const session = await getSessionParent(sql, request)
-  if (!session) return error('Please sign in.', 401)
+  const session = await requireAdmin(sql, request)
+  if (session instanceof Response) return session
 
   if (request.method !== 'POST') return error('Method not allowed', 405)
   const body = (await readJson(request)) as Record<string, unknown> | null

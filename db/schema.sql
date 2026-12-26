@@ -15,6 +15,7 @@ create table if not exists parent_accounts (
   id text primary key,
   email text not null unique check (email = lower(email) and char_length(email) <= 254),
   password_hash text not null,
+  role text not null default 'admin' check (role in ('admin')),
   consent_at timestamptz not null,
   failed_logins integer not null default 0,
   locked_until timestamptz,

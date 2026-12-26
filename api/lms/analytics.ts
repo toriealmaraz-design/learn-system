@@ -1,4 +1,4 @@
-import { getSessionParent } from '../../server/auth'
+import { requireAdmin } from '../../server/auth'
 import { databaseMissing, getSql } from '../../server/db'
 import { error, json } from '../../server/http'
 
@@ -8,8 +8,8 @@ export default async function handler(request: Request): Promise<Response> {
   if (request.method !== 'GET') return error('Method not allowed', 405)
   const sql = getSql()
   if (!sql) return databaseMissing()
-  const session = await getSessionParent(sql, request)
-  if (!session) return error('Please sign in as instructor/parent.', 401)
+  const session = await requireAdmin(sql, request)
+  if (session instanceof Response) return session
   const parentId = session.parent.id
 
   const learners = await sql`
