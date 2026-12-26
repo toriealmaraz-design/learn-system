@@ -67,11 +67,14 @@ export function AppShell({ children }: { children: ReactNode }) {
     [dueCount],
   )
 
+  const hideTopbar = location.pathname === '/'
+
   return (
     <div className={`shell${inLearnerArea ? ' shell--with-nav' : ''}`}>
       <a className="skip-link" href="#main">
         Skip to main content
       </a>
+      {!hideTopbar ? (
       <header className="topbar">
         <div className="topbar__inner">
           <Link to={profile ? '/home' : '/'} className="brand" aria-label="Study Portal home">
@@ -115,6 +118,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           ) : null}
         </div>
       </header>
+      ) : null}
 
       <div className="shell__body">
         {inLearnerArea ? (
