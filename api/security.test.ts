@@ -5,7 +5,7 @@ const sqlRows: unknown[] = []
 
 vi.mock('../server/db', () => ({
   getSql: () => {
-    const fn: any = (..._args: unknown[]) => Promise.resolve(sqlRows)
+    const fn = ((..._args: unknown[]) => Promise.resolve(sqlRows)) as ((...args: unknown[]) => Promise<unknown[]>) & { transaction: (q: unknown[]) => Promise<unknown[]> }
     fn.transaction = async (q: unknown[]) => q
     return fn
   },
@@ -18,7 +18,7 @@ vi.mock('../server/auth', () => ({
   hitThrottle: vi.fn(async () => true),
 }))
 vi.mock('../server/http', async () => {
-  const actual = await vi.importActual<any>('../server/http')
+  const actual = await vi.importActual<typeof import('../server/http')>('../server/http')
   return { ...actual, checkOrigin: () => null, readJson: async (r: Request) => r.json().catch(() => null) }
 })
 
@@ -36,19 +36,18 @@ describe('Phase 1 security', () => {
   beforeEach(() => { sqlRows.length = 0; vi.clearAllMocks() })
 
   it('rejects unauthenticated admin routes', async () => {
-    (requireAdmin as any).mockResolvedValueOnce(new Response(JSON.stringify({ ok:false, error:'Sign in required' }), { status: 401 }))
+    vi.mocked(requireAdmin).mockResolvedValueOnce(new Response(JSON.stringify({ ok:false, error:'Sign in required' }), { status: 401 }))
     const res = await cohorts(req('http://localhost/api/lms/cohorts'))
     expect(res.status).toBe(401)
   })
 
   it('rejects non-admin role', async () => {
-    (requireAdmin as any).mockResolvedValueOnce(new Response(JSON.stringify({ ok:false, error:'Admin access required' }), { status: 403 }))
+    vi.mocked(requireAdmin).mockResolvedValueOnce(new Response(JSON.stringify({ ok:false, error:'Admin access required' }), { status: 403 }))
     const res = await analytics(req('http://localhost/api/lms/analytics'))
     expect(res.status).toBe(403)
   })
 
   it('does not allow cross-account learner event (ownership check)', async () => {
-    // owned query returns empty => not found
     sqlRows.splice(0, sqlRows.length)
     const res = await events(req('http://localhost/api/lms/events', 'POST', { learnerId: 'other-child', eventType: 'x' }))
     expect(res.status).toBe(404)
