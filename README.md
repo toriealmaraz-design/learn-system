@@ -166,13 +166,14 @@ npx vercel deploy --prebuilt   # or connect the repo and let Vercel build with `
 
 ## Testing
 
-- **Unit (Vitest, 163 tests)** — marking for all five question types, mastery and XP rules
+- **Unit (Vitest, 184 tests)** — marking for all five question types, mastery and XP rules
   (including that mastered lessons cannot be farmed), streaks across month ends and leap days,
   Leitner scheduling with fixed dates, path unlocking, content validation, block-puzzle solutions
   for every puzzle, HTML/CSS checks, JS test evaluation, Python script building, chart geometry,
   PDF text reading (plain, Flate, ToUnicode, locked, image-only), material intake and the
-  material-to-lesson drafting rules, and the full storage flow against a fake IndexedDB (lessons,
-  review, profiles, reset, backup with materials).
+  material-to-lesson drafting rules, the full storage flow against a fake IndexedDB (lessons,
+  review, profiles, reset, backup with materials), and the API handlers for pupil join, class
+  join codes and admin approval (including the sign-in and consent checks).
 - **Browser (Playwright)** — first-run profile creation, finishing a lesson with hint → retry →
   worked answer, mastering on a second try, review session, parent PIN gate, draft approval,
   unlock-all, uploading a PDF and text notes to draft, check and play a lesson, block puzzle,
@@ -244,6 +245,7 @@ When `DATABASE_URL` is configured, the app also supports parent accounts and clo
 - **Family snapshots** (`family_snapshots`): encrypted-in-transit JSON backup of learning data for multi-device restore.
 - **Assignments** (`assignments`): parent-assigned lessons/due dates/notes.
 - **Audit log** (`audit_log`): minimal account/sync actions (no child content, no IPs).
+- **School classes and pupil accounts** (`school_classes`, `pupil_accounts`): class name, level and join code; a pupil's full name, username, password hash (same PBKDF2 scheme) and approval status — `pending` until approved, `disabled` when declined.
 
 **Passwords are never stored in plain text.** Plaintext passwords are never logged or returned by the API.
 
@@ -260,3 +262,14 @@ When `DATABASE_URL` is configured, the app also supports parent accounts and clo
 Locally, `npm run dev` serves the same `/api/*` handlers through a small Vite middleware, reading `DATABASE_URL` from `.env.development.local`.
 
 If `DATABASE_URL` is not set, learning still works fully offline on the device.
+
+### Pupil join requests and approvals
+
+1. In the admin console (**Pupils** tab), create a class to get a join code such as `B4-K7M2` and share it.
+2. A pupil opens `/join`, enters the code, their name and a username/password, then confirms a parent or guardian agrees. This creates a `pending` pupil account.
+3. **Pending learner approvals** in the same tab lists waiting requests. **Approve** marks the account `approved` (recording who approved it and when); **Decline** sets it to `disabled`. Approval is refused when guardian consent was not recorded.
+4. Approved learners are listed under **Approved learners**.
+
+Pupil sign-in (`/signin`) is still a placeholder: approval prepares the account, but there is no pupil session yet.
+
+API: `GET /api/pupil/lookup` and `POST /api/pupil/join` (public, rate-limited, origin-checked); admin-only `GET`/`POST /api/admin/classes` and `GET`/`POST /api/admin/pupils`.

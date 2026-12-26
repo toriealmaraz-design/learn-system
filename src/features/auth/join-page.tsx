@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/card'
 import { StatusBlock } from '../../components/status-block'
-import { submitJoinRequest, verifyClassCode } from '../../lib/mocks/pupil-auth'
+import { lookupClassCode, submitJoinRequest } from '../../lib/pupil/client'
+import './auth-screen.css'
 
 type Step = 'code' | 'details' | 'review' | 'waiting'
-const MOCK = import.meta.env.DEV
 const STEPS: { id: Step; label: string }[] = [
   { id: 'code', label: 'Class code' },
   { id: 'details', label: 'Your details' },
@@ -21,6 +21,7 @@ export function JoinPage() {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [showPw, setShowPw] = useState(false)
+  const [guardianConsent, setGuardianConsent] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -31,7 +32,7 @@ export function JoinPage() {
     setError('')
     if (!classCode.trim()) { setError('Enter the class code your teacher gave you.'); return }
     setBusy(true)
-    const res = await verifyClassCode(classCode)
+    const res = await lookupClassCode(classCode)
     setBusy(false)
     if (!res.ok) { setError(res.error); return }
     setClassName(res.className)
@@ -41,16 +42,26 @@ export function JoinPage() {
   function onDetails(e: React.FormEvent) {
     e.preventDefault()
     setError('')
+    const cleanUsername = username.trim().toLowerCase()
     if (!fullName.trim()) { setError('Enter your full name.'); return }
-    if (!username.trim()) { setError('Choose a username.'); return }
-    if (!/^[a-zA-Z0-9._-]+$/.test(username.trim())) { setError('Username can use letters, numbers, dot, dash, or underscore. No spaces.'); return }
+    if (!cleanUsername) { setError('Choose a username.'); return }
+    if (!/^[a-z0-9._-]{3,20}$/.test(cleanUsername)) { setError('Username must be 3–20 letters, numbers, dots, dashes or underscores. No spaces.'); return }
     if (password.length < 6) { setError('Password must be at least 6 characters.'); return }
+    setUsername(cleanUsername)
     setStep('review')
   }
 
   async function onSubmit() {
-    setError(''); setBusy(true)
-    const res = await submitJoinRequest({ classCode: classCode.trim(), fullName: fullName.trim(), username: username.trim(), password })
+    setError('')
+    if (!guardianConsent) { setError('Please confirm your parent or guardian agrees before sending.'); return }
+    setBusy(true)
+    const res = await submitJoinRequest({
+      classCode: classCode.trim().toUpperCase(),
+      fullName: fullName.trim(),
+      username: username.trim(),
+      password,
+      guardianConsent: true,
+    })
     setBusy(false)
     if (!res.ok) { setError(res.error); return }
     setStep('waiting')
@@ -71,15 +82,13 @@ export function JoinPage() {
           ))}
         </ol>
 
-        {MOCK ? <p className="subtle">MOCK (development only): try class code <strong>B4-2026</strong> or <strong>B7-2026</strong>.</p> : null}
-
         {step === 'code' && (
           <Card>
             <form className="stack" onSubmit={onCode} noValidate>
               <div className="field">
                 <label htmlFor="classCode">Class code</label>
                 <p className="field__help">Your teacher will give you this code.</p>
-                <input id="classCode" className="input" value={classCode} onChange={(e) => setClassCode(e.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck={false} required />
+                <input id="classCode" className="input" value={classCode} onChange={(e) => setClassCode(e.target.value)} placeholder="e.g. B4-K7M2" autoComplete="off" autoCapitalize="characters" spellCheck={false} required />
               </div>
               {error ? <p className="field__error" role="alert">{error}</p> : null}
               <div className="row">
@@ -100,7 +109,7 @@ export function JoinPage() {
               </div>
               <div className="field">
                 <label htmlFor="username">Username</label>
-                <p className="field__help">Use letters and numbers. No spaces.</p>
+                <p className="field__help">Use 3–20 letters, numbers, dots, dashes or underscores. No spaces.</p>
                 <input id="username" className="input" value={username} onChange={(e) => setUsername(e.target.value.replace(/\s/g, ''))} autoComplete="username" autoCapitalize="none" spellCheck={false} required />
               </div>
               <div className="field">
@@ -134,6 +143,14 @@ export function JoinPage() {
             <button type="button" className="btn btn--ghost btn--sm" style={{ alignSelf: 'flex-start' }} onClick={() => setShowPw((v) => !v)} aria-pressed={showPw}>
               {showPw ? 'Hide password' : 'Show password'}
             </button>
+            <label className="check-row">
+              <input
+                type="checkbox"
+                checked={guardianConsent}
+                onChange={(event) => setGuardianConsent(event.target.checked)}
+              />
+              <span>My parent or guardian knows I am creating this account and agrees.</span>
+            </label>
             {error ? <p className="field__error" role="alert">{error}</p> : null}
             <div className="row">
               <button type="button" className="btn btn--secondary" onClick={() => { setError(''); setStep('details') }}>Back</button>
