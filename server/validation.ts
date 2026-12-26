@@ -90,3 +90,26 @@ export const assignmentInputSchema = z.object({
   note: z.string().trim().max(240).optional(),
   completed: z.boolean().optional(),
 })
+
+export const schoolClassSchema = z.object({
+  name: z.string().trim().min(1, 'Class name is required').max(80, 'Keep the class name under 80 characters'),
+  level: classIdSchema,
+})
+
+export const pupilClassCodeSchema = z
+  .string()
+  .trim()
+  .regex(/^[A-Za-z0-9]{1,4}-[A-Za-z0-9]{3,8}$/, 'Enter the class code your teacher gave you')
+  .transform((value) => value.toUpperCase())
+
+export const pupilJoinSchema = z.object({
+  classCode: pupilClassCodeSchema,
+  fullName: z.string().trim().min(2, 'Enter your full name').max(80, 'That name is too long'),
+  username: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9._-]{3,20}$/, 'Use 3–20 letters, numbers, dots, dashes or underscores for your username')
+    .transform((value) => value.toLowerCase()),
+  password: z.string().min(6, 'Use at least 6 characters').max(128, 'Keep the password under 128 characters'),
+  guardianConsent: z.literal(true, { error: 'Please confirm your parent or guardian agrees' }),
+})
