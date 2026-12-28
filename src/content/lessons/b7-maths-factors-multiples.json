@@ -1,0 +1,88 @@
+{
+  "id": "b7-maths-factors-multiples",
+  "classId": "B7",
+  "area": "school",
+  "subjectId": "maths",
+  "unit": { "id": "factors-and-multiples", "title": "Number: factors and multiples" },
+  "order": 1,
+  "title": "Factors, multiples and prime numbers",
+  "objective": "You can find factors and multiples of whole numbers and write a number as a product of its prime factors.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 10,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Factors and multiples",
+      "text": "A factor divides a number exactly with no remainder. The factors of 12 are 1, 2, 3, 4, 6 and 12. A multiple is what you get when you multiply a number by a whole number: 12, 24 and 36 are multiples of 12. A prime number has exactly two factors: 1 and itself."
+    },
+    {
+      "id": "s2",
+      "heading": "Prime factors, HCF and LCM",
+      "text": "You can break any number into prime factors by dividing again and again by the smallest prime that fits: 18 ÷ 2 = 9, 9 ÷ 3 = 3, 3 ÷ 3 = 1, so 18 = 2 × 3 × 3. The HCF is the biggest number that divides two numbers exactly. The LCM is the smallest number that both numbers divide into."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which number is a factor of both 24 and 36?",
+      "options": ["8", "9", "12", "18"],
+      "answer": "12",
+      "explanation": "24 ÷ 12 = 2 and 36 ÷ 12 = 3, both exact. 8 and 9 do not divide both numbers.",
+      "hint": "Test each option: does it divide both numbers with no remainder?"
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "The LCM of 4 and 6 is ______.",
+      "answers": ["12"],
+      "explanation": "Multiples of 4: 4, 8, 12… Multiples of 6: 6, 12… The smallest one shared is 12.",
+      "hint": "List the first few multiples of each number."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "Every prime number has exactly two factors.",
+      "answer": true,
+      "explanation": "Yes: 1 and the number itself. For example, 7 has only the factors 1 and 7.",
+      "hint": "What are the factors of 7?"
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the steps for finding the prime factors of 18 in order.",
+      "items": [
+        { "id": "divide2", "text": "Divide by the smallest prime that fits: 18 ÷ 2 = 9" },
+        { "id": "divide3a", "text": "2 no longer fits, so divide by 3: 9 ÷ 3 = 3" },
+        { "id": "divide3b", "text": "Divide by 3 again: 3 ÷ 3 = 1" },
+        { "id": "write", "text": "Write the answer: 18 = 2 × 3 × 3" }
+      ],
+      "explanation": "Keep dividing by the smallest prime that fits until you reach 1, then write the primes you used.",
+      "hint": "Start with the smallest prime number."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "What is the HCF of 18 and 24?",
+      "options": ["3", "6", "9", "12"],
+      "answer": "6",
+      "explanation": "18 = 2 × 3 × 3 and 24 = 2 × 2 × 2 × 3. The primes they share are 2 and 3, so HCF = 2 × 3 = 6.",
+      "hint": "Find the prime factors of both numbers and take the primes they share."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "2 × 2 × 3 × 5 = ______",
+      "answers": ["60"],
+      "explanation": "2 × 2 = 4, 4 × 3 = 12, and 12 × 5 = 60.",
+      "hint": "Multiply two at a time."
+    }
+  ]
+}

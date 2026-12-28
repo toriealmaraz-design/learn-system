@@ -1,0 +1,93 @@
+{
+  "id": "b4-science-plants",
+  "classId": "B4",
+  "area": "school",
+  "subjectId": "science",
+  "unit": { "id": "plants", "title": "Plants" },
+  "order": 2,
+  "title": "Plants around us",
+  "objective": "You can name the main parts of a plant, say what each part does, and explain what plants need to grow well.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 9,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Parts of a plant and their work",
+      "text": "Roots hold the plant in the soil and take in water. The stem carries water up from the roots and holds the leaves up to the light. Leaves make food for the plant using sunlight. Flowers make seeds so new plants can grow."
+    },
+    {
+      "id": "s2",
+      "heading": "What plants need",
+      "text": "Plants need water, air and sunlight. A plant kept in a dark cupboard turns pale and weak because its leaves cannot make food without light. Too much water is also a problem: roots can rot if the soil stays flooded."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "match_pairs",
+      "prompt": "Match each part of a plant to its job.",
+      "pairs": [
+        { "left": "Roots", "right": "Take in water from the soil" },
+        { "left": "Stem", "right": "Holds the plant up and carries water" },
+        { "left": "Leaves", "right": "Make food using sunlight" },
+        { "left": "Flowers", "right": "Make seeds for new plants" }
+      ],
+      "explanation": "Each part has its own job: roots drink, the stem carries and supports, leaves make food, flowers make seeds.",
+      "hint": "Which part is found underground?"
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which part makes food for the plant?",
+      "options": ["Roots", "Leaves", "Flowers"],
+      "answer": "Leaves",
+      "explanation": "Leaves use sunlight, water and air to make food for the plant.",
+      "hint": "Which part is flat and faces the sun?"
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "The ______ take in water from the soil.",
+      "answers": ["roots", "root"],
+      "explanation": "Roots spread through the soil and take in water for the whole plant.",
+      "hint": "They are under the ground."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "A plant kept in a dark cupboard is likely to…",
+      "options": ["grow taller quickly", "turn pale and weak", "make more leaves"],
+      "answer": "turn pale and weak",
+      "explanation": "Without light the leaves cannot make food, so the plant stops growing and loses its green colour.",
+      "hint": "Think about what leaves need to make food."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "Plants need sunlight to make their own food.",
+      "answer": true,
+      "explanation": "Yes. Leaves use energy from sunlight to make food, which is why a plant in the dark soon suffers.",
+      "hint": "Remember the job of the leaves."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the journey of water through a plant in order.",
+      "items": [
+        { "id": "roots", "text": "Roots take in water from the soil" },
+        { "id": "stem", "text": "The stem carries the water upwards" },
+        { "id": "leaves", "text": "Leaves use the water to make food" },
+        { "id": "grow", "text": "The plant grows stronger" }
+      ],
+      "explanation": "Water travels from the roots, up the stem, to the leaves, and the plant grows as a result.",
+      "hint": "Water starts below the ground."
+    }
+  ]
+}

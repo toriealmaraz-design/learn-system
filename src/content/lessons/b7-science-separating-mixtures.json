@@ -1,0 +1,97 @@
+{
+  "id": "b7-science-separating-mixtures",
+  "classId": "B7",
+  "area": "school",
+  "subjectId": "science",
+  "unit": { "id": "mixtures", "title": "Mixtures and solutions" },
+  "order": 2,
+  "title": "Separating mixtures",
+  "objective": "You can explain what a mixture and a solution are and choose a sensible way to separate each part.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 10,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Mixtures and solutions",
+      "text": "In a mixture, two or more substances are together but each keeps its own properties, like sand mixed with water. In a solution, a solid dissolves completely in a liquid and spreads evenly through it, like salt in water. The substance that dissolves is the solute; the liquid it dissolves in is the solvent."
+    },
+    {
+      "id": "s2",
+      "heading": "Choosing a way to separate",
+      "text": "Filtering separates an insoluble solid such as sand from a liquid. Evaporating removes the liquid from a solution and leaves the dissolved solid behind. A magnet picks out magnetic materials such as iron filings, and sieving sorts solid pieces of different sizes. To get clean water from salt water, distil: evaporate the water and condense it back."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which mixture can be separated by filtering?",
+      "options": ["Salt dissolved in water", "Sand mixed with water", "Sugar dissolved in water"],
+      "answer": "Sand mixed with water",
+      "explanation": "Sand does not dissolve, so a filter paper traps it while water passes through. Dissolved salt and sugar pass through the paper.",
+      "hint": "Filtering traps solid pieces that do not dissolve."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "When sugar dissolves in water, the water is called the ______.",
+      "answers": ["solvent"],
+      "explanation": "The liquid that does the dissolving is the solvent; the sugar is the solute.",
+      "hint": "It is the liquid that does the dissolving."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "In a solution the dissolved substance disappears completely, so it is gone forever.",
+      "answer": false,
+      "explanation": "No. The dissolved substance is still in the liquid; you can get it back by evaporating the solvent.",
+      "hint": "What is left behind when the water evaporates?"
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "match_pairs",
+      "prompt": "Match each mixture to the best way to separate it.",
+      "pairs": [
+        { "left": "Salt dissolved in water", "right": "Evaporate the water" },
+        { "left": "Sand and stones", "right": "Sieve them" },
+        { "left": "Iron filings and sand", "right": "Use a magnet" },
+        { "left": "Muddy water", "right": "Filter it" }
+      ],
+      "explanation": "Choose the method that uses the difference between the two substances: size, magnetism, or whether they dissolve.",
+      "hint": "Which mixture contains something a magnet can pick up?"
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the steps for getting salt crystals from salty water in order.",
+      "items": [
+        { "id": "filter", "text": "Filter the salty water to remove any sand" },
+        { "id": "heat", "text": "Heat the clean salty water in an evaporating dish" },
+        { "id": "evap", "text": "The water evaporates into the air" },
+        { "id": "crystals", "text": "Salt crystals are left in the dish" }
+      ],
+      "explanation": "Filtering removes insoluble bits first, then evaporation removes the water and leaves the dissolved salt behind.",
+      "hint": "Remove the sand before you start heating."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Why does filtering alone not give you salt from salt water?",
+      "options": [
+        "Dissolved salt passes through the filter with the water",
+        "Filter paper dissolves in salt water",
+        "Salt is heavier than filter paper"
+      ],
+      "answer": "Dissolved salt passes through the filter with the water",
+      "explanation": "Filtering only traps solid pieces. Dissolved salt is spread through the water particles, so it passes straight through.",
+      "hint": "What size are the salt particles once they have dissolved?"
+    }
+  ]
+}

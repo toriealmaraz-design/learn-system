@@ -1,0 +1,108 @@
+{
+  "id": "b4-english-describe-a-place",
+  "classId": "B4",
+  "area": "school",
+  "subjectId": "english",
+  "unit": { "id": "descriptive-writing", "title": "Descriptive writing" },
+  "order": 3,
+  "title": "Describe a place",
+  "objective": "You can use adjectives and sense details to write a clear, lively description of a place.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 9,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Adjectives paint a picture",
+      "text": "An adjective is a word that tells you more about a noun: its size, colour, sound, smell or how it feels. 'The market is big' gives a small picture. 'The busy market is colourful and noisy' lets your reader see and hear it. Imagine a market with baskets of ripe mangoes, bright cloth, the smell of roasting plantain and voices calling out prices. Each adjective adds one more brushstroke to your picture."
+    },
+    {
+      "id": "s2",
+      "heading": "Put your details in order",
+      "text": "A good description does not list things at random. Start with a wide view, then move closer, just as if you were walking into the place. Use your five senses: what you see, hear, smell, feel and taste. Here is a short model about a school garden: 'At the edge of our school garden, a low stone wall is covered in green moss. Inside the wall, neat rows of okra and tomatoes grow in dark, soft soil. Bees hum among the yellow flowers, and the air smells of fresh leaves.'"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which word in 'the colourful market' is an adjective?",
+      "options": ["colourful", "market", "baskets", "roast"],
+      "answer": "colourful",
+      "explanation": "'Colourful' describes the noun 'market' by telling us how it looks, so it is an adjective.",
+      "hint": "Look for the word that describes the place."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "An adjective tells you more about a noun.",
+      "answer": true,
+      "explanation": "Yes. Adjectives add details such as colour, size or sound to nouns, like 'noisy' in 'noisy market'.",
+      "hint": "Think of words like 'small', 'bright' and 'quiet'."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "match_pairs",
+      "prompt": "Match each sense to a detail you might notice at a marketplace.",
+      "pairs": [
+        { "left": "You see", "right": "bright yellow cloth" },
+        { "left": "You hear", "right": "voices calling out prices" },
+        { "left": "You smell", "right": "roasting plantain" },
+        { "left": "You feel", "right": "warm sun on your arms" }
+      ],
+      "explanation": "Sense details help your reader imagine being in the place, not just reading a list of objects.",
+      "hint": "Ask which body part would notice each detail."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "A description is easier to follow when you put your details in a sensible ______.",
+      "answers": ["order"],
+      "explanation": "Moving from a wide view to close details gives your description a clear order that the reader can follow.",
+      "hint": "The word starts with 'o' and means the way things are arranged."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Which sentence gives the clearest picture of a classroom?",
+      "options": [
+        "The room is nice.",
+        "The cool classroom has wide windows and rows of wooden desks.",
+        "There is a room with things in it.",
+        "The classroom is there."
+      ],
+      "answer": "The cool classroom has wide windows and rows of wooden desks.",
+      "explanation": "It uses precise adjectives and specific details so the reader can picture the room.",
+      "hint": "Choose the sentence with the most specific sense details."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the steps for writing a description of a place in order.",
+      "items": [
+        { "id": "choose", "text": "Choose the place you will describe" },
+        { "id": "list", "text": "List details you notice with your five senses" },
+        { "id": "arrange", "text": "Arrange the details from far to near" },
+        { "id": "write", "text": "Write sentences using well-chosen adjectives" },
+        { "id": "check", "text": "Check your spelling and full stops" }
+      ],
+      "explanation": "First pick a place, collect details, sort them into a clear order, write your sentences, and then proofread.",
+      "hint": "You cannot list details before you have chosen a place."
+    },
+    {
+      "id": "q7",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "In the garden model, the low stone wall was covered in green ______.",
+      "answers": ["moss"],
+      "explanation": "'Green moss' is a sense detail that tells us how the stone wall looks and feels.",
+      "hint": "It is a soft green plant that grows on damp stones."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "b7-science-forces-and-simple-machines",
+  "classId": "B7",
+  "area": "school",
+  "subjectId": "science",
+  "unit": { "id": "forces-and-machines", "title": "Forces and simple machines" },
+  "order": 3,
+  "title": "Forces and simple machines",
+  "objective": "You can describe forces as pushes and pulls, name common simple machines, and explain how they make work easier.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 10,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Forces all around us",
+      "text": "A force is a push or a pull. Forces can start a moving object, stop it, change its speed or direction, or change its shape. You push a wheelbarrow, pull a rope, and feel gravity pulling a ripe mango down from the tree. Friction is a force between touching surfaces: it slows a rolling ball on a rough road and helps your shoes grip the ground. Without friction we would slip and slide everywhere."
+    },
+    {
+      "id": "s2",
+      "heading": "Simple machines make work easier",
+      "text": "A simple machine helps us do work with less effort, or in a more convenient direction. A lever (wheelbarrow or crowbar) turns a small push into a bigger lift around a pivot. An inclined plane (a ramp) lets you push a heavy sack up to a truck using less force over a longer distance. A pulley (a rope over a wheel) can lift a bucket of water from a well by pulling downwards. Wheel and axle (a bicycle or cart), a screw (a jar lid) and a wedge (a knife or axe) are other simple machines. They make the job easier, but they do not remove the work altogether."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "A force is a push or a ______.",
+      "answers": ["pull"],
+      "explanation": "Every force acts as either a push or a pull on an object.",
+      "hint": "It is the opposite of 'push'."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "What pulls a falling mango towards the ground?",
+      "options": ["Gravity", "Friction", "Magnetism", "A lever"],
+      "answer": "Gravity",
+      "explanation": "Gravity is the force that pulls objects towards the Earth.",
+      "hint": "It is the force that keeps us on the ground."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "Friction can slow down a rolling ball on a rough road.",
+      "answer": true,
+      "explanation": "Yes. Rough surfaces create more friction, which works against the ball's motion and slows it down.",
+      "hint": "Think about why a ball stops sooner on sand than on a smooth floor."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "match_pairs",
+      "prompt": "Match each simple machine to an example of it in use.",
+      "pairs": [
+        { "left": "Lever", "right": "a wheelbarrow" },
+        { "left": "Inclined plane", "right": "a loading ramp" },
+        { "left": "Pulley", "right": "lifting a bucket from a well" },
+        { "left": "Wheel and axle", "right": "a bicycle" }
+      ],
+      "explanation": "Each example uses that machine to change the size or direction of the force needed.",
+      "hint": "Picture how each tool or object is used to move a load."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Why is a ramp useful for loading a heavy sack onto a truck?",
+      "options": [
+        "It lets you use less force over a longer distance",
+        "It makes the sack lighter",
+        "It removes gravity",
+        "It makes the sack smaller"
+      ],
+      "answer": "It lets you use less force over a longer distance",
+      "explanation": "The ramp spreads the work over a longer path, so a smaller pushing force is needed than lifting the sack straight up.",
+      "hint": "Think about the trade-off between distance and effort."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "A simple machine means you do no work at all.",
+      "answer": false,
+      "explanation": "No. A simple machine reduces the effort or changes its direction, but the load still has to be moved.",
+      "hint": "Does the sack reach the truck without anyone pushing it?"
+    },
+    {
+      "id": "q7",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "A wheelbarrow is an example of a ______.",
+      "answers": ["lever"],
+      "explanation": "It pivots around the wheel so a small effort at the handles lifts a heavier load in the tray.",
+      "hint": "It is the simple machine with a pivot, or fulcrum."
+    },
+    {
+      "id": "q8",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the steps for using a lever (a strong bar and a firm support) to lift a heavy stone in order.",
+      "items": [
+        { "id": "fulcrum", "text": "Place a firm support close to the stone" },
+        { "id": "rest", "text": "Rest the bar on the support with its short end under the stone" },
+        { "id": "push", "text": "Push down gently on the long end of the bar" },
+        { "id": "secure", "text": "Stop when the stone is high enough and make it safe" }
+      ],
+      "explanation": "The support must be in place before the bar, the bar must be under the stone before you push, and you stop once the stone is secure.",
+      "hint": "You cannot push the bar before it is resting on the support."
+    }
+  ]
+}

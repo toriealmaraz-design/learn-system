@@ -1,0 +1,116 @@
+{
+  "id": "b7-computing-keeping-data-safe-online",
+  "classId": "B7",
+  "area": "school",
+  "subjectId": "computing",
+  "unit": { "id": "online-safety", "title": "Staying safe online" },
+  "order": 4,
+  "title": "Keeping data safe online",
+  "objective": "You can spot personal data, choose strong passwords, question suspicious links and messages, and know when to ask an adult for help.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 10,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "What counts as personal data",
+      "text": "Personal data is information that identifies you or your family: your full name, home address, phone number, school, birth date, photos and location. Small pieces can be put together by strangers, so even a uniform badge or a street corner in a photo can give clues. Keep personal details private in public posts, in chats with people you do not know, and in forms you do not trust. Ask a trusted adult before sharing anything personal, and never send passwords or money to anyone online."
+    },
+    {
+      "id": "s2",
+      "heading": "Habits that protect your data",
+      "text": "Use a long, unique password for each account, mixing words, numbers and symbols, and never share it — not even with a friend. Log out on shared computers and keep your device locked when you walk away. Think before you click a link or open an attachment, especially if a message creates panic or asks for your password. Check that a website is the real one, and ask an adult to help with updates. If someone asks you to keep an online secret, sends unkind messages or makes you feel uncomfortable, stop, save what happened and tell a trusted adult right away."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which of these is personal data?",
+      "options": ["Your home address", "A picture of a mountain", "The colour blue", "A number in a maths book"],
+      "answer": "Your home address",
+      "explanation": "A home address identifies where you live, so it must be kept private.",
+      "hint": "Which option tells a stranger where to find you?"
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "It is fine to post your school name and home address together on a public page.",
+      "answer": false,
+      "explanation": "No. Combining details like these makes it easy for a stranger to work out where you are.",
+      "hint": "Think about what pieces of information reveal when they are put together."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "match_pairs",
+      "prompt": "Match each item to the safest way to handle it online.",
+      "pairs": [
+        { "left": "Your password", "right": "Never share with anyone" },
+        { "left": "Your birth date", "right": "Keep private" },
+        { "left": "A photo of your uniform badge", "right": "Ask an adult before posting" },
+        { "left": "A favourite song", "right": "Safe to chat about" }
+      ],
+      "explanation": "Details that identify you need protection, while general interests are usually fine to discuss.",
+      "hint": "Ask whether the item helps a stranger identify or reach you."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "A strong password should be long, unique and not shared with ______.",
+      "answers": ["anyone", "anybody"],
+      "explanation": "Sharing a password, even with a friend, means you can no longer be sure who is using your account.",
+      "hint": "The word means 'not one person'."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "A message says 'Click here now or your account will be closed!' and asks for your password. What should you do?",
+      "options": [
+        "Click and type your password straight away",
+        "Do not click; tell a trusted adult",
+        "Forward it to all your friends",
+        "Reply with your username"
+      ],
+      "answer": "Do not click; tell a trusted adult",
+      "explanation": "Urgent threats and password requests are common tricks to steal data, so stop and get help.",
+      "hint": "Why would a real service need your password through a message link?"
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "Logging out on a shared computer helps protect your account.",
+      "answer": true,
+      "explanation": "Yes. Logging out stops the next person who uses that computer from opening your account.",
+      "hint": "What could happen if you walked away while still signed in?"
+    },
+    {
+      "id": "q7",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the steps in order when an online message makes you feel unsafe.",
+      "items": [
+        { "id": "stop", "text": "Stop chatting and do not reply" },
+        { "id": "save", "text": "Keep a screenshot or note of what happened" },
+        { "id": "tell", "text": "Tell a trusted adult straight away" },
+        { "id": "block", "text": "Block or report the account with the adult's help" }
+      ],
+      "explanation": "Stop the contact first, keep evidence so an adult can see it, tell them at once, and then block or report together.",
+      "hint": "Stop the conversation before you gather evidence and get help."
+    },
+    {
+      "id": "q8",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "If someone online asks you to keep a secret from your parents or teacher, that is a ______ sign.",
+      "answers": ["warning", "danger", "red flag"],
+      "explanation": "A request to hide online contact from trusted adults is a warning sign that you should tell someone immediately.",
+      "hint": "It tells you to be careful, like a sign on a dangerous road."
+    }
+  ]
+}

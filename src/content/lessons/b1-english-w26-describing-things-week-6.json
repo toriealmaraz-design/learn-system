@@ -1,0 +1,129 @@
+{
+  "id": "b1-english-w26-describing-things-week-6",
+  "classId": "B1",
+  "area": "school",
+  "subjectId": "english",
+  "unit": {
+    "id": "english-grammar-and-writing",
+    "title": "Grammar and writing"
+  },
+  "order": 26,
+  "title": "Describing things (Week 6)",
+  "objective": "Use colour and size words.",
+  "curriculumRef": "",
+  "status": "draft",
+  "estimatedMinutes": 8,
+  "sections": [
+    {
+      "id": "learn",
+      "heading": "Describing things (Week 6)",
+      "text": "Use colour and size words. In Basic 1, learners practise this with examples from home, school and community life in Ghana. Take your time, read carefully, and notice the key idea before you answer."
+    },
+    {
+      "id": "practice-steps",
+      "heading": "Try it step by step",
+      "text": "Start with the easy question first. If a question feels hard, read the lesson again, use the hint, and try once more. Mistakes help you learn."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b1-english-w26-describing-things-week-6-q1",
+      "sectionId": "learn",
+      "type": "multiple_choice",
+      "prompt": "What is the main focus of this lesson: Describing things (Week 6)?",
+      "options": [
+        "Use colour and size words.",
+        "To skip practice",
+        "To memorise without understanding",
+        "To avoid reading"
+      ],
+      "answer": "Use colour and size words.",
+      "explanation": "This lesson focuses on: Use colour and size words.",
+      "hint": "Look at the lesson objective."
+    },
+    {
+      "id": "b1-english-w26-describing-things-week-6-q2",
+      "sectionId": "learn",
+      "type": "true_false",
+      "prompt": "This lesson helps you practise: Describing things (Week 6).",
+      "answer": true,
+      "explanation": "Yes. The lesson is about Describing things (Week 6).",
+      "hint": "Read the lesson title again."
+    },
+    {
+      "id": "b1-english-w26-describing-things-week-6-q3",
+      "sectionId": "practice-steps",
+      "type": "fill_in_blank",
+      "prompt": "Complete the idea: This lesson is about _____. (describing things (week 6))",
+      "answers": [
+        "describing things (week 6)",
+        "Describing things (Week 6)"
+      ],
+      "explanation": "The missing word is describing things (week 6).",
+      "hint": "Use the lesson title."
+    },
+    {
+      "id": "b1-english-w26-describing-things-week-6-q4",
+      "sectionId": "practice-steps",
+      "type": "multiple_choice",
+      "prompt": "What should you do when an answer is wrong?",
+      "options": [
+        "Read the hint and try again",
+        "Stop learning",
+        "Guess without reading",
+        "Skip every question"
+      ],
+      "answer": "Read the hint and try again",
+      "explanation": "Trying again helps you understand.",
+      "hint": "Learning means improving."
+    },
+    {
+      "id": "b1-english-w26-describing-things-week-6-q5",
+      "sectionId": "learn",
+      "type": "match_pairs",
+      "prompt": "Match each learning action with what it helps you do.",
+      "pairs": [
+        {
+          "left": "Read the lesson",
+          "right": "Understand the idea"
+        },
+        {
+          "left": "Use a hint",
+          "right": "Get help when stuck"
+        },
+        {
+          "left": "Try again",
+          "right": "Improve your answer"
+        }
+      ],
+      "explanation": "Reading, hints and retrying help you learn.",
+      "hint": "Think about what each action gives you."
+    },
+    {
+      "id": "b1-english-w26-describing-things-week-6-q6",
+      "sectionId": "practice-steps",
+      "type": "put_in_order",
+      "prompt": "Put these learning steps in order.",
+      "items": [
+        {
+          "id": "read",
+          "text": "Read the lesson"
+        },
+        {
+          "id": "answer",
+          "text": "Answer a question"
+        },
+        {
+          "id": "check",
+          "text": "Check the feedback"
+        },
+        {
+          "id": "retry",
+          "text": "Try again if needed"
+        }
+      ],
+      "explanation": "A good learning loop is read, answer, check, then retry.",
+      "hint": "Start by reading first."
+    }
+  ]
+}

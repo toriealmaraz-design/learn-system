@@ -1,0 +1,102 @@
+{
+  "id": "b4-maths-multiplication-tables-and-patterns",
+  "classId": "B4",
+  "area": "school",
+  "subjectId": "maths",
+  "unit": { "id": "multiplication-and-patterns", "title": "Multiplication and patterns" },
+  "order": 4,
+  "title": "Multiplication tables and patterns",
+  "objective": "You can recall the 2, 3, 4 and 5 times tables and use number patterns to work out new facts.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 9,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Equal groups and skip-counting",
+      "text": "Multiplication is a quick way to add equal groups. Three rows of four chairs means 4 + 4 + 4, which is 3 × 4 = 12. You can skip-count in 2s (2, 4, 6, 8), 3s (3, 6, 9, 12), 4s (4, 8, 12, 16) or 5s (5, 10, 15, 20). At a market, five baskets with four mangoes each hold 5 × 4 = 20 mangoes. Knowing these tables helps you count quickly and accurately."
+    },
+    {
+      "id": "s2",
+      "heading": "Patterns that help you remember",
+      "text": "Every number in the 2 times table is even and ends in 0, 2, 4, 6 or 8. Every number in the 5 times table ends in 0 or 5. The 4 times table is double the 2 times table: since 2 × 7 = 14, then 4 × 7 = 28. Also, the order of the numbers does not change the answer: 3 × 4 = 4 × 3 = 12. Use these patterns when a fact slips your mind."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "There are 3 rows of 4 chairs. How many chairs are there in all?",
+      "options": ["7", "12", "16", "34"],
+      "answer": "12",
+      "explanation": "Three equal groups of 4 is 3 × 4 = 4 + 4 + 4 = 12 chairs.",
+      "hint": "Add 4 three times, or skip-count in 4s."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "match_pairs",
+      "prompt": "Match each multiplication to its answer.",
+      "pairs": [
+        { "left": "2 × 6", "right": "12" },
+        { "left": "3 × 5", "right": "15" },
+        { "left": "4 × 4", "right": "16" },
+        { "left": "5 × 5", "right": "25" }
+      ],
+      "explanation": "Each answer is the result of skip-counting: 2, 4, 6, 8, 10, 12 and so on.",
+      "hint": "Skip-count from the first number in steps of the second number."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "5 × 4 = ______",
+      "answers": ["20"],
+      "explanation": "Five groups of 4 is 4 + 4 + 4 + 4 + 4 = 20.",
+      "hint": "Count in 5s five times, or in 4s five times."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "Every number in the 5 times table ends in 0 or 5.",
+      "answer": true,
+      "explanation": "Yes: 5, 10, 15, 20, 25, 30 and so on always end in 5 or 0.",
+      "hint": "Say the first few multiples of 5 and look at the last digit."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "Every multiple of 2 is an ______ number.",
+      "answers": ["even"],
+      "explanation": "The 2 times table is 2, 4, 6, 8, 10... — all even numbers because they can be shared into two equal groups.",
+      "hint": "It is the opposite of 'odd'."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "How can you work out 4 × 7 if you know 2 × 7 = 14?",
+      "options": ["Double 2 × 7", "Add 2 and 7", "Halve 2 × 7", "Take 2 × 7 away from 7"],
+      "answer": "Double 2 × 7",
+      "explanation": "4 is double 2, so 4 × 7 is double 2 × 7: 14 + 14 = 28.",
+      "hint": "Four is two groups of two."
+    },
+    {
+      "id": "q7",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Order these multiples of 4 from smallest to largest.",
+      "items": [
+        { "id": "m4", "text": "4" },
+        { "id": "m8", "text": "8" },
+        { "id": "m12", "text": "12" },
+        { "id": "m20", "text": "20" }
+      ],
+      "explanation": "Skip-counting in 4s gives 4, 8, 12, 16, 20, so 4, 8, 12, 20 is ascending order.",
+      "hint": "Say the 4 times table and see which numbers come first."
+    }
+  ]
+}

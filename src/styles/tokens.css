@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Study Portal design tokens
+   Identity: deep green + gold, warm paper background. Clear, calm, child-friendly.
+   ========================================================================== */
+
+:root {
+  --font-sans:
+    'Plus Jakarta Sans Variable', 'Noto Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-hero: clamp(2rem, 5vw, 3.25rem);
+
+  --tap: 44px;
+  --content-max: 1200px;
+  --transition: 160ms ease;
+}
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #FAF8F2;
+  --bg-elevated: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F2EEE4;
+  --surface-3: #E8E2D4;
+  --border: #D7DCCF;
+  --border-strong: #AEB8A5;
+
+  --text: #16231D;
+  --text-muted: #42544B;
+  --text-subtle: #5C6D63;
+
+  --brand: #0F5132;
+  --brand-hover: #0B3F27;
+  --brand-soft: #E7F1EB;
+  --brand-border: #B9D3C6;
+  --on-brand: #FAF8F2;
+
+  --accent: #F2B705;
+  --accent-hover: #D9A404;
+  --accent-soft: #FBF1D0;
+  --on-accent: #16231D;
+
+  --success: #1F7A4D;
+  --success-soft: #E7F3EC;
+  --danger: #B3261E;
+  --danger-soft: #FBEAE8;
+  --danger-border: #E7B9B6;
+  --warning: #A15C00;
+  --warning-soft: #FFF4D6;
+
+  --shadow: 0 1px 2px rgba(22, 35, 29, 0.04), 0 10px 24px -18px rgba(22, 35, 29, 0.28);
+  --focus-ring: #1F7A4D;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #121A17;
+  --bg-elevated: #18221E;
+  --surface: #18221E;
+  --surface-2: #1F2C27;
+  --surface-3: #263530;
+  --border: #31423B;
+  --border-strong: #4A6258;
+
+  --text: #F4F6F2;
+  --text-muted: #C7D3CC;
+  --text-subtle: #9FB0A7;
+
+  --brand: #7BC89A;
+  --brand-hover: #97D8B1;
+  --brand-soft: #1D332A;
+  --brand-border: #355B49;
+  --on-brand: #102019;
+
+  --accent: #F2B705;
+  --accent-hover: #FFCA2E;
+  --accent-soft: #3A3114;
+  --on-accent: #16231D;
+
+  --success: #7BC89A;
+  --success-soft: #1D332A;
+  --danger: #F2A6A1;
+  --danger-soft: #3A2322;
+  --danger-border: #6A3A38;
+  --warning: #F2C45A;
+  --warning-soft: #3A3114;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 16px 36px -24px rgba(0, 0, 0, 0.6);
+  --focus-ring: #F2B705;
+}

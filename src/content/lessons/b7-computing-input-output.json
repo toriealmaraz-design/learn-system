@@ -1,0 +1,93 @@
+{
+  "id": "b7-computing-input-output",
+  "classId": "B7",
+  "area": "school",
+  "subjectId": "computing",
+  "unit": { "id": "computer-systems", "title": "Computer systems" },
+  "order": 1,
+  "title": "Input and output devices",
+  "objective": "You can sort devices into input and output, explain what each group does, and spot devices that do both.",
+  "curriculumRef": "",
+  "status": "draft",
+  "estimatedMinutes": 9,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "What an input device does",
+      "text": "An input device takes data or instructions into the computer. A keyboard enters letters and numbers, a mouse moves the pointer, a microphone records sound, a scanner copies a page into the computer, and a camera captures pictures. All of these send information in."
+    },
+    {
+      "id": "s2",
+      "heading": "What an output device does",
+      "text": "An output device sends information out of the computer so people can see or hear it. A monitor shows the screen, a printer puts text on paper, a speaker plays sound and a projector throws the screen onto a wall. Some devices do both: a touchscreen shows images and also accepts your touch."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which device is an input device?",
+      "options": ["Printer", "Microphone", "Speaker"],
+      "answer": "Microphone",
+      "explanation": "A microphone sends sound into the computer, so it is an input device. Printers and speakers send information out.",
+      "hint": "Which one brings information into the computer?"
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "match_pairs",
+      "prompt": "Match each input device to what it sends into the computer.",
+      "pairs": [
+        { "left": "Keyboard", "right": "Letters and numbers" },
+        { "left": "Microphone", "right": "Sound" },
+        { "left": "Scanner", "right": "A copy of a paper page" },
+        { "left": "Mouse", "right": "Pointer movements and clicks" }
+      ],
+      "explanation": "Every input device captures something from the real world and sends it in as data.",
+      "hint": "What do you put on a scanner?"
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "An input device sends information into the computer.",
+      "answer": true,
+      "explanation": "Yes. Input means information coming in to be processed.",
+      "hint": "Think of the word 'in' inside 'input'."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the steps in order when you type a message and read it on screen.",
+      "items": [
+        { "id": "type", "text": "You press keys on the keyboard" },
+        { "id": "process", "text": "The computer processes the key presses" },
+        { "id": "show", "text": "The letters appear on the monitor" },
+        { "id": "read", "text": "You read the message on the screen" }
+      ],
+      "explanation": "The keyboard is input, the computer processes it, and the monitor is output.",
+      "hint": "You cannot read the message before the letters appear."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Which device does BOTH input and output?",
+      "options": ["Speaker", "Printer", "Touchscreen"],
+      "answer": "Touchscreen",
+      "explanation": "A touchscreen shows images (output) and senses your finger (input).",
+      "hint": "Which one lets you see and also touch?"
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "A ______ prints text and pictures onto paper.",
+      "answers": ["printer"],
+      "explanation": "A printer turns the computer's data into marks on paper, which makes it an output device.",
+      "hint": "It uses ink or toner."
+    }
+  ]
+}

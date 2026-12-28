@@ -1,0 +1,96 @@
+{
+  "id": "b7-english-punctuation",
+  "classId": "B7",
+  "area": "school",
+  "subjectId": "english",
+  "unit": { "id": "writing-clearly", "title": "Writing clearly" },
+  "order": 2,
+  "title": "Punctuation that changes meaning",
+  "objective": "You can use full stops, question marks, commas, apostrophes and quotation marks so your reader understands exactly what you mean.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 9,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Full stops, question marks and commas",
+      "text": "A full stop ends a statement. A question mark ends a question and takes the place of the full stop. A comma separates items in a list or marks a short pause. Compare 'Let's eat, Grandpa' with 'Let's eat Grandpa' — one comma changes everything."
+    },
+    {
+      "id": "s2",
+      "heading": "Apostrophes and quotation marks",
+      "text": "An apostrophe shows that letters are left out in a contraction: do not becomes don't, and will not becomes won't. Quotation marks hold the exact words a person said, together with the comma that introduces them: Ama said, 'I finished my homework.'"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which sentence needs a comma to be clearer?",
+      "options": [
+        "After lunch we went to the library",
+        "The library opens at eight",
+        "I borrowed three books"
+      ],
+      "answer": "After lunch we went to the library",
+      "explanation": "The opening phrase 'After lunch' is followed by a comma: 'After lunch, we went to the library.'",
+      "hint": "Which sentence begins with a phrase that could be left out?"
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "A ______ ends a question.",
+      "answers": ["question mark"],
+      "explanation": "Every question ends with a question mark instead of a full stop.",
+      "hint": "It has two words and looks like this: ?"
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "A comma can make a list easier to read.",
+      "answer": true,
+      "explanation": "Yes. Commas separate items in a list so the reader knows where each one ends.",
+      "hint": "Think about a shopping list in a sentence."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Which sentence is punctuated correctly?",
+      "options": [
+        "Kwesi said, \"I will bring the football.\"",
+        "Kwesi said \"I will bring the football\"",
+        "Kwesi said, I will bring the football."
+      ],
+      "answer": "Kwesi said, \"I will bring the football.\"",
+      "explanation": "Quotation marks surround the exact words spoken, the full stop goes inside them, and a comma introduces the speech.",
+      "hint": "Look for the comma before the speech and the marks around it."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "match_pairs",
+      "prompt": "Match each contraction to the words it shortens.",
+      "pairs": [
+        { "left": "don't", "right": "do not" },
+        { "left": "won't", "right": "will not" },
+        { "left": "they're", "right": "they are" },
+        { "left": "it's", "right": "it is" }
+      ],
+      "explanation": "The apostrophe marks where letters were left out: 'won't' leaves out the 'ill' of 'will'.",
+      "hint": "Say each contraction in full and listen for the missing letters."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "Add the missing mark: Where are you going___",
+      "answers": ["?", "question mark"],
+      "explanation": "'Where are you going?' asks a question, so it needs a question mark.",
+      "hint": "Is the speaker asking something?"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "id": "b1-english-w31-reading-a-picture-week-11",
+  "classId": "B1",
+  "area": "school",
+  "subjectId": "english",
+  "unit": {
+    "id": "english-reading-and-understanding",
+    "title": "Reading and understanding"
+  },
+  "order": 31,
+  "title": "Reading a picture (Week 11)",
+  "objective": "Talk about what you see in a picture.",
+  "curriculumRef": "",
+  "status": "draft",
+  "estimatedMinutes": 8,
+  "sections": [
+    {
+      "id": "learn",
+      "heading": "Reading a picture (Week 11)",
+      "text": "Talk about what you see in a picture. In Basic 1, learners practise this with examples from home, school and community life in Ghana. Take your time, read carefully, and notice the key idea before you answer."
+    },
+    {
+      "id": "practice-steps",
+      "heading": "Try it step by step",
+      "text": "Start with the easy question first. If a question feels hard, read the lesson again, use the hint, and try once more. Mistakes help you learn."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b1-english-w31-reading-a-picture-week-11-q1",
+      "sectionId": "learn",
+      "type": "multiple_choice",
+      "prompt": "What is the main focus of this lesson: Reading a picture (Week 11)?",
+      "options": [
+        "Talk about what you see in a picture.",
+        "To skip practice",
+        "To memorise without understanding",
+        "To avoid reading"
+      ],
+      "answer": "Talk about what you see in a picture.",
+      "explanation": "This lesson focuses on: Talk about what you see in a picture.",
+      "hint": "Look at the lesson objective."
+    },
+    {
+      "id": "b1-english-w31-reading-a-picture-week-11-q2",
+      "sectionId": "learn",
+      "type": "true_false",
+      "prompt": "This lesson helps you practise: Reading a picture (Week 11).",
+      "answer": true,
+      "explanation": "Yes. The lesson is about Reading a picture (Week 11).",
+      "hint": "Read the lesson title again."
+    },
+    {
+      "id": "b1-english-w31-reading-a-picture-week-11-q3",
+      "sectionId": "practice-steps",
+      "type": "fill_in_blank",
+      "prompt": "Complete the idea: This lesson is about _____. (reading a picture (week 11))",
+      "answers": [
+        "reading a picture (week 11)",
+        "Reading a picture (Week 11)"
+      ],
+      "explanation": "The missing word is reading a picture (week 11).",
+      "hint": "Use the lesson title."
+    },
+    {
+      "id": "b1-english-w31-reading-a-picture-week-11-q4",
+      "sectionId": "practice-steps",
+      "type": "multiple_choice",
+      "prompt": "What should you do when an answer is wrong?",
+      "options": [
+        "Read the hint and try again",
+        "Stop learning",
+        "Guess without reading",
+        "Skip every question"
+      ],
+      "answer": "Read the hint and try again",
+      "explanation": "Trying again helps you understand.",
+      "hint": "Learning means improving."
+    },
+    {
+      "id": "b1-english-w31-reading-a-picture-week-11-q5",
+      "sectionId": "learn",
+      "type": "match_pairs",
+      "prompt": "Match each learning action with what it helps you do.",
+      "pairs": [
+        {
+          "left": "Read the lesson",
+          "right": "Understand the idea"
+        },
+        {
+          "left": "Use a hint",
+          "right": "Get help when stuck"
+        },
+        {
+          "left": "Try again",
+          "right": "Improve your answer"
+        }
+      ],
+      "explanation": "Reading, hints and retrying help you learn.",
+      "hint": "Think about what each action gives you."
+    },
+    {
+      "id": "b1-english-w31-reading-a-picture-week-11-q6",
+      "sectionId": "practice-steps",
+      "type": "put_in_order",
+      "prompt": "Put these learning steps in order.",
+      "items": [
+        {
+          "id": "read",
+          "text": "Read the lesson"
+        },
+        {
+          "id": "answer",
+          "text": "Answer a question"
+        },
+        {
+          "id": "check",
+          "text": "Check the feedback"
+        },
+        {
+          "id": "retry",
+          "text": "Try again if needed"
+        }
+      ],
+      "explanation": "A good learning loop is read, answer, check, then retry.",
+      "hint": "Start by reading first."
+    }
+  ]
+}

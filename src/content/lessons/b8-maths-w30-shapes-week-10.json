@@ -1,0 +1,129 @@
+{
+  "id": "b8-maths-w30-shapes-week-10",
+  "classId": "B8",
+  "area": "school",
+  "subjectId": "maths",
+  "unit": {
+    "id": "maths-shapes-and-measurement",
+    "title": "Shapes and measurement"
+  },
+  "order": 30,
+  "title": "Shapes (Week 10)",
+  "objective": "Identify and describe shapes.",
+  "curriculumRef": "",
+  "status": "draft",
+  "estimatedMinutes": 8,
+  "sections": [
+    {
+      "id": "learn",
+      "heading": "Shapes (Week 10)",
+      "text": "Identify and describe shapes. In JHS 2 (Basic 8), learners practise this with examples from home, school and community life in Ghana. Take your time, read carefully, and notice the key idea before you answer."
+    },
+    {
+      "id": "practice-steps",
+      "heading": "Try it step by step",
+      "text": "Start with the easy question first. If a question feels hard, read the lesson again, use the hint, and try once more. Mistakes help you learn."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b8-maths-w30-shapes-week-10-q1",
+      "sectionId": "learn",
+      "type": "multiple_choice",
+      "prompt": "What is the main focus of this lesson: Shapes (Week 10)?",
+      "options": [
+        "Identify and describe shapes.",
+        "To skip practice",
+        "To memorise without understanding",
+        "To avoid reading"
+      ],
+      "answer": "Identify and describe shapes.",
+      "explanation": "This lesson focuses on: Identify and describe shapes.",
+      "hint": "Look at the lesson objective."
+    },
+    {
+      "id": "b8-maths-w30-shapes-week-10-q2",
+      "sectionId": "learn",
+      "type": "true_false",
+      "prompt": "This lesson helps you practise: Shapes (Week 10).",
+      "answer": true,
+      "explanation": "Yes. The lesson is about Shapes (Week 10).",
+      "hint": "Read the lesson title again."
+    },
+    {
+      "id": "b8-maths-w30-shapes-week-10-q3",
+      "sectionId": "practice-steps",
+      "type": "fill_in_blank",
+      "prompt": "Complete the idea: This lesson is about _____. (shapes (week 10))",
+      "answers": [
+        "shapes (week 10)",
+        "Shapes (Week 10)"
+      ],
+      "explanation": "The missing word is shapes (week 10).",
+      "hint": "Use the lesson title."
+    },
+    {
+      "id": "b8-maths-w30-shapes-week-10-q4",
+      "sectionId": "practice-steps",
+      "type": "multiple_choice",
+      "prompt": "What should you do when an answer is wrong?",
+      "options": [
+        "Read the hint and try again",
+        "Stop learning",
+        "Guess without reading",
+        "Skip every question"
+      ],
+      "answer": "Read the hint and try again",
+      "explanation": "Trying again helps you understand.",
+      "hint": "Learning means improving."
+    },
+    {
+      "id": "b8-maths-w30-shapes-week-10-q5",
+      "sectionId": "learn",
+      "type": "match_pairs",
+      "prompt": "Match each learning action with what it helps you do.",
+      "pairs": [
+        {
+          "left": "Read the lesson",
+          "right": "Understand the idea"
+        },
+        {
+          "left": "Use a hint",
+          "right": "Get help when stuck"
+        },
+        {
+          "left": "Try again",
+          "right": "Improve your answer"
+        }
+      ],
+      "explanation": "Reading, hints and retrying help you learn.",
+      "hint": "Think about what each action gives you."
+    },
+    {
+      "id": "b8-maths-w30-shapes-week-10-q6",
+      "sectionId": "practice-steps",
+      "type": "put_in_order",
+      "prompt": "Put these learning steps in order.",
+      "items": [
+        {
+          "id": "read",
+          "text": "Read the lesson"
+        },
+        {
+          "id": "answer",
+          "text": "Answer a question"
+        },
+        {
+          "id": "check",
+          "text": "Check the feedback"
+        },
+        {
+          "id": "retry",
+          "text": "Try again if needed"
+        }
+      ],
+      "explanation": "A good learning loop is read, answer, check, then retry.",
+      "hint": "Start by reading first."
+    }
+  ]
+}

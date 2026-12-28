@@ -1,0 +1,129 @@
+{
+  "id": "b1-english-w24-simple-sentences-week-4",
+  "classId": "B1",
+  "area": "school",
+  "subjectId": "english",
+  "unit": {
+    "id": "english-communication",
+    "title": "Communication"
+  },
+  "order": 24,
+  "title": "Simple sentences (Week 4)",
+  "objective": "Read and build simple sentences.",
+  "curriculumRef": "",
+  "status": "draft",
+  "estimatedMinutes": 8,
+  "sections": [
+    {
+      "id": "learn",
+      "heading": "Simple sentences (Week 4)",
+      "text": "Read and build simple sentences. In Basic 1, learners practise this with examples from home, school and community life in Ghana. Take your time, read carefully, and notice the key idea before you answer."
+    },
+    {
+      "id": "practice-steps",
+      "heading": "Try it step by step",
+      "text": "Start with the easy question first. If a question feels hard, read the lesson again, use the hint, and try once more. Mistakes help you learn."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b1-english-w24-simple-sentences-week-4-q1",
+      "sectionId": "learn",
+      "type": "multiple_choice",
+      "prompt": "What is the main focus of this lesson: Simple sentences (Week 4)?",
+      "options": [
+        "Read and build simple sentences.",
+        "To skip practice",
+        "To memorise without understanding",
+        "To avoid reading"
+      ],
+      "answer": "Read and build simple sentences.",
+      "explanation": "This lesson focuses on: Read and build simple sentences.",
+      "hint": "Look at the lesson objective."
+    },
+    {
+      "id": "b1-english-w24-simple-sentences-week-4-q2",
+      "sectionId": "learn",
+      "type": "true_false",
+      "prompt": "This lesson helps you practise: Simple sentences (Week 4).",
+      "answer": true,
+      "explanation": "Yes. The lesson is about Simple sentences (Week 4).",
+      "hint": "Read the lesson title again."
+    },
+    {
+      "id": "b1-english-w24-simple-sentences-week-4-q3",
+      "sectionId": "practice-steps",
+      "type": "fill_in_blank",
+      "prompt": "Complete the idea: This lesson is about _____. (simple sentences (week 4))",
+      "answers": [
+        "simple sentences (week 4)",
+        "Simple sentences (Week 4)"
+      ],
+      "explanation": "The missing word is simple sentences (week 4).",
+      "hint": "Use the lesson title."
+    },
+    {
+      "id": "b1-english-w24-simple-sentences-week-4-q4",
+      "sectionId": "practice-steps",
+      "type": "multiple_choice",
+      "prompt": "What should you do when an answer is wrong?",
+      "options": [
+        "Read the hint and try again",
+        "Stop learning",
+        "Guess without reading",
+        "Skip every question"
+      ],
+      "answer": "Read the hint and try again",
+      "explanation": "Trying again helps you understand.",
+      "hint": "Learning means improving."
+    },
+    {
+      "id": "b1-english-w24-simple-sentences-week-4-q5",
+      "sectionId": "learn",
+      "type": "match_pairs",
+      "prompt": "Match each learning action with what it helps you do.",
+      "pairs": [
+        {
+          "left": "Read the lesson",
+          "right": "Understand the idea"
+        },
+        {
+          "left": "Use a hint",
+          "right": "Get help when stuck"
+        },
+        {
+          "left": "Try again",
+          "right": "Improve your answer"
+        }
+      ],
+      "explanation": "Reading, hints and retrying help you learn.",
+      "hint": "Think about what each action gives you."
+    },
+    {
+      "id": "b1-english-w24-simple-sentences-week-4-q6",
+      "sectionId": "practice-steps",
+      "type": "put_in_order",
+      "prompt": "Put these learning steps in order.",
+      "items": [
+        {
+          "id": "read",
+          "text": "Read the lesson"
+        },
+        {
+          "id": "answer",
+          "text": "Answer a question"
+        },
+        {
+          "id": "check",
+          "text": "Check the feedback"
+        },
+        {
+          "id": "retry",
+          "text": "Try again if needed"
+        }
+      ],
+      "explanation": "A good learning loop is read, answer, check, then retry.",
+      "hint": "Start by reading first."
+    }
+  ]
+}

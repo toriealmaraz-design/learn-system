@@ -1,0 +1,129 @@
+{
+  "id": "b5-english-w21-main-idea-week-1",
+  "classId": "B5",
+  "area": "school",
+  "subjectId": "english",
+  "unit": {
+    "id": "english-communication",
+    "title": "Communication"
+  },
+  "order": 21,
+  "title": "Main idea (Week 1)",
+  "objective": "Find what a text is mostly about.",
+  "curriculumRef": "",
+  "status": "draft",
+  "estimatedMinutes": 8,
+  "sections": [
+    {
+      "id": "learn",
+      "heading": "Main idea (Week 1)",
+      "text": "Find what a text is mostly about. In Basic 5, learners practise this with examples from home, school and community life in Ghana. Take your time, read carefully, and notice the key idea before you answer."
+    },
+    {
+      "id": "practice-steps",
+      "heading": "Try it step by step",
+      "text": "Start with the easy question first. If a question feels hard, read the lesson again, use the hint, and try once more. Mistakes help you learn."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b5-english-w21-main-idea-week-1-q1",
+      "sectionId": "learn",
+      "type": "multiple_choice",
+      "prompt": "What is the main focus of this lesson: Main idea (Week 1)?",
+      "options": [
+        "Find what a text is mostly about.",
+        "To skip practice",
+        "To memorise without understanding",
+        "To avoid reading"
+      ],
+      "answer": "Find what a text is mostly about.",
+      "explanation": "This lesson focuses on: Find what a text is mostly about.",
+      "hint": "Look at the lesson objective."
+    },
+    {
+      "id": "b5-english-w21-main-idea-week-1-q2",
+      "sectionId": "learn",
+      "type": "true_false",
+      "prompt": "This lesson helps you practise: Main idea (Week 1).",
+      "answer": true,
+      "explanation": "Yes. The lesson is about Main idea (Week 1).",
+      "hint": "Read the lesson title again."
+    },
+    {
+      "id": "b5-english-w21-main-idea-week-1-q3",
+      "sectionId": "practice-steps",
+      "type": "fill_in_blank",
+      "prompt": "Complete the idea: This lesson is about _____. (main idea (week 1))",
+      "answers": [
+        "main idea (week 1)",
+        "Main idea (Week 1)"
+      ],
+      "explanation": "The missing word is main idea (week 1).",
+      "hint": "Use the lesson title."
+    },
+    {
+      "id": "b5-english-w21-main-idea-week-1-q4",
+      "sectionId": "practice-steps",
+      "type": "multiple_choice",
+      "prompt": "What should you do when an answer is wrong?",
+      "options": [
+        "Read the hint and try again",
+        "Stop learning",
+        "Guess without reading",
+        "Skip every question"
+      ],
+      "answer": "Read the hint and try again",
+      "explanation": "Trying again helps you understand.",
+      "hint": "Learning means improving."
+    },
+    {
+      "id": "b5-english-w21-main-idea-week-1-q5",
+      "sectionId": "learn",
+      "type": "match_pairs",
+      "prompt": "Match each learning action with what it helps you do.",
+      "pairs": [
+        {
+          "left": "Read the lesson",
+          "right": "Understand the idea"
+        },
+        {
+          "left": "Use a hint",
+          "right": "Get help when stuck"
+        },
+        {
+          "left": "Try again",
+          "right": "Improve your answer"
+        }
+      ],
+      "explanation": "Reading, hints and retrying help you learn.",
+      "hint": "Think about what each action gives you."
+    },
+    {
+      "id": "b5-english-w21-main-idea-week-1-q6",
+      "sectionId": "practice-steps",
+      "type": "put_in_order",
+      "prompt": "Put these learning steps in order.",
+      "items": [
+        {
+          "id": "read",
+          "text": "Read the lesson"
+        },
+        {
+          "id": "answer",
+          "text": "Answer a question"
+        },
+        {
+          "id": "check",
+          "text": "Check the feedback"
+        },
+        {
+          "id": "retry",
+          "text": "Try again if needed"
+        }
+      ],
+      "explanation": "A good learning loop is read, answer, check, then retry.",
+      "hint": "Start by reading first."
+    }
+  ]
+}

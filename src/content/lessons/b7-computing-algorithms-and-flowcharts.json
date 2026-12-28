@@ -1,0 +1,117 @@
+{
+  "id": "b7-computing-algorithms-and-flowcharts",
+  "classId": "B7",
+  "area": "school",
+  "subjectId": "computing",
+  "unit": { "id": "algorithms", "title": "Algorithms and programming" },
+  "order": 3,
+  "title": "Algorithms and flowcharts",
+  "objective": "You can read and draw simple flowcharts with start/end, input, process and decision shapes, and explain how decisions control an algorithm.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 10,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Algorithms with decisions",
+      "text": "An algorithm is an ordered set of steps for solving a problem. Many algorithms need decisions: a yes/no question sends you down one of two paths. Imagine a library borrowing program. It asks, 'Is the learner's card valid?' If yes, it records the book and hands it over; if no, it asks the learner to see the librarian. Different inputs can therefore lead to different results. Decisions help an algorithm respond correctly instead of doing the same thing for everyone."
+    },
+    {
+      "id": "s2",
+      "heading": "Flowchart shapes",
+      "text": "A flowchart draws an algorithm with shapes joined by arrows. An oval marks Start and End. A parallelogram shows Input or Output, such as reading a number or printing a message. A rectangle shows a Process, such as 'total = price × 2'. A diamond holds a Decision, a yes/no question with two arrows labelled Yes and No. The arrows show which step comes next. Drawing a flowchart helps you spot missing steps and check your logic before you write code."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "A step in an algorithm that asks a yes/no question and sends you down different paths is called a ______.",
+      "answers": ["decision"],
+      "explanation": "A decision tests a condition and chooses between two paths, usually labelled Yes and No.",
+      "hint": "It starts with 'd' and is the name of the diamond shape."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "An algorithm with decisions can give different results for different inputs.",
+      "answer": true,
+      "explanation": "Yes. A valid library card and an expired card take different paths and produce different outcomes.",
+      "hint": "Think about the two branches after 'Is the card valid?'"
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "In the borrowing algorithm, what should happen when the answer to 'Is the card valid?' is no?",
+      "options": [
+        "Ask the learner to see the librarian",
+        "Hand over the book anyway",
+        "Delete the book record",
+        "Shut down the computer"
+      ],
+      "answer": "Ask the learner to see the librarian",
+      "explanation": "The 'No' branch sends the learner for help instead of allowing the borrowing to go ahead.",
+      "hint": "Choose the safe step that follows the 'No' arrow."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "match_pairs",
+      "prompt": "Match each flowchart shape to what it is used for.",
+      "pairs": [
+        { "left": "Oval", "right": "Start or end" },
+        { "left": "Parallelogram", "right": "Input or output" },
+        { "left": "Rectangle", "right": "Process or calculation" },
+        { "left": "Diamond", "right": "Yes/no decision" }
+      ],
+      "explanation": "Each shape has a standard meaning so anyone can follow the flowchart quickly.",
+      "hint": "Think of the shape that looks like a tilted box, and the one that comes to a point."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Which shape holds a calculation such as 'total = price × 2'?",
+      "options": ["Diamond", "Oval", "Rectangle", "Parallelogram"],
+      "answer": "Rectangle",
+      "explanation": "A rectangle is used for a process or calculation step.",
+      "hint": "A calculation is a process, not a question or an input."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the boxes of this even-number flowchart in the order they are met on the main path.",
+      "items": [
+        { "id": "start", "text": "Start" },
+        { "id": "input", "text": "Input a whole number" },
+        { "id": "decide", "text": "Is the number divisible by 2?" },
+        { "id": "output", "text": "Print 'Even' or 'Odd' depending on the answer" },
+        { "id": "end", "text": "End" }
+      ],
+      "explanation": "You start, take an input, test it in the decision diamond, follow one of the two output branches, and reach the end.",
+      "hint": "You need a number before you can test it, and a test before you can print the result."
+    },
+    {
+      "id": "q7",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "Arrows in a flowchart show which step comes next.",
+      "answer": true,
+      "explanation": "Yes. Arrows connect the shapes and show the direction the algorithm flows, including each branch of a decision.",
+      "hint": "Look at how the shapes are joined in a flowchart."
+    },
+    {
+      "id": "q8",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "The ______ shape is used for a yes/no question.",
+      "answers": ["diamond"],
+      "explanation": "The diamond marks a decision point with Yes and No arrows leading away from it.",
+      "hint": "It is the shape with four points, like a tilted square."
+    }
+  ]
+}

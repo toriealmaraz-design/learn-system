@@ -1,0 +1,40 @@
+.admin-page__head { display:flex; justify-content:space-between; gap:var(--space-4); align-items:flex-start; flex-wrap:wrap; }
+.admin-kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-4); }
+.admin-grid { display:grid; gap: var(--space-4); }
+.admin-list-row { display:flex; justify-content:space-between; gap:var(--space-3); align-items:flex-start; padding: var(--space-3) 0; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+.admin-list-row:last-child { border-bottom:none; padding-bottom:0; }
+.admin-page .page { padding-left:0; padding-right:0; max-width:none; }
+@media (min-width: 900px) { .admin-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Health + curriculum admin panels */
+.admin-health__item {
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--border, #333) 80%, transparent);
+}
+.admin-health__item--ok {
+  border-color: color-mix(in oklab, #3d9a6a 40%, transparent);
+  background: color-mix(in oklab, #3d9a6a 8%, transparent);
+}
+.admin-health__item--bad {
+  border-color: color-mix(in oklab, #c45c5c 40%, transparent);
+  background: color-mix(in oklab, #c45c5c 8%, transparent);
+}
+.admin-curriculum__pre {
+  max-height: 320px;
+  overflow: auto;
+  font-size: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, #000 35%, transparent);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.admin-curriculum__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--border, #333) 60%, transparent);
+}

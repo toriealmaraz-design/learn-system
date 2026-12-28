@@ -1,0 +1,93 @@
+{
+  "id": "b7-computing-storage-devices",
+  "classId": "B7",
+  "area": "school",
+  "subjectId": "computing",
+  "unit": { "id": "computer-systems", "title": "Computer systems" },
+  "order": 2,
+  "title": "Keeping data: storage devices",
+  "objective": "You can tell memory from storage, name common storage devices and choose a safe way to keep a backup.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 9,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Memory and storage",
+      "text": "RAM is the computer's working memory. It is fast, but it loses everything when the power goes off, so it only holds the work you are using right now. Storage keeps data even when the computer is switched off. A hard disk, an SSD, a flash drive, a memory card and cloud storage are all ways of keeping data."
+    },
+    {
+      "id": "s2",
+      "heading": "Choosing storage and making backups",
+      "text": "Choose storage for the job: a memory card for a camera, a flash drive for carrying work between school and home, and cloud storage for reaching files from any device. Whatever you choose, keep a backup: a second copy in another place, then check that the copy opens. If the first copy gets lost, your work is still safe."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which keeps your work after the computer is switched off?",
+      "options": ["RAM", "A flash drive", "The monitor"],
+      "answer": "A flash drive",
+      "explanation": "A flash drive is storage, so it holds data without power. RAM is emptied when the computer goes off.",
+      "hint": "Which one stores data without needing power?"
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "RAM loses its contents when the computer is switched off.",
+      "answer": true,
+      "explanation": "Yes. That is why you must save your work to storage before shutting down.",
+      "hint": "Why do we save before switching off?"
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "match_pairs",
+      "prompt": "Match each storage or memory to what it is best for.",
+      "pairs": [
+        { "left": "RAM", "right": "Temporary working memory" },
+        { "left": "SSD", "right": "Fast permanent storage inside a computer" },
+        { "left": "Memory card", "right": "Storage for cameras and phones" },
+        { "left": "Cloud storage", "right": "Files kept on internet servers" }
+      ],
+      "explanation": "Each type of memory or storage has its own job and its own strengths.",
+      "hint": "Which one is not inside your computer at all?"
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "You are taking photos on a school trip. Which device is most suitable for storing them?",
+      "options": ["Memory card", "Printer", "Microphone"],
+      "answer": "Memory card",
+      "explanation": "A memory card fits inside a camera and keeps photos even when the camera is off.",
+      "hint": "Which one fits inside a camera?"
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "To keep files safe you should make a ______ copy.",
+      "answers": ["backup", "back-up", "back up"],
+      "explanation": "A backup is a second copy of your files kept somewhere else, so losing one copy is not a disaster.",
+      "hint": "It starts with 'back'."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the steps for saving a document safely in order.",
+      "items": [
+        { "id": "save", "text": "Save the document on the computer" },
+        { "id": "copy", "text": "Copy it to a flash drive or the cloud" },
+        { "id": "open", "text": "Open the copy to check it works" },
+        { "id": "store", "text": "Keep the flash drive in a safe place" }
+      ],
+      "explanation": "Save first, then make the second copy, check it opens, and store it safely.",
+      "hint": "You copy a file after you have saved it."
+    }
+  ]
+}

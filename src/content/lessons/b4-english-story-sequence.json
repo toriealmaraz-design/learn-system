@@ -1,0 +1,91 @@
+{
+  "id": "b4-english-story-sequence",
+  "classId": "B4",
+  "area": "school",
+  "subjectId": "english",
+  "unit": { "id": "stories-and-sequence", "title": "Stories and sequence" },
+  "order": 2,
+  "title": "Put a story in order",
+  "objective": "You can tell the beginning, the middle and the end of a story, and put events in the right order.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 8,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Beginning, middle and end",
+      "text": "Every story has a beginning, a middle and an end. The beginning tells you who and where. The middle tells what happens next. The end tells how things work out. Words like first, next, then and finally help you follow the order."
+    },
+    {
+      "id": "s2",
+      "heading": "A short story to sort",
+      "text": "Read this story. First, Ama planted tomato seeds in a bed by the kitchen. Next, she watered them every morning. Then tiny green shoots came up. Finally, Ama picked ripe tomatoes and made lunch for her family."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which word often starts the last part of a story?",
+      "options": ["Finally", "First", "Yesterday"],
+      "answer": "Finally",
+      "explanation": "'Finally' signals the end of the events, so it usually starts the last part.",
+      "hint": "Which word makes you think 'this is the end'?"
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "A story starts at the ______.",
+      "answers": ["beginning"],
+      "explanation": "The beginning introduces who the story is about and where it happens.",
+      "hint": "It comes before the middle."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "The middle of a story tells what happens next after the beginning.",
+      "answer": true,
+      "explanation": "Yes. The middle is where the action happens, after we know who and where.",
+      "hint": "Think about where the 'what happens next' part belongs."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put Ama's story in the right order.",
+      "items": [
+        { "id": "planted", "text": "Ama planted tomato seeds" },
+        { "id": "watered", "text": "She watered them every morning" },
+        { "id": "shoots", "text": "Tiny green shoots came up" },
+        { "id": "picked", "text": "She picked ripe tomatoes for lunch" }
+      ],
+      "explanation": "The order words first, next, then and finally show the sequence: plant, water, grow, pick.",
+      "hint": "You cannot pick tomatoes before the seeds have grown."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "Ama ate the tomatoes before the plants grew.",
+      "answer": false,
+      "explanation": "No. She picked the tomatoes at the end, after the shoots had grown and the fruit was ripe.",
+      "hint": "Look for the word 'finally' in the story."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "match_pairs",
+      "prompt": "Match each part of the story with what happens in it.",
+      "pairs": [
+        { "left": "Beginning", "right": "Ama plants tomato seeds" },
+        { "left": "Middle", "right": "The shoots grow after watering" },
+        { "left": "End", "right": "Ama picks tomatoes for lunch" }
+      ],
+      "explanation": "The beginning sets things up, the middle shows the work and growth, and the end shows the result.",
+      "hint": "Which part shows the result of all the work?"
+    }
+  ]
+}

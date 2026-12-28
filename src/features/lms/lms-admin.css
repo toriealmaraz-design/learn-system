@@ -1,0 +1,4 @@
+.lms-admin__head { display:flex; justify-content:space-between; gap:var(--space-4); align-items:start; margin-bottom:var(--space-6); flex-wrap:wrap; }
+.lms-admin__kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:var(--space-4); margin-bottom:var(--space-6); }
+.lms-admin__grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:var(--space-4); margin-bottom:var(--space-4); }
+.lms-admin__list { margin:0; padding-left:18px; color:var(--text-muted); display:grid; gap:8px; }

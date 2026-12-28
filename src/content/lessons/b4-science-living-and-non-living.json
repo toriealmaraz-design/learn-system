@@ -1,0 +1,92 @@
+{
+  "id": "b4-science-living-and-non-living",
+  "classId": "B4",
+  "area": "school",
+  "subjectId": "science",
+  "unit": { "id": "living-things", "title": "Living things" },
+  "order": 1,
+  "title": "Living and non-living things",
+  "objective": "You can tell living things from non-living things and give reasons for your answer.",
+  "curriculumRef": "",
+  "status": "draft",
+  "estimatedMinutes": 8,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "What makes something living?",
+      "text": "Living things need food, water and air. They grow, they breathe, they move by themselves and they can have young ones. Non-living things do none of these. A stone, a cup and a chair do not grow or breathe, even though a car can move."
+    },
+    {
+      "id": "s2",
+      "heading": "Living or non-living?",
+      "text": "A puppy is living. It eats, grows and breathes. A bicycle is non-living, even though it moves when someone rides it. A bean seed is living too: plant it in soil and it will grow into a bean plant. To decide, ask what the thing does by itself, not what people make it do."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which of these is living?",
+      "options": ["A stone", "A mango tree", "A plastic cup"],
+      "answer": "A mango tree",
+      "explanation": "A mango tree grows, takes in water and air, and makes fruit and seeds. A stone and a cup do none of these.",
+      "hint": "Which one grows and can make new seeds?"
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "Living things need food, water and ______.",
+      "answers": ["air", "oxygen"],
+      "explanation": "Living things need air as well as food and water to stay alive.",
+      "hint": "You breathe it in every second."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "A river can grow and breathe, so it is living.",
+      "answer": false,
+      "explanation": "No. A river moves and can rise in the rain, but it does not eat, breathe or grow by itself. It is non-living.",
+      "hint": "Ask whether a river breathes."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the life of a maize plant in order.",
+      "items": [
+        { "id": "seed", "text": "A maize seed is planted in the soil" },
+        { "id": "shoot", "text": "A small shoot pushes above the soil" },
+        { "id": "grow", "text": "The plant grows tall and green" },
+        { "id": "cob", "text": "A ripe cob of maize is ready" }
+      ],
+      "explanation": "A living thing grows in stages: seed, shoot, full plant, then the ripe cob with new seeds.",
+      "hint": "Start with what goes into the soil."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "match_pairs",
+      "prompt": "Match each thing to what it needs.",
+      "pairs": [
+        { "left": "A goat", "right": "Food and water" },
+        { "left": "A rock", "right": "Nothing: it is non-living" },
+        { "left": "A tomato plant", "right": "Soil, water and sunlight" }
+      ],
+      "explanation": "Living things need food, water and air. Non-living things do not need anything to stay as they are.",
+      "hint": "One of these things is not alive at all."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "A car can move, but it is non-living. Why?",
+      "options": ["It can move fast", "It does not grow or breathe", "It has wheels"],
+      "answer": "It does not grow or breathe",
+      "explanation": "Movement alone does not make something living. A car only moves when a person gives it fuel, and it never grows or breathes.",
+      "hint": "Movement is not enough. What else do living things do?"
+    }
+  ]
+}

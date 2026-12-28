@@ -1,0 +1,113 @@
+{
+  "id": "b7-english-similes-and-metaphors",
+  "classId": "B7",
+  "area": "school",
+  "subjectId": "english",
+  "unit": { "id": "figurative-language", "title": "Figurative language" },
+  "order": 3,
+  "title": "Similes and metaphors",
+  "objective": "You can tell similes from metaphors, explain what each one compares, and use them to make your writing vivid.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 10,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Similes compare with 'like' or 'as'",
+      "text": "A simile compares two different things using the words 'like' or 'as'. 'The market was as busy as a beehive' does not mean people had wings; it helps you imagine the noise and movement. 'The afternoon sun was like a warm blanket' suggests warmth and comfort. When you write a simile, choose a comparison that fits one clear quality: colour, speed, size, sound or feeling."
+    },
+    {
+      "id": "s2",
+      "heading": "Metaphors say it directly",
+      "text": "A metaphor also compares two things, but it says one thing is another, without 'like' or 'as'. 'The classroom was a beehive of activity' and 'The drum was the heartbeat of the ceremony' are metaphors. They are not literal facts; they paint a picture in the reader's mind. Use one strong comparison at a time and make sure it fits the mood of your writing, so your reader is not confused."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which sentence is a simile?",
+      "options": [
+        "The road was a ribbon of red dust.",
+        "The river was as quiet as a sleeping child.",
+        "The drum was the heartbeat of the ceremony.",
+        "The sun smiled over the hills."
+      ],
+      "answer": "The river was as quiet as a sleeping child.",
+      "explanation": "It compares the river to a sleeping child using 'as', which makes it a simile.",
+      "hint": "Look for the comparing word 'like' or 'as'."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "A simile usually compares two things using 'like' or ______.",
+      "answers": ["as", "'as'"],
+      "explanation": "Similes are built with 'like' or 'as': 'as fast as the wind', 'like a bright star'.",
+      "hint": "It is a two-letter word."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "match_pairs",
+      "prompt": "Match each simile to the quality it suggests.",
+      "pairs": [
+        { "left": "As brave as a lion", "right": "courage" },
+        { "left": "As quick as a bird", "right": "speed" },
+        { "left": "As white as cotton", "right": "colour" },
+        { "left": "As loud as a drum", "right": "noise" }
+      ],
+      "explanation": "Each comparison focuses on one quality that the two things share.",
+      "hint": "Ask what the two things have in common."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "What makes 'The market was a sea of colour' a metaphor?",
+      "options": [
+        "It says the market was a sea without using 'like' or 'as'",
+        "It uses the word 'like'",
+        "It states a true fact about the sea",
+        "It asks a question"
+      ],
+      "answer": "It says the market was a sea without using 'like' or 'as'",
+      "explanation": "A metaphor speaks as if one thing is another, so the reader pictures the many bright stalls and fabrics at once.",
+      "hint": "Check whether the sentence uses 'like' or 'as', or speaks directly."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "A metaphor compares two things without using 'like' or 'as'.",
+      "answer": true,
+      "explanation": "Yes. That is the key difference between a metaphor and a simile.",
+      "hint": "Compare the two definitions from the sections."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "In 'The drum was the heartbeat of the ceremony', the drum is compared to a ______.",
+      "answers": ["heartbeat"],
+      "explanation": "Both keep a steady, lively rhythm that gives the ceremony energy.",
+      "hint": "What keeps a steady rhythm inside your chest?"
+    },
+    {
+      "id": "q7",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the steps for writing a clear comparison in order.",
+      "items": [
+        { "id": "pick", "text": "Pick the thing you want to describe" },
+        { "id": "quality", "text": "Choose one quality such as speed, colour or sound" },
+        { "id": "match", "text": "Think of something else with that same quality" },
+        { "id": "write", "text": "Link them with 'like'/'as' for a simile or 'is'/'was' for a metaphor" },
+        { "id": "read", "text": "Read it aloud and check that the picture makes sense" }
+      ],
+      "explanation": "Knowing your subject and its quality first helps you choose a fitting comparison, and reading aloud catches anything confusing.",
+      "hint": "Decide what you are describing before you look for something to compare it to."
+    }
+  ]
+}

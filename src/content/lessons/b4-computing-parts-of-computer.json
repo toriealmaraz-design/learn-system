@@ -1,0 +1,93 @@
+{
+  "id": "b4-computing-parts-of-computer",
+  "classId": "B4",
+  "area": "school",
+  "subjectId": "computing",
+  "unit": { "id": "digital-devices", "title": "Digital devices" },
+  "order": 1,
+  "title": "Parts of a computer",
+  "objective": "You can name the main parts of a computer, say what each part does, and explain the difference between hardware and software.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 9,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Hardware you can touch",
+      "text": "The parts of a computer you can touch are called hardware. The monitor shows you what is happening. The keyboard and mouse let you put information in. The system unit holds the part that carries out instructions. Speakers play sound."
+    },
+    {
+      "id": "s2",
+      "heading": "Software and looking after a computer",
+      "text": "Software is the set of instructions that tells the computer what to do, such as the operating system and the apps you open. To look after a computer, keep drinks away from it, close your files, and shut it down properly before you leave."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which part shows you what the computer is doing?",
+      "options": ["Keyboard", "Monitor", "Mouse"],
+      "answer": "Monitor",
+      "explanation": "The monitor displays the words, pictures and windows you are working with.",
+      "hint": "Which part looks like a screen?"
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "match_pairs",
+      "prompt": "Match each part to the job it does.",
+      "pairs": [
+        { "left": "Keyboard", "right": "Type letters and numbers" },
+        { "left": "Mouse", "right": "Point and click" },
+        { "left": "Speaker", "right": "Play sound" },
+        { "left": "System unit", "right": "Carries out instructions" }
+      ],
+      "explanation": "Each hardware part has its own job, and together they let you use the computer.",
+      "hint": "Which part do you click with?"
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "A program on a computer is hardware.",
+      "answer": false,
+      "explanation": "A program is software: instructions the computer follows. Hardware is the part you can touch.",
+      "hint": "Can you touch a program?"
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Which of these is software?",
+      "options": ["A mouse", "A drawing app", "A monitor"],
+      "answer": "A drawing app",
+      "explanation": "A drawing app is a set of instructions, so it is software. The mouse and monitor are hardware.",
+      "hint": "Which one is not a thing you can touch?"
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "The physical parts of a computer you can touch are called ______.",
+      "answers": ["hardware"],
+      "explanation": "Hardware is the name for the physical parts such as the keyboard, monitor and system unit.",
+      "hint": "The word starts with 'hard'."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put these steps for caring for a computer in order.",
+      "items": [
+        { "id": "save", "text": "Save your work and close your files" },
+        { "id": "shutdown", "text": "Shut the computer down properly" },
+        { "id": "cover", "text": "Switch off the socket and cover the device" },
+        { "id": "drinks", "text": "Check that no drinks are near the computer" }
+      ],
+      "explanation": "Saving comes first, then shutting down, then switching off and covering. Keeping drinks away protects the computer at all times.",
+      "hint": "You should not switch off before closing your files."
+    }
+  ]
+}

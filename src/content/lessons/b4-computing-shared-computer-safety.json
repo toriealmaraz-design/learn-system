@@ -1,0 +1,88 @@
+{
+  "id": "b4-computing-shared-computer-safety",
+  "classId": "B4",
+  "area": "school",
+  "subjectId": "computing",
+  "unit": { "id": "digital-devices", "title": "Digital devices" },
+  "order": 2,
+  "title": "Using a shared computer safely",
+  "objective": "You can choose a strong password, log out when you finish, and explain which personal details you should never share online.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 8,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Keeping your account safe",
+      "text": "A strong password is long and mixes letters, numbers and symbols. It should not be your name or your birthday. Keep it secret, even from friends, and always log out when you finish on a shared computer so the next person cannot open your work."
+    },
+    {
+      "id": "s2",
+      "heading": "Personal information stays private",
+      "text": "Your full name, home address, school, phone number and photos are private. Do not share them with strangers online. If something on a screen upsets you or makes you worried, tell a trusted adult straight away. Never agree to meet someone you met online."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "Which password is the strongest?",
+      "options": ["kwame123", "tiger", "L7#pQs2m"],
+      "answer": "L7#pQs2m",
+      "explanation": "The strongest password is long and mixes capital letters, small letters, numbers and symbols. It is also not a name.",
+      "hint": "Longer, mixed up and without your name."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "It is safe to share your password with a friend at school.",
+      "answer": false,
+      "explanation": "No. A password is for you alone. Sharing it lets other people see or change your work.",
+      "hint": "What could happen if the friendship changes?"
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "Always ______ out when you finish on a shared computer.",
+      "answers": ["log"],
+      "explanation": "Logging out closes your account so the next person cannot open your files.",
+      "hint": "The word is 'log' plus a small word."
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "Which should you NOT share with a stranger online?",
+      "options": ["Your favourite colour", "Your home address", "Your favourite subject"],
+      "answer": "Your home address",
+      "explanation": "Your home address is private information that could put you in danger, so never share it with a stranger.",
+      "hint": "Which one tells someone where to find you?"
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "If a message online makes you feel worried, you should tell a trusted adult.",
+      "answer": true,
+      "explanation": "Yes. Telling a trusted adult like a parent or teacher keeps you safe and helps you sort it out.",
+      "hint": "Should you keep worries to yourself?"
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "put_in_order",
+      "prompt": "Put the steps for using a shared computer in order.",
+      "items": [
+        { "id": "login", "text": "Log in with your own account" },
+        { "id": "work", "text": "Do your work" },
+        { "id": "save", "text": "Save your file" },
+        { "id": "logout", "text": "Log out" }
+      ],
+      "explanation": "Log in first, do your work, save it, and log out last so your account stays safe.",
+      "hint": "Logging out is always the last step."
+    }
+  ]
+}

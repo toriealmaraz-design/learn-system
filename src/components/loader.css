@@ -1,0 +1,42 @@
+/* Full-screen centered loader overlay */
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  color: var(--on-brand);
+  /* fallback background if CSS variables not set */
+  background: #0A0F1E;
+}
+.loader__scene {
+  /* Scale up the Lottie animation - make it big */
+  width: 200px;
+  height: 200px;
+  /* Ensure the SVG fills the container */
+  transform: scale(1.2);
+}
+.loader__scene svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* Ensure no white by overriding fills */
+  fill: var(--on-brand) !important;
+}
+.loader__label {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 800;
+  color: var(--on-brand);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader__scene { filter: saturate(0.9); }
+}

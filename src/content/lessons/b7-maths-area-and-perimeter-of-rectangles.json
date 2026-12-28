@@ -1,0 +1,107 @@
+{
+  "id": "b7-maths-area-and-perimeter-of-rectangles",
+  "classId": "B7",
+  "area": "school",
+  "subjectId": "maths",
+  "unit": { "id": "area-and-perimeter", "title": "Area and perimeter" },
+  "order": 4,
+  "title": "Area and perimeter of rectangles",
+  "objective": "You can work out the perimeter and area of rectangles, choose the right units, and explain how the two measures differ.",
+  "curriculumRef": "",
+  "status": "checked",
+  "estimatedMinutes": 10,
+  "sections": [
+    {
+      "id": "s1",
+      "heading": "Perimeter: the distance all around",
+      "text": "Perimeter is the total distance around the outside of a shape. For a rectangle, add all four sides: length + width + length + width, or 2 × (length + width). A garden bed that is 8 m long and 5 m wide has a perimeter of 8 + 5 + 8 + 5 = 26 m. You would use perimeter to work out how much fencing or edging to buy. Perimeter is measured in units of length, such as centimetres or metres."
+    },
+    {
+      "id": "s2",
+      "heading": "Area: the space inside",
+      "text": "Area is the amount of flat space inside a shape. For a rectangle, area = length × width, measured in square units such as cm² or m². The same 8 m by 5 m garden bed has an area of 8 × 5 = 40 m², which tells you how much soil it holds. Area and perimeter are different: two rectangles can have the same area but different perimeters. A 6 m by 4 m bed and an 8 m by 3 m bed are both 24 m², but their perimeters are 20 m and 22 m."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "q1",
+      "sectionId": "s1",
+      "type": "multiple_choice",
+      "prompt": "What is the perimeter of a rectangle 8 m long and 5 m wide?",
+      "options": ["13 m", "26 m", "40 m", "40 m²"],
+      "answer": "26 m",
+      "explanation": "Add all four sides: 8 + 5 + 8 + 5 = 26 m, or 2 × (8 + 5) = 26 m.",
+      "hint": "Walk all the way around the rectangle and add the four sides."
+    },
+    {
+      "id": "q2",
+      "sectionId": "s1",
+      "type": "fill_in_blank",
+      "prompt": "A fence goes all the way around a garden, so you need to work out its ______.",
+      "answers": ["perimeter"],
+      "explanation": "The fence follows the outside edge of the garden, which is the perimeter.",
+      "hint": "It is the distance all around a shape."
+    },
+    {
+      "id": "q3",
+      "sectionId": "s1",
+      "type": "true_false",
+      "prompt": "For a rectangle with length L and width W, perimeter = 2 × (L + W).",
+      "answer": true,
+      "explanation": "Yes. There are two lengths and two widths, so the total is 2L + 2W, which is the same as 2 × (L + W).",
+      "hint": "How many long sides and how many short sides does a rectangle have?"
+    },
+    {
+      "id": "q4",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "What is the area of a rectangle 8 m by 5 m?",
+      "options": ["13 m", "26 m", "40 m", "40 m²"],
+      "answer": "40 m²",
+      "explanation": "Area = length × width = 8 × 5 = 40 square metres, written 40 m².",
+      "hint": "Multiply the two side lengths and use square units."
+    },
+    {
+      "id": "q5",
+      "sectionId": "s2",
+      "type": "fill_in_blank",
+      "prompt": "Area is measured in ______ units, for example square metres.",
+      "answers": ["square"],
+      "explanation": "Area counts how many unit squares cover the surface, so we write cm² or m².",
+      "hint": "The unit name includes the word for a shape with four equal sides."
+    },
+    {
+      "id": "q6",
+      "sectionId": "s2",
+      "type": "match_pairs",
+      "prompt": "Match each rectangle to its area.",
+      "pairs": [
+        { "left": "3 cm × 4 cm", "right": "12 cm²" },
+        { "left": "5 cm × 5 cm", "right": "25 cm²" },
+        { "left": "6 cm × 3 cm", "right": "18 cm²" },
+        { "left": "4 cm × 4 cm", "right": "16 cm²" }
+      ],
+      "explanation": "Multiply length by width for each rectangle and write the result in square centimetres.",
+      "hint": "Length × width gives area."
+    },
+    {
+      "id": "q7",
+      "sectionId": "s2",
+      "type": "true_false",
+      "prompt": "Two rectangles with the same area must have the same perimeter.",
+      "answer": false,
+      "explanation": "Not always: 6 m × 4 m and 8 m × 3 m both have area 24 m², but their perimeters are 20 m and 22 m.",
+      "hint": "Compare the two garden beds in the second section."
+    },
+    {
+      "id": "q8",
+      "sectionId": "s2",
+      "type": "multiple_choice",
+      "prompt": "A square courtyard has sides of 6 m. What is its area?",
+      "options": ["12 m²", "24 m²", "36 m²", "36 m"],
+      "answer": "36 m²",
+      "explanation": "A square is a rectangle with equal sides, so area = 6 × 6 = 36 m².",
+      "hint": "Multiply one side by the other side, and do not forget square units."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Card } from '../../components/card'
+import { ProgressBar } from '../../components/progress-bar'
+import { SUBJECTS } from '../../content/catalog-meta'
+import { CLASS_LABELS } from '../../content/classes'
+import { BADGES } from '../../lib/learning/badges'
+import { buildPath, summariseSubjectProgress } from '../../lib/learning/path'
+import { computeCurrentStreak } from '../../lib/learning/streak'
+import { useActiveProfile, useProfile } from '../../lib/profile-context'
+import { activeDatesFrom } from '../../lib/storage/activity'
+import { useActivity, useBadgeRecords, useCatalog, useProgressMap } from '../../lib/storage/hooks'
+import { saveProfileSettings } from '../../lib/storage/settings'
+import { useReadAloud } from '../../lib/tts'
+import { todayKey } from '../../lib/dates'
+
+export function ProgressPage() {
+  const { profile, profileId, settings } = useActiveProfile()
+  const { publishedEntries: entries } = useCatalog()
+  const progressMap = useProgressMap(profileId)
+  const activity = useActivity(profileId)
+  const xp = activity.reduce((s, d) => s + d.xp, 0)
+  const streak = computeCurrentStreak(activeDatesFrom(activity), todayKey())
+  const summaries = useMemo(() => SUBJECTS.map((subject) => {
+    const units = buildPath(entries, { classId: profile.classId, subjectId: subject.id, progress: progressMap, unlockAll: settings.unlockAll })
+    return { subject, summary: summariseSubjectProgress(units) }
+  }), [entries, profile.classId, progressMap, settings.unlockAll])
+
+  return (
+    <main id="main" className="page stack">
+      <p className="eyebrow">Progress</p>
+      <h1>Your progress</h1>
+      <div className="row"><Link className="btn btn--secondary btn--sm" to="/badges">See badges</Link><Link className="btn btn--ghost btn--sm" to="/profile">Profile</Link></div>
+      <div className="card-grid">
+        <Card><p className="eyebrow">XP</p><p className="hero__goal-count">{xp}</p><p className="muted">Total points earned</p></Card>
+        <Card><p className="eyebrow">Streak</p><p className="hero__goal-count">{streak} day{streak === 1 ? '' : 's'}</p><p className="muted">Keep learning a little each day.</p></Card>
+      </div>
+      <section className="stack">
+        <h2>Subjects</h2>
+        <div className="card-grid">
+          {summaries.map(({ subject, summary }) => (
+            <Card key={subject.id} className="stack">
+              <h3 className="card__title">{subject.name}</h3>
+              <p className="muted">{summary.completed} of {summary.total} lessons done · {summary.mastered} mastered</p>
+              <ProgressBar value={summary.completed} max={Math.max(1, summary.total)} label={`${subject.name} progress`} />
+              <Link className="btn btn--secondary btn--sm" to={`/subject/${subject.id}`}>Open subject</Link>
+            </Card>
+          ))}
+        </div>
+      </section>
+    </main>
+  )
+}
+
+export function BadgesPage() {
+  const { profileId } = useActiveProfile()
+  const records = useBadgeRecords(profileId)
+  const earned = new Set(records.map((r) => r.badgeId))
+  return (
+    <main id="main" className="page stack">
+      <p className="eyebrow">Badges</p>
+      <h1>Your badges</h1>
+      <p className="muted">Badges show effort and progress. Keep going.</p>
+      <div className="card-grid">
+        {BADGES.map((badge) => {
+          const has = earned.has(badge.id)
+          return (
+            <Card key={badge.id} className="stack" style={{ opacity: has ? 1 : 0.7 }}>
+              <p className="eyebrow">{has ? 'Earned' : 'Not yet'}</p>
+              <h2 className="card__title">{badge.name}</h2>
+              <p className="muted">{badge.description}</p>
+            </Card>
+          )
+        })}
+      </div>
+    </main>
+  )
+}
+
+export function ProfilePage() {
+  const { profile } = useActiveProfile()
+  const { clearProfile } = useProfile()
+  return (
+    <main id="main" className="page stack" style={{ maxWidth: 760 }}>
+      <p className="eyebrow">Profile</p>
+      <h1>{profile.nickname}</h1>
+      <Card className="stack">
+        <p><strong>Class:</strong> {CLASS_LABELS[profile.classId]}</p>
+        <p className="muted">Your progress is saved on this device. A teacher can help if you need changes.</p>
+        <button className="btn btn--secondary" type="button" onClick={clearProfile}>Sign out / Switch learner</button>
+      </Card>
+    </main>
+  )
+}
+
+export function SettingsPage() {
+  const { profile, profileId, settings } = useActiveProfile()
+  const { clearProfile } = useProfile()
+  const { state, playText, stop } = useReadAloud()
+  const [message, setMessage] = useState('')
+
+  async function update(patch: Parameters<typeof saveProfileSettings>[1]) {
+    await saveProfileSettings(profileId, patch)
+    setMessage('Saved.')
+    window.setTimeout(() => setMessage(''), 1500)
+  }
+
+  return (
+    <main id="main" className="page stack" style={{ maxWidth: 760 }}>
+      <p className="eyebrow">Settings</p>
+      <h1>Settings</h1>
+      <div className="row"><Link className="btn btn--ghost btn--sm" to="/profile">Profile</Link><Link className="btn btn--ghost btn--sm" to="/badges">Badges</Link></div>
+      <Card className="stack">
+        <h2 className="card__title">Read aloud</h2>
+        {!state.supported ? <p className="muted">Read-aloud is not available on this device.</p> : (
+          <>
+            <label className="field">
+              <span>Voice</span>
+              <select className="select" value={settings.ttsVoiceURI ?? ''} onChange={(e) => void update({ ttsVoiceURI: e.target.value || null })}>
+                <option value="">Default voice</option>
+                {state.voices.map((v) => <option key={v.uri} value={v.uri}>{v.name} ({v.lang})</option>)}
+              </select>
+            </label>
+            <label className="field">
+              <span>Speed</span>
+              <select className="select" value={String(settings.ttsRate)} onChange={(e) => void update({ ttsRate: Number(e.target.value) })}>
+                <option value="0.6">Very slow</option>
+                <option value="0.8">Slow</option>
+                <option value="1">Normal</option>
+                <option value="1.2">Fast</option>
+              </select>
+            </label>
+            <div className="row">
+              <button className="btn btn--secondary btn--sm" type="button" onClick={() => playText('This is a read aloud test. You can change the voice and speed.', { rate: settings.ttsRate, voiceURI: settings.ttsVoiceURI, key: 'settings-test' })}>Test voice</button>
+              <button className="btn btn--ghost btn--sm" type="button" onClick={stop}>Stop</button>
+            </div>
+          </>
+        )}
+      </Card>
+      <Card className="stack">
+        <h2 className="card__title">Learning</h2>
+        <label className="field">
+          <span>Daily goal (lessons)</span>
+          <select className="select" value={String(settings.dailyGoal)} onChange={(e) => void update({ dailyGoal: Number(e.target.value) as 1 | 2 | 3 })}>
+            {[1,2,3].map((n) => <option key={n} value={n}>{n}</option>)}
+          </select>
+        </label>
+        <label className="field">
+          <span>Text size</span>
+          <select className="select" value={settings.textSize} onChange={(e) => void update({ textSize: e.target.value === 'large' ? 'large' : 'normal' })}>
+            <option value="normal">Normal</option>
+            <option value="large">Large</option>
+          </select>
+        </label>
+        {message ? <p className="muted" role="status">{message}</p> : null}
+      </Card>
+      <Card className="stack">
+        <h2 className="card__title">Account</h2>
+        <p className="muted">Signed in as {profile.nickname} ({CLASS_LABELS[profile.classId]}).</p>
+        <button className="btn btn--secondary" type="button" onClick={clearProfile}>Sign out</button>
+      </Card>
+    </main>
+  )
+}

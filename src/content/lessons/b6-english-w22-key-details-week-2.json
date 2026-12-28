@@ -1,0 +1,129 @@
+{
+  "id": "b6-english-w22-key-details-week-2",
+  "classId": "B6",
+  "area": "school",
+  "subjectId": "english",
+  "unit": {
+    "id": "english-reading-and-understanding",
+    "title": "Reading and understanding"
+  },
+  "order": 22,
+  "title": "Key details (Week 2)",
+  "objective": "Use details to support an answer.",
+  "curriculumRef": "",
+  "status": "draft",
+  "estimatedMinutes": 8,
+  "sections": [
+    {
+      "id": "learn",
+      "heading": "Key details (Week 2)",
+      "text": "Use details to support an answer. In Basic 6, learners practise this with examples from home, school and community life in Ghana. Take your time, read carefully, and notice the key idea before you answer."
+    },
+    {
+      "id": "practice-steps",
+      "heading": "Try it step by step",
+      "text": "Start with the easy question first. If a question feels hard, read the lesson again, use the hint, and try once more. Mistakes help you learn."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "b6-english-w22-key-details-week-2-q1",
+      "sectionId": "learn",
+      "type": "multiple_choice",
+      "prompt": "What is the main focus of this lesson: Key details (Week 2)?",
+      "options": [
+        "Use details to support an answer.",
+        "To skip practice",
+        "To memorise without understanding",
+        "To avoid reading"
+      ],
+      "answer": "Use details to support an answer.",
+      "explanation": "This lesson focuses on: Use details to support an answer.",
+      "hint": "Look at the lesson objective."
+    },
+    {
+      "id": "b6-english-w22-key-details-week-2-q2",
+      "sectionId": "learn",
+      "type": "true_false",
+      "prompt": "This lesson helps you practise: Key details (Week 2).",
+      "answer": true,
+      "explanation": "Yes. The lesson is about Key details (Week 2).",
+      "hint": "Read the lesson title again."
+    },
+    {
+      "id": "b6-english-w22-key-details-week-2-q3",
+      "sectionId": "practice-steps",
+      "type": "fill_in_blank",
+      "prompt": "Complete the idea: This lesson is about _____. (key details (week 2))",
+      "answers": [
+        "key details (week 2)",
+        "Key details (Week 2)"
+      ],
+      "explanation": "The missing word is key details (week 2).",
+      "hint": "Use the lesson title."
+    },
+    {
+      "id": "b6-english-w22-key-details-week-2-q4",
+      "sectionId": "practice-steps",
+      "type": "multiple_choice",
+      "prompt": "What should you do when an answer is wrong?",
+      "options": [
+        "Read the hint and try again",
+        "Stop learning",
+        "Guess without reading",
+        "Skip every question"
+      ],
+      "answer": "Read the hint and try again",
+      "explanation": "Trying again helps you understand.",
+      "hint": "Learning means improving."
+    },
+    {
+      "id": "b6-english-w22-key-details-week-2-q5",
+      "sectionId": "learn",
+      "type": "match_pairs",
+      "prompt": "Match each learning action with what it helps you do.",
+      "pairs": [
+        {
+          "left": "Read the lesson",
+          "right": "Understand the idea"
+        },
+        {
+          "left": "Use a hint",
+          "right": "Get help when stuck"
+        },
+        {
+          "left": "Try again",
+          "right": "Improve your answer"
+        }
+      ],
+      "explanation": "Reading, hints and retrying help you learn.",
+      "hint": "Think about what each action gives you."
+    },
+    {
+      "id": "b6-english-w22-key-details-week-2-q6",
+      "sectionId": "practice-steps",
+      "type": "put_in_order",
+      "prompt": "Put these learning steps in order.",
+      "items": [
+        {
+          "id": "read",
+          "text": "Read the lesson"
+        },
+        {
+          "id": "answer",
+          "text": "Answer a question"
+        },
+        {
+          "id": "check",
+          "text": "Check the feedback"
+        },
+        {
+          "id": "retry",
+          "text": "Try again if needed"
+        }
+      ],
+      "explanation": "A good learning loop is read, answer, check, then retry.",
+      "hint": "Start by reading first."
+    }
+  ]
+}
