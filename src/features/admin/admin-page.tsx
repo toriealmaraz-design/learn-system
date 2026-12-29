@@ -16,6 +16,8 @@ import {
 } from '../../lib/pupil/client'
 import { Tabs as PupilTabs } from '../../components/tabs'
 import { useCatalog } from '../../lib/storage/hooks'
+import { db } from '../../lib/db'
+import { listActivity } from '../../lib/storage/activity'
 import { ParentArea } from '../parent/parent-area'
 import { AssignmentsPanel } from '../parent/assignments-panel'
 import { AdminSettings } from './admin-settings'
@@ -76,6 +78,7 @@ export function AdminPage() {
   const [pupilsLoading, setPupilsLoading] = useState(true)
   const [pupilsError, setPupilsError] = useState('')
   const [busyPupilId, setBusyPupilId] = useState<string | null>(null)
+  const [learnerStats, setLearnerStats] = useState<Record<string, { xp: number; activeMs: number; completed: number; total: number }>>({})
 
   useEffect(() => {
     if (!parent) return
@@ -101,6 +104,24 @@ export function AdminPage() {
   }, [parent])
 
   const drafts = useMemo(() => entries.filter((e) => e.status === 'draft').slice(0, 8), [entries])
+
+  useEffect(() => {
+    if (!profiles || profiles.length === 0) return
+    let cancelled = false
+    void (async () => {
+      const next: Record<string, { xp: number; activeMs: number; completed: number; total: number }> = {}
+      const totalLessons = entries.length || 1
+      for (const p of profiles) {
+        const days = await listActivity(p.id)
+        const xp = days.reduce((s, d) => s + (d.xp || 0), 0)
+        const activeMs = days.reduce((s, d) => s + (d.activeMs || 0), 0)
+        const completed = await db.progress.where('profileId').equals(p.id).filter((r) => !!r.completed).count()
+        next[p.id] = { xp, activeMs, completed, total: totalLessons }
+      }
+      if (!cancelled) setLearnerStats(next)
+    })()
+    return () => { cancelled = true }
+  }, [profiles, entries])
 
   async function onDecide(pupil: PendingPupil, action: 'approve' | 'decline') {
     setBusyPupilId(pupil.id)
@@ -216,25 +237,22 @@ export function AdminPage() {
         <div className="stack">
           <div className="admin-kpis">
             <Card><p className="eyebrow">Pending approvals</p><p className="hero__goal-count">{pending.length}</p><p className="subtle">{pending.length === 0 ? 'No pending requests' : 'Waiting for you'}</p></Card>
-            <Card><p className="eyebrow">Learners</p><p className="hero__goal-count">{summary?.learners ?? '—'}</p></Card>
+            <Card><p className="eyebrow">Learners</p><p className="hero__goal-count">{summary?.learners ?? (profiles ?? []).length}</p></Card>
+            <Card><p className="eyebrow">Total XP</p><p className="hero__goal-count">{Object.values(learnerStats).reduce((s, v) => s + v.xp, 0)}</p></Card>
+            <Card><p className="eyebrow">Hours spent</p><p className="hero__goal-count">{(Object.values(learnerStats).reduce((s, v) => s + v.activeMs, 0) / 3600000).toFixed(1)}</p></Card>
             <Card><p className="eyebrow">Drafts to review</p><p className="hero__goal-count">{drafts.length}</p></Card>
             <Card><p className="eyebrow">Needs review</p><p className="hero__goal-count">{summary?.pendingSubmissions ?? 0}</p></Card>
           </div>
           <div className="admin-grid">
             <Card className="stack">
-              <h2 className="card__title">Pending approvals</h2>
-              {pending.length === 0 ? (
-                <p className="muted">No pupils waiting for approval.</p>
-              ) : (
-                <>
-                  <p className="muted">
-                    {pending.length === 1 ? '1 pupil is waiting for approval.' : `${pending.length} pupils are waiting for approval.`}
-                  </p>
-                  <button className="btn btn--secondary btn--sm" type="button" onClick={() => setTab('pupils')}>
-                    Review pending approvals
-                  </button>
-                </>
-              )}
+              <h2 className="card__title">To-do list</h2>
+              <ul className="stack" style={{ gap: 8 }}>
+                {pending.length > 0 && <li className="admin-list-row"><span>Pending approvals</span><span className="pill pill--warn">{pending.length}</span></li>}
+                {drafts.length > 0 && <li className="admin-list-row"><span>Drafts to review</span><span className="pill pill--warn">{drafts.length}</span></li>}
+                {(summary?.pendingSubmissions ?? 0) > 0 && <li className="admin-list-row"><span>Submissions to review</span><span className="pill pill--warn">{summary?.pendingSubmissions}</span></li>}
+                {pending.length === 0 && drafts.length === 0 && (summary?.pendingSubmissions ?? 0) === 0 && <li className="muted">Nothing to do right now.</li>}
+              </ul>
+              <button className="btn btn--secondary btn--sm" type="button" onClick={() => setTab('pupils')}>Review learners</button>
             </Card>
             <Card className="stack">
               <h2 className="card__title">Drafts to review</h2>
@@ -246,6 +264,44 @@ export function AdminPage() {
               <button className="btn btn--secondary btn--sm" type="button" onClick={() => setTab('content')}>Go to content</button>
             </Card>
           </div>
+          <Card className="stack">
+            <h2 className="card__title">Leaderboard (by XP)</h2>
+            {(profiles ?? []).length === 0 ? <p className="muted">No learners yet.</p> : (
+              <ol className="stack" style={{ gap: 6, paddingLeft: 18 }}>
+                {[...(profiles ?? [])]
+                  .sort((a, b) => (learnerStats[b.id]?.xp ?? 0) - (learnerStats[a.id]?.xp ?? 0))
+                  .slice(0, 8)
+                  .map((p) => (
+                    <li key={p.id} className="admin-list-row">
+                      <span>{p.nickname}</span>
+                      <span className="pill">{learnerStats[p.id]?.xp ?? 0} XP</span>
+                    </li>
+                  ))}
+              </ol>
+            )}
+          </Card>
+          <Card className="stack">
+            <h2 className="card__title">Point progress</h2>
+            {(profiles ?? []).length === 0 ? <p className="muted">No learners yet.</p> : (
+              <ul className="stack" style={{ gap: 10 }}>
+                {[...(profiles ?? [])]
+                  .sort((a, b) => a.nickname.localeCompare(b.nickname))
+                  .slice(0, 12)
+                  .map((p) => {
+                    const s = learnerStats[p.id]
+                    const pct = s && s.total > 0 ? Math.round((s.completed / s.total) * 100) : 0
+                    return (
+                      <li key={p.id} className="stack" style={{ gap: 4 }}>
+                        <div className="admin-list-row"><span>{p.nickname}</span><span className="muted">{s?.completed ?? 0}/{s?.total ?? 0} lessons · {pct}%</span></div>
+                        <div style={{ height: 6, background: 'var(--surface-2)', borderRadius: 999 }}>
+                          <div style={{ height: '100%', width: `${pct}%`, background: 'var(--brand)', borderRadius: 999 }} />
+                        </div>
+                      </li>
+                    )
+                  })}
+              </ul>
+            )}
+          </Card>
         </div>
       )}
 

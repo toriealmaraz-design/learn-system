@@ -9,6 +9,13 @@ type LoaderProps = {
   full?: boolean
 }
 
+const SIZE_PX: Record<NonNullable<LoaderProps['size']>, number> = {
+  sm: 32,
+  md: 48,
+  lg: 80,
+  xl: 120,
+}
+
 export function Loader({ label = 'Loading...', size = 'xl', full = false }: LoaderProps) {
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -26,6 +33,7 @@ export function Loader({ label = 'Loading...', size = 'xl', full = false }: Load
         animationData: animationData as unknown as object,
       })
       if (reduce) anim.goToAndStop(30, true)
+      if (anim) anim.setSpeed(1)
     } catch {
       // Fallback: container stays empty; label still shows.
     }
@@ -34,22 +42,22 @@ export function Loader({ label = 'Loading...', size = 'xl', full = false }: Load
     }
   }, [])
 
+  const px = SIZE_PX[size]
+
   return (
     <div
       className={`loader ${full ? 'loader--full' : ''} loader--${size}`}
       role="status"
       aria-live="polite"
       aria-label={label}
-      style={{
-        position: 'fixed',
-        top: '50%',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
-        zIndex: 9999,
-      }}
     >
-      <div ref={containerRef} className="loader__scene" aria-hidden="true" style={{ width: '80px', height: '80px' }} />
-      <p className="loader__label" style={{ position: 'absolute', bottom: 20, left: '50%', transform: 'translateX(-50)', color: 'var(--on-brand)' }}>{label}</p>
+      <div
+        ref={containerRef}
+        className="loader__scene"
+        aria-hidden="true"
+        style={{ width: `${px}px`, height: `${px}px` }}
+      />
+      <p className="loader__label">{label}</p>
     </div>
   )
 }
