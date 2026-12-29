@@ -129,6 +129,8 @@ export default defineConfig({
           'assets/b[1-9]-*.js',
         ],
         navigateFallback: null,
+        skipWaiting: true,
+        clientsClaim: true,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
