@@ -84,6 +84,13 @@ const CertificatesPage = lazy(() => import('./features/expansion/certificates').
 const OfflinePacksPage = lazy(() => import('./features/expansion/packs').then(m => ({ default: m.OfflinePacksPage })))
 const ExpansionAdmin = lazy(() => import('./features/expansion/admin').then(m => ({ default: m.ExpansionAdmin })))
 
+function AdminDashboardRedirect() {
+  useEffect(() => {
+    window.location.replace('/admin/index.html')
+  }, [])
+  return <Loader full label="Loading..." />
+}
+
 function RouteLoading() {
   return <Loader full label="Loading..." />
 }
@@ -148,9 +155,7 @@ function AppRoutes() {
                   <Route path="/complete-onboarding" element={<CompleteOnboardingPage />} />
                   <Route path="/join" element={<Navigate to="/signin" replace />} />
                   <Route path="/admin/signin" element={<Navigate to="/signin" replace />} />
-                  <Route path="/admin" element={<Navigate to="/dashdark/index.html" replace />} />
-                  <Route path="/admin/dashboard" element={<Navigate to="/dashdark/index.html" replace />} />
-                  <Route path="/dashboard/learninja" element={<Navigate to="/dashdark/index.html" replace />} />
+
                   <Route path="/privacy" element={<PrivacyPage />} />
                   <Route path="/help" element={<HelpPage />} />
                   <Route path="/account" element={<AuthScreen />} />
@@ -179,6 +184,7 @@ function AppRoutes() {
                   <Route path="/tech/coding" element={guard(<CodingPlayground />)} />
                   <Route path="/tech/data-lab" element={guard(<DataLab />)} />
                   <Route path="/guardian" element={<GuardianView />} />
+                  <Route path="/admin" element={<AdminDashboardRedirect />} />
                   <Route path="/share/:code" element={<ShareProgressView />} />
                   <Route path="/tests" element={guard(<TestsPage />)} />
                   <Route path="/certificates" element={guard(<CertificatesPage />)} />
