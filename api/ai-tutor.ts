@@ -5,12 +5,23 @@ declare const process: { env: Record<string, string | undefined> }
 
 export const config = { runtime: 'edge' }
 
+function systemPromptFor(mode: string): string {
+  const base = 'You are a friendly study helper for school learners. Never share personal data.'
+  if (mode === 'deep') return base + ' Slow down and reason carefully, step by step. Show every step. Use analogies. End with a checkpoint question.'
+  if (mode === 'task') return base + ' End every explanation with a "Your Turn" challenge and do not move on until the learner attempts it. If they are stuck, give a hint only.'
+  if (mode === 'homework') return base + ' Start with the answer first, fast, no lesson and no small talk. Keep it short.'
+  return base + ' Keep answers short, clear and encouraging.'
+}
+
 export default async function handler(request: Request): Promise<Response> {
   const origin = checkOrigin(request)
   if (origin) return origin
   if (request.method !== 'POST') return error('Method not allowed', 405)
 
-  const parsed = z.object({ question: z.string().trim().min(1).max(2000) }).safeParse(await readJson(request))
+  const parsed = z.object({
+    question: z.string().trim().min(1).max(2000),
+    mode: z.enum(['default', 'deep', 'task', 'homework']).optional(),
+  }).safeParse(await readJson(request))
   if (!parsed.success) return error('Question required')
 
   const apiKey = process.env.OPENAI_API_KEY || process.env.AI_API_KEY
@@ -32,7 +43,7 @@ export default async function handler(request: Request): Promise<Response> {
       body: JSON.stringify({
         model: process.env.AI_MODEL || 'gpt-4o-mini',
         messages: [
-          { role: 'system', content: 'You are a friendly study helper for school learners. Keep answers short, clear and encouraging. Never share personal data.' },
+          { role: 'system', content: systemPromptFor(parsed.data.mode ?? 'default') },
           { role: 'user', content: parsed.data.question },
         ],
         max_tokens: 200,

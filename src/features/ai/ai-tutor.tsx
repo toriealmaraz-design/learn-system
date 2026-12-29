@@ -5,7 +5,10 @@ import { PageHeader } from '../../components/page-header'
 
 type Message = { role: 'user' | 'assistant'; text: string }
 
+type Mode = 'default' | 'deep' | 'task' | 'homework'
+
 export function AiTutor() {
+  const [mode, setMode] = useState<Mode>('default')
   const [question, setQuestion] = useState('')
   const [messages, setMessages] = useState<Message[]>([
     { role: 'assistant', text: 'Hi! Ask me a question about your lessons and I will help.' },
@@ -23,7 +26,7 @@ export function AiTutor() {
       const res = await fetch('/api/ai-tutor', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ question: q }),
+        body: JSON.stringify({ question: q, mode }),
         credentials: 'same-origin',
       })
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; answer?: string; error?: string }
@@ -37,8 +40,15 @@ export function AiTutor() {
 
   return (
     <main id="main" className="page stack">
-      <PageHeader eyebrow="AI tutor" title="Ask a question" subtitle="A friendly study helper. Answers stay short." actions={<Link className="btn btn--ghost btn--sm" to="/home">Home</Link>} />
+      <PageHeader eyebrow="AI tutor" title="Ask a question" subtitle="Pick a mode, then ask." actions={<Link className="btn btn--ghost btn--sm" to="/home">Home</Link>} />
       <Card className="stack">
+        <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+          {(['default', 'deep', 'task', 'homework'] as Mode[]).map((m) => (
+            <button key={m} type="button" className={`btn btn--sm ${mode === m ? 'btn--primary' : 'btn--secondary'}`} onClick={() => setMode(m)}>
+              {m === 'default' ? 'Normal' : m === 'deep' ? 'Deep thinking' : m === 'task' ? 'Task mode' : 'Homework helper'}
+            </button>
+          ))}
+        </div>
         <div className="stack" style={{ gap: 8, maxHeight: 400, overflowY: 'auto' }}>
           {messages.map((m, i) => (
             <div key={i} className={`p-3 rounded-xl text-sm ${m.role === 'user' ? 'bg-slate-100 ml-8' : 'bg-teal-50 mr-8'}`}>

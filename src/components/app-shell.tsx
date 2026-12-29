@@ -35,6 +35,7 @@ export function isLearnerRoute(pathname: string): boolean {
     pathname === '/profile' ||
     pathname === '/settings' ||
     pathname === '/ai' ||
+    pathname === '/focus' ||
     pathname.startsWith('/tech')
   )
 }
@@ -73,6 +74,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       { to: '/home', label: 'Home', shortLabel: 'Home', icon: 'home', match: (p) => p === '/home' || p.startsWith('/subject/') },
       { to: '/review', label: dueCount > 0 ? `Review (${dueCount})` : 'Review', shortLabel: 'Review', icon: 'review', match: (p) => p === '/review' },
       { to: '/ai', label: 'Ask AI', shortLabel: 'AI', icon: 'sparkles', match: (p) => p === '/ai' },
+      { to: '/focus', label: 'Focus', shortLabel: 'Focus', icon: 'clock', match: (p) => p === '/focus' },
       { to: '/progress', label: 'Progress', shortLabel: 'Progress', icon: 'target', match: (p) => p === '/progress' || p === '/badges' },
       { to: '/settings', label: 'Settings', shortLabel: 'Settings', icon: 'info', match: (p) => p === '/settings' || p === '/profile' },
     ],
