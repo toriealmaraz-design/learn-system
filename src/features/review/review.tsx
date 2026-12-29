@@ -130,6 +130,10 @@ export function ReviewSession() {
   }
 
   if (total === 0) {
+    const nextDue = (cardsQuery?.cards ?? [])
+      .map((c) => c.dueAt)
+      .filter(Boolean)
+      .sort()[0]
     return (
       <div className="page review">
         <nav aria-label="Breadcrumb">
@@ -148,6 +152,7 @@ export function ReviewSession() {
             moves it further away: 1 day, then 3 days, then 7 days, then 14 days. A wrong answer
             brings it back to tomorrow.
           </p>
+          {nextDue ? <p className="muted" style={{ fontWeight: 600 }}>Next review due {nextDue}.</p> : null}
           <ButtonLink to="/home" variant="secondary">
             Back to home
           </ButtonLink>
