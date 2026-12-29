@@ -194,6 +194,11 @@ function PageTitle() {
   return null
 }
 
+function LandingRedirect() {
+  if (typeof window !== 'undefined') window.location.replace('/landing.html')
+  return null
+}
+
 function AppRoutes() {
   const { profile } = useProfile()
   return (
@@ -201,7 +206,7 @@ function AppRoutes() {
                 <PageTitle />
                 <Suspense fallback={<RouteLoading />}>
                   <Routes>
-                  <Route path="/" element={<Navigate to="/landing.html" replace />} />
+                  <Route path="/" element={<LandingRedirect />} />
                   <Route path="/start" element={<Navigate to="/signin" replace />} />
                   <Route path="/setup" element={<Navigate to="/signin" replace />} />
                   <Route path="/signin" element={<SignInPage />} />
