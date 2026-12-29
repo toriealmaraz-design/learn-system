@@ -9,8 +9,9 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
-  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
   border-bottom: 1px solid var(--border);
 }
 
@@ -41,11 +42,11 @@
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: var(--brand);
-  color: var(--on-brand);
+  background-image: linear-gradient(135deg, #0C475A 0%, #34B8E5 55%, #BBE7F6 100%);
+  color: #041018;
   font-weight: 800;
   font-size: 1.25rem;
-  transform: rotate(-4deg);
+  box-shadow: 0 10px 24px -12px rgba(52, 184, 229, 0.8);
 }
 
 .brand__word {
@@ -123,6 +124,9 @@
   flex: none;
   padding: var(--space-6) var(--space-3) var(--space-6) var(--space-4);
   border-right: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 34%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .sidenav__link {
@@ -157,7 +161,9 @@
   display: flex;
   justify-content: space-around;
   gap: var(--space-1);
-  background: var(--bg-elevated);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-top: 1px solid var(--border);
   padding: var(--space-1) var(--space-2) max(var(--space-1), env(safe-area-inset-bottom));
 }

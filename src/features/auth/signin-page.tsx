@@ -106,13 +106,8 @@ export function SignInPage() {
         subjects: data.pupil.subjects ?? [],
         goal: data.pupil.goal ?? '',
       })
-      const hasSubjects = data.pupil.subjects?.length > 0
-      const hasGoal = data.pupil.goal != null && data.pupil.goal.trim() !== ''
-      if (hasSubjects && hasGoal) {
-        window.location.assign('/home')
-      } else {
-        window.location.assign('/complete-onboarding')
-      }
+      // Existing learners go straight to the dashboard. Onboarding is never forced again.
+      window.location.assign('/home')
     } catch {
       setSignInError('Could not sign in. Please try again.')
       setSignInBusy(false)

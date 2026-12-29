@@ -19,13 +19,25 @@ html[data-text-size='large'] {
 
 body {
   min-height: 100vh;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--hero-glow);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--text-base);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+h1 .accent-text,
+h2 .accent-text,
+.hero__title .accent-text {
+  background-image: linear-gradient(100deg, #BBE7F6 0%, var(--brand) 45%, #78D0ED 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 h1,
@@ -81,8 +93,8 @@ ol {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 .sr-only {

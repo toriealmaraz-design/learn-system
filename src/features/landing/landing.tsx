@@ -11,6 +11,13 @@ const STEPS = [
   { icon: 'target' as const, title: 'Practise', text: 'Answer questions, get gentle feedback, and try again until it makes sense.' },
 ]
 
+const STATS = [
+  { value: 'B1–SHS3', label: 'Full class ladder' },
+  { value: '460+', label: 'Lessons and drafts' },
+  { value: '4', label: 'Core subjects' },
+  { value: 'Offline', label: 'Works without data' },
+]
+
 const SAMPLE = {
   prompt: 'A farmer has 12 mangoes. She puts them into 3 equal baskets. How many mangoes are in each basket?',
   options: ['3', '4', '6', '9'],
@@ -43,22 +50,34 @@ export function LandingPage() {
         </div>
       </header>
 
-      <main id="main">
+      <main id="main" className="landing-main">
         <section className="landing-hero page">
+          <div className="landing-hero__grid" aria-hidden="true" />
           <div className="landing-hero__copy">
-            <p className="eyebrow">For Basic 4 and Basic 7 learners in Ghana</p>
-            <h1 className="landing-hero__title">Learn it. Try it. <span className="landing-hero__accent">Remember it.</span></h1>
+            <p className="eyebrow landing-eyebrow"><span className="landing-dot" aria-hidden="true" /> Study Portal · Ghana</p>
+            <h1 className="landing-hero__title">
+              A proper learning system for every class.
+              <span className="landing-hero__accent"> Learn it. Try it. Remember it.</span>
+            </h1>
             <p className="landing-hero__lead">
-              Short lessons, practice with feedback, and review that helps you remember. Built for phone screens and slow connections.
+              Short lessons, practice with feedback, tests, certificates and a guardian view. Built for phone screens and slow connections.
             </p>
             <div className="landing-hero__actions">
               <Link className="btn btn--primary btn--lg" to="/signin?tab=signup">Create an account</Link>
               <Link className="btn btn--secondary btn--lg" to="/signin">Sign in</Link>
             </div>
             <p className="subtle">Free to use. No class code needed — an admin approves your account.</p>
+            <dl className="landing-stats">
+              {STATS.map((stat) => (
+                <div key={stat.label} className="landing-stat">
+                  <dt className="landing-stat__value">{stat.value}</dt>
+                  <dd className="landing-stat__label">{stat.label}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
-          <div className="landing-sample card" aria-labelledby="sample-title">
+          <div className="landing-sample landing-glass landing-frame" aria-labelledby="sample-title">
             <div className="landing-sample__head">
               <span className="pill pill--brand">Try a question</span>
               <span className="subtle">Maths • Basic 4</span>
@@ -99,7 +118,7 @@ export function LandingPage() {
           <h2 id="how-title">Three simple steps</h2>
           <div className="landing-steps">
             {STEPS.map((step, index) => (
-              <div key={step.title} className="card landing-step">
+              <div key={step.title} className="landing-step landing-glass landing-lane">
                 <div className="landing-step__top">
                   <span className="landing-step__num">{index + 1}</span>
                   <Icon name={step.icon} size={24} />
@@ -122,10 +141,10 @@ export function LandingPage() {
               <li><Icon name="checkCircle" size={20} /><span>Short explanations with examples</span></li>
               <li><Icon name="checkCircle" size={20} /><span>Read-aloud support for every lesson</span></li>
               <li><Icon name="checkCircle" size={20} /><span>Hints and retry, without shame</span></li>
-              <li><Icon name="checkCircle" size={20} /><span>Reviews to help you remember</span></li>
+              <li><Icon name="checkCircle" size={20} /><span>Tests, certificates and guardian progress</span></li>
             </ul>
           </div>
-          <div className="card landing-preview__card">
+          <div className="landing-preview__card landing-glass landing-frame">
             <div className="landing-preview__tabs" aria-hidden="true">
               <span className="landing-preview__tab is-active">Learn</span>
               <span className="landing-preview__tab">Practise</span>
@@ -150,10 +169,10 @@ export function LandingPage() {
         <section className="page landing-section" aria-labelledby="subjects-title">
           <p className="eyebrow">Subjects</p>
           <h2 id="subjects-title">Start with the subjects that matter</h2>
-          <p className="muted landing-section__lead">Basic 4 and Basic 7 lessons are the first focus. More classes can be added later.</p>
+          <p className="muted landing-section__lead">From Primary to SHS, lessons build step by step across the full class ladder.</p>
           <div className="landing-subjects">
             {SUBJECTS.map((subject) => (
-              <div key={subject.id} className="card landing-subject">
+              <div key={subject.id} className="landing-subject landing-glass landing-lane">
                 <div className="landing-subject__icon"><Icon name={subject.icon} size={24} /></div>
                 <h3 className="card__title">{subject.name}</h3>
                 <p className="muted">{subject.blurb}</p>
@@ -167,7 +186,7 @@ export function LandingPage() {
           <h2 id="tech-title">Skills for the computer room</h2>
           <div className="landing-subjects">
             {TECH_TOOLS.map((tool) => (
-              <div key={tool.id} className="card landing-subject">
+              <div key={tool.id} className="landing-subject landing-glass landing-lane">
                 <div className="landing-subject__icon landing-subject__icon--gold"><Icon name={tool.icon} size={24} /></div>
                 <h3 className="card__title">{tool.name}</h3>
                 <p className="muted">{tool.levels.B4}</p>
@@ -185,15 +204,15 @@ export function LandingPage() {
             </p>
           </div>
           <div className="landing-guardians__grid">
-            <div className="card">
+            <div className="landing-glass landing-lane landing-info">
               <h3 className="card__title">What data is collected</h3>
               <ul className="landing-checks landing-checks--plain">
-                <li><span>Pupil name or nickname, username, and class (provided by the school/teacher).</span></li>
+                <li><span>Pupil name or nickname, username, and class.</span></li>
                 <li><span>Lesson progress, practice answers, and review schedule.</span></li>
-                <li><span>A class code used to join the right class.</span></li>
+                <li><span>Test attempts and certificate records.</span></li>
               </ul>
             </div>
-            <div className="card">
+            <div className="landing-glass landing-lane landing-info">
               <h3 className="card__title">Why we collect it</h3>
               <ul className="landing-checks landing-checks--plain">
                 <li><span>To sign the pupil in and show the right lessons.</span></li>
@@ -201,13 +220,26 @@ export function LandingPage() {
                 <li><span>To help the teacher see who needs support.</span></li>
               </ul>
             </div>
-            <div className="card">
+            <div className="landing-glass landing-lane landing-info">
               <h3 className="card__title">Your choices</h3>
               <ul className="landing-checks landing-checks--plain">
                 <li><span>A guardian must agree before a pupil account is approved.</span></li>
+                <li><span>Guardians can sign in to a read-only progress view.</span></li>
                 <li><span>You can ask the teacher to correct or remove a pupil's account.</span></li>
-                <li><span>Contact: ask your class teacher or school administrator.</span></li>
               </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="page landing-section">
+          <div className="landing-cta landing-glass landing-frame">
+            <div>
+              <p className="eyebrow">Ready when you are</p>
+              <h2>Start learning in a few minutes.</h2>
+            </div>
+            <div className="landing-hero__actions">
+              <Link className="btn btn--primary btn--lg" to="/signin?tab=signup">Create an account</Link>
+              <Link className="btn btn--secondary btn--lg" to="/signin">Sign in</Link>
             </div>
           </div>
         </section>

@@ -19,7 +19,7 @@ export interface ProfileSettings {
 }
 
 export const DEFAULT_APP_SETTINGS: AppSettings = {
-  theme: 'light',
+  theme: 'dark',
   parentPinHash: null,
   parentPinSalt: null,
 }

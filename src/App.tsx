@@ -163,7 +163,6 @@ function AppRoutes() {
                   <Route path="/setup" element={<Navigate to="/signin" replace />} />
                   <Route path="/signin" element={<SignInPage />} />
                   <Route path="/complete-onboarding" element={<CompleteOnboardingPage />} />
-                  <Route path="/complete-onboarding" element={<CompleteOnboardingPage />} />
                   <Route path="/join" element={<Navigate to="/signin" replace />} />
                   <Route path="/admin/signin" element={<Navigate to="/signin" replace />} />
                   <Route path="/admin" element={<AdminPage />} />

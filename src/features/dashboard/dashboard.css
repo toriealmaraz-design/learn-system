@@ -20,6 +20,24 @@
 .hero__title {
   font-size: clamp(2rem, 6vw, 3.25rem);
   line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.hero__title .accent-text {
+  background-image: linear-gradient(100deg, #BBE7F6 0%, var(--brand) 45%, #78D0ED 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme='light'] .hero__title .accent-text {
+  background-image: linear-gradient(100deg, #0C475A 0%, #157C9E 45%, #34B8E5 100%);
+}
+
+.hero__goal {
+  background-image:
+    radial-gradient(420px circle at 100% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 60%),
+    linear-gradient(160deg, color-mix(in srgb, var(--surface) 92%, var(--brand) 8%), var(--surface));
 }
 
 .hero__lead {

@@ -2,7 +2,7 @@ import { isFeatureEnabled } from '../../lib/flags'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Card } from '../../components/card'
-import { Tabs } from '../../components/tabs'
+import { Icon, type IconName } from '../../components/icon'
 import { useToast } from '../../components/toast'
 import { CLASS_IDS, CLASS_LABELS, type ClassId } from '../../content/classes'
 import { useAuth } from '../../lib/auth/context'
@@ -27,6 +27,17 @@ function classLevelLabel(level: string): string {
   return CLASS_LABELS[level as ClassId] ?? level
 }
 
+const ADMIN_NAV: { id: string; label: string; icon: IconName }[] = [
+  { id: 'overview', label: 'Overview', icon: 'grid' },
+  { id: 'pupils', label: 'Pupils', icon: 'user' },
+  { id: 'classes', label: 'Classes', icon: 'layers' },
+  { id: 'content', label: 'Content', icon: 'book' },
+  { id: 'curriculum', label: 'Curriculum', icon: 'lightbulb' },
+  { id: 'reports', label: 'Reports', icon: 'chart' },
+  { id: 'health', label: 'Health', icon: 'shield' },
+  { id: 'settings', label: 'Settings', icon: 'sliders' },
+]
+
 const GOAL_LABELS: Record<string, string> = {
   'catch-up': 'Catch up on topics I missed',
   practice: 'Practise and get better',
@@ -45,7 +56,7 @@ function formatDate(value?: string | null): string {
 }
 
 export function AdminPage() {
-  const { parent } = useAuth()
+  const { parent, signOut } = useAuth()
   const toast = useToast()
   const { entries } = useCatalog()
   const [searchParams] = useSearchParams()
@@ -146,39 +157,57 @@ export function AdminPage() {
     )
   }
 
+  const currentSection = ADMIN_NAV.find((item) => item.id === tab) ?? ADMIN_NAV[0]
+  const showExpansions = isFeatureEnabled('guardianView') || isFeatureEnabled('unitTermTests') || isFeatureEnabled('certificates')
+
   return (
-    <main id="main" className="page stack admin-page">
-      <div className="admin-page__head">
-        <div>
-          <p className="eyebrow">Admin</p>
-          <h1>Admin console</h1>
-          <p className="muted">Long-term ladder: Primary (B1–B6) → JHS (B7–B9) → SHS 1–3. Use Health after deploy; Curriculum to draft under each course.</p>
-          <p className="muted">Signed in as {parent.email}</p>
+    <main id="main" className="admin-shell">
+      <aside className="admin-side">
+        <Link className="brand admin-side__brand" to="/admin" aria-label="Study Portal admin">
+          <span className="brand__mark" aria-hidden="true">S</span>
+          <span className="brand__word">Study<span className="brand__word-accent">Portal</span></span>
+        </Link>
+        <p className="admin-side__label">Workspace</p>
+        <nav className="admin-side__nav" aria-label="Admin sections">
+          {ADMIN_NAV.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`admin-side__link${tab === item.id ? ' is-active' : ''}`}
+              aria-current={tab === item.id ? 'page' : undefined}
+              onClick={() => setTab(item.id)}
+            >
+              <Icon name={item.icon} size={19} />
+              <span>{item.label}</span>
+              {item.id === 'pupils' && pending.length > 0 ? <span className="pill pill--accent admin-side__badge">{pending.length}</span> : null}
+            </button>
+          ))}
+        </nav>
+        <div className="admin-side__footer">
+          {showExpansions ? (
+            <Link to="/admin/expansions" className="btn btn--secondary btn--sm admin-side__wide">Assessments & guardian access</Link>
+          ) : null}
+          <p className="admin-side__email">{parent.email}</p>
+          <button className="btn btn--ghost btn--sm admin-side__wide" type="button" onClick={() => void signOut().then(() => window.location.assign('/signin'))}>
+            Sign out
+          </button>
         </div>
-      </div>
+      </aside>
 
-      {(isFeatureEnabled('guardianView') || isFeatureEnabled('unitTermTests') || isFeatureEnabled('certificates')) && <Link to="/admin/expansions" className="btn btn--secondary btn--md">Assessments & guardian access</Link>}
-      <Tabs
-        label="Admin sections"
-        idPrefix="admin"
-        value={tab}
-        onChange={setTab}
-        tabs={[
-          { id: 'overview', label: 'Overview' },
-          { id: 'health', label: 'Health' },
-          { id: 'curriculum', label: 'Curriculum' },
-          {
-            id: 'pupils',
-            label: 'Pupils',
-            badge: pending.length > 0 ? <span className="pill pill--accent">{pending.length}</span> : undefined,
-          },
-          { id: 'classes', label: 'Classes' },
-          { id: 'content', label: 'Content' },
-          { id: 'reports', label: 'Reports' },
-          { id: 'settings', label: 'Settings' },
-        ]}
-      />
+      <div className="admin-main">
+        <header className="admin-top">
+          <div>
+            <p className="eyebrow">Admin console</p>
+            <h1>{currentSection.label}</h1>
+            <p className="muted">Signed in as {parent.email} · Primary (B1–B6) → JHS (B7–B9) → SHS 1–3</p>
+          </div>
+          <div className="admin-top__pills">
+            <span className="pill pill--brand">Learners {summary?.learners ?? '—'}</span>
+            <span className="pill pill--accent">Pending {pending.length}</span>
+          </div>
+        </header>
 
+        <div className="admin-body">
       {tab === 'overview' && (
         <div className="stack">
           <div className="admin-kpis">
@@ -424,6 +453,8 @@ export function AdminPage() {
           <ParentArea />
         </div>
       )}
+        </div>
+      </div>
     </main>
   )
 }
