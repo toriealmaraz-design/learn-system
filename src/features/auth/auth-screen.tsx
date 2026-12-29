@@ -165,14 +165,14 @@ export function AuthScreen() {
     return (
       <div className="page auth-page">
         <Card className="auth-card stack">
-          <p className="eyebrow">Parent account</p>
+          <p className="eyebrow">Admin account</p>
           <h1>Signed in</h1>
           <p className="muted">
             Signed in as <strong>{parent.email}</strong>. Your password is stored only as a salted,
             slow hash in the database.
           </p>
           <div className="row">
-            <ButtonLink to="/parent">Open parent area</ButtonLink>
+            <ButtonLink to="/admin">Open admin console</ButtonLink>
             <Button variant="secondary" onClick={() => void signOut()}>
               Sign out
             </Button>

@@ -6,8 +6,6 @@ export type TextSize = 'normal' | 'large'
 
 export interface AppSettings {
   theme: ThemeName
-  parentPinHash: string | null
-  parentPinSalt: string | null
 }
 
 export interface ProfileSettings {
@@ -20,8 +18,6 @@ export interface ProfileSettings {
 
 export const DEFAULT_APP_SETTINGS: AppSettings = {
   theme: 'light',
-  parentPinHash: null,
-  parentPinSalt: null,
 }
 
 export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
@@ -46,8 +42,6 @@ export function mergeAppSettings(value: unknown): AppSettings {
   const record = asRecord(value)
   return {
     theme: record.theme === 'dark' ? 'dark' : 'light',
-    parentPinHash: typeof record.parentPinHash === 'string' ? record.parentPinHash : null,
-    parentPinSalt: typeof record.parentPinSalt === 'string' ? record.parentPinSalt : null,
   }
 }
 

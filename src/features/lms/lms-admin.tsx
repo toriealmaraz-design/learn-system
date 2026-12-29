@@ -62,7 +62,7 @@ export function LmsAdmin() {
       <div className="page">
         <Card className="stack">
           <h1>Instructor LMS</h1>
-          <p className="muted">Sign in as the instructor/parent to manage cohorts, learners, grading, and analytics.</p>
+          <p className="muted">Sign in as an administrator to manage cohorts, learners, grading, and analytics.</p>
           <ButtonLink to="/account">Sign in</ButtonLink>
         </Card>
       </div>
@@ -79,7 +79,7 @@ export function LmsAdmin() {
         </div>
         <div className="row">
           <ButtonLink to="/curriculum" variant="secondary">Curriculum plan</ButtonLink>
-          <ButtonLink to="/parent" variant="ghost">Parent area</ButtonLink>
+          <ButtonLink to="/admin" variant="ghost">Admin console</ButtonLink>
         </div>
       </header>
 

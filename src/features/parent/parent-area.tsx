@@ -27,7 +27,6 @@ import { pullAssignmentsFromCloud, pushAssignmentsToCloud } from '../../lib/sync
 import { ChildCard } from './child-card'
 import { LessonEditor, newLessonTemplate } from './lesson-editor'
 import { MaterialStudio, type DraftMaterial } from './material-studio'
-import { PinGate, isParentUnlocked, setParentUnlocked } from './pin-gate'
 import { AssignmentsPanel } from './assignments-panel'
 import './parent.css'
 
@@ -38,7 +37,6 @@ export function ParentArea() {
   const { entries, loadLessonById } = useCatalog()
   const toast = useToast()
   const navigate = useNavigate()
-  const [unlocked, setUnlocked] = useState(isParentUnlocked)
   const [tab, setTab] = useState('children')
   const [editor, setEditor] = useState<EditorState | null>(null)
   const [pendingDelete, setPendingDelete] = useState<{ id: string; title: string } | null>(null)
@@ -55,17 +53,6 @@ export function ParentArea() {
   const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
 
-  function unlock() {
-    setParentUnlocked(true)
-    setUnlocked(true)
-  }
-
-  function lock() {
-    setParentUnlocked(false)
-    setUnlocked(false)
-    navigate(profile ? '/home' : '/')
-  }
-
   const drafts = useMemo(() => entries.filter((entry) => entry.status === 'draft'), [entries])
   const customLessons = useMemo(
     () =>
@@ -74,17 +61,6 @@ export function ParentArea() {
         .sort((a, b) => a.classId.localeCompare(b.classId) || a.order - b.order),
     [entries],
   )
-
-  if (!unlocked) {
-    return (
-      <PinGate
-        pinHash={appSettings.parentPinHash}
-        pinSalt={appSettings.parentPinSalt}
-        onUnlock={unlock}
-        onCancel={() => navigate(profile ? '/home' : '/')}
-      />
-    )
-  }
 
   async function approve(lessonId: string, source: 'builtin' | 'custom') {
     if (source === 'builtin') {
@@ -271,25 +247,21 @@ export function ParentArea() {
     <div className="page parent">
       <header className="parent__head">
         <div>
-          <p className="eyebrow">Grown-ups only</p>
-          <h1>Parent area</h1>
+          <p className="eyebrow">Admin tools</p>
+          <h1>Content &amp; school tools</h1>
           <p className="muted">
-            See how each child is doing, adjust settings, check lessons before they go live, and
-            keep a backup.
+            Check lessons, assign work, turn notes into lessons, and keep backups.
           </p>
         </div>
-        <Button variant="secondary" onClick={lock} icon={<Icon name="lock" size={16} />}>
-          Lock parent area
-        </Button>
       </header>
 
       <Tabs
         idPrefix="parent"
-        label="Parent area sections"
+        label="School tool sections"
         value={tab}
         onChange={setTab}
         tabs={[
-          { id: 'children', label: 'Children', icon: <Icon name="user" size={18} /> },
+          { id: 'children', label: 'Learners', icon: <Icon name="user" size={18} /> },
           {
             id: 'lessons',
             label: 'Lessons',
@@ -304,7 +276,7 @@ export function ParentArea() {
 
       {tab === 'children' ? (
         <section className="parent__panel" aria-label="Children">
-          <h2>Children on this device</h2>
+          <h2>Learner profiles on this device</h2>
           <div className="parent__children">
             <ChildList />
           </div>
@@ -371,7 +343,7 @@ export function ParentArea() {
                         </div>
                       </div>
                       <div className="row">
-                        <ButtonLink to={`/parent/preview/${entry.id}`} variant="secondary" size="sm" icon={<Icon name="eye" size={16} />}>
+                        <ButtonLink to={`/admin/preview/${entry.id}`} variant="secondary" size="sm" icon={<Icon name="eye" size={16} />}>
                           Preview
                         </ButtonLink>
                         <Button
@@ -421,7 +393,7 @@ export function ParentArea() {
                         </div>
                       </div>
                       <div className="row">
-                        <ButtonLink to={`/parent/preview/${entry.id}`} variant="secondary" size="sm" icon={<Icon name="eye" size={16} />}>
+                        <ButtonLink to={`/admin/preview/${entry.id}`} variant="secondary" size="sm" icon={<Icon name="eye" size={16} />}>
                           Preview
                         </ButtonLink>
                         <Button variant="ghost" size="sm" onClick={() => void startEdit(entry.id)} icon={<Icon name="edit" size={16} />}>
@@ -515,7 +487,7 @@ export function ParentArea() {
             <p className="muted">
               A backup is one file holding every child’s progress, the lessons added here, uploaded
               material, and the settings on this device. Restoring replaces what is on this device.
-              The file includes the parent PIN, so keep it somewhere safe.
+              Keep the file somewhere safe.
             </p>
             <div className="row">
               <Button onClick={() => void handleExportBackup()} icon={<Icon name="download" size={16} />}>
@@ -545,7 +517,7 @@ export function ParentArea() {
           </div>
 
           <div className="editor-card">
-            <h2>Parent account &amp; cloud sync</h2>
+            <h2>Admin account &amp; cloud sync</h2>
             {!cloudConfigured ? (
               <>
                 <p className="muted">
@@ -557,12 +529,12 @@ export function ParentArea() {
             ) : !parent ? (
               <>
                 <p className="muted">
-                  Create a parent account with an email and password to back up all children and
+                  Create an admin account with an email and password to back up all learners and
                   restore them on another device. Your password is stored only as a salted, slow
-                  hash; children never need an email address or password.
+                  hash; learners never need an email address or password.
                 </p>
                 <ButtonLink to="/account" icon={<Icon name="user" size={16} />}>
-                  Sign in or create parent account
+                  Sign in or create admin account
                 </ButtonLink>
               </>
             ) : (
@@ -610,7 +582,7 @@ export function ParentArea() {
                   {passwordMessage ? <p className="lesson-editor__message" role="status">{passwordMessage}</p> : null}
                 </div>
 
-                <h3 style={{ marginTop: 24 }}>Delete parent account</h3>
+                <h3 style={{ marginTop: 24 }}>Delete admin account</h3>
                 <p className="subtle">
                   Removes your account, sessions, recovery codes, cloud backup and assignments. Local
                   data on this device is kept until you clear the browser storage yourself.
@@ -628,7 +600,7 @@ export function ParentArea() {
               <li>By default everything is stored in this browser on this device (offline-first).</li>
               <li>
                 Optional cloud sync uses your Neon database only when configured (DATABASE_URL).
-                Parent passwords are stored as salted PBKDF2-HMAC-SHA256 hashes (600,000 iterations),
+                Account passwords are stored as salted PBKDF2-HMAC-SHA256 hashes (600,000 iterations),
                 never as plain text.
               </li>
               <li>
@@ -636,10 +608,6 @@ export function ParentArea() {
                 only. Remove it any time in the Material tab.
               </li>
               <li>There are no adverts and no trackers, and no personal details are asked for.</li>
-              <li>
-                The parent PIN is a casual lock only. Anyone who can use this browser’s developer
-                tools can get around it.
-              </li>
               <li>
                 You can also move data manually: export a backup here and restore it on another device.
               </li>
@@ -708,7 +676,7 @@ export function ParentArea() {
       <Modal
         open={confirmDeleteAccount}
         onClose={() => setConfirmDeleteAccount(false)}
-        title="Delete your parent account?"
+        title="Delete your admin account?"
         size="sm"
         footer={
           <>

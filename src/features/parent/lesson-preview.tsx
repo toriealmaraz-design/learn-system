@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { Card } from '../../components/card'
 import { Icon } from '../../components/icon'
 import { subjectById } from '../../content/catalog-meta'
@@ -7,13 +7,14 @@ import { CLASS_LABELS } from '../../content/classes'
 import type { Lesson } from '../../content/schema'
 import { answerKey } from '../../lib/learning/marking'
 import { useCatalog } from '../../lib/storage/hooks'
-import { isParentUnlocked } from './pin-gate'
+import { useAuth } from '../../lib/auth/context'
 import './parent.css'
 
-/** A read-only look at any lesson (including drafts) for a parent, with the answers shown. */
+/** A read-only look at any lesson (including drafts) for an admin, with the answers shown. */
 export function ParentLessonPreview() {
   const { lessonId = '' } = useParams()
   const { loadLessonById } = useCatalog()
+  const { parent, ready } = useAuth()
   const [loaded, setLoaded] = useState<{ id: string; lesson: Lesson | null } | null>(null)
 
   useEffect(() => {
@@ -27,7 +28,26 @@ export function ParentLessonPreview() {
     }
   }, [lessonId, loadLessonById, loaded?.id])
 
-  if (!isParentUnlocked()) return <Navigate to="/parent" replace />
+  if (!ready) {
+    return (
+      <div className="page parent-preview">
+        <p className="muted" role="status">Checking your account…</p>
+      </div>
+    )
+  }
+
+  if (!parent || parent.role === 'guardian') {
+    return (
+      <div className="page parent-preview">
+        <Card className="stack">
+          <p className="eyebrow">Admin</p>
+          <h1>Lesson preview</h1>
+          <p className="muted">Sign in as an admin to preview lessons.</p>
+          <Link className="btn btn--primary" to="/signin">Admin sign in</Link>
+        </Card>
+      </div>
+    )
+  }
 
   const lesson = loaded?.id === lessonId ? loaded.lesson : undefined
 
@@ -47,7 +67,7 @@ export function ParentLessonPreview() {
         <Card>
           <h1>Lesson not found</h1>
           <p className="muted">This lesson is not on this device.</p>
-          <Link to="/parent">Back to the parent area</Link>
+          <Link to="/admin?tab=content">Back to content tools</Link>
         </Card>
       </div>
     )
@@ -58,9 +78,9 @@ export function ParentLessonPreview() {
   return (
     <div className="page parent-preview">
       <nav aria-label="Breadcrumb">
-        <Link to="/parent" className="back-link">
+        <Link to="/admin?tab=content" className="back-link">
           <Icon name="arrowLeft" size={18} />
-          Parent area
+          Content tools
         </Link>
       </nav>
 

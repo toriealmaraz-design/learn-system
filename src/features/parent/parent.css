@@ -1,48 +1,9 @@
 .parent,
-.parent-gate,
 .parent-preview {
   max-width: 980px;
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-}
-
-.parent-gate {
-  align-items: center;
-  padding-top: var(--space-10);
-}
-
-.parent-gate__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  width: 100%;
-  max-width: 460px;
-}
-
-.parent-gate__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius-lg);
-  background: var(--brand-soft);
-  color: var(--brand);
-}
-
-.parent-gate__input {
-  width: 100%;
-  min-width: 0;
-  font-size: var(--text-2xl);
-  letter-spacing: 0.5em;
-  text-align: center;
-  font-weight: 800;
-}
-
-.parent-gate__note {
-  border-top: 1px solid var(--border);
-  padding-top: var(--space-3);
 }
 
 .parent__head {

@@ -59,9 +59,6 @@ const CodingPlayground = lazy(() =>
 const DataLab = lazy(() =>
   import('./features/tech/data-lab/data-lab').then((module) => ({ default: module.DataLab })),
 )
-const ParentArea = lazy(() =>
-  import('./features/parent/parent-area').then((module) => ({ default: module.ParentArea })),
-)
 const ParentLessonPreview = lazy(() =>
   import('./features/parent/lesson-preview').then((module) => ({
     default: module.ParentLessonPreview,
@@ -206,8 +203,7 @@ function AppRoutes() {
                   {isFeatureEnabled('certificates') && <Route path="/certificates" element={guard(<CertificatesPage />)} />}
                   {isFeatureEnabled('offlineLessonPacks') && <Route path="/offline-packs" element={guard(<OfflinePacksPage />)} />}
                   {(isFeatureEnabled('guardianView') || isFeatureEnabled('unitTermTests') || isFeatureEnabled('certificates')) && <Route path="/admin/expansions" element={<ExpansionAdmin />} />}
-                  <Route path="/parent" element={<ParentArea />} />
-                  <Route path="/parent/preview/:lessonId" element={<ParentLessonPreview />} />
+                  <Route path="/admin/preview/:lessonId" element={<ParentLessonPreview />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>

@@ -195,7 +195,7 @@ export function useProfile(): ProfileContextValue {
       profile: null,
       profileId: null,
       settings: { dailyGoal: 1, unlockAll: false, ttsVoiceURI: null, ttsRate: 1, textSize: 'normal' },
-      appSettings: { theme: 'light', parentPinHash: null, parentPinSalt: null },
+      appSettings: { theme: 'light' },
       selectProfile: () => {},
       clearProfile: () => {},
       ready: false,
