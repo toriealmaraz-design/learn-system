@@ -7,6 +7,7 @@ import {
   type AttemptRecord,
   type BadgeRecord,
   type CodingProgress,
+  type CourseRecord,
   type CustomLesson,
   type DataLabProgress,
   type DayActivity,
@@ -42,6 +43,7 @@ export interface BackupFile {
     statusOverrides: StatusOverride[]
     materials: MaterialRecord[]
     assignments?: AssignmentRecord[]
+    courses?: CourseRecord[]
   }
 }
 
@@ -89,6 +91,20 @@ const backupSchema = z.object({
       )
       .optional(),
     // Added later: older backups do not have it and must still restore.
+    courses: z
+      .array(
+        z.looseObject({
+          id: z.string().min(1),
+          profileId: z.string().min(1),
+          title: z.string(),
+          text: z.string(),
+          wordCount: z.number().optional(),
+          createdAt: z.string(),
+          updatedAt: z.string(),
+        }),
+      )
+      .optional(),
+    // Added later: older backups do not have it and must still restore.
     assignments: z
       .array(
         z.looseObject({
@@ -129,6 +145,7 @@ export function validateBackup(value: unknown): BackupCheck {
   const backup = parsed.data as unknown as BackupFile
   backup.data.materials ??= []
   backup.data.assignments ??= []
+  backup.data.courses ??= []
   return { ok: true, backup }
 }
 
@@ -159,6 +176,7 @@ export async function exportBackup(): Promise<BackupFile> {
     statusOverrides,
     materials,
     assignments,
+    courses,
   ] = await Promise.all([
     db.profiles.toArray(),
     db.progress.toArray(),
@@ -175,6 +193,7 @@ export async function exportBackup(): Promise<BackupFile> {
     db.statusOverrides.toArray(),
     db.materials.toArray(),
     db.assignments.toArray(),
+    db.courses.toArray(),
   ])
 
   return {
@@ -197,6 +216,7 @@ export async function exportBackup(): Promise<BackupFile> {
       statusOverrides,
       materials,
       assignments,
+      courses,
     },
   }
 }
@@ -223,6 +243,7 @@ export async function importBackup(backup: BackupFile): Promise<void> {
       db.statusOverrides,
       db.materials,
       db.assignments,
+      db.courses,
     ],
     async () => {
       await db.profiles.clear()
@@ -240,6 +261,7 @@ export async function importBackup(backup: BackupFile): Promise<void> {
       await db.statusOverrides.clear()
       await db.materials.clear()
       await db.assignments.clear()
+      await db.courses.clear()
 
       await db.profiles.bulkPut(data.profiles)
       await db.progress.bulkPut(data.progress)
@@ -256,6 +278,7 @@ export async function importBackup(backup: BackupFile): Promise<void> {
       await db.statusOverrides.bulkPut(data.statusOverrides)
       await db.materials.bulkPut(data.materials ?? [])
       await db.assignments.bulkPut(data.assignments ?? [])
+      await db.courses.bulkPut(data.courses ?? [])
     },
   )
 }

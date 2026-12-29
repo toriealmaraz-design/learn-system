@@ -1,19 +1,29 @@
-import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState, type FormEvent } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Card } from '../../components/card'
 import { PageHeader } from '../../components/page-header'
+import { listCourses, type CourseRecord } from '../../lib/storage/courses'
+import { useActiveProfile } from '../../lib/profile-context'
 
 type Message = { role: 'user' | 'assistant'; text: string }
 
 type Mode = 'default' | 'deep' | 'task' | 'homework'
 
 export function AiTutor() {
+  const { profileId } = useActiveProfile()
+  const [searchParams] = useSearchParams()
   const [mode, setMode] = useState<Mode>('default')
   const [question, setQuestion] = useState('')
   const [messages, setMessages] = useState<Message[]>([
     { role: 'assistant', text: 'Hi! Ask me a question about your lessons and I will help.' },
   ])
   const [busy, setBusy] = useState(false)
+  const [courses, setCourses] = useState<CourseRecord[]>([])
+  const [courseId, setCourseId] = useState<string>(searchParams.get('course') ?? '')
+
+  useEffect(() => {
+    void listCourses(profileId).then(setCourses)
+  }, [profileId])
 
   async function ask(e: FormEvent) {
     e.preventDefault()
@@ -23,10 +33,12 @@ export function AiTutor() {
     setQuestion('')
     setBusy(true)
     try {
+      const selected = courses.find((c) => c.id === courseId)
+      const context = selected ? selected.text.slice(0, 6000) : undefined
       const res = await fetch('/api/ai-tutor', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ question: q, mode }),
+        body: JSON.stringify({ question: q, mode, context }),
         credentials: 'same-origin',
       })
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; answer?: string; error?: string }
@@ -49,6 +61,15 @@ export function AiTutor() {
             </button>
           ))}
         </div>
+        {courses.length > 0 ? (
+          <label className="field">
+            <span>Ground in course</span>
+            <select className="select" value={courseId} onChange={(e) => setCourseId(e.target.value)}>
+              <option value="">None</option>
+              {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
+            </select>
+          </label>
+        ) : null}
         <div className="stack" style={{ gap: 8, maxHeight: 400, overflowY: 'auto' }}>
           {messages.map((m, i) => (
             <div key={i} className={`p-3 rounded-xl text-sm ${m.role === 'user' ? 'bg-slate-100 ml-8' : 'bg-teal-50 mr-8'}`}>

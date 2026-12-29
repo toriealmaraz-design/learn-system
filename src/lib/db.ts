@@ -156,6 +156,17 @@ export interface MaterialRecord {
   updatedAt: string
 }
 
+/** A learner's own course material (notes, readings) used to ground the AI tutor. */
+export interface CourseRecord {
+  id: string
+  profileId: string
+  title: string
+  text: string
+  wordCount: number
+  createdAt: string
+  updatedAt: string
+}
+
 /** A lesson a parent asked a child to do, optionally with a due date and a short note. */
 export interface AssignmentRecord {
   id: string
@@ -184,6 +195,7 @@ export const db = new Dexie('study-portal') as Dexie & {
   surveys: EntityTable<SurveyRecord, 'id'>
   materials: EntityTable<MaterialRecord, 'id'>
   assignments: EntityTable<AssignmentRecord, 'id'>
+  courses: EntityTable<CourseRecord, 'id'>
 }
 
 db.version(1).stores({
@@ -208,6 +220,10 @@ db.version(2).stores({
 
 db.version(3).stores({
   assignments: 'id, childProfileId, dueDate, lessonId',
+})
+
+db.version(4).stores({
+  courses: 'id, profileId, updatedAt',
 })
 
 export function progressId(profileId: string, lessonId: string): string {
