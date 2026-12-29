@@ -248,7 +248,7 @@ export function ParentArea() {
       <header className="parent__head">
         <div>
           <p className="eyebrow">Admin tools</p>
-          <h1>Content &amp; school tools</h1>
+          <h1>Content tools</h1>
           <p className="muted">
             Check lessons, assign work, turn notes into lessons, and keep backups.
           </p>
@@ -257,7 +257,7 @@ export function ParentArea() {
 
       <Tabs
         idPrefix="parent"
-        label="School tool sections"
+        label="Content tool sections"
         value={tab}
         onChange={setTab}
         tabs={[

@@ -18,6 +18,7 @@ import {
 import { Tabs as PupilTabs } from '../../components/tabs'
 import { useCatalog } from '../../lib/storage/hooks'
 import { ParentArea } from '../parent/parent-area'
+import { AdminSettings } from './admin-settings'
 import { LmsAdmin } from '../lms/lms-admin'
 import { HealthPanel } from './health-panel'
 import { CurriculumPanel } from './curriculum-panel'
@@ -401,7 +402,6 @@ export function AdminPage() {
             )}
           </Card>
 
-          <ParentArea />
         </div>
       )}
 
@@ -445,12 +445,9 @@ export function AdminPage() {
         <div className="stack">
           <Card className="stack">
             <h2 className="card__title">Settings</h2>
-            <p className="muted">Account and school setup. Use the tools below for account/password and backup controls.</p>
-            <div className="row">
-              <Link className="btn btn--secondary" to="/signin">Admin sign-in page</Link>
-            </div>
+            <p className="muted">Account and app setup, appearance, backups, and cloud sync.</p>
           </Card>
-          <ParentArea />
+          <AdminSettings />
         </div>
       )}
         </div>

@@ -225,7 +225,7 @@ export function ChildCard({ profile, entries }: { profile: Profile; entries: Cat
               <strong>Unlock every lesson</strong>
               <span className="subtle">
                 Lets {profile.nickname} open any lesson in order, even before finishing the one
-                before it. Useful when following what school is teaching this week.
+                before it. Useful when following what is being taught this week.
               </span>
             </span>
           </label>

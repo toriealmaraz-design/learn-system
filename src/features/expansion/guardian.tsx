@@ -11,12 +11,12 @@ export function GuardianView() {
   const [message, setMessage] = useState('Loading linked learners…')
   useEffect(() => {
     let active = true
-    if (parent) void expansionCall<{ children: Child[] }>('guardians').then(d => { if (active) { setChildren(d.children); setMessage(d.children.length ? '' : 'No learners are linked yet. Ask the school administrator to link your account.') } }).catch(e => { if (active) setMessage(e.message) })
+    if (parent) void expansionCall<{ children: Child[] }>('guardians').then(d => { if (active) { setChildren(d.children); setMessage(d.children.length ? '' : 'No learners are linked yet. Ask an administrator to link your account.') } }).catch(e => { if (active) setMessage(e.message) })
     return () => { active = false }
   }, [parent])
   if (!ready) return <div className="page">Checking your account…</div>
   if (!parent) return <div className="page stack"><h1>Guardian view</h1><p>Sign in with your administrator-provided guardian email and password.</p><ButtonLink to="/signin">Sign in</ButtonLink></div>
-  return <div className="page expansion stack"><header><p className="eyebrow">Private · read only</p><h1>Your learner’s progress</h1><p className="muted">Only learners linked by your school are shown. Assessment results are distinct from everyday lesson practice.</p></header>
+  return <div className="page expansion stack"><header><p className="eyebrow">Private · read only</p><h1>Your learner’s progress</h1><p className="muted">Only learners linked to your account are shown. Assessment results are distinct from everyday lesson practice.</p></header>
     <Button variant="secondary" onClick={() => void signOut()}>Sign out</Button>
     {message && <p role="status">{message}</p>}
     <div className="expansion__grid">{children.map((child, i) => <Card className="stack" key={i}><h2>{child.nickname}</h2><p>{child.classId}</p>{child.practice ? <p>{child.practice.completed} / {child.practice.total} checked lessons completed · {child.practice.mastered} mastered. Device-reported practice, last synced {new Date(child.practice.updated_at).toLocaleDateString()}.</p> : <p>No practice summary synced yet.</p>}<p>{child.progress.length} submitted assessments · {child.progress.filter(p => p.reviewed_at).length} teacher reviewed</p>

@@ -239,11 +239,11 @@ export function Dashboard() {
         </section>
       ) : null}
 
-      <section className="dashboard__section" aria-labelledby="school-heading">
+      <section className="dashboard__section" aria-labelledby="subjects-heading">
         <div className="dashboard__section-head">
           <div>
-            <p className="eyebrow">School</p>
-            <h2 id="school-heading">Subjects</h2>
+            <p className="eyebrow">Learning</p>
+            <h2 id="subjects-heading">Subjects</h2>
           </div>
         </div>
 

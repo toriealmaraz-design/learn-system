@@ -264,7 +264,7 @@ export function AuthScreen() {
               />
               <span>
                 I am the parent or guardian. I understand only a nickname and learning progress are
-                kept for each child — no real names, birth dates or school details.
+                kept for each child — no real names, birth dates or other personal details.
               </span>
             </label>
           ) : null}

@@ -10,7 +10,7 @@ import { computeCurrentStreak } from '../../lib/learning/streak'
 import { useActiveProfile, useProfile } from '../../lib/profile-context'
 import { activeDatesFrom } from '../../lib/storage/activity'
 import { useActivity, useBadgeRecords, useCatalog, useProgressMap } from '../../lib/storage/hooks'
-import { saveProfileSettings } from '../../lib/storage/settings'
+import { saveAppSettings, saveProfileSettings } from '../../lib/storage/settings'
 import { useReadAloud } from '../../lib/tts'
 import { todayKey } from '../../lib/dates'
 
@@ -95,7 +95,7 @@ export function ProfilePage() {
 
 export function SettingsPage() {
   const { profile, profileId, settings } = useActiveProfile()
-  const { clearProfile } = useProfile()
+  const { appSettings, clearProfile } = useProfile()
   const { state, playText, stop } = useReadAloud()
   const [message, setMessage] = useState('')
 
@@ -136,6 +136,14 @@ export function SettingsPage() {
             </div>
           </>
         )}
+      </Card>
+      <Card className="stack">
+        <h2 className="card__title">Appearance</h2>
+        <p className="muted">Choose light or dark mode. The choice applies across the whole portal.</p>
+        <div className="row">
+          <button className={`btn btn--sm ${appSettings.theme === 'light' ? 'btn--primary' : 'btn--secondary'}`} type="button" onClick={() => void saveAppSettings({ theme: 'light' })}>Light</button>
+          <button className={`btn btn--sm ${appSettings.theme === 'dark' ? 'btn--primary' : 'btn--secondary'}`} type="button" onClick={() => void saveAppSettings({ theme: 'dark' })}>Dark</button>
+        </div>
       </Card>
       <Card className="stack">
         <h2 className="card__title">Learning</h2>

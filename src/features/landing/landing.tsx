@@ -169,7 +169,7 @@ export function LandingPage() {
         <section className="page landing-section" aria-labelledby="subjects-title">
           <p className="eyebrow">Subjects</p>
           <h2 id="subjects-title">Start with the subjects that matter</h2>
-          <p className="muted landing-section__lead">From Primary to SHS, lessons build step by step across the full class ladder.</p>
+          <p className="muted landing-section__lead">Lessons build step by step across every level.</p>
           <div className="landing-subjects landing-subjects--core">
             {SUBJECTS.map((subject) => (
               <div key={subject.id} className="landing-subject landing-glass landing-lane">

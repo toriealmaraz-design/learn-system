@@ -202,7 +202,7 @@ export function SignInPage() {
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   autoComplete="username"
-                  placeholder="e.g. ama.m or teacher@school.org"
+                  placeholder="e.g. ama.m or teacher@example.org"
                   required
                 />
               </div>
