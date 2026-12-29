@@ -60,7 +60,7 @@ export function LandingPage() {
               <span className="landing-hero__accent"> Learn it. Try it. Remember it.</span>
             </h1>
             <p className="landing-hero__lead">
-              Short lessons, practice with feedback, tests, certificates and a guardian view. Built for phone screens and slow connections.
+              Short lessons, practice with feedback, tests and certificates. Built for phone screens and slow connections.
             </p>
             <div className="landing-hero__actions">
               <Link className="btn btn--primary btn--lg" to="/signin?tab=signup">Create an account</Link>
@@ -170,7 +170,7 @@ export function LandingPage() {
           <p className="eyebrow">Subjects</p>
           <h2 id="subjects-title">Start with the subjects that matter</h2>
           <p className="muted landing-section__lead">From Primary to SHS, lessons build step by step across the full class ladder.</p>
-          <div className="landing-subjects">
+          <div className="landing-subjects landing-subjects--core">
             {SUBJECTS.map((subject) => (
               <div key={subject.id} className="landing-subject landing-glass landing-lane">
                 <div className="landing-subject__icon"><Icon name={subject.icon} size={24} /></div>

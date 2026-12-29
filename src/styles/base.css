@@ -32,21 +32,17 @@ body {
 }
 
 h1 .accent-text,
-h2 .accent-text,
-.hero__title .accent-text {
-  background-image: linear-gradient(100deg, #BBE7F6 0%, var(--brand) 45%, #78D0ED 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+h2 .accent-text {
+  color: var(--brand);
 }
 
 h1,
 h2,
 h3,
 h4 {
-  line-height: 1.2;
+  line-height: 1.18;
   font-weight: 800;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
@@ -193,7 +189,7 @@ ol {
 }
 .state-block__title { color: var(--text); font-size: var(--text-lg); font-weight: 800; }
 .state-block--error { border-color: var(--danger-border); background: var(--danger-soft); }
-.state-block--offline { border-color: #D4C27A; background: var(--warning-soft); }
+.state-block--offline { border-color: var(--warning); background: var(--warning-soft); }
 .spinner {
   width: 28px; height: 28px;
   border: 3px solid var(--border);

@@ -1,34 +1,49 @@
-/* Admin workspace: sidebar + main panel, deep teal glass look. */
+/* Admin workspace: deep navy sidebar + warm paper content area. */
 .admin-shell {
   display: grid;
   grid-template-columns: 1fr;
-  min-height: calc(100vh - 68px);
-  max-width: 1400px;
-  margin-inline: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
+  background: var(--bg);
 }
 
+/* The sidebar re-maps tokens so shared buttons and brand stay readable on navy. */
 .admin-side {
+  --text: #F4F6FF;
+  --text-muted: #B8C1DA;
+  --text-subtle: #8F9BBD;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --surface: #1E2947;
+  --surface-2: rgba(255, 255, 255, 0.08);
+  --surface-3: rgba(255, 255, 255, 0.14);
+  --brand: #A5B0FF;
+  --brand-hover: #C3CAFF;
+  --brand-soft: rgba(165, 176, 255, 0.16);
+  --brand-border: rgba(165, 176, 255, 0.42);
+  --on-brand: #131B33;
+
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   padding: var(--space-5) var(--space-4);
-  border-bottom: 1px solid var(--border);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--surface) 78%, var(--brand) 6%) 0%, color-mix(in srgb, var(--surface) 72%, transparent) 100%),
-    var(--surface);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  background: var(--ink-panel);
+  color: var(--text);
+  border-right: 1px solid var(--border);
 }
+.admin-side .brand { color: #FFFFFF; }
+.admin-side .brand__mark { background: #FFFFFF; color: var(--ink-panel); box-shadow: none; }
+.admin-side .brand__word-accent { color: #A5B0FF; }
 
 .admin-side__brand { margin-bottom: var(--space-2); }
 .admin-side__label {
   font-size: var(--text-xs);
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-subtle);
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-3);
 }
 .admin-side__nav { display: flex; flex-direction: column; gap: 4px; }
 .admin-side__link {
@@ -42,19 +57,20 @@
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--text-muted);
-  font-weight: 650;
+  font-weight: 600;
   font-size: var(--text-sm);
   text-align: left;
   transition: background-color var(--transition), color var(--transition), border-color var(--transition);
 }
-.admin-side__link:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); color: var(--text); }
+.admin-side__link:hover { background: var(--surface-2); color: #FFFFFF; }
 .admin-side__link.is-active {
-  background-image: linear-gradient(135deg, color-mix(in srgb, var(--brand) 22%, transparent), color-mix(in srgb, #78D0ED 10%, transparent));
-  border-color: color-mix(in srgb, var(--brand) 42%, transparent);
-  color: var(--brand);
-  box-shadow: inset 0 1px 0 rgba(187, 231, 246, 0.08);
+  background: var(--brand-soft);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 #A5B0FF;
 }
 .admin-side__badge { margin-left: auto; min-height: 24px; font-size: var(--text-xs); }
+.admin-side .pill--accent { background: var(--accent); color: var(--on-accent); border-color: transparent; }
 .admin-side__footer {
   margin-top: auto;
   display: flex;
@@ -73,7 +89,11 @@
   padding: 0 var(--space-1);
 }
 
-.admin-main { min-width: 0; padding: var(--space-5) var(--space-4) var(--space-12); }
+.admin-main {
+  min-width: 0;
+  padding: var(--space-5) var(--space-4) var(--space-12);
+  background: var(--bg);
+}
 .admin-top {
   display: flex;
   flex-wrap: wrap;
@@ -84,64 +104,73 @@
   margin-bottom: var(--space-5);
   border-bottom: 1px solid var(--border);
 }
-.admin-top h1 { margin: var(--space-1) 0; font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -0.03em; }
-.admin-top__pills { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.admin-top h1 {
+  margin: var(--space-1) 0;
+  font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+  letter-spacing: -0.04em;
+}
+.admin-top__pills { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
 
 .admin-body { display: flex; flex-direction: column; gap: var(--space-4); }
-.admin-page__head { display:flex; justify-content:space-between; gap:var(--space-4); align-items:flex-start; flex-wrap:wrap; }
-.admin-kpis { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-4); }
+.admin-page__head { display: flex; justify-content: space-between; gap: var(--space-4); align-items: flex-start; flex-wrap: wrap; }
+
+/* KPI tiles */
+.admin-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-4); }
 .admin-kpis .card {
   position: relative;
   overflow: hidden;
+  padding: var(--space-5);
+  border-top: 3px solid var(--brand);
 }
-.admin-kpis .card::after {
-  content: '';
-  position: absolute;
-  inset: auto -20% -60% auto;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--brand) 26%, transparent), transparent 70%);
-  pointer-events: none;
-}
+.admin-kpis .card:nth-child(2) { border-top-color: var(--success); }
+.admin-kpis .card:nth-child(3) { border-top-color: var(--accent); }
+.admin-kpis .card:nth-child(4) { border-top-color: var(--danger); }
+.admin-kpis .card::after { display: none; }
+.admin-kpis .eyebrow { color: var(--text-muted); }
 .admin-kpis .hero__goal-count {
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
-  background-image: linear-gradient(100deg, var(--text) 20%, var(--brand) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin-top: var(--space-1);
 }
-.admin-grid { display:grid; gap: var(--space-4); }
+
+.admin-grid { display: grid; gap: var(--space-4); }
+
 .admin-list-row {
-  display:flex; justify-content:space-between; gap:var(--space-3); align-items:flex-start;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  align-items: flex-start;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--surface-2) 45%, transparent);
-  flex-wrap:wrap;
+  background: var(--bg-elevated);
+  flex-wrap: wrap;
+  transition: border-color var(--transition);
 }
-.admin-list-row:last-child { padding-bottom: var(--space-3); }
-.admin-page .page { padding-left:0; padding-right:0; max-width:none; }
+.admin-list-row:hover { border-color: var(--border-strong); }
+.admin-page .page { padding-left: 0; padding-right: 0; max-width: none; }
 
 @media (min-width: 640px) {
   .admin-side__nav { flex-direction: row; flex-wrap: wrap; }
   .admin-side__link { width: auto; }
+  .admin-side__link.is-active { box-shadow: none; }
   .admin-main { padding-inline: var(--space-6); }
 }
 
 @media (min-width: 1000px) {
-  .admin-shell { grid-template-columns: 260px minmax(0, 1fr); }
+  .admin-shell { grid-template-columns: 264px minmax(0, 1fr); }
   .admin-side {
     position: sticky;
-    top: 68px;
-    height: calc(100vh - 68px);
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
     overflow-y: auto;
     padding: var(--space-6) var(--space-4);
-    border-bottom: none;
-    border-right: 1px solid var(--border);
   }
   .admin-side__nav { flex-direction: column; flex-wrap: nowrap; }
   .admin-side__link { width: 100%; }
+  .admin-side__link.is-active { box-shadow: inset 3px 0 0 #A5B0FF; }
   .admin-main { padding: var(--space-8) var(--space-8) var(--space-12); }
   .admin-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -150,15 +179,15 @@
 .admin-health__item {
   padding: 0.75rem 1rem;
   border-radius: 0.75rem;
-  border: 1px solid color-mix(in oklab, var(--border, #333) 80%, transparent);
+  border: 1px solid var(--border);
 }
 .admin-health__item--ok {
-  border-color: color-mix(in oklab, #3d9a6a 40%, transparent);
-  background: color-mix(in oklab, #3d9a6a 12%, transparent);
+  border-color: color-mix(in oklab, var(--success) 45%, transparent);
+  background: var(--success-soft);
 }
 .admin-health__item--bad {
-  border-color: color-mix(in oklab, #c45c5c 40%, transparent);
-  background: color-mix(in oklab, #c45c5c 12%, transparent);
+  border-color: color-mix(in oklab, var(--danger) 45%, transparent);
+  background: var(--danger-soft);
 }
 .admin-curriculum__pre {
   max-height: 320px;
@@ -166,7 +195,8 @@
   font-size: 0.75rem;
   padding: 0.75rem;
   border-radius: 0.5rem;
-  background: color-mix(in oklab, #000 35%, transparent);
+  background: #0F162A;
+  color: #E2E8FF;
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -176,5 +206,5 @@
   gap: 1rem;
   flex-wrap: wrap;
   padding: 0.75rem 0;
-  border-bottom: 1px solid color-mix(in oklab, var(--border, #333) 60%, transparent);
+  border-bottom: 1px solid var(--border);
 }

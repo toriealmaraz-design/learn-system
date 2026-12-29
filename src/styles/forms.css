@@ -34,10 +34,17 @@
   min-width: 0;
   min-height: var(--tap);
   padding: var(--space-2) var(--space-3);
-  background: var(--surface-2);
+  background: var(--bg-elevated);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   color: var(--text);
+  transition: border-color var(--transition);
+}
+
+.input:hover,
+.textarea:hover,
+.select:hover {
+  border-color: var(--text-subtle);
 }
 
 .textarea {
@@ -56,6 +63,7 @@
 .select:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 1px;
+  border-color: var(--brand);
 }
 
 .choice-row {

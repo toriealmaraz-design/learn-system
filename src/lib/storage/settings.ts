@@ -19,7 +19,7 @@ export interface ProfileSettings {
 }
 
 export const DEFAULT_APP_SETTINGS: AppSettings = {
-  theme: 'dark',
+  theme: 'light',
   parentPinHash: null,
   parentPinSalt: null,
 }
@@ -45,7 +45,7 @@ function asRecord(value: unknown): Record<string, unknown> {
 export function mergeAppSettings(value: unknown): AppSettings {
   const record = asRecord(value)
   return {
-    theme: record.theme === 'light' ? 'light' : 'dark',
+    theme: record.theme === 'dark' ? 'dark' : 'light',
     parentPinHash: typeof record.parentPinHash === 'string' ? record.parentPinHash : null,
     parentPinSalt: typeof record.parentPinSalt === 'string' ? record.parentPinSalt : null,
   }

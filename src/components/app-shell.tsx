@@ -77,10 +77,11 @@ export function AppShell({ children }: { children: ReactNode }) {
     [dueCount],
   )
 
-  const hideTopbar = location.pathname === '/'
+  const isAdmin = location.pathname.startsWith('/admin')
+  const hideTopbar = location.pathname === '/' || isAdmin
 
   return (
-    <div className={`shell${inLearnerArea ? ' shell--with-nav' : ''}`}>
+    <div className={`shell${inLearnerArea ? ' shell--with-nav' : ''}${isAdmin ? ' shell--admin' : ''}`}>
       <a className="skip-link" href="#main">
         Skip to main content
       </a>

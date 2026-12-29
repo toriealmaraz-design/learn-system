@@ -1,6 +1,7 @@
 /* ==========================================================================
    Study Portal design tokens
-   Identity: deep teal glass + ice cyan accents. Calm, focused, modern LMS.
+   Identity: warm paper canvas, royal indigo actions, amber highlights and
+   deep navy panels. A clear, calm workspace for learning.
    ========================================================================== */
 
 :root {
@@ -8,10 +9,10 @@
     'Plus Jakarta Sans Variable', 'Noto Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, monospace;
 
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
   --radius-pill: 999px;
 
   --space-1: 4px;
@@ -31,7 +32,7 @@
   --text-xl: 1.375rem;
   --text-2xl: 1.75rem;
   --text-3xl: 2.25rem;
-  --text-hero: clamp(2.15rem, 5.5vw, 3.6rem);
+  --text-hero: clamp(2.3rem, 5.4vw, 3.9rem);
 
   --tap: 44px;
   --content-max: 1200px;
@@ -39,80 +40,93 @@
 }
 
 :root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #F5F3EE;
+  --bg-elevated: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #F1EFE9;
+  --surface-3: #E7E3DA;
+  --border: #E3DED4;
+  --border-strong: #CFC8BA;
+
+  --text: #1B2338;
+  --text-muted: #555E73;
+  --text-subtle: #7A8296;
+
+  --brand: #3B4CE2;
+  --brand-hover: #2C3AC7;
+  --brand-soft: #ECEEFD;
+  --brand-border: #BFC5F7;
+  --on-brand: #FFFFFF;
+
+  --accent: #E9A23B;
+  --accent-hover: #F0B45A;
+  --accent-soft: #FDF1DF;
+  --on-accent: #2B1B02;
+
+  --success: #1B7F5A;
+  --success-soft: #E3F4EC;
+  --danger: #BE3B33;
+  --danger-soft: #FBEAE8;
+  --danger-border: #E9BFBB;
+  --warning: #946200;
+  --warning-soft: #FCF0D7;
+
+  /* Deep panels (admin sidebar, welcome banner, auth aside, CTA band) */
+  --ink-panel: #161E36;
+  --ink-panel-2: #1E2947;
+  --on-ink: #F4F6FF;
+  --on-ink-muted: #B8C1DA;
+
+  --shadow: 0 1px 2px rgba(27, 35, 56, 0.05), 0 14px 30px -22px rgba(27, 35, 56, 0.28);
+  --shadow-lg: 0 2px 4px rgba(27, 35, 56, 0.05), 0 28px 50px -30px rgba(27, 35, 56, 0.4);
+  --focus-ring: #3B4CE2;
+  --hero-glow: radial-gradient(1100px 520px at 100% -10%, rgba(59, 76, 226, 0.07), transparent 62%),
+    radial-gradient(800px 420px at -10% 10%, rgba(233, 162, 59, 0.08), transparent 60%);
+}
+
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #041018;
-  --bg-elevated: #071925;
-  --surface: #0A2634;
-  --surface-2: #0E3445;
-  --surface-3: #14465B;
-  --border: rgba(120, 208, 237, 0.16);
-  --border-strong: rgba(120, 208, 237, 0.34);
+  --bg: #0C1120;
+  --bg-elevated: #121A2E;
+  --surface: #141D33;
+  --surface-2: #1B2742;
+  --surface-3: #243354;
+  --border: #283656;
+  --border-strong: #3A4B72;
 
-  --text: #F2FAFD;
-  --text-muted: #C4DCE6;
-  --text-subtle: #8FB6C4;
+  --text: #F1F4FF;
+  --text-muted: #B6C0DA;
+  --text-subtle: #8995B5;
 
-  --brand: #34B8E5;
-  --brand-hover: #5ECDF2;
-  --brand-soft: rgba(52, 184, 229, 0.14);
-  --brand-border: rgba(52, 184, 229, 0.38);
-  --on-brand: #04222B;
+  --brand: #8D9AFF;
+  --brand-hover: #A6B0FF;
+  --brand-soft: rgba(141, 154, 255, 0.16);
+  --brand-border: rgba(141, 154, 255, 0.42);
+  --on-brand: #101736;
 
-  --accent: #78D0ED;
-  --accent-hover: #9BE0F6;
-  --accent-soft: rgba(120, 208, 237, 0.14);
-  --on-accent: #04222B;
+  --accent: #F2B24C;
+  --accent-hover: #F7C26B;
+  --accent-soft: rgba(242, 178, 76, 0.16);
+  --on-accent: #2A1B03;
 
-  --success: #58D6A6;
-  --success-soft: rgba(88, 214, 166, 0.14);
-  --danger: #FF9494;
-  --danger-soft: rgba(255, 120, 120, 0.14);
-  --danger-border: rgba(255, 148, 148, 0.4);
+  --success: #4FD1A0;
+  --success-soft: rgba(79, 209, 160, 0.14);
+  --danger: #FF9A92;
+  --danger-soft: rgba(255, 154, 146, 0.14);
+  --danger-border: rgba(255, 154, 146, 0.4);
   --warning: #F2C45A;
   --warning-soft: rgba(242, 196, 90, 0.14);
 
-  --shadow: 0 1px 0 rgba(187, 231, 246, 0.05) inset, 0 28px 60px -32px rgba(0, 0, 0, 0.85);
-  --focus-ring: #78D0ED;
-  --hero-glow: radial-gradient(900px 520px at 8% -10%, rgba(52, 184, 229, 0.2), transparent 60%),
-    radial-gradient(760px 480px at 96% 4%, rgba(21, 124, 158, 0.22), transparent 62%);
-}
+  --ink-panel: #182242;
+  --ink-panel-2: #212E55;
+  --on-ink: #F4F6FF;
+  --on-ink-muted: #B8C1DA;
 
-:root[data-theme='light'] {
-  color-scheme: light;
-  --bg: #F2FAFD;
-  --bg-elevated: #FFFFFF;
-  --surface: #FFFFFF;
-  --surface-2: #E6F3F8;
-  --surface-3: #D6EAF2;
-  --border: #C6DEE8;
-  --border-strong: #9EC5D4;
-
-  --text: #06222B;
-  --text-muted: #3A5864;
-  --text-subtle: #5A7884;
-
-  --brand: #0B6E8C;
-  --brand-hover: #085A73;
-  --brand-soft: #E2F3F9;
-  --brand-border: #A9D4E2;
-  --on-brand: #FFFFFF;
-
-  --accent: #157C9E;
-  --accent-hover: #116581;
-  --accent-soft: #E2F3F9;
-  --on-accent: #FFFFFF;
-
-  --success: #157A53;
-  --success-soft: #E4F5EE;
-  --danger: #B3261E;
-  --danger-soft: #FBEAE8;
-  --danger-border: #E7B9B6;
-  --warning: #9A5B00;
-  --warning-soft: #FFF4D6;
-
-  --shadow: 0 1px 2px rgba(6, 34, 43, 0.05), 0 16px 34px -24px rgba(6, 34, 43, 0.35);
-  --focus-ring: #157C9E;
-  --hero-glow: radial-gradient(900px 520px at 8% -10%, rgba(52, 184, 229, 0.16), transparent 60%),
-    radial-gradient(760px 480px at 96% 4%, rgba(21, 124, 158, 0.12), transparent 62%);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 36px -26px rgba(0, 0, 0, 0.85);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.4), 0 30px 60px -32px rgba(0, 0, 0, 0.9);
+  --focus-ring: #8D9AFF;
+  --hero-glow: radial-gradient(1100px 520px at 100% -10%, rgba(141, 154, 255, 0.12), transparent 62%),
+    radial-gradient(800px 420px at -10% 10%, rgba(242, 178, 76, 0.07), transparent 60%);
 }

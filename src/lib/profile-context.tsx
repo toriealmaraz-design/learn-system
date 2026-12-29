@@ -124,7 +124,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement
     root.dataset.theme = appSettings.theme
     const meta = document.querySelector('meta[name="theme-color"]')
-    meta?.setAttribute('content', appSettings.theme === 'light' ? '#F2FAFD' : '#041018')
+    meta?.setAttribute('content', appSettings.theme === 'light' ? '#F5F3EE' : '#0C1120')
   }, [appSettings.theme])
 
   useEffect(() => {

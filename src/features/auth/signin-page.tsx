@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Card } from '../../components/card'
+import { Icon } from '../../components/icon'
 import { Tabs, TabPanel } from '../../components/tabs'
 import { signIn as adminSignIn } from '../../lib/auth/client'
 import { useAuth } from '../../lib/auth/context'
@@ -146,13 +147,32 @@ export function SignInPage() {
   }
 
   return (
-    <main id="main" className="page auth-page" style={{ maxWidth: 560 }}>
-      <div className="stack">
-        <p className="eyebrow">Study Portal</p>
-        <h1>Welcome</h1>
-        <p className="muted">One place to sign in or create an account. No class code needed.</p>
+    <main id="main" className="page auth-page">
+      <div className="auth-shell">
+        <aside className="auth-aside">
+          <Link to="/" className="brand" aria-label="Study Portal home">
+            <span className="brand__mark" aria-hidden="true">S</span>
+            <span className="brand__word">Study<span className="brand__word-accent">Portal</span></span>
+          </Link>
+          <div className="auth-aside__copy">
+            <p className="eyebrow">Your learning space</p>
+            <p className="auth-aside__title">Learn it. Try it. Remember it.</p>
+            <p className="auth-aside__text">Short lessons, practice with feedback, and review that helps you remember. Built for phones and slow connections.</p>
+          </div>
+          <ul className="auth-aside__list">
+            <li><Icon name="book" size={18} /><span>Lessons from Primary 1 to SHS 3</span></li>
+            <li><Icon name="target" size={18} /><span>Maths, English, Science and Computing</span></li>
+            <li><Icon name="trophy" size={18} /><span>Practice, tests and certificates</span></li>
+          </ul>
+        </aside>
+        <div className="auth-panel">
+          <div className="auth-panel__head">
+            <p className="eyebrow">Welcome</p>
+            <h1>Sign in or create an account</h1>
+            <p className="muted">No class code needed. Learners use a username. Teachers and admins use an email.</p>
+          </div>
 
-        <Card className="stack">
+          <Card className="stack">
           <Tabs
             label="Account"
             idPrefix="auth"
@@ -304,8 +324,9 @@ export function SignInPage() {
             </form>
           </TabPanel>
           )}
-        </Card>
-
+          </Card>
+          <Link className="auth-panel__back" to="/"><Icon name="arrowLeft" size={16} /> Back to home</Link>
+        </div>
       </div>
     </main>
   )

@@ -17,7 +17,7 @@
 }
 
 .modal::backdrop {
-  background: rgba(4, 8, 18, 0.72);
+  background: rgba(15, 22, 42, 0.55);
   backdrop-filter: blur(2px);
 }
 
