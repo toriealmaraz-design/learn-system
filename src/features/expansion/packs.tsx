@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button, ButtonLink } from '../../components/button'
 import { Card } from '../../components/card'
+import { PageHeader } from '../../components/page-header'
 import { useCatalog } from '../../lib/storage/hooks'
 import { useProfile } from '../../lib/profile-context'
 import { checkPack, createPack, installPack, PACK_BUDGET } from '../../lib/expansion/packs'
@@ -40,7 +41,7 @@ export function OfflinePacksPage() {
     try { const count = await installPack(incoming, replace); setIncoming(null); setMessage(`${count} lessons installed on this device. Open them from your subject path.`) }
     catch (e) { setMessage((e as Error).message) } finally { setBusy(false) }
   }
-  return <div className="page expansion stack"><header><p className="eyebrow">Text lessons · 2 MB maximum</p><h1>Offline lesson packs</h1><p className="muted">Choose checked lessons, prepare a small pack, and transfer it yourself. Packs contain no learner data. The app must already be installed or loaded on the receiving device; these files do not install the app.</p></header><ButtonLink to="/home" variant="secondary">Back to learning</ButtonLink>
+  return <div className="page expansion stack"><PageHeader eyebrow="Text lessons · 2 MB maximum" title="Offline lesson packs" subtitle="Choose checked lessons, prepare a small pack, and transfer it yourself. Packs contain no learner data. The app must already be installed or loaded on the receiving device; these files do not install the app." /><ButtonLink to="/home" variant="secondary">Back to learning</ButtonLink>
     {message && <p role="status">{message}</p>}
     <div className="expansion__grid"><Card className="stack"><h2>Prepare a pack</h2><p>Images and recorded audio are excluded by rejecting media-bearing lessons, so no missing-media promises are made.</p>
       <div style={{ maxHeight: 360, overflow: 'auto' }}>{entries.map(e => <label key={e.id}><input type="checkbox" checked={chosen.includes(e.id)} onChange={event => { setPack(null); setChosen(event.target.checked ? [...chosen, e.id] : chosen.filter(id => id !== e.id)) }} /> {e.title} · {e.subjectId}</label>)}</div>

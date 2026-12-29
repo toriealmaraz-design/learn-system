@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button, ButtonLink } from '../../components/button'
 import { Card } from '../../components/card'
+import { PageHeader } from '../../components/page-header'
 import { useAuth } from '../../lib/auth/context'
 import './lms-admin.css'
 
@@ -71,17 +72,7 @@ export function LmsAdmin() {
 
   return (
     <div className="page lms-admin">
-      <header className="lms-admin__head">
-        <div>
-          <p className="eyebrow">Single-instructor LMS</p>
-          <h1>Instructor console</h1>
-          <p className="muted">Manage cohorts, track learners, review submissions, and run the 3-month curriculum at scale.</p>
-        </div>
-        <div className="row">
-          <ButtonLink to="/curriculum" variant="secondary">Curriculum plan</ButtonLink>
-          <ButtonLink to="/admin" variant="ghost">Admin console</ButtonLink>
-        </div>
-      </header>
+      <PageHeader eyebrow="Single-instructor LMS" title="Instructor console" subtitle="Manage cohorts, track learners, review submissions, and run the 3-month curriculum at scale." actions={<><ButtonLink to="/curriculum" variant="secondary">Curriculum plan</ButtonLink><ButtonLink to="/admin" variant="ghost">Admin console</ButtonLink></>} />
 
       <div className="lms-admin__kpis">
         <Card className="kpi"><span className="kpi__label">Learners</span><strong>{summary?.learners ?? learners.length}</strong></Card>

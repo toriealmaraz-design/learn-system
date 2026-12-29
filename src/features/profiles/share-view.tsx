@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Card } from '../../components/card'
+import { PageHeader } from '../../components/page-header'
 import { CLASS_LABELS } from '../../content/classes'
 import './profile-form.css'
 
@@ -37,8 +38,7 @@ export function ShareProgressView() {
 
   return (
     <main id="main" className="page stack">
-      <p className="eyebrow">Shared progress · read only</p>
-      <h1>{data.nickname}</h1>
+      <PageHeader eyebrow="Shared progress · read only" title={data.nickname} />
       <p className="muted">{CLASS_LABELS[data.classId as keyof typeof CLASS_LABELS] ?? data.classId}</p>
       <Card className="stack">
         <h2 className="card__title">Practice</h2>

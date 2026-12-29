@@ -2,6 +2,7 @@ import { useMemo, useRef, useState, type ChangeEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Button, ButtonLink } from '../../components/button'
 import { Card } from '../../components/card'
+import { PageHeader } from '../../components/page-header'
 import { Icon } from '../../components/icon'
 import { Modal } from '../../components/modal'
 import { Tabs } from '../../components/tabs'
@@ -245,15 +246,7 @@ export function ParentArea() {
 
   return (
     <div className="page parent">
-      <header className="parent__head">
-        <div>
-          <p className="eyebrow">Admin tools</p>
-          <h1>Content tools</h1>
-          <p className="muted">
-            Check lessons, assign work, turn notes into lessons, and keep backups.
-          </p>
-        </div>
-      </header>
+      <PageHeader eyebrow="Admin tools" title="Content tools" subtitle="Check lessons, assign work, turn notes into lessons, and keep backups." />
 
       <Tabs
         idPrefix="parent"

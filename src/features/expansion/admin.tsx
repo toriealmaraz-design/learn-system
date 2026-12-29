@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button, ButtonLink } from '../../components/button'
 import { Card } from '../../components/card'
+import { PageHeader } from '../../components/page-header'
 import { useAuth } from '../../lib/auth/context'
 import { expansionCall } from '../../lib/expansion/client'
 import { certificateEligible, type Assessment } from '../../lib/expansion/rules'
@@ -31,7 +32,7 @@ export function ExpansionAdmin() {
   }
   if (!ready) return <div className="page">Checking access…</div>
   if (!parent || parent.role === 'guardian') return <div className="page stack"><h1>Administrator access required</h1><ButtonLink to="/signin">Sign in</ButtonLink></div>
-  return <div className="page expansion stack"><header><p className="eyebrow">Teacher tools</p><h1>Assessments & guardian access</h1><p className="muted">Neon setup is required for these private records. Existing local lesson practice stays independent.</p></header><ButtonLink to="/admin" variant="secondary">Back to admin</ButtonLink>
+  return <div className="page expansion stack"><PageHeader eyebrow="Teacher tools" title="Assessments & guardian access" subtitle="Neon setup is required for these private records. Existing local lesson practice stays independent." /><ButtonLink to="/admin" variant="secondary">Back to admin</ButtonLink>
     {message && <p role="status">{message}</p>}
     <div className="expansion__grid"><Card className="stack"><h2>Schedule an assessment</h2><p>Import a teacher-authored JSON definition, check every question and answer, then publish. See docs/expansions.md for its format. Published tests are immutable; each learner gets one timed attempt.</p>
       <label>Definition file<input type="file" accept=".json" onChange={e => { const file = e.target.files?.[0]; if (file) void file.text().then(setDefinition) }} /></label>

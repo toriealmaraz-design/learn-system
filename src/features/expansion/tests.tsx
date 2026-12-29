@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button, ButtonLink } from '../../components/button'
 import { Card } from '../../components/card'
+import { PageHeader } from '../../components/page-header'
 import { expansionCall } from '../../lib/expansion/client'
 import { deadline, type Assessment } from '../../lib/expansion/rules'
 import { db } from '../../lib/db'
@@ -47,7 +48,7 @@ export function TestsPage() {
     } catch (e) { setMessage((e as Error).message) } finally { setBusy(false) }
   }
   const end = active ? deadline(active.definition as Assessment, startedAt) : 0
-  return <div className="page expansion stack"><header><p className="eyebrow">One attempt · teacher reviewed</p><h1>Unit & term tests</h1><p className="muted">Tests need an internet connection. Every question counts equally; unanswered questions count as incorrect. Your timer continues if you leave.</p></header>
+  return <div className="page expansion stack"><PageHeader eyebrow="One attempt · teacher reviewed" title="Unit & term tests" subtitle="Tests need an internet connection. Every question counts equally; unanswered questions count as incorrect. Your timer continues if you leave." />
     <ButtonLink to="/home" variant="secondary">Back to learning</ButtonLink>
     {message && <p role="status">{message}</p>}
     {active ? <Card className="stack"><h2>{active.definition.title}</h2><p role="timer">{Math.max(0, Math.ceil((end - now) / 60000))} minutes remaining</p>

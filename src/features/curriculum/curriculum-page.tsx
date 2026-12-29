@@ -1,4 +1,5 @@
 import { Card } from '../../components/card'
+import { PageHeader } from '../../components/page-header'
 import { Icon } from '../../components/icon'
 import { THREE_MONTH_PLAN } from '../../content/curriculum-plan'
 import { CLASS_IDS, CLASS_LABELS } from '../../content/classes'
@@ -18,14 +19,7 @@ const discovery = feed as Feed
 export function CurriculumPage() {
   return (
     <div className="page curriculum-page">
-      <header className="curriculum-page__head">
-        <p className="eyebrow">LMS curriculum</p>
-        <h1>3-month learning plan</h1>
-        <p className="muted">
-          Structured Term 1 plan across Ghana Basic Education classes. Lessons are delivered in-app; the
-          daily discovery feed below collects public curriculum references for parent/admin review.
-        </p>
-      </header>
+      <PageHeader eyebrow="LMS curriculum" title="3-month learning plan" subtitle="Structured Term 1 plan across Ghana Basic Education classes. Lessons are delivered in-app; the daily discovery feed below collects public curriculum references for parent and admin review." />
 
       <section className="curriculum-page__section">
         <h2>Classes covered</h2>

@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/card'
+import { PageHeader } from '../../components/page-header'
 
 export function PrivacyPage() {
   return (
     <main id="main" className="page stack" style={{ maxWidth: 800 }}>
-      <p className="eyebrow">Privacy</p>
-      <h1>Privacy and data</h1>
+      <PageHeader eyebrow="Privacy" title="Privacy and data" />
       <Card className="stack">
         <p>Study Portal collects only what is needed for learning.</p>
         <ul className="landing-checks landing-checks--plain" style={{ display: 'grid', gap: 12 }}>
@@ -24,8 +24,7 @@ export function PrivacyPage() {
 export function HelpPage() {
   return (
     <main id="main" className="page stack" style={{ maxWidth: 800 }}>
-      <p className="eyebrow">Help</p>
-      <h1>Need help?</h1>
+      <PageHeader eyebrow="Help" title="Need help?" />
       <Card className="stack">
         <h2 className="card__title">Learners</h2>
         <p className="muted">If you forgot your password, ask your teacher for help.</p>

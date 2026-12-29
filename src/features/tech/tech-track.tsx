@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CardLink } from '../../components/card'
+import { PageHeader } from '../../components/page-header'
 import { Icon } from '../../components/icon'
 import { ProgressBar } from '../../components/progress-bar'
 import { TECH_TOOLS } from '../../content/catalog-meta'
@@ -45,15 +46,7 @@ export function TechTrack() {
         </Link>
       </nav>
 
-      <header className="tech__head">
-        <p className="eyebrow">
-          Technology · {profile.classId} ({CLASS_LABELS[profile.classId]})
-        </p>
-        <h1>Tech track</h1>
-        <p className="muted">
-          Three short practice spaces. Each one is unlocked at the level that fits your class.
-        </p>
-      </header>
+      <PageHeader eyebrow={`Technology · ${profile.classId} (${CLASS_LABELS[profile.classId]})`} title="Tech track" subtitle="Three short practice spaces. Each one is unlocked at the level that fits your class." />
 
       <div className="tech__grid">
         {TECH_TOOLS.map((tool) => {

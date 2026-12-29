@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/card'
+import { PageHeader } from '../../components/page-header'
 import { Avatar, AVATARS } from '../../components/avatar'
 import { updateProfile } from '../../lib/storage/profiles'
 import { ProgressBar } from '../../components/progress-bar'
@@ -30,9 +31,7 @@ export function ProgressPage() {
 
   return (
     <main id="main" className="page stack">
-      <p className="eyebrow">Progress</p>
-      <h1>Your progress</h1>
-      <div className="row"><Link className="btn btn--secondary btn--sm" to="/badges">See badges</Link><Link className="btn btn--ghost btn--sm" to="/profile">Profile</Link></div>
+      <PageHeader eyebrow="Progress" title="Your progress" actions={<><Link className="btn btn--secondary btn--sm" to="/badges">See badges</Link><Link className="btn btn--ghost btn--sm" to="/profile">Profile</Link></>} />
       <div className="card-grid">
         <Card><p className="eyebrow">XP</p><p className="hero__goal-count">{xp}</p><p className="muted">Total points earned</p></Card>
         <Card><p className="eyebrow">Streak</p><p className="hero__goal-count">{streak} day{streak === 1 ? '' : 's'}</p><p className="muted">Keep learning a little each day.</p></Card>
@@ -60,9 +59,7 @@ export function BadgesPage() {
   const earned = new Set(records.map((r) => r.badgeId))
   return (
     <main id="main" className="page stack">
-      <p className="eyebrow">Badges</p>
-      <h1>Your badges</h1>
-      <p className="muted">Badges show effort and progress. Keep going.</p>
+      <PageHeader eyebrow="Badges" title="Your badges" subtitle="Badges show effort and progress. Keep going." />
       <div className="card-grid">
         {BADGES.map((badge) => {
           const has = earned.has(badge.id)
