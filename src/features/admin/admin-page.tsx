@@ -18,10 +18,13 @@ import {
 import { Tabs as PupilTabs } from '../../components/tabs'
 import { useCatalog } from '../../lib/storage/hooks'
 import { ParentArea } from '../parent/parent-area'
+import { AssignmentsPanel } from '../parent/assignments-panel'
 import { AdminSettings } from './admin-settings'
 import { LmsAdmin } from '../lms/lms-admin'
 import { HealthPanel } from './health-panel'
 import { CurriculumPanel } from './curriculum-panel'
+import { ExpansionAdmin } from '../expansion/admin'
+import { useProfile } from '../../lib/profile-context'
 import './admin.css'
 
 function classLevelLabel(level: string): string {
@@ -33,9 +36,9 @@ const ADMIN_NAV: { id: string; label: string; icon: IconName }[] = [
   { id: 'pupils', label: 'Learners', icon: 'user' },
   { id: 'classes', label: 'Classes', icon: 'layers' },
   { id: 'content', label: 'Content', icon: 'book' },
-  { id: 'curriculum', label: 'Curriculum', icon: 'lightbulb' },
+  { id: 'assignments', label: 'Assignments', icon: 'target' },
   { id: 'reports', label: 'Reports', icon: 'chart' },
-  { id: 'health', label: 'Health', icon: 'shield' },
+  { id: 'parentLinks', label: 'Parent links', icon: 'user' },
   { id: 'settings', label: 'Settings', icon: 'sliders' },
 ]
 
@@ -60,6 +63,7 @@ export function AdminPage() {
   const { parent, signOut } = useAuth()
   const toast = useToast()
   const { entries } = useCatalog()
+  const { profiles } = useProfile()
   const [searchParams] = useSearchParams()
   const [tab, setTab] = useState(() => searchParams.get('tab') || 'overview')
   const [pupilFilter, setPupilFilter] = useState<'pending' | 'approved' | 'declined'>('pending')
@@ -246,8 +250,6 @@ export function AdminPage() {
         </div>
       )}
 
-      {tab === 'health' && <HealthPanel />}
-      {tab === 'curriculum' && <CurriculumPanel />}
       {tab === 'pupils' && (
         <div className="stack">
           <Card className="stack">
@@ -419,9 +421,30 @@ export function AdminPage() {
         <div className="stack">
           <Card className="stack">
             <h2 className="card__title">Content</h2>
-            <p className="muted">Review drafts, edit lessons, and mark lessons as checked before pupils see them.</p>
+            <p className="muted">Review drafts, edit lessons, and mark lessons as checked before learners see them.</p>
           </Card>
+          <CurriculumPanel />
           <ParentArea />
+        </div>
+      )}
+
+      {tab === 'assignments' && (
+        <div className="stack">
+          <Card className="stack">
+            <h2 className="card__title">Assignments</h2>
+            <p className="muted">Assign lessons to learners and track completion.</p>
+          </Card>
+          <AssignmentsPanel profiles={profiles ?? []} entries={entries} signedIn={!!parent} />
+        </div>
+      )}
+
+      {tab === 'parentLinks' && (
+        <div className="stack">
+          <Card className="stack">
+            <h2 className="card__title">Parent links</h2>
+            <p className="muted">Link guardian accounts and manage read-only access (requires Neon).</p>
+          </Card>
+          <ExpansionAdmin />
         </div>
       )}
 
@@ -448,6 +471,7 @@ export function AdminPage() {
             <p className="muted">Account and app setup, appearance, backups, and cloud sync.</p>
           </Card>
           <AdminSettings />
+          <HealthPanel />
         </div>
       )}
         </div>

@@ -5,6 +5,8 @@ import { Icon } from '../../components/icon'
 import { Modal } from '../../components/modal'
 import { useToast } from '../../components/toast'
 import { useProfile } from '../../lib/profile-context'
+import { CLASS_IDS, CLASS_LABELS } from '../../content/classes'
+import { clampDailyGoal } from '../../lib/learning/mastery'
 import { useAuth } from '../../lib/auth/context'
 import { changePassword, deleteAccount } from '../../lib/auth/client'
 import {
@@ -160,6 +162,53 @@ export function AdminSettings() {
             <span className="choice-card__title">Light</span>
             <span className="choice-card__text">White pages for bright rooms</span>
           </label>
+        </div>
+      </Card>
+
+      <Card className="stack">
+        <h2 className="card__title">School</h2>
+        <p className="muted">Set the name, term, and year shown on reports and certificates.</p>
+        <label className="field">
+          <span className="field__label">School name</span>
+          <input className="input" value={appSettings.schoolName} onChange={(e) => void saveAppSettings({ schoolName: e.target.value })} />
+        </label>
+        <label className="field">
+          <span className="field__label">Term</span>
+          <input className="input" value={appSettings.term} onChange={(e) => void saveAppSettings({ term: e.target.value })} placeholder="e.g. Term 1" />
+        </label>
+        <label className="field">
+          <span className="field__label">School year</span>
+          <input className="input" value={appSettings.schoolYear} onChange={(e) => void saveAppSettings({ schoolYear: e.target.value })} placeholder="e.g. 2026/2027" />
+        </label>
+      </Card>
+
+      <Card className="stack">
+        <h2 className="card__title">Learner defaults</h2>
+        <p className="muted">Defaults used when a new learner is approved.</p>
+        <label className="field">
+          <span className="field__label">Daily goal (lessons)</span>
+          <select className="select" value={appSettings.defaultDailyGoal} onChange={(e) => void saveAppSettings({ defaultDailyGoal: clampDailyGoal(Number(e.target.value)) })}>
+            {[1, 2, 3].map((n) => <option key={n} value={n}>{n}</option>)}
+          </select>
+        </label>
+        <label className="field">
+          <span className="field__label">Default class</span>
+          <select className="select" value={appSettings.defaultClass} onChange={(e) => void saveAppSettings({ defaultClass: e.target.value })}>
+            {CLASS_IDS.map((id) => <option key={id} value={id}>{CLASS_LABELS[id]}</option>)}
+          </select>
+        </label>
+      </Card>
+
+      <Card className="stack">
+        <h2 className="card__title">Admin account</h2>
+        {!parent ? (
+          <p className="muted">Sign in or create an admin account to manage cloud sync.</p>
+        ) : (
+          <p className="muted">Signed in as <strong>{parent.email}</strong>.</p>
+        )}
+        <div className="row">
+          <ButtonLink to="/account" variant="secondary">Open account page</ButtonLink>
+          {parent ? <Button variant="ghost" onClick={() => void signOut()}>Sign out</Button> : null}
         </div>
       </Card>
 

@@ -6,6 +6,11 @@ export type TextSize = 'normal' | 'large'
 
 export interface AppSettings {
   theme: ThemeName
+  schoolName: string
+  term: string
+  schoolYear: string
+  defaultDailyGoal: DailyGoal
+  defaultClass: string
 }
 
 export interface ProfileSettings {
@@ -18,6 +23,11 @@ export interface ProfileSettings {
 
 export const DEFAULT_APP_SETTINGS: AppSettings = {
   theme: 'light',
+  schoolName: '',
+  term: '',
+  schoolYear: '',
+  defaultDailyGoal: 1,
+  defaultClass: 'B4',
 }
 
 export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
@@ -40,8 +50,14 @@ function asRecord(value: unknown): Record<string, unknown> {
 
 export function mergeAppSettings(value: unknown): AppSettings {
   const record = asRecord(value)
+  const dailyGoal = clampDailyGoal(typeof record.defaultDailyGoal === 'number' ? record.defaultDailyGoal : 1)
   return {
     theme: record.theme === 'dark' ? 'dark' : 'light',
+    schoolName: typeof record.schoolName === 'string' ? record.schoolName : '',
+    term: typeof record.term === 'string' ? record.term : '',
+    schoolYear: typeof record.schoolYear === 'string' ? record.schoolYear : '',
+    defaultDailyGoal: dailyGoal,
+    defaultClass: typeof record.defaultClass === 'string' ? record.defaultClass : 'B4',
   }
 }
 

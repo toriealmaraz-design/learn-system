@@ -195,7 +195,7 @@ export function useProfile(): ProfileContextValue {
       profile: null,
       profileId: null,
       settings: { dailyGoal: 1, unlockAll: false, ttsVoiceURI: null, ttsRate: 1, textSize: 'normal' },
-      appSettings: { theme: 'light' },
+      appSettings: { theme: 'light', schoolName: '', term: '', schoolYear: '', defaultDailyGoal: 1, defaultClass: 'B4' },
       selectProfile: () => {},
       clearProfile: () => {},
       ready: false,

@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/card'
+import { Avatar, AVATARS } from '../../components/avatar'
+import { updateProfile } from '../../lib/storage/profiles'
 import { ProgressBar } from '../../components/progress-bar'
 import { SUBJECTS } from '../../content/catalog-meta'
 import { CLASS_LABELS } from '../../content/classes'
@@ -84,6 +86,10 @@ export function ProfilePage() {
   const badgeRecords = useBadgeRecords(profileId)
   const xp = activity.reduce((s, d) => s + d.xp, 0)
   const streak = computeCurrentStreak(activeDatesFrom(activity), todayKey())
+  const [nickname, setNickname] = useState(profile.nickname)
+  const [avatarId, setAvatarId] = useState(profile.avatarId)
+  const [editMessage, setEditMessage] = useState('')
+  const [saving, setSaving] = useState(false)
   const [shareCode, setShareCode] = useState('')
   const [shareBusy, setShareBusy] = useState(false)
   const [shareMessage, setShareMessage] = useState('')
@@ -121,7 +127,13 @@ export function ProfilePage() {
       <p className="eyebrow">Profile</p>
       <h1>{profile.nickname}</h1>
       <Card className="stack">
-        <p><strong>Class:</strong> {CLASS_LABELS[profile.classId]}</p>
+        <div className="row" style={{ alignItems: 'center', gap: 16 }}>
+          <Avatar nickname={profile.nickname} avatarId={profile.avatarId} size="lg" />
+          <div>
+            <h2 className="card__title" style={{ margin: 0 }}>{profile.nickname}</h2>
+            <p className="muted" style={{ margin: 0 }}>{CLASS_LABELS[profile.classId]}</p>
+          </div>
+        </div>
         <p className="muted">Your progress is saved on this device and synced when online.</p>
         <div className="card-grid">
           <Card><p className="eyebrow">XP</p><p className="hero__goal-count">{xp}</p></Card>
@@ -135,6 +147,36 @@ export function ProfilePage() {
         </div>
         <button className="btn btn--secondary" type="button" onClick={clearProfile}>Sign out / Switch learner</button>
       </Card>
+      <Card className="stack">
+        <h2 className="card__title">Edit profile</h2>
+        <label className="field">
+          <span className="field__label">Nickname</span>
+          <input className="input" value={nickname} maxLength={20} onChange={(e) => setNickname(e.target.value)} />
+        </label>
+        <div className="field">
+          <span className="field__label">Avatar</span>
+          <div className="avatar-picker__grid" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            {AVATARS.map((a) => (
+              <button key={a.id} type="button" className={`btn btn--sm ${avatarId === a.id ? 'btn--primary' : 'btn--secondary'}`} onClick={() => setAvatarId(a.id)}>
+                <Avatar nickname={nickname || profile.nickname} avatarId={a.id} size="sm" />
+              </button>
+            ))}
+          </div>
+        </div>
+        <button className="btn btn--primary btn--sm" type="button" disabled={saving} onClick={async () => {
+          setSaving(true)
+          try {
+            await updateProfile(profileId, { nickname, avatarId })
+            setEditMessage('Saved.')
+          } catch (e) {
+            setEditMessage(e instanceof Error ? e.message : 'Could not save.')
+          } finally {
+            setSaving(false)
+          }
+        }}>{saving ? 'Saving…' : 'Save changes'}</button>
+        {editMessage ? <p className="muted" role="status">{editMessage}</p> : null}
+      </Card>
+
       <Card className="stack">
         <h2 className="card__title">Share progress (read only)</h2>
         <p className="muted">Create a code so a parent or guardian can view your progress without signing in. They open /share/CODE.</p>
