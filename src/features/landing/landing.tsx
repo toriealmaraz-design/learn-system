@@ -200,14 +200,14 @@ export function LandingPage() {
             <p className="eyebrow">For guardians</p>
             <h2 id="guardians-title">Safe, simple, and clear</h2>
             <p className="muted landing-section__lead">
-              Study Portal is made for learning. It does not show adverts, and pupils do not chat with strangers.
+              Study Portal is made for learning. It does not show adverts, and learners do not chat with strangers.
             </p>
           </div>
           <div className="landing-guardians__grid">
             <div className="landing-glass landing-lane landing-info">
               <h3 className="card__title">What data is collected</h3>
               <ul className="landing-checks landing-checks--plain">
-                <li><span>Pupil name or nickname, username, and class.</span></li>
+                <li><span>Learner name or nickname, username, and class.</span></li>
                 <li><span>Lesson progress, practice answers, and review schedule.</span></li>
                 <li><span>Test attempts and certificate records.</span></li>
               </ul>
@@ -215,7 +215,7 @@ export function LandingPage() {
             <div className="landing-glass landing-lane landing-info">
               <h3 className="card__title">Why we collect it</h3>
               <ul className="landing-checks landing-checks--plain">
-                <li><span>To sign the pupil in and show the right lessons.</span></li>
+                <li><span>To sign the learner in and show the right lessons.</span></li>
                 <li><span>To save progress and know what to review next.</span></li>
                 <li><span>To help the teacher see who needs support.</span></li>
               </ul>
@@ -223,9 +223,9 @@ export function LandingPage() {
             <div className="landing-glass landing-lane landing-info">
               <h3 className="card__title">Your choices</h3>
               <ul className="landing-checks landing-checks--plain">
-                <li><span>A guardian must agree before a pupil account is approved.</span></li>
+                <li><span>A guardian must agree before a learner account is approved.</span></li>
                 <li><span>Guardians can sign in to a read-only progress view.</span></li>
-                <li><span>You can ask the teacher to correct or remove a pupil's account.</span></li>
+                <li><span>You can ask the teacher to correct or remove a learner's account.</span></li>
               </ul>
             </div>
           </div>
@@ -256,7 +256,7 @@ export function LandingPage() {
             <Link to="/help">Help</Link>
             <Link to="/signin">Admin sign in</Link>
           </div>
-          <p className="subtle landing-footer__note">Made for learning in Ghana. No adverts. No pupil chat.</p>
+          <p className="subtle landing-footer__note">Made for learning in Ghana. No adverts. No learner chat.</p>
         </div>
       </footer>
     </div>

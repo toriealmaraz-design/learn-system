@@ -30,6 +30,7 @@ const HelpPage = lazy(() =>
 const ProgressPage = lazy(() => import('./features/profiles/learner-pages').then(m => ({ default: m.ProgressPage })))
 const BadgesPage = lazy(() => import('./features/profiles/learner-pages').then(m => ({ default: m.BadgesPage })))
 const ProfilePage = lazy(() => import('./features/profiles/learner-pages').then(m => ({ default: m.ProfilePage })))
+const ShareProgressView = lazy(() => import('./features/profiles/share-view').then(m => ({ default: m.ShareProgressView })))
 const SettingsPage = lazy(() => import('./features/profiles/learner-pages').then(m => ({ default: m.SettingsPage })))
 const AdminPage = lazy(() => import('./features/admin/admin-page').then(m => ({ default: m.AdminPage })))
 
@@ -199,6 +200,7 @@ function AppRoutes() {
                   <Route path="/tech/coding" element={guard(<CodingPlayground />)} />
                   <Route path="/tech/data-lab" element={guard(<DataLab />)} />
                   {isFeatureEnabled('guardianView') && <Route path="/guardian" element={<GuardianView />} />}
+                  <Route path="/share/:code" element={<ShareProgressView />} />
                   {isFeatureEnabled('unitTermTests') && <Route path="/tests" element={guard(<TestsPage />)} />}
                   {isFeatureEnabled('certificates') && <Route path="/certificates" element={guard(<CertificatesPage />)} />}
                   {isFeatureEnabled('offlineLessonPacks') && <Route path="/offline-packs" element={guard(<OfflinePacksPage />)} />}

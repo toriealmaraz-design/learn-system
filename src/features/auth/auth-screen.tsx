@@ -191,8 +191,8 @@ export function AuthScreen() {
           {mode === 'recover'
             ? 'Use your email and one unused recovery code to choose a new password.'
             : hasAdmin
-              ? 'Sign in to manage classes, pupils, content, and reports. Pupil accounts are created/approved by the admin.'
-              : 'First-time setup: create the admin account. After this, only the admin can manage pupil access.'}
+              ? 'Sign in to manage classes, learners, content, and reports. Learner accounts are created/approved by the admin.'
+              : 'First-time setup: create the admin account. After this, only the admin can manage learner access.'}
         </p>
 
         <form className="stack" onSubmit={(event) => void handleSubmit(event)}>

@@ -30,7 +30,7 @@ function classLevelLabel(level: string): string {
 
 const ADMIN_NAV: { id: string; label: string; icon: IconName }[] = [
   { id: 'overview', label: 'Overview', icon: 'grid' },
-  { id: 'pupils', label: 'Pupils', icon: 'user' },
+  { id: 'pupils', label: 'Learners', icon: 'user' },
   { id: 'classes', label: 'Classes', icon: 'layers' },
   { id: 'content', label: 'Content', icon: 'book' },
   { id: 'curriculum', label: 'Curriculum', icon: 'lightbulb' },

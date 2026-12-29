@@ -78,16 +78,78 @@ export function BadgesPage() {
 }
 
 export function ProfilePage() {
-  const { profile } = useActiveProfile()
+  const { profile, profileId } = useActiveProfile()
   const { clearProfile } = useProfile()
+  const activity = useActivity(profileId)
+  const badgeRecords = useBadgeRecords(profileId)
+  const xp = activity.reduce((s, d) => s + d.xp, 0)
+  const streak = computeCurrentStreak(activeDatesFrom(activity), todayKey())
+  const [shareCode, setShareCode] = useState('')
+  const [shareBusy, setShareBusy] = useState(false)
+  const [shareMessage, setShareMessage] = useState('')
+
+  async function makeShareCode() {
+    setShareBusy(true)
+    setShareMessage('')
+    try {
+      const res = await fetch('/api/progress/share', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({}) })
+      const json = await res.json().catch(() => ({}))
+      if (!res.ok || !json.ok) throw new Error(json.error || 'Could not create a share code.')
+      setShareCode(json.code)
+      setShareMessage('Share this code with a parent or guardian. They can open /share/' + json.code + ' to view your progress (read only).')
+    } catch (e) {
+      setShareMessage(e instanceof Error ? e.message : 'Could not create a share code.')
+    } finally {
+      setShareBusy(false)
+    }
+  }
+
+  async function revokeShareCode() {
+    if (!shareCode) return
+    setShareBusy(true)
+    try {
+      await fetch('/api/progress/share', { method: 'DELETE', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: shareCode }) })
+      setShareCode('')
+      setShareMessage('Share code removed.')
+    } finally {
+      setShareBusy(false)
+    }
+  }
+
   return (
     <main id="main" className="page stack" style={{ maxWidth: 760 }}>
       <p className="eyebrow">Profile</p>
       <h1>{profile.nickname}</h1>
       <Card className="stack">
         <p><strong>Class:</strong> {CLASS_LABELS[profile.classId]}</p>
-        <p className="muted">Your progress is saved on this device. A teacher can help if you need changes.</p>
+        <p className="muted">Your progress is saved on this device and synced when online.</p>
+        <div className="card-grid">
+          <Card><p className="eyebrow">XP</p><p className="hero__goal-count">{xp}</p></Card>
+          <Card><p className="eyebrow">Streak</p><p className="hero__goal-count">{streak} day{streak === 1 ? '' : 's'}</p></Card>
+          <Card><p className="eyebrow">Badges</p><p className="hero__goal-count">{badgeRecords.length}</p></Card>
+        </div>
+        <div className="row">
+          <Link className="btn btn--secondary btn--sm" to="/progress">Progress</Link>
+          <Link className="btn btn--secondary btn--sm" to="/badges">Badges</Link>
+          <Link className="btn btn--secondary btn--sm" to="/settings">Settings</Link>
+        </div>
         <button className="btn btn--secondary" type="button" onClick={clearProfile}>Sign out / Switch learner</button>
+      </Card>
+      <Card className="stack">
+        <h2 className="card__title">Share progress (read only)</h2>
+        <p className="muted">Create a code so a parent or guardian can view your progress without signing in. They open /share/CODE.</p>
+        {shareCode ? (
+          <>
+            <p><strong>Code:</strong> {shareCode}</p>
+            <p className="muted">Link: {window.location.origin}/share/{shareCode}</p>
+            <div className="row">
+              <button className="btn btn--secondary btn--sm" type="button" onClick={() => void revokeShareCode()} disabled={shareBusy}>Remove code</button>
+            </div>
+          </>
+        ) : (
+          <button className="btn btn--primary btn--sm" type="button" onClick={() => void makeShareCode()} disabled={shareBusy}>{shareBusy ? 'Creating…' : 'Create share code'}</button>
+        )}
+        {shareMessage ? <p className="muted" role="status">{shareMessage}</p> : null}
       </Card>
     </main>
   )
