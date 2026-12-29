@@ -4,88 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Learninja Admin — Dashdark X Console</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Plus Jakarta Sans Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/admin.css" />
   <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="/admin/chart.umd.min.js"></script>
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            dd: {
-              bg: '#081028',
-              card: '#0B1739',
-              cardHover: '#0F1E49',
-              border: '#1E2D5B',
-              muted: '#AEB9E1',
-              subtle: '#7E89AC',
-              purple: '#CB3CFF',
-              cyan: '#00C2FF',
-              emerald: '#14CA74',
-              rose: '#FF5A65',
-              amber: '#FDB52A',
-            },
-          },
-        },
-      },
-    };
-  </script>
-  <style>
-    :root {
-      --accent-primary: #CB3CFF;
-      --accent-secondary: #00C2FF;
-    }
-    body.accent-cyan {
-      --accent-primary: #00C2FF;
-      --accent-secondary: #CB3CFF;
-    }
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background-color: #081028;
-      color: #FFFFFF;
-      -webkit-font-smoothing: antialiased;
-    }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-    .dd-card {
-      background-color: #0B1739;
-      border: 1px solid #1E2D5B;
-      border-radius: 14px;
-    }
-    .dd-card-hover:hover {
-      border-color: #314585;
-      background-color: #0E1C44;
-    }
-    .nav-item.active {
-      background: linear-gradient(90deg, rgba(203, 60, 255, 0.16) 0%, rgba(203, 60, 255, 0.03) 100%);
-      border-left: 3px solid var(--accent-primary);
-      color: #FFFFFF;
-    }
-    body.accent-cyan .nav-item.active {
-      background: linear-gradient(90deg, rgba(0, 194, 255, 0.16) 0%, rgba(0, 194, 255, 0.03) 100%);
-    }
-    .btn-primary {
-      background: linear-gradient(90deg, #CB3CFF 0%, #7F25FB 100%);
-    }
-    body.accent-cyan .btn-primary {
-      background: linear-gradient(90deg, #00C2FF 0%, #0077FF 100%);
-    }
-    /* Custom scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #081028; }
-    ::-webkit-scrollbar-thumb { background: #1E2D5B; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #314585; }
-  </style>
+  <script src="/admin/lucide.min.js"></script>
 </head>
 <body class="min-h-screen flex bg-dd-bg text-white overflow-x-hidden">
 
