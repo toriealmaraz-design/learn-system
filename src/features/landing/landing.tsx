@@ -141,7 +141,7 @@ export function LandingPage() {
               <li><Icon name="checkCircle" size={20} /><span>Short explanations with examples</span></li>
               <li><Icon name="checkCircle" size={20} /><span>Read-aloud support for every lesson</span></li>
               <li><Icon name="checkCircle" size={20} /><span>Hints and retry, without shame</span></li>
-              <li><Icon name="checkCircle" size={20} /><span>Tests, certificates and guardian progress</span></li>
+              <li><Icon name="checkCircle" size={20} /><span>Tests, certificates and progress</span></li>
             </ul>
           </div>
           <div className="landing-preview__card landing-glass landing-frame">
@@ -224,8 +224,7 @@ export function LandingPage() {
               <h3 className="card__title">Your choices</h3>
               <ul className="landing-checks landing-checks--plain">
                 <li><span>A guardian must agree before a learner account is approved.</span></li>
-                <li><span>Guardians can sign in to a read-only progress view.</span></li>
-                <li><span>You can ask the teacher to correct or remove a learner's account.</span></li>
+                  <li><span>You can ask the teacher to correct or remove a learner's account.</span></li>
               </ul>
             </div>
           </div>

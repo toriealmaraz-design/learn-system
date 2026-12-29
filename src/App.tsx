@@ -78,7 +78,6 @@ const LmsAdmin = lazy(() =>
   import('./features/lms/lms-admin').then((module) => ({ default: module.LmsAdmin })),
 )
 
-const GuardianView = lazy(() => import('./features/expansion/guardian').then(m => ({ default: m.GuardianView })))
 const TestsPage = lazy(() => import('./features/expansion/tests').then(m => ({ default: m.TestsPage })))
 const CertificatesPage = lazy(() => import('./features/expansion/certificates').then(m => ({ default: m.CertificatesPage })))
 const OfflinePacksPage = lazy(() => import('./features/expansion/packs').then(m => ({ default: m.OfflinePacksPage })))
@@ -183,7 +182,6 @@ function AppRoutes() {
                   <Route path="/tech/typing" element={guard(<TypingTrainer />)} />
                   <Route path="/tech/coding" element={guard(<CodingPlayground />)} />
                   <Route path="/tech/data-lab" element={guard(<DataLab />)} />
-                  <Route path="/guardian" element={<GuardianView />} />
                   <Route path="/admin" element={<AdminDashboardRedirect />} />
                   <Route path="/share/:code" element={<ShareProgressView />} />
                   <Route path="/tests" element={guard(<TestsPage />)} />

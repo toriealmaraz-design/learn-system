@@ -7,7 +7,6 @@ export interface ExpansionModule {
 }
 
 export const EXPANSION_MODULES: ExpansionModule[] = [
-  { flag: 'guardianView', name: 'Guardian view' },
   { flag: 'moreClasses', name: 'More classes' },
   { flag: 'unitTermTests', name: 'Unit and term tests' },
   { flag: 'projects', name: 'Projects' },

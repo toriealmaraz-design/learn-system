@@ -76,7 +76,7 @@ export function SignInPage() {
           return
         }
         await refresh()
-        window.location.assign(result.parent.role === 'guardian' ? '/guardian' : '/admin/index.html')
+        window.location.assign('/admin/index.html')
         return
       }
 

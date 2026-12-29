@@ -54,7 +54,7 @@ export function AuthScreen() {
         }
         setPassword('')
         await refresh()
-        navigate(result.parent.role === 'guardian' ? '/guardian' : '/home')
+        navigate('/home')
       } else if (mode === 'signup') {
         if (password !== confirm) {
           setError('The two passwords do not match.')

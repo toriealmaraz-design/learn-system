@@ -13,11 +13,6 @@ export function ExpansionAdmin() {
   const [tests, setTests] = useState<Test[]>([])
   const [attempts, setAttempts] = useState<Report[]>([])
   const [definition, setDefinition] = useState('')
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [pupilId, setPupilId] = useState('')
-  const [nickname, setNickname] = useState('')
-  const [guardianId, setGuardianId] = useState('')
   const [feedback, setFeedback] = useState<Record<string, string>>({})
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
@@ -25,27 +20,19 @@ export function ExpansionAdmin() {
     const d = await expansionCall<{ tests: Test[]; attempts: Report[] }>('tests?admin=1')
     setTests(d.tests); setAttempts(d.attempts)
   }
-  useEffect(() => { let active = true; if (parent?.role !== 'guardian' && parent) void expansionCall<{ tests: Test[]; attempts: Report[] }>('tests?admin=1').then(d => { if (active) { setTests(d.tests); setAttempts(d.attempts) } }).catch(e => { if (active) setMessage(e.message) }); return () => { active = false } }, [parent])
+  useEffect(() => { let active = true; if (parent) void expansionCall<{ tests: Test[]; attempts: Report[] }>('tests?admin=1').then(d => { if (active) { setTests(d.tests); setAttempts(d.attempts) } }).catch(e => { if (active) setMessage(e.message) }); return () => { active = false } }, [parent])
   async function action(work: () => Promise<unknown>, success: string) {
     setBusy(true); setMessage('')
     try { await work(); await load(); setMessage(success) } catch (e) { setMessage((e as Error).message) } finally { setBusy(false) }
   }
   if (!ready) return <div className="page">Checking access…</div>
-  if (!parent || parent.role === 'guardian') return <div className="page stack"><h1>Administrator access required</h1><ButtonLink to="/signin">Sign in</ButtonLink></div>
-  return <div className="page expansion stack"><PageHeader eyebrow="Teacher tools" title="Assessments & guardian access" subtitle="Neon setup is required for these private records. Existing local lesson practice stays independent." /><ButtonLink to="/admin" variant="secondary">Back to admin</ButtonLink>
+  if (!parent) return <div className="page stack"><h1>Administrator access required</h1><ButtonLink to="/signin">Sign in</ButtonLink></div>
+  return <div className="page expansion stack"><PageHeader eyebrow="Teacher tools" title="Assessments" subtitle="Neon setup is required for these private records. Existing local lesson practice stays independent." /><ButtonLink to="/admin" variant="secondary">Back to admin</ButtonLink>
     {message && <p role="status">{message}</p>}
     <div className="expansion__grid"><Card className="stack"><h2>Schedule an assessment</h2><p>Import a teacher-authored JSON definition, check every question and answer, then publish. See docs/expansions.md for its format. Published tests are immutable; each learner gets one timed attempt.</p>
       <label>Definition file<input type="file" accept=".json" onChange={e => { const file = e.target.files?.[0]; if (file) void file.text().then(setDefinition) }} /></label>
       <label>Assessment JSON<textarea value={definition} onChange={e => setDefinition(e.target.value)} spellCheck={false} /></label>
       <Button disabled={busy || !definition} onClick={() => void action(() => expansionCall('tests?admin=1', JSON.parse(definition)), 'Assessment published after your content check.')}>Publish checked assessment</Button>
-    </Card><Card className="stack"><h2>Link a guardian</h2><p>Use only the child’s nickname. Existing guardian accounts keep their password. Give new guardians their initial password privately; never send it in a public message.</p>
-      <label>Guardian email<input className="input" type="email" value={email} onChange={e => setEmail(e.target.value)} /></label>
-      <label>Initial password (new account only)<input className="input" type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
-      <label>Approved pupil ID<input className="input" value={pupilId} onChange={e => setPupilId(e.target.value)} /></label>
-      <label>Nickname<input className="input" maxLength={20} value={nickname} onChange={e => setNickname(e.target.value)} /></label>
-      <Button disabled={busy || !email || !pupilId || !nickname} onClick={() => void action(async () => { const d = await expansionCall<{ guardianId: string }>('guardians', { email, ...(password ? { password } : {}), pupilId, nickname }); setGuardianId(d.guardianId); setPassword('') }, 'Guardian linked. They can sign in at /signin.')}>Save guardian link</Button>
-      <label>Guardian ID (for unlinking)<input className="input" value={guardianId} onChange={e => setGuardianId(e.target.value)} /></label>
-      <Button variant="danger" disabled={busy || !guardianId || !pupilId} onClick={() => void action(() => expansionCall('guardians', { guardianId, pupilId }, 'DELETE'), 'Guardian access to this learner revoked.')}>Revoke link to this pupil</Button>
     </Card></div>
     <h2>Scheduled tests</h2>{!tests.length && <p>No published tests.</p>}
     <div className="expansion__grid">{tests.map(t => <Card key={t.id}><h3>{t.definition.title}</h3><p>{t.definition.classId} · {t.definition.kind} · {t.definition.questions.length} questions</p><p>Test ID: {t.id}</p><p>{attempts.filter(a => a.test_id === t.id && a.submitted_at).length} submitted / {attempts.filter(a => a.test_id === t.id).length} started</p></Card>)}</div>
