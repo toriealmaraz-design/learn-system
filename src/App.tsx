@@ -55,6 +55,7 @@ const AiTutor = lazy(() => import('./features/ai/ai-tutor').then((m) => ({ defau
 const FocusTimer = lazy(() => import('./features/focus/focus-timer').then((m) => ({ default: m.FocusTimer })))
 const CoursesPage = lazy(() => import('./features/courses/courses').then((m) => ({ default: m.CoursesPage })))
 const PodcastsPage = lazy(() => import('./features/podcasts/podcasts').then((m) => ({ default: m.PodcastsPage })))
+const QuizPage = lazy(() => import('./features/quiz/quiz').then((m) => ({ default: m.QuizPage })))
 const TypingTrainer = lazy(() =>
   import('./features/tech/typing/typing-trainer').then((module) => ({ default: module.TypingTrainer })),
 )
@@ -165,6 +166,7 @@ function pageTitleFor(pathname: string): string {
     '/focus': 'Focus timer — Learninja',
     '/courses': 'My courses — Learninja',
     '/podcasts': 'Podcasts — Learninja',
+    '/quiz': 'Quiz — Learninja',
     '/tech/typing': 'Typing Tutor — Learninja',
     '/tech/coding': 'Coding Playground — Learninja',
     '/tech/data-lab': 'Data Lab — Learninja',
@@ -236,6 +238,7 @@ function AppRoutes() {
                   <Route path="/focus" element={guard(<FocusTimer />)} />
                   <Route path="/courses" element={guard(<CoursesPage />)} />
                   <Route path="/podcasts" element={guard(<PodcastsPage />)} />
+                  <Route path="/quiz" element={guard(<QuizPage />)} />
                   <Route path="/admin" element={<AdminDashboardRedirect />} />
                   <Route path="/share/:code" element={<ShareProgressView />} />
                   <Route path="/tests" element={guard(<TestsPage />)} />
