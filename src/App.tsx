@@ -2,6 +2,7 @@ import { isFeatureEnabled } from './lib/flags'
 import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AppShell } from './components/app-shell'
+import { ErrorBoundary } from './components/error-boundary'
 import { ToastProvider } from './components/toast'
 import { Loader } from './components/loader'
 import { AddCourse } from './features/dashboard/AddCourse'
@@ -138,7 +139,8 @@ function PupilSessionCheck() {
 function AppRoutes() {
   const { profile } = useProfile()
   return (
-              <Suspense fallback={<RouteLoading />}>
+              <ErrorBoundary>
+                <Suspense fallback={<RouteLoading />}>
                   <Routes>
                   <Route path="/" element={<LandingPage />} />
                   <Route path="/start" element={<Navigate to="/signin" replace />} />
@@ -184,7 +186,8 @@ function AppRoutes() {
                   <Route path="/admin/preview/:lessonId" element={<ParentLessonPreview />} />
                   <Route path="*" element={<Navigate to={profile ? '/home' : '/'} replace />} />
                 </Routes>
-              </Suspense>
+                </Suspense>
+              </ErrorBoundary>
   )
 }
 
