@@ -27,7 +27,13 @@ export function CurriculumPanel() {
   }
 
   useEffect(() => {
-    void refresh()
+    let cancelled = false
+    void listCurriculumDrafts().then((res) => {
+      if (!cancelled && res.ok) setDrafts(res.data.drafts || [])
+    })
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   async function onDraft(e: FormEvent) {
