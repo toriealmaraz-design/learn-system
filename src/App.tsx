@@ -51,6 +51,7 @@ const ReviewSession = lazy(() =>
 const TechTrack = lazy(() =>
   import('./features/tech/tech-track').then((module) => ({ default: module.TechTrack })),
 )
+const AiTutor = lazy(() => import('./features/ai/ai-tutor').then((m) => ({ default: m.AiTutor })))
 const TypingTrainer = lazy(() =>
   import('./features/tech/typing/typing-trainer').then((module) => ({ default: module.TypingTrainer })),
 )
@@ -157,6 +158,7 @@ function pageTitleFor(pathname: string): string {
     '/certificates': 'Certificates — Learninja',
     '/offline-packs': 'Offline packs — Learninja',
     '/tech': 'Tech track — Learninja',
+    '/ai': 'AI tutor — Learninja',
     '/tech/typing': 'Typing Tutor — Learninja',
     '/tech/coding': 'Coding Playground — Learninja',
     '/tech/data-lab': 'Data Lab — Learninja',
@@ -224,6 +226,7 @@ function AppRoutes() {
                   <Route path="/tech/typing" element={guard(<TypingTrainer />)} />
                   <Route path="/tech/coding" element={guard(<CodingPlayground />)} />
                   <Route path="/tech/data-lab" element={guard(<DataLab />)} />
+                  <Route path="/ai" element={guard(<AiTutor />)} />
                   <Route path="/admin" element={<AdminDashboardRedirect />} />
                   <Route path="/share/:code" element={<ShareProgressView />} />
                   <Route path="/tests" element={guard(<TestsPage />)} />

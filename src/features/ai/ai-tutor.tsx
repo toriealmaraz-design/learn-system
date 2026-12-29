@@ -1,0 +1,57 @@
+import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { Card } from '../../components/card'
+import { PageHeader } from '../../components/page-header'
+
+type Message = { role: 'user' | 'assistant'; text: string }
+
+export function AiTutor() {
+  const [question, setQuestion] = useState('')
+  const [messages, setMessages] = useState<Message[]>([
+    { role: 'assistant', text: 'Hi! Ask me a question about your lessons and I will help.' },
+  ])
+  const [busy, setBusy] = useState(false)
+
+  async function ask(e: FormEvent) {
+    e.preventDefault()
+    const q = question.trim()
+    if (!q) return
+    setMessages((m) => [...m, { role: 'user', text: q }])
+    setQuestion('')
+    setBusy(true)
+    try {
+      const res = await fetch('/api/ai-tutor', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ question: q }),
+        credentials: 'same-origin',
+      })
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; answer?: string; error?: string }
+      setMessages((m) => [...m, { role: 'assistant', text: data.ok ? (data.answer ?? '') : (data.error ?? 'Could not answer.') }])
+    } catch {
+      setMessages((m) => [...m, { role: 'assistant', text: 'Could not reach the tutor.' }])
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <main id="main" className="page stack">
+      <PageHeader eyebrow="AI tutor" title="Ask a question" subtitle="A friendly study helper. Answers stay short." actions={<Link className="btn btn--ghost btn--sm" to="/home">Home</Link>} />
+      <Card className="stack">
+        <div className="stack" style={{ gap: 8, maxHeight: 400, overflowY: 'auto' }}>
+          {messages.map((m, i) => (
+            <div key={i} className={`p-3 rounded-xl text-sm ${m.role === 'user' ? 'bg-slate-100 ml-8' : 'bg-teal-50 mr-8'}`}>
+              <p className="muted" style={{ margin: 0, fontSize: 11, fontWeight: 700 }}>{m.role === 'user' ? 'You' : 'Tutor'}</p>
+              <p style={{ margin: 0 }}>{m.text}</p>
+            </div>
+          ))}
+        </div>
+        <form className="row" style={{ gap: 8 }} onSubmit={(e) => void ask(e)}>
+          <input className="input" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Ask about fractions, reading, science..." disabled={busy} />
+          <button className="btn btn--primary btn--sm" type="submit" disabled={busy || !question.trim()}>{busy ? '...' : 'Ask'}</button>
+        </form>
+      </Card>
+    </main>
+  )
+}
