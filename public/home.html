@@ -183,7 +183,7 @@
                 <div>
                   <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">🇬🇭 NaCCA / GES · Basic 6</span>
                   <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">
-                    Akwaaba, <span id="heroLearnerName">Ama</span>! 👋
+                    Akwaaba, <span id="heroLearnerName"></span>! 👋
                   </h1>
                 </div>
               </div>
@@ -509,7 +509,7 @@
       <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm divide-y divide-slate-100">
         <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div><p class="text-sm font-bold">Learner name</p><p class="text-xs text-slate-500">Shown on greeting &amp; certificate.</p></div>
-          <input id="settingsNameInput" type="text" onchange="updateLearnerName(this.value)" value="Ama" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50 w-full sm:w-48" />
+          <input id="settingsNameInput" type="text" onchange="updateLearnerName(this.value)" value="" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50 w-full sm:w-48" />
         </div>
         <div class="p-5 space-y-2">
           <p class="text-sm font-bold">Avatar</p>
@@ -533,10 +533,7 @@
           <div><p class="text-sm font-bold">Offline lesson packs</p><p class="text-xs text-slate-500">Manage saved packs &amp; storage meter.</p></div>
           <button type="button" onclick="openQuickLinkModal('offline')" class="px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold cursor-pointer">Manage packs</button>
         </div>
-        <div class="p-5 flex items-center justify-between">
-          <div><p class="text-sm font-bold text-rose-700">Reset demo data</p><p class="text-xs text-slate-500">Restore default XP, badges, and notes.</p></div>
-          <button type="button" onclick="resetDemoData()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold cursor-pointer">Reset</button>
-        </div>
+
       </div>
     </div>
   </main>
@@ -572,18 +569,18 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'learninja_gh_system_v3';
+    const STORAGE_KEY = 'learninja_gh_system_v4';
 
     const DEFAULT_STATE = {
-      learnerName: 'Ama',
+      learnerName: '',
       avatar: '👩🏿‍🎓',
       avatarFrame: 'frame-none',
       theme: 'emerald',
-      xp: 1450,          // Rank XP (historical)
-      shopCoins: 250,     // Spendable Shop balance
+      xp: 0,          // Rank XP
+      shopCoins: 0,     // Spendable Shop balance
       unlockedShopIds: [],
-      streak: 7,
-      lessonsDone: 2,
+      streak: 0,
+      lessonsDone: 0,
       dailyGoal: 3,
       speechRate: 1,
       offlineMode: false,
@@ -594,38 +591,17 @@
       riddleIndex: 0,
       solvedRiddles: [],
       wbIndex: 0,
-      unlockedBadges: ['streak7', 'mathExplorer', 'activeListener', 'accraTypist'],
-      notes: [
-        { id: 1, subject: 'Mathematics', text: '1/2 + 1/4 = 3/4 (common denominator is 4).' },
-        { id: 2, subject: 'Computing', text: 'Monitor = output, Keyboard = input.' },
-      ],
-      offlinePacks: [
-        { id: 'math', name: 'Mathematics Pack (b1–b7)', sizeMb: 12, downloaded: true },
-        { id: 'science', name: 'Basic Science Pack (b1–b7)', sizeMb: 9, downloaded: true },
-        { id: 'computing', name: 'Computing Pack (b1–b7)', sizeMb: 8, downloaded: true },
-        { id: 'english', name: 'English Pack (b1–b7)', sizeMb: 11, downloaded: false },
-      ],
-      studyPlanner: [
-        { day: 'Mon', subject: 'Math', done: true },
-        { day: 'Tue', subject: 'English', done: true },
-        { day: 'Wed', subject: 'Science', done: true },
-        { day: 'Thu', subject: 'Computing', done: false },
-        { day: 'Fri', subject: 'Twi', done: false },
-        { day: 'Sat', subject: 'Tech Lab', done: false },
-        { day: 'Sun', subject: 'Review', done: false },
-      ],
-      dueCards: [
-        { id: 1, subject: 'Mathematics', q: 'What is 1/2 + 1/4?', a: '3/4' },
-        { id: 2, subject: 'English', q: 'Plural of "leaf"?', a: 'Leaves' },
-        { id: 3, subject: 'Science', q: 'Plant part that absorbs water?', a: 'Roots' },
-        { id: 4, subject: 'Computing', q: 'Brain of the computer?', a: 'CPU' },
-      ],
+      unlockedBadges: [],
+      notes: [],
+      offlinePacks: [],
+      studyPlanner: [],
+      dueCards: [],
       dailyChallenges: [
         { id: 'lesson', label: 'Complete 1 lesson', done: false, xp: 25 },
         { id: 'review', label: 'Review 3 flashcards', done: false, xp: 15 },
         { id: 'riddle', label: 'Solve the Ananse riddle', done: false, xp: 15 },
       ],
-      studyMates: ['Kwame', 'Akosua'],
+      studyMates: [],
     };
 
     const SUBJECTS = [
@@ -1060,10 +1036,7 @@
 
     function renderLeaderboard() {
       const list = [
-        { name: 'Akosua Mensah', town: 'Kumasi', xp: 1620, av: '👧🏿' },
-        { name: 'Kwame Boateng', town: 'Accra', xp: 1540, av: '👦🏿' },
-        { name: `${state.learnerName} (You)`, town: 'Your Profile', xp: state.xp, av: state.avatar, me: true },
-        { name: 'Efua Osei', town: 'Cape Coast', xp: 1310, av: '👩🏿‍🎓' },
+        { name: `${state.learnerName || 'You'} (You)`, town: 'Your Profile', xp: state.xp, av: state.avatar || '👤', me: true },
       ].sort((a, b) => b.xp - a.xp);
       document.getElementById('leaderboardList').innerHTML = list.map((r, i) => `
         <div class="py-2.5 px-2 rounded-xl flex items-center justify-between ${r.me ? 'bg-teal-50 font-bold' : ''}">

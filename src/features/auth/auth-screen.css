@@ -3,6 +3,12 @@
   padding-top: var(--space-8);
   display: flex;
   justify-content: center;
+  animation: authMorphIn 260ms ease both;
+}
+
+@keyframes authMorphIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: none; }
 }
 
 .auth-shell {

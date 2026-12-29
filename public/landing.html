@@ -16,6 +16,10 @@
   <title>Learninja — Learn it. Try it. Remember it.</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/landing.css" />
+  <style>
+    body { transition: opacity 180ms ease; }
+    body.is-leaving { opacity: 0; }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased">
   <header class="sticky top-0 z-30 bg-white/80 backdrop-blur border-b border-slate-200">
@@ -168,5 +172,15 @@
       </div>
     </div>
   </footer>
+  <script>
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="/signin"]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href');
+      e.preventDefault();
+      document.body.classList.add('is-leaving');
+      setTimeout(function () { window.location.href = href; }, 160);
+    });
+  </script>
 </body>
 </html>

@@ -97,12 +97,26 @@ function AdminDashboardRedirect() {
 }
 
 function RouteLoading() {
+  const location = useLocation()
+  const publicPath =
+    location.pathname === '/' ||
+    location.pathname === '/signin' ||
+    location.pathname === '/privacy' ||
+    location.pathname === '/help' ||
+    location.pathname === '/complete-onboarding' ||
+    location.pathname.startsWith('/share/')
+  // No loader before sign-in: morph between pages instead.
+  if (publicPath || !getLocalPupilSession()) return null
   return <Loader full label="Loading..." />
 }
 
 function RequireProfile({ children }: { children: ReactNode }) {
   const { profile, ready } = useProfile()
-  if (!ready) return <RouteLoading />
+  // Loader only shows once a learner is signed in. Before sign-in, show nothing.
+  if (!ready) {
+    if (!getLocalPupilSession()) return null
+    return <RouteLoading />
+  }
   // No local profile yet (new device / first time on this browser) -> quick local setup.
   // This does NOT require a class code and does NOT re-create a school account.
   if (!profile) return <Navigate to="/signin" replace />
