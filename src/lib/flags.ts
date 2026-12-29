@@ -1,12 +1,12 @@
-/** Feature flags for unfinished expansion work. Defaults are OFF. Do not show "coming soon" UI. */
+/** Expansion features are now permanent parts of the app. */
 export const FEATURE_FLAGS = {
   guardianView: true,
-  moreClasses: false, // beyond B4/B7 rollout focus
+  moreClasses: true,
   unitTermTests: true,
-  projects: false,
+  projects: true,
   certificates: true,
   offlineLessonPacks: true,
-  localLanguages: false,
+  localLanguages: true,
 } as const
 
 export type FeatureFlag = keyof typeof FEATURE_FLAGS

@@ -1,4 +1,3 @@
-import { isFeatureEnabled } from '../../lib/flags'
 import { expansionCall } from '../../lib/expansion/client'
 import { getLocalPupilSession } from '../../lib/pupil/session'
 import { useEffect, useMemo, useState } from 'react'
@@ -52,7 +51,7 @@ export function Dashboard() {
   const { publishedEntries: entries, ready } = useCatalog()
   const progressMap = useProgressMap(profileId)
   useEffect(() => {
-    if (!isFeatureEnabled('guardianView') || !getLocalPupilSession() || !ready) return
+    if (!getLocalPupilSession() || !ready) return
     const rows = Object.values(progressMap).filter(p => p !== undefined)
     void expansionCall('progress', { completed: rows.filter(p => p.completed).map(p => p.lessonId), mastered: rows.filter(p => p.mastered).map(p => p.lessonId) }).catch(() => { /* Offline learning is not blocked by optional progress sync. */ })
   }, [progressMap, ready])
@@ -130,9 +129,9 @@ export function Dashboard() {
   return (
     <div className="page dashboard">
       <div className="row" aria-label="Learning tools">
-        {isFeatureEnabled('unitTermTests') && <ButtonLink to="/tests" variant="secondary">Unit & term tests</ButtonLink>}
-        {isFeatureEnabled('certificates') && <ButtonLink to="/certificates" variant="secondary">Certificates</ButtonLink>}
-        {isFeatureEnabled('offlineLessonPacks') && <ButtonLink to="/offline-packs" variant="secondary">Offline lesson packs</ButtonLink>}
+        <ButtonLink to="/tests" variant="secondary">Unit & term tests</ButtonLink>
+        <ButtonLink to="/certificates" variant="secondary">Certificates</ButtonLink>
+        <ButtonLink to="/offline-packs" variant="secondary">Offline lesson packs</ButtonLink>
       </div>
       {showTour ? (
         <Card className="stack" role="dialog" aria-labelledby="tour-title">

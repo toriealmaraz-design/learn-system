@@ -1,4 +1,3 @@
-import { isFeatureEnabled } from './lib/flags'
 import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AppShell } from './components/app-shell'
@@ -177,12 +176,12 @@ function AppRoutes() {
                   <Route path="/tech/typing" element={guard(<TypingTrainer />)} />
                   <Route path="/tech/coding" element={guard(<CodingPlayground />)} />
                   <Route path="/tech/data-lab" element={guard(<DataLab />)} />
-                  {isFeatureEnabled('guardianView') && <Route path="/guardian" element={<GuardianView />} />}
+                  <Route path="/guardian" element={<GuardianView />} />
                   <Route path="/share/:code" element={<ShareProgressView />} />
-                  {isFeatureEnabled('unitTermTests') && <Route path="/tests" element={guard(<TestsPage />)} />}
-                  {isFeatureEnabled('certificates') && <Route path="/certificates" element={guard(<CertificatesPage />)} />}
-                  {isFeatureEnabled('offlineLessonPacks') && <Route path="/offline-packs" element={guard(<OfflinePacksPage />)} />}
-                  {(isFeatureEnabled('guardianView') || isFeatureEnabled('unitTermTests') || isFeatureEnabled('certificates')) && <Route path="/admin/expansions" element={<ExpansionAdmin />} />}
+                  <Route path="/tests" element={guard(<TestsPage />)} />
+                  <Route path="/certificates" element={guard(<CertificatesPage />)} />
+                  <Route path="/offline-packs" element={guard(<OfflinePacksPage />)} />
+                  <Route path="/admin/expansions" element={<ExpansionAdmin />} />
                   <Route path="/admin/preview/:lessonId" element={<ParentLessonPreview />} />
                   <Route path="*" element={<Navigate to={profile ? '/home' : '/'} replace />} />
                 </Routes>

@@ -1,4 +1,3 @@
-import { isFeatureEnabled } from '../../lib/flags'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Card } from '../../components/card'
@@ -163,7 +162,7 @@ export function AdminPage() {
   }
 
   const currentSection = ADMIN_NAV.find((item) => item.id === tab) ?? ADMIN_NAV[0]
-  const showExpansions = isFeatureEnabled('guardianView') || isFeatureEnabled('unitTermTests') || isFeatureEnabled('certificates')
+  const showExpansions = true
 
   return (
     <main id="main" className="admin-shell">
