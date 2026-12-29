@@ -3,7 +3,7 @@
   "rewrites": [
     { "source": "/admin/expansions", "destination": "/index.html" },
     { "source": "/admin/preview/:lessonId", "destination": "/index.html" },
-    { "source": "/((?!api/|assets/|icons/|pyodide/|admin/|favicon\\.svg|sw\\.js|workbox-.*|registerSW\\.js|manifest\\.webmanifest).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|icons/|pyodide/|admin/|home\\.html|favicon\\.svg|sw\\.js|workbox-.*|registerSW\\.js|manifest\\.webmanifest).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
@@ -16,7 +16,7 @@
         { "key": "Strict-Transport-Security", "value": "max-age=63072000" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+          "value": "default-src 'self'; script-src 'self' blob: 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://cdn.tailwindcss.com; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
         }
       ]
     }
