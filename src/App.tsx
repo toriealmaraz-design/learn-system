@@ -3,8 +3,6 @@ import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AppShell } from './components/app-shell'
 import { ToastProvider } from './components/toast'
-import { ButtonLink } from './components/button'
-import { Card } from './components/card'
 import { Loader } from './components/loader'
 import { AddCourse } from './features/dashboard/AddCourse'
 import { Cart } from './features/dashboard/Cart'
@@ -108,20 +106,6 @@ function RequireProfile({ children }: { children: ReactNode }) {
   return <>{children}</>
 }
 
-function NotFound() {
-  return (
-    <div className="page">
-      <Card className="stack">
-        <h1>Page not found</h1>
-        <p className="muted">That page does not exist in Study Portal.</p>
-        <div>
-          <ButtonLink to="/">Go to the start</ButtonLink>
-        </div>
-      </Card>
-    </div>
-  )
-}
-
 const guard = (element: ReactNode) => <RequireProfile>{element}</RequireProfile>
 
 /** A new screen starts at the top, so a lesson never opens half-way down the page. */
@@ -173,27 +157,19 @@ function AppRoutes() {
                   <Route path="/subject/:subjectId" element={guard(<LessonPath />)} />
                   <Route path="/lesson/:lessonId" element={guard(<LessonPlayer />)} />
                   <Route path="/review" element={guard(<ReviewSession />)} />
-                  {/* Student-specific routes */}
-                  {profile?.accountType === 'student' && (
-                    <>
-                      <Route path="/progress" element={guard(<ProgressPage />)} />
-                      <Route path="/badges" element={guard(<BadgesPage />)} />
-                      <Route path="/profile" element={guard(<ProfilePage />)} />
-                      <Route path="/settings" element={guard(<SettingsPage />)} />
-                      <Route path="/dashboard/enrolled-courses" element={guard(<EnrolledCourses />)} />
-                      <Route path="/dashboard/cart" element={guard(<Cart />)} />
-                    </>
-                  )}
+                  {/* Student routes (available to all signed-in learners) */}
+                  <Route path="/progress" element={guard(<ProgressPage />)} />
+                  <Route path="/badges" element={guard(<BadgesPage />)} />
+                  <Route path="/profile" element={guard(<ProfilePage />)} />
+                  <Route path="/settings" element={guard(<SettingsPage />)} />
+                  <Route path="/dashboard/enrolled-courses" element={guard(<EnrolledCourses />)} />
+                  <Route path="/dashboard/cart" element={guard(<Cart />)} />
 
-                  {/* Instructor-specific routes */}
-                  {(profile?.accountType === 'instructor' || profile?.accountType === 'admin') && (
-                    <>
-                      <Route path="/dashboard/add-course" element={<AddCourse />} />
-                      <Route path="/dashboard/my-courses" element={guard(<MyCourses />)} />
-                      <Route path="/dashboard/instructor" element={guard(<Instructor />)} />
-                      <Route path="/dashboard/edit-course/:courseId" element={<EditCourse />} />
-                    </>
-                  )}
+                  {/* Instructor routes */}
+                  <Route path="/dashboard/add-course" element={guard(<AddCourse />)} />
+                  <Route path="/dashboard/my-courses" element={guard(<MyCourses />)} />
+                  <Route path="/dashboard/instructor" element={guard(<Instructor />)} />
+                  <Route path="/dashboard/edit-course/:courseId" element={guard(<EditCourse />)} />
 
                   <Route path="/tech" element={guard(<TechTrack />)} />
                   <Route path="/tech/typing" element={guard(<TypingTrainer />)} />
@@ -206,7 +182,7 @@ function AppRoutes() {
                   {isFeatureEnabled('offlineLessonPacks') && <Route path="/offline-packs" element={guard(<OfflinePacksPage />)} />}
                   {(isFeatureEnabled('guardianView') || isFeatureEnabled('unitTermTests') || isFeatureEnabled('certificates')) && <Route path="/admin/expansions" element={<ExpansionAdmin />} />}
                   <Route path="/admin/preview/:lessonId" element={<ParentLessonPreview />} />
-                  <Route path="*" element={<NotFound />} />
+                  <Route path="*" element={<Navigate to={profile ? '/home' : '/'} replace />} />
                 </Routes>
               </Suspense>
   )
