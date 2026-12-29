@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import { access } from 'node:fs/promises'
 import path from 'node:path'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
@@ -94,6 +95,7 @@ function devApi(): Plugin {
 export default defineConfig({
   plugins: [
     react(),
+    tailwindcss(),
     devApi(),
     VitePWA({
       registerType: 'autoUpdate',

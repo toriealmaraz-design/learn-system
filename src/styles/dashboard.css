@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+/* keep base body styles from app; dashboard container uses its own bg */
+.dashboard-root {
+  font-family: var(--font-sans);
+}
