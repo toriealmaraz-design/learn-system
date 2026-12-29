@@ -212,7 +212,6 @@
                 <div id="goalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 rounded-full" style="width: 67%"></div>
               </div>
             </div>
-            <div id="weekDots" class="flex justify-between gap-1 mt-3" aria-label="This week's streak"></div>
             <div class="grid grid-cols-3 gap-1.5 mt-4 text-center">
               <div class="p-2 rounded-xl bg-orange-50">
                 <p class="text-sm font-extrabold text-orange-600 tabular-nums" id="streakCountText">7🔥</p>
@@ -228,25 +227,6 @@
               </div>
             </div>
           </div>
-        </section>
-
-        <!-- 3b. DAILY CHALLENGES -->
-        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="font-display text-base font-extrabold text-slate-900">🎯 Daily challenges</h2>
-            <span id="challengeBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold tabular-nums">0/3</span>
-          </div>
-          <div id="challengeList" class="space-y-2"></div>
-        </section>
-
-        <!-- 3c. STUDY MATES -->
-        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="font-display text-base font-extrabold text-slate-900">👥 Study mates</h2>
-            <button type="button" onclick="openStudyMatesModal()" class="text-xs font-semibold text-teal-600 hover:underline cursor-pointer">Manage →</button>
-          </div>
-          <div id="studyMatesRow" class="flex flex-wrap gap-2"></div>
-          <p id="studyMatesEmpty" class="text-xs text-slate-500">No mates yet. Add a classmate to study together.</p>
         </section>
 
         <!-- 4. ANNOUNCEMENTS -->
@@ -620,12 +600,6 @@
         { id: 3, subject: 'Science', q: 'Plant part that absorbs water?', a: 'Roots' },
         { id: 4, subject: 'Computing', q: 'Brain of the computer?', a: 'CPU' },
       ],
-      dailyChallenges: [
-        { id: 'lesson', label: 'Complete 1 lesson', done: false, xp: 25 },
-        { id: 'review', label: 'Review 3 flashcards', done: false, xp: 15 },
-        { id: 'riddle', label: 'Solve the Ananse riddle', done: false, xp: 15 },
-      ],
-      studyMates: ['Kwame', 'Akosua'],
     };
 
     const SUBJECTS = [
@@ -720,7 +694,6 @@
           riddleIndex: state.riddleIndex, solvedRiddles: state.solvedRiddles, wbIndex: state.wbIndex,
           unlockedBadges: state.unlockedBadges, notes: state.notes, offlinePacks: state.offlinePacks,
           studyPlanner: state.studyPlanner, dueCards: state.dueCards,
-          dailyChallenges: state.dailyChallenges, studyMates: state.studyMates,
         }));
       } catch {}
     }
@@ -801,7 +774,6 @@
       document.getElementById('goalBadgeText').textContent = `${state.lessonsDone}/${state.dailyGoal}`;
       document.getElementById('goalPctText').textContent = `${pct}%`;
       document.getElementById('goalProgressBar').style.width = `${pct}%`;
-      renderWeekDots();
       const due = state.dueCards.length;
       document.getElementById('heroReviewBtnText').textContent = `Review (${due} due)`;
       document.getElementById('reviewDuePill').textContent = `${due} due`;
@@ -820,8 +792,6 @@
       renderAdinkra();
       renderPlanner();
       renderBadges();
-      renderDailyChallenges();
-      renderStudyMates();
       renderHeatmap();
       renderWeeklyXp();
       renderProgressSubjects();
@@ -839,17 +809,6 @@
           </div>
           <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-teal-500" style="width:${s.pct}%"></div></div>
           <p class="text-[11px] text-slate-500 tabular-nums">${s.mastered}/${s.total} mastered · ${s.pct}%</p>
-        </div>
-      `).join('');
-    }
-
-    function renderWeekDots() {
-      const el = document.getElementById('weekDots');
-      if (!el) return;
-      const days = ['M','T','W','T','F','S','S'];
-      el.innerHTML = days.map((d, i) => `
-        <div class="flex-1 text-center">
-          <div class="mx-auto w-6 h-6 rounded-full ${i < state.streak ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-400'} text-[10px] font-bold flex items-center justify-center">${i < state.streak ? '✓' : d}</div>
         </div>
       `).join('');
     }
@@ -962,58 +921,6 @@
       `).join('');
     }
     function togglePlanner(i) { state.studyPlanner[i].done = !state.studyPlanner[i].done; if (state.studyPlanner[i].done) awardRewards(5, 5); else { saveState(); renderPlanner(); } }
-
-    function renderDailyChallenges() {
-      const list = state.dailyChallenges || [];
-      const done = list.filter(c => c.done).length;
-      document.getElementById('challengeBadge').textContent = `${done}/${list.length}`;
-      document.getElementById('challengeList').innerHTML = list.map(c => `
-        <div class="flex items-center justify-between p-2.5 rounded-xl ${c.done ? 'bg-emerald-50 border border-emerald-200' : 'bg-slate-50 border border-slate-200'}">
-          <span class="text-xs font-semibold ${c.done ? 'text-emerald-800 line-through' : 'text-slate-800'}">${c.label}</span>
-          <button type="button" onclick="completeChallenge('${c.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer ${c.done ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-900 text-white'}">${c.done ? 'Done' : `+${c.xp} XP`}</button>
-        </div>
-      `).join('');
-    }
-    function completeChallenge(id) {
-      const c = (state.dailyChallenges || []).find(x => x.id === id);
-      if (!c || c.done) return;
-      c.done = true;
-      awardRewards(c.xp, 5, `${c.label} complete! +${c.xp} XP`);
-      renderDailyChallenges();
-    }
-    function renderStudyMates() {
-      const mates = state.studyMates || [];
-      document.getElementById('studyMatesEmpty').classList.toggle('hidden', mates.length > 0);
-      document.getElementById('studyMatesRow').innerHTML = mates.map(m => `
-        <span class="px-3 py-1.5 rounded-full bg-teal-50 text-teal-800 text-xs font-bold">${m}</span>
-      `).join('');
-    }
-    function openStudyMatesModal() {
-      document.getElementById('modalContent').innerHTML = `
-        <h3 class="font-display text-lg font-extrabold">👥 Study mates</h3>
-        <p class="text-xs text-slate-500 mt-1">Add a classmate by name to study together.</p>
-        <div class="flex gap-2 mt-3">
-          <input id="mateNameInput" type="text" placeholder="Mate name" class="flex-1 px-3 py-2 rounded-xl border text-xs" />
-          <button type="button" onclick="addStudyMate()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">Add</button>
-        </div>
-        <div class="mt-3 flex flex-wrap gap-2" id="mateListModal">${(state.studyMates||[]).map(m => `<span class="px-3 py-1.5 rounded-full bg-teal-50 text-teal-800 text-xs font-bold">${m} <button onclick="removeStudyMate('${m}')" class="ml-1 text-rose-600">✕</button></span>`).join('')}</div>
-      `;
-      document.getElementById('appModal').classList.remove('hidden');
-    }
-    function addStudyMate() {
-      const v = document.getElementById('mateNameInput').value.trim();
-      if (!v) return;
-      if (!(state.studyMates || []).includes(v)) {
-        state.studyMates = [...(state.studyMates || []), v];
-        saveState(); syncUI();
-      }
-      openStudyMatesModal();
-    }
-    function removeStudyMate(name) {
-      state.studyMates = (state.studyMates || []).filter(m => m !== name);
-      saveState(); syncUI();
-      openStudyMatesModal();
-    }
 
     function renderBadges() {
       const set = new Set(state.unlockedBadges);
