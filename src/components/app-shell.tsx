@@ -39,6 +39,7 @@ export function isLearnerRoute(pathname: string): boolean {
     pathname === '/courses' ||
     pathname === '/podcasts' ||
     pathname === '/quiz' ||
+    pathname === '/rooms' ||
     pathname.startsWith('/tech')
   )
 }
@@ -81,6 +82,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       { to: '/courses', label: 'Courses', shortLabel: 'Courses', icon: 'book', match: (p) => p === '/courses' },
       { to: '/podcasts', label: 'Podcasts', shortLabel: 'Podcasts', icon: 'volume', match: (p) => p === '/podcasts' },
       { to: '/quiz', label: 'Quiz', shortLabel: 'Quiz', icon: 'target', match: (p) => p === '/quiz' },
+      { to: '/rooms', label: 'Rooms', shortLabel: 'Rooms', icon: 'user', match: (p) => p === '/rooms' },
       { to: '/progress', label: 'Progress', shortLabel: 'Progress', icon: 'target', match: (p) => p === '/progress' || p === '/badges' },
       { to: '/settings', label: 'Settings', shortLabel: 'Settings', icon: 'info', match: (p) => p === '/settings' || p === '/profile' },
     ],
