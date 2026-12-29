@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Learninja: short lessons, practice and read-aloud for Ghana learners. Works offline." />
+  <meta name="description" content="Learninja: short lessons, practice with feedback, tests and certificates for Ghana learners. Works offline." />
+  <meta name="keywords" content="Learninja, study app, Ghana students, JHS, SHS, quizzes, certificates, offline learning" />
+  <meta name="author" content="Learninja" />
+  <meta property="og:title" content="Learninja — Learn it. Try it. Remember it." />
+  <meta property="og:description" content="Short lessons, practice with feedback, tests and certificates. Built for phones and slow connections." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Learninja — Learn it. Try it. Remember it." />
+  <meta name="twitter:description" content="Short lessons, practice with feedback, tests and certificates." />
   <title>Learninja — Learn it. Try it. Remember it.</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/landing.css" />
@@ -17,24 +26,25 @@
       </a>
       <nav class="flex items-center gap-2">
         <a href="/signin" class="btn btn-secondary btn-sm">Sign in</a>
-        <a href="/signin?tab=signup" class="btn btn-primary btn-sm">Create account</a>
+        <a href="/signin?tab=signup" class="btn btn-primary btn-sm">Start free</a>
       </nav>
     </div>
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="relative overflow-hidden">
       <div class="absolute inset-0 bg-gradient-to-br from-teal-50 via-white to-amber-50" aria-hidden="true"></div>
       <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid lg:grid-cols-2 gap-12 items-center">
         <div>
           <p class="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">Ghana · Basic 1 to SHS 3</p>
-          <h1 class="font-display font-extrabold text-4xl sm:text-5xl leading-tight mt-4">A proper learning system for every class.</h1>
-          <p class="text-lg text-slate-600 mt-4">Short lessons, practice with feedback, tests and certificates. Built for phone screens and slow connections. Works offline.</p>
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl leading-tight mt-4">Stop rereading. Start remembering.</h1>
+          <p class="text-lg text-slate-600 mt-4">Bring your lessons. Learninja teaches them to you, quizzes you, and brings each one back before you forget it.</p>
           <div class="flex flex-wrap gap-3 mt-8">
-            <a href="/signin?tab=signup" class="btn btn-primary btn-lg">Create an account</a>
+            <a href="/signin?tab=signup" class="btn btn-primary btn-lg">Start learning free</a>
             <a href="/signin" class="btn btn-secondary btn-lg">Sign in</a>
           </div>
-          <p class="text-sm text-slate-500 mt-4">Free to use. No class code needed — an admin approves your account.</p>
+          <p class="text-sm text-slate-500 mt-4">Free to start, no card. For Basic 1 to SHS 3.</p>
           <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10">
             <div class="card text-center"><dt class="font-display font-extrabold text-xl text-teal-700">B1–SHS3</dt><dd class="text-xs text-slate-500 mt-1">Full class ladder</dd></div>
             <div class="card text-center"><dt class="font-display font-extrabold text-xl text-teal-700">460+</dt><dd class="text-xs text-slate-500 mt-1">Lessons and drafts</dd></div>
@@ -60,6 +70,35 @@
       </div>
     </section>
 
+    <!-- Learn / Practise / Remember -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-16">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="text-sm font-semibold text-teal-700">Learn it</p>
+          <h2 class="font-display font-extrabold text-3xl mt-2">Understand it from your own lessons</h2>
+          <p class="text-slate-600 mt-3">Short lessons with pictures, examples and read-aloud. Each idea is explained in small steps so it makes sense.</p>
+        </div>
+        <div class="card"><p class="text-sm text-slate-500">Lesson preview</p><h3 class="font-display font-bold mt-2">What is a cell?</h3><p class="text-slate-600 text-sm mt-1">A cell is the smallest part of a living thing that can carry out life processes.</p></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div class="card order-2 lg:order-1"><p class="text-sm text-slate-500">Quick check</p><p class="mt-2">Which statement is true?</p><p class="text-emerald-700 font-semibold text-sm mt-2">A cell is the smallest living part of an organism.</p></div>
+        <div class="order-1 lg:order-2">
+          <p class="text-sm font-semibold text-teal-700">Practise it</p>
+          <h2 class="font-display font-extrabold text-3xl mt-2">Find out before the exam does</h2>
+          <p class="text-slate-600 mt-3">Quizzes and tests made from your lessons. Get gentle feedback and try again until it makes sense.</p>
+        </div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <p class="text-sm font-semibold text-teal-700">Remember it</p>
+          <h2 class="font-display font-extrabold text-3xl mt-2">Keep it until exam day</h2>
+          <p class="text-slate-600 mt-3">Review brings each idea back just before you would forget it. Whatever you miss comes back sooner.</p>
+        </div>
+        <div class="card"><p class="text-sm text-slate-500">Review</p><p class="mt-2 font-semibold">4 flashcards waiting</p><p class="text-slate-600 text-sm mt-1">Spaced review keeps your memory strong.</p></div>
+      </div>
+    </section>
+
+    <!-- How it works -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
       <p class="text-sm font-semibold text-teal-700">How it works</p>
       <h2 class="font-display font-extrabold text-3xl mt-2">Three simple steps</h2>
@@ -70,9 +109,22 @@
       </div>
     </section>
 
+    <!-- Why it sticks -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <p class="text-sm font-semibold text-teal-700">Why it sticks</p>
+      <h2 class="font-display font-extrabold text-3xl mt-2">Asking beats rereading</h2>
+      <div class="grid sm:grid-cols-3 gap-6 mt-8">
+        <div class="card"><h3 class="font-display font-bold">Asking beats rereading</h3><p class="text-slate-600 text-sm mt-1">Pulling an answer from memory makes it stronger. That is why we keep asking.</p></div>
+        <div class="card"><h3 class="font-display font-bold">Spacing beats cramming</h3><p class="text-slate-600 text-sm mt-1">Coming back a few days later is what makes it last. Review picks the day for you.</p></div>
+        <div class="card"><h3 class="font-display font-bold">Mistakes show the way</h3><p class="text-slate-600 text-sm mt-1">A wrong answer tells you what to study next, so it goes straight into your review.</p></div>
+      </div>
+    </section>
+
+    <!-- Subjects -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
       <p class="text-sm font-semibold text-teal-700">Subjects</p>
       <h2 class="font-display font-extrabold text-3xl mt-2">Start with the subjects that matter</h2>
+      <p class="text-slate-600 mt-2">Lessons build step by step across every level.</p>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
         <div class="card"><h3 class="font-display font-bold">Maths</h3><p class="text-slate-600 text-sm mt-1">Numbers, algebra, geometry and more.</p></div>
         <div class="card"><h3 class="font-display font-bold">English</h3><p class="text-slate-600 text-sm mt-1">Reading, writing and grammar.</p></div>
@@ -81,12 +133,25 @@
       </div>
     </section>
 
+    <!-- FAQ -->
+    <section class="max-w-3xl mx-auto px-4 sm:px-6 py-16">
+      <p class="text-sm font-semibold text-teal-700">Questions students ask</p>
+      <h2 class="font-display font-extrabold text-3xl mt-2">Frequently asked questions</h2>
+      <div class="mt-8 space-y-3">
+        <details class="card"><summary class="font-semibold cursor-pointer">Is Learninja free to use?</summary><p class="text-slate-600 text-sm mt-2">Yes. You can create an account and start learning for free. An admin approves new accounts.</p></details>
+        <details class="card"><summary class="font-semibold cursor-pointer">What subjects does it cover?</summary><p class="text-slate-600 text-sm mt-2">Maths, English, Science and Computing, from Basic 1 to SHS 3.</p></details>
+        <details class="card"><summary class="font-semibold cursor-pointer">Can I use it on my phone and laptop?</summary><p class="text-slate-600 text-sm mt-2">Yes. It works on phones and laptops, and works offline once loaded.</p></details>
+        <details class="card"><summary class="font-semibold cursor-pointer">Is my data safe?</summary><p class="text-slate-600 text-sm mt-2">We collect only what is needed to sign you in and save your progress. No adverts, no chat with strangers.</p></details>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
     <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
       <div class="card bg-gradient-to-br from-teal-600 to-teal-700 text-white text-center py-12">
-        <h2 class="font-display font-extrabold text-3xl">Ready when you are</h2>
+        <h2 class="font-display font-extrabold text-3xl">Your next exam starts today</h2>
         <p class="mt-2 text-teal-50">Start learning in a few minutes.</p>
         <div class="flex flex-wrap justify-center gap-3 mt-6">
-          <a href="/signin?tab=signup" class="btn btn-secondary btn-lg">Create an account</a>
+          <a href="/signin?tab=signup" class="btn btn-secondary btn-lg">Start learning free</a>
           <a href="/signin" class="btn btn-lg bg-white/10 text-white border border-white/30 hover:bg-white/20">Sign in</a>
         </div>
       </div>
