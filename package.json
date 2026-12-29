@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "predev": "node scripts/check-content.ts",
-    "build": "tsc -b && vite build",
+    "build:css": "tailwindcss -i ./src/home-input.css -o ./public/home.css --minify", "build": "npm run build:css && tsc -b && vite build",
     "prebuild": "node scripts/check-content.ts",
     "preview": "vite preview",
     "test": "vitest run",
