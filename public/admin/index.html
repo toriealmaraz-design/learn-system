@@ -1,232 +1,1466 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Admin – Steady Portal</title>
-<meta name="description" content="Steady Portal — admin dashboard for learners, classes, content and assignments." />
-<meta name="theme-color" content="#081028" />
-<link rel="icon" type="image/svg+xml" href="/admin/image/logo.svg" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..700&display=swap" />
-    <script defer src="/admin/assets/main-B4BfmCd-.js"></script>
-<script defer src="/admin/assets/index-CwpMCCwy.js"></script>
-        <link rel="stylesheet" href="/admin/assets/main-By1kbq65.css">
-  </head>
-  <body>
-    <div class="mx-auto max-w-(--shell-width) lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)]">
-      <aside
-  class="offcanvas-lg offcanvas-start w-(--sidebar-width) border-e border-subtle bg-default lg:sticky lg:top-0 lg:z-10 lg:h-dvh"
-  tabindex="-1"
-  id="sidebar"
-  aria-label="Main navigation"
->
-  <div class="flex h-full flex-col overflow-x-hidden overflow-y-auto px-7 pt-9 pb-8">
-    <div class="flex h-7 items-center justify-between gap-3">
-      <a href="/admin/index.html" class="flex items-center gap-2 text-xl leading-none font-semibold tracking-tight text-default no-underline">
-  <img src="/admin/image/logo.svg" alt="" width="27" height="27" class="shrink-0" />
-  <span class="">Steady Portal</span>
-</a>
-      <button type="button" class="btn btn-icon -me-1.5 text-subtle hover:text-default lg:hidden" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close navigation">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" class="" aria-hidden="true" viewBox="0 0 384 512" fill="currentColor"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg>      </button>
-    </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learninja Admin — Dashdark X Console</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Plus Jakarta Sans Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            dd: {
+              bg: '#081028',
+              card: '#0B1739',
+              cardHover: '#0F1E49',
+              border: '#1E2D5B',
+              muted: '#AEB9E1',
+              subtle: '#7E89AC',
+              purple: '#CB3CFF',
+              cyan: '#00C2FF',
+              emerald: '#14CA74',
+              rose: '#FF5A65',
+              amber: '#FDB52A',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --accent-primary: #CB3CFF;
+      --accent-secondary: #00C2FF;
+    }
+    body.accent-cyan {
+      --accent-primary: #00C2FF;
+      --accent-secondary: #CB3CFF;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #081028;
+      color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .dd-card {
+      background-color: #0B1739;
+      border: 1px solid #1E2D5B;
+      border-radius: 14px;
+    }
+    .dd-card-hover:hover {
+      border-color: #314585;
+      background-color: #0E1C44;
+    }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(203, 60, 255, 0.16) 0%, rgba(203, 60, 255, 0.03) 100%);
+      border-left: 3px solid var(--accent-primary);
+      color: #FFFFFF;
+    }
+    body.accent-cyan .nav-item.active {
+      background: linear-gradient(90deg, rgba(0, 194, 255, 0.16) 0%, rgba(0, 194, 255, 0.03) 100%);
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #CB3CFF 0%, #7F25FB 100%);
+    }
+    body.accent-cyan .btn-primary {
+      background: linear-gradient(90deg, #00C2FF 0%, #0077FF 100%);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #081028; }
+    ::-webkit-scrollbar-thumb { background: #1E2D5B; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #314585; }
+  </style>
+</head>
+<body class="min-h-screen flex bg-dd-bg text-white overflow-x-hidden">
 
-    <form class="mt-10.5" role="search" action="#">
-      <div class="input-group-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" class="form-control-icon-start" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>        <input type="search" class="form-control h-10.5 bg-gradient-to-r from-highlight to-subtle text-xs" placeholder="Search for..." aria-label="Search" />
-      </div>
-    </form>
+  <!-- MOBILE SIDEBAR OVERLAY -->
+  <div id="sidebarOverlay" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-40 lg:hidden"></div>
 
-    <nav class="list-group mt-9 -mx-7">
-            <button
-    type="button"
-    class="list-group-item list-group-item-action group flex h-11.5 items-center gap-2 px-7 font-medium text-primary! [--list-group-hover-color:var(--color-primary)]"
-    data-bs-toggle="collapse"
-    data-bs-target="#nav-dashboard"
-    aria-expanded="true"
-    aria-controls="nav-dashboard"
-    aria-label="Dashboard"
-  >
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="shrink-0" aria-hidden="true" viewBox="0 0 576 512" fill="currentColor"><path d="M575.8 255.5c0 18-15 32.1-32 32.1l-32 0 .7 160.2c0 2.7-.2 5.4-.5 8.1l0 16.2c0 22.1-17.9 40-40 40l-16 0c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1L416 512l-24 0c-22.1 0-40-17.9-40-40l0-24 0-64c0-17.7-14.3-32-32-32l-64 0c-17.7 0-32 14.3-32 32l0 64 0 24c0 22.1-17.9 40-40 40l-24 0-31.9 0c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2l-16 0c-22.1 0-40-17.9-40-40l0-112c0-.9 0-1.9 .1-2.8l0-69.7-32 0c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></svg>    <span >Dashboard</span>
-    <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" class="ms-auto transition-transform group-[.collapsed]:-rotate-90" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>  </button>
-  <div class="collapse show" id="nav-dashboard">
-    <div class="flex flex-col gap-0 px-7 pb-1">
-          <a
-            href="/admin/index.html"
-            class="list-group-item list-group-item-action flex h-10.5 items-center rounded-xs border-s-[3px] border-transparent ps-3.5 active border-primary!"
-            aria-current="page"
-          >Overview</a>
-          <a href="/lms" class="list-group-item list-group-item-action flex h-10.5 items-center border-s-[3px] border-transparent ps-3.5">CRM</a>
-          <a href="/curriculum" class="list-group-item list-group-item-action flex h-10.5 items-center border-s-[3px] border-transparent ps-3.5">Projects</a>
-    </div>
-  </div>
-            <button
-    type="button"
-    class="list-group-item list-group-item-action group flex h-11.5 items-center gap-2 px-7 font-medium "
-    data-bs-toggle="collapse"
-    data-bs-target="#nav-authentication"
-    aria-expanded="true"
-    aria-controls="nav-authentication"
-    aria-label="Authentication"
-  >
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="shrink-0" aria-hidden="true" viewBox="0 0 448 512" fill="currentColor"><path d="M144 144l0 48 160 0 0-48c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192l0-48C80 64.5 144.5 0 224 0s144 64.5 144 144l0 48 16 0c35.3 0 64 28.7 64 64l0 192c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 256c0-35.3 28.7-64 64-64l16 0z"/></svg>    <span >Authentication</span>
-    <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" class="ms-auto transition-transform group-[.collapsed]:-rotate-90" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>  </button>
-  <div class="collapse show" id="nav-authentication">
-    <div class="flex flex-col gap-0 px-7 pb-1">
-          <a
-            href="/signin"
-            class="list-group-item list-group-item-action flex h-10.5 items-center rounded-xs border-s-[3px] border-transparent ps-3.5 "
-            
-          >Sign In</a>
-          <a
-            href="/signin"
-            class="list-group-item list-group-item-action flex h-10.5 items-center rounded-xs border-s-[3px] border-transparent ps-3.5 "
-            
-          >Sign Up</a>
-    </div>
-  </div>
-            <a href="/admin/expansions" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium no-underline">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="shrink-0" aria-hidden="true" viewBox="0 0 576 512" fill="currentColor"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg>    <span >Assessments</span>
-  </a>
-            <a href="/lms" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium no-underline">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="shrink-0" aria-hidden="true" viewBox="0 0 448 512" fill="currentColor"><path d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512l388.6 0c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304l-91.4 0z"/></svg>    <span >Learners</span>
-  </a>
-            <a href="/home" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium no-underline">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="shrink-0" aria-hidden="true" viewBox="0 0 320 512" fill="currentColor"><path d="M160 0c17.7 0 32 14.3 32 32l0 35.7c1.6 .2 3.1 .4 4.7 .7c.4 .1 .7 .1 1.1 .2l48 8.8c17.4 3.2 28.9 19.9 25.7 37.2s-19.9 28.9-37.2 25.7l-47.5-8.7c-31.3-4.6-58.9-1.5-78.3 6.2s-27.2 18.3-29 28.1c-2 10.7-.5 16.7 1.2 20.4c1.8 3.9 5.5 8.3 12.8 13.2c16.3 10.7 41.3 17.7 73.7 26.3l2.9 .8c28.6 7.6 63.6 16.8 89.6 33.8c14.2 9.3 27.6 21.9 35.9 39.5c8.5 17.9 10.3 37.9 6.4 59.2c-6.9 38-33.1 63.4-65.6 76.7c-13.7 5.6-28.6 9.2-44.4 11l0 33.4c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-34.9c-.4-.1-.9-.1-1.3-.2l-.2 0s0 0 0 0c-24.4-3.8-64.5-14.3-91.5-26.3c-16.1-7.2-23.4-26.1-16.2-42.2s26.1-23.4 42.2-16.2c20.9 9.3 55.3 18.5 75.2 21.6c31.9 4.7 58.2 2 76-5.3c16.9-6.9 24.6-16.9 26.8-28.9c1.9-10.6 .4-16.7-1.3-20.4c-1.9-4-5.6-8.4-13-13.3c-16.4-10.7-41.5-17.7-74-26.3l-2.8-.7s0 0 0 0C119.4 279.3 84.4 270 58.4 253c-14.2-9.3-27.5-22-35.8-39.6c-8.4-17.9-10.1-37.9-6.1-59.2C23.7 116 52.3 91.2 84.8 78.3c13.3-5.3 27.9-8.9 43.2-11L128 32c0-17.7 14.3-32 32-32z"/></svg>    <span >Portal home</span>
-  </a>
-            <a href="/admin/expansions" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium no-underline">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="shrink-0" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><path d="M192 104.8c0-9.2-5.8-17.3-13.2-22.8C167.2 73.3 160 61.3 160 48c0-26.5 28.7-48 64-48s64 21.5 64 48c0 13.3-7.2 25.3-18.8 34c-7.4 5.5-13.2 13.6-13.2 22.8c0 12.8 10.4 23.2 23.2 23.2l56.8 0c26.5 0 48 21.5 48 48l0 56.8c0 12.8 10.4 23.2 23.2 23.2c9.2 0 17.3-5.8 22.8-13.2c8.7-11.6 20.7-18.8 34-18.8c26.5 0 48 28.7 48 64s-21.5 64-48 64c-13.3 0-25.3-7.2-34-18.8c-5.5-7.4-13.6-13.2-22.8-13.2c-12.8 0-23.2 10.4-23.2 23.2L384 464c0 26.5-21.5 48-48 48l-56.8 0c-12.8 0-23.2-10.4-23.2-23.2c0-9.2 5.8-17.3 13.2-22.8c11.6-8.7 18.8-20.7 18.8-34c0-26.5-28.7-48-64-48s-64 21.5-64 48c0 13.3 7.2 25.3 18.8 34c7.4 5.5 13.2 13.6 13.2 22.8c0 12.8-10.4 23.2-23.2 23.2L48 512c-26.5 0-48-21.5-48-48L0 343.2C0 330.4 10.4 320 23.2 320c9.2 0 17.3 5.8 22.8 13.2C54.7 344.8 66.7 352 80 352c26.5 0 48-28.7 48-64s-21.5-64-48-64c-13.3 0-25.3 7.2-34 18.8C40.5 250.2 32.4 256 23.2 256C10.4 256 0 245.6 0 232.8L0 176c0-26.5 21.5-48 48-48l120.8 0c12.8 0 23.2-10.4 23.2-23.2z"/></svg>    <span >Parent links</span>
-  </a>
-          <hr class="my-5 border-default" />
-            <a href="/settings" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium no-underline">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="shrink-0" aria-hidden="true" viewBox="0 0 512 512" fill="currentColor"><path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>    <span >Settings</span>
-  </a>
-            <a href="/curriculum" class="list-group-item list-group-item-action flex h-11.5 items-center gap-2 px-7 font-medium no-underline">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="shrink-0" aria-hidden="true" viewBox="0 0 576 512" fill="currentColor"><path d="M20.8 34c16.5-6.2 35 2.2 41.2 18.7l110.2 294L257.3 55c4-13.7 16.5-23 30.7-23s26.7 9.4 30.7 23l85.1 291.7L514 52.8c6.2-16.5 24.6-24.9 41.2-18.7s24.9 24.7 18.7 41.2l-144 384c-4.8 12.9-17.4 21.3-31.2 20.7s-25.7-9.8-29.5-23L288 178.3 206.7 457c-3.9 13.2-15.8 22.5-29.5 23s-26.3-7.8-31.2-20.7L2 75.2C-4.2 58.7 4.2 40.2 20.8 34z"/></svg>    <span >Curriculum</span>
-  </a>
-    </nav>
-
-    <a href="/account" class="mt-3 flex items-center gap-2.5 text-default no-underline hover:text-default" aria-label="Account settings">
-      <span class="avatar size-8 shrink-0 rounded-full bg-primary text-white flex items-center justify-center font-semibold">A</span>
-      <span class="min-w-0 grow leading-tight">
-        <span class="block text-sm font-medium">Admin</span>
-        <span class="block text-xs text-subtle">Steady Portal admin</span>
-      </span>
-    </a>
-
-    <a href="/home" class="btn btn-lg btn-gradient mt-15 h-11.5 w-full">
-      Back to Steady Portal <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" class="" aria-hidden="true" viewBox="0 0 448 512" fill="currentColor"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
-    </a>
-
-    <div class="mt-auto pt-10 text-xs leading-relaxed text-subtle">
-      <p class="mb-1">&copy; 2026 Steady Portal. All rights reserved.</p>
-      <p class="mb-1">Currency: Ghana Cedi (&#8373;).</p>
-      <p class="mb-0">Admin console for the Steady Portal learning system.</p>
-    </div>
-  </div>
-</aside>
-      <div class="min-w-0">
-        <div class="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-subtle bg-default/90 px-4 backdrop-blur sm:px-6 lg:hidden">
-          <a href="/admin/index.html" class="flex items-center gap-2 text-xl leading-none font-semibold tracking-tight text-default no-underline">
-  <img src="/admin/image/logo.svg" alt="" width="27" height="27" class="shrink-0" />
-  <span class="">Steady Portal</span>
-</a>
-          <button type="button" class="btn btn-icon -me-2 text-subtle hover:text-default" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open navigation">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" class="" aria-hidden="true" viewBox="0 0 448 512" fill="currentColor"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg>          </button>
+  <!-- LEFT COLLAPSIBLE SIDEBAR (8 Views) -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-[264px] shrink-0 bg-[#081028] border-r border-dd-border flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0">
+    <div class="flex flex-col min-h-0 flex-1">
+      <!-- Brand Header -->
+      <div class="px-5 pt-6 pb-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-dd-purple to-dd-cyan flex items-center justify-center shadow-lg shadow-dd-purple/20 shrink-0">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" fill="currentColor" fill-opacity="0.25"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span id="sidebarBrandName" class="font-extrabold text-[17px] tracking-tight leading-none">Learninja</span>
+              <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-dd-purple/20 text-dd-purple border border-dd-purple/30">Admin</span>
+            </div>
+            <p class="text-[11px] text-dd-subtle mt-0.5">NaCCA / GES Portal</p>
+          </div>
         </div>
-                <main class="px-4 pt-6 pb-12 sm:px-6 lg:px-12 lg:pt-10">
-            <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
-    <div>
-      <h1 class="mb-1.5 text-[1.375rem] leading-tight font-semibold">Welcome back, Admin</h1>
-      <p class="mb-0 text-xs text-subtle">Steady Portal admin console for the e-learning platform: learners, classes, content and assignments.</p>
+        <button type="button" onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-dd-muted hover:bg-dd-card cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Global Search -->
+      <div class="px-4 pb-4">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-dd-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="globalSearchInput" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search pupils, lessons..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-dd-card border border-dd-border text-white placeholder-dd-subtle focus:outline-none focus:border-dd-purple transition" />
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex-1 overflow-y-auto px-3 space-y-1" aria-label="Admin Navigation">
+        <button type="button" data-view="overview" onclick="switchView('overview')" class="nav-item active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-dd-muted hover:text-white hover:bg-dd-card/70 transition cursor-pointer">
+          <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+          <span>Overview</span>
+        </button>
+        <button type="button" data-view="pupils" onclick="switchView('pupils')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-dd-muted hover:text-white hover:bg-dd-card/70 transition cursor-pointer">
+          <span class="flex items-center gap-3">
+            <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+            <span>Pupils</span>
+          </span>
+          <span id="sidebarPendingBadge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-dd-amber/20 text-dd-amber tabular-nums">3</span>
+        </button>
+        <button type="button" data-view="curriculum" onclick="switchView('curriculum')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-dd-muted hover:text-white hover:bg-dd-card/70 transition cursor-pointer">
+          <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
+          <span>Curriculum</span>
+        </button>
+        <button type="button" data-view="tech" onclick="switchView('tech')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-dd-muted hover:text-white hover:bg-dd-card/70 transition cursor-pointer">
+          <i data-lucide="cpu" class="w-4 h-4 shrink-0"></i>
+          <span>Tech Track</span>
+        </button>
+        <button type="button" data-view="reviews" onclick="switchView('reviews')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-dd-muted hover:text-white hover:bg-dd-card/70 transition cursor-pointer">
+          <span class="flex items-center gap-3">
+            <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
+            <span>Review Queue</span>
+          </span>
+          <span id="sidebarReviewBadge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-dd-rose/20 text-dd-rose tabular-nums">3</span>
+        </button>
+        <button type="button" data-view="announcements" onclick="switchView('announcements')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-dd-muted hover:text-white hover:bg-dd-card/70 transition cursor-pointer">
+          <span class="flex items-center gap-3">
+            <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i>
+            <span>Announcements</span>
+          </span>
+          <span id="sidebarAnnBadge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-dd-cyan/20 text-dd-cyan tabular-nums">2</span>
+        </button>
+        <button type="button" data-view="offline" onclick="switchView('offline')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-dd-muted hover:text-white hover:bg-dd-card/70 transition cursor-pointer">
+          <i data-lucide="hard-drive-download" class="w-4 h-4 shrink-0"></i>
+          <span>Offline Packs &amp; Health</span>
+        </button>
+        <button type="button" data-view="settings" onclick="switchView('settings')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-dd-muted hover:text-white hover:bg-dd-card/70 transition cursor-pointer">
+          <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+          <span>Settings</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Admin Profile & Accent Toggle -->
+    <div class="p-4 border-t border-dd-border space-y-3">
+      <button type="button" onclick="toggleAccentTheme()" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-dd-card border border-dd-border text-xs font-semibold text-dd-muted hover:text-white hover:border-dd-cyan/50 transition cursor-pointer">
+        <span class="flex items-center gap-2">
+          <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+          <span>Accent Theme</span>
+        </span>
+        <span id="accentLabel" class="text-[11px] font-bold text-dd-purple">Purple</span>
+      </button>
+      <div class="flex items-center gap-3 px-2">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-dd-purple to-indigo-600 flex items-center justify-center font-bold text-xs shrink-0">
+          AH
+        </div>
+        <div class="min-w-0">
+          <p class="text-xs font-bold text-white truncate">Admin HQ</p>
+          <p class="text-[11px] text-dd-subtle truncate">Accra · Ghana</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-[#081028]/90 backdrop-blur-md border-b border-dd-border/70 px-4 sm:px-6 lg:px-8 py-4">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-dd-card border border-dd-border text-dd-muted hover:text-white cursor-pointer">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Welcome back, Admin</h1>
+            <p id="pageSubtitle" class="text-xs text-dd-subtle">Monitor Ghanaian NaCCA/GES learners, Tech Track labs, and school sync health.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="dateRangeSelect" onchange="handleDateRangeChange(this.value)" class="px-3 py-2 text-xs font-semibold rounded-xl bg-dd-card border border-dd-border text-dd-muted focus:outline-none focus:border-dd-purple cursor-pointer">
+            <option value="30d">Last 30 days</option>
+            <option value="term">This Term</option>
+            <option value="7d">This Week</option>
+          </select>
+          <button type="button" onclick="exportCsv()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-dd-card border border-dd-border text-white hover:bg-dd-cardHover transition cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-dd-cyan"></i>
+            <span>Export CSV</span>
+          </button>
+          <button type="button" onclick="bulkApprovePending()" class="btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-xl text-white shadow-lg shadow-dd-purple/20 hover:opacity-95 transition cursor-pointer">
+            <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+            <span>Bulk Approve Pending</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT CONTAINER -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto space-y-6">
+
+      <!-- ==================== 1. VIEW: OVERVIEW ==================== -->
+      <section id="view-overview" class="space-y-6">
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="dd-card dd-card-hover p-5 transition">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 text-xs font-semibold text-dd-muted">
+                <i data-lucide="users" class="w-4 h-4 text-dd-purple"></i>
+                Active Learners
+              </span>
+              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-emerald/15 text-dd-emerald tabular-nums">+14.2%</span>
+            </div>
+            <p id="kpiPupils" class="text-2xl sm:text-3xl font-extrabold tabular-nums mt-3">1,284</p>
+            <p class="text-[11px] text-dd-subtle mt-1"><span id="kpiPendingInline" class="text-dd-amber font-bold tabular-nums">3</span> pending approval</p>
+          </div>
+
+          <div class="dd-card dd-card-hover p-5 transition">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 text-xs font-semibold text-dd-muted">
+                <i data-lucide="book-open-check" class="w-4 h-4 text-dd-cyan"></i>
+                Lessons Completed
+              </span>
+              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-emerald/15 text-dd-emerald tabular-nums">+22.8%</span>
+            </div>
+            <p id="kpiLessons" class="text-2xl sm:text-3xl font-extrabold tabular-nums mt-3">18,450</p>
+            <p class="text-[11px] text-dd-subtle mt-1">Across B1–B7 NaCCA/GES</p>
+          </div>
+
+          <div class="dd-card dd-card-hover p-5 transition">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 text-xs font-semibold text-dd-muted">
+                <i data-lucide="terminal" class="w-4 h-4 text-dd-amber"></i>
+                Tech Track Sessions
+              </span>
+              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-emerald/15 text-dd-emerald tabular-nums">+31.4%</span>
+            </div>
+            <p id="kpiTech" class="text-2xl sm:text-3xl font-extrabold tabular-nums mt-3">4,920</p>
+            <p class="text-[11px] text-dd-subtle mt-1">6 interactive digital labs</p>
+          </div>
+
+          <div class="dd-card dd-card-hover p-5 transition">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2 text-xs font-semibold text-dd-muted">
+                <i data-lucide="target" class="w-4 h-4 text-dd-rose"></i>
+                Avg. Term Readiness
+              </span>
+              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-rose/15 text-dd-rose tabular-nums">-1.2%</span>
+            </div>
+            <p id="kpiReadiness" class="text-2xl sm:text-3xl font-extrabold tabular-nums mt-3">78.6%</p>
+            <p class="text-[11px] text-dd-subtle mt-1">Target: 85% before exams</p>
+          </div>
+        </div>
+
+        <!-- Quick Action Tiles -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <button type="button" onclick="openAddPupilModal()" class="dd-card dd-card-hover p-4 flex items-center gap-3 text-left transition cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-dd-purple/15 text-dd-purple flex items-center justify-center shrink-0">
+              <i data-lucide="user-plus" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">Add Pupil</p>
+              <p class="text-[11px] text-dd-subtle">Enroll B1–B7 learner</p>
+            </div>
+          </button>
+          <button type="button" onclick="switchView('announcements'); openPostAnnouncementFocus();" class="dd-card dd-card-hover p-4 flex items-center gap-3 text-left transition cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-dd-cyan/15 text-dd-cyan flex items-center justify-center shrink-0">
+              <i data-lucide="megaphone" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">Broadcast Notice</p>
+              <p class="text-[11px] text-dd-subtle">Sync to all learners</p>
+            </div>
+          </button>
+          <button type="button" onclick="openAddLessonModal()" class="dd-card dd-card-hover p-4 flex items-center gap-3 text-left transition cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-dd-emerald/15 text-dd-emerald flex items-center justify-center shrink-0">
+              <i data-lucide="file-plus-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">Add Lesson</p>
+              <p class="text-[11px] text-dd-subtle">Publish NaCCA content</p>
+            </div>
+          </button>
+          <button type="button" onclick="runCurriculumSync()" class="dd-card dd-card-hover p-4 flex items-center gap-3 text-left transition cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-dd-amber/15 text-dd-amber flex items-center justify-center shrink-0">
+              <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">Sync Curriculum</p>
+              <p class="text-[11px] text-dd-subtle">Update offline packs</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <!-- Dual-Line Weekly Active Learners & Lessons Chart -->
+          <div class="xl:col-span-8 dd-card p-5 sm:p-6 flex flex-col">
+            <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+              <div>
+                <p class="text-xs font-semibold text-dd-muted">Weekly Active Learners &amp; Lessons</p>
+                <div class="flex items-baseline gap-2.5 mt-1">
+                  <span id="chartTotalMetric" class="text-2xl font-extrabold tabular-nums">23,370</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-emerald/15 text-dd-emerald tabular-nums">+24.6%</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-xs">
+                <span class="flex items-center gap-1.5 text-dd-muted"><span class="w-2.5 h-2.5 rounded-full bg-dd-purple"></span>Active Learners</span>
+                <span class="flex items-center gap-1.5 text-dd-muted"><span class="w-2.5 h-2.5 rounded-full bg-dd-cyan"></span>Lessons Completed</span>
+              </div>
+            </div>
+            <div class="relative h-[270px] w-full flex-1">
+              <canvas id="weeklyActivityChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Tech Track Completion Bar Chart -->
+          <div class="xl:col-span-4 dd-card p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <p class="text-xs font-semibold text-dd-muted">Tech Track Completion</p>
+                <p class="text-lg font-extrabold tabular-nums mt-0.5">6 Interactive Labs</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-cyan/15 text-dd-cyan">Live</span>
+            </div>
+            <div class="relative h-[260px] w-full flex-1">
+              <canvas id="overviewTechBarChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Live Activity Feed & Recent Approvals -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <!-- Live Activity Feed -->
+          <div class="xl:col-span-5 dd-card p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-sm font-extrabold text-white">Live Activity Feed</h2>
+              <span class="flex items-center gap-1.5 text-[11px] font-bold text-dd-emerald">
+                <span class="w-2 h-2 rounded-full bg-dd-emerald animate-pulse"></span> Real-time
+              </span>
+            </div>
+            <div id="activityFeedList" class="space-y-3 max-h-[290px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Regional Engagement -->
+          <div class="xl:col-span-7 dd-card p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-sm font-extrabold text-white">Regional Engagement (Ghana)</h2>
+                  <p class="text-xs text-dd-subtle mt-0.5">Active learners across key regions</p>
+                </div>
+                <span class="text-xs font-bold text-dd-emerald">Ashanti +18.4%</span>
+              </div>
+              <div id="regionalBars" class="space-y-4"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. VIEW: PUPILS ==================== -->
+      <section id="view-pupils" class="hidden space-y-5">
+        <div class="dd-card p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="dirSearch" type="text" oninput="renderPupilsDirectory()" placeholder="Search by name or region..." class="px-3.5 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white placeholder-dd-subtle focus:outline-none focus:border-dd-purple w-56" />
+            <select id="dirClassFilter" onchange="renderPupilsDirectory()" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-dd-muted">
+              <option value="all">All Classes (B1–B7)</option>
+              <option value="B1">Basic 1 (B1)</option>
+              <option value="B2">Basic 2 (B2)</option>
+              <option value="B3">Basic 3 (B3)</option>
+              <option value="B4">Basic 4 (B4)</option>
+              <option value="B5">Basic 5 (B5)</option>
+              <option value="B6">Basic 6 (B6)</option>
+              <option value="B7">Basic 7 (B7)</option>
+            </select>
+            <select id="dirStatusFilter" onchange="renderPupilsDirectory()" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-dd-muted">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="bulkApprovePending()" class="px-3.5 py-2 rounded-xl bg-dd-emerald/15 text-dd-emerald border border-dd-emerald/30 text-xs font-bold hover:bg-dd-emerald/25 transition cursor-pointer">Bulk Approve Pending</button>
+            <button type="button" onclick="openAddPupilModal()" class="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl text-white cursor-pointer">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>Add Pupil</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dd-card p-5 overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[780px]">
+            <thead>
+              <tr class="text-[11px] font-bold uppercase tracking-wider text-dd-subtle border-b border-dd-border">
+                <th class="py-3 pr-3">Pupil</th>
+                <th class="py-3 px-3">Class</th>
+                <th class="py-3 px-3">Region</th>
+                <th class="py-3 px-3 text-right">XP</th>
+                <th class="py-3 px-3 text-right">Streak</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 pl-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dirPupilsTbody" class="divide-y divide-dd-border/60 text-xs"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== 3. VIEW: CURRICULUM ==================== -->
+      <section id="view-curriculum" class="hidden space-y-5">
+        <div class="dd-card p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-extrabold text-white">B1–B7 NaCCA / GES Lessons</h2>
+            <p class="text-xs text-dd-subtle">Last synced: <span id="lastSyncText" class="text-dd-cyan font-semibold">Today, 06:00 AM GMT</span></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="runCurriculumSync()" class="px-3.5 py-2 rounded-xl bg-[#081028] border border-dd-border text-xs font-bold text-dd-cyan hover:border-dd-cyan/50 inline-flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Curriculum Sync</span>
+            </button>
+            <button type="button" onclick="openAddLessonModal()" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add Lesson</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dd-card p-5 overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[700px]">
+            <thead>
+              <tr class="text-[11px] font-bold uppercase tracking-wider text-dd-subtle border-b border-dd-border">
+                <th class="py-3 pr-3">Lesson Title</th>
+                <th class="py-3 px-3">Subject</th>
+                <th class="py-3 px-3">Level</th>
+                <th class="py-3 px-3 text-right">XP Reward</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 pl-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="curriculumTbody" class="divide-y divide-dd-border/60 text-xs"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== 4. VIEW: TECH TRACK ==================== -->
+      <section id="view-tech" class="hidden space-y-5">
+        <div class="dd-card p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-sm font-extrabold text-white">Tech Track Lab Analytics (6 Labs)</h2>
+              <p class="text-xs text-dd-subtle">Sessions completed &amp; average mastery score across Ghanaian digital literacy labs</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-dd-purple/20 text-dd-purple tabular-nums">4,920 Total Sessions</span>
+          </div>
+          <div class="relative h-[280px] w-full">
+            <canvas id="techTrackFullChart"></canvas>
+          </div>
+        </div>
+        <div id="techLabsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- ==================== 5. VIEW: REVIEW QUEUE & ASSIGNMENTS ==================== -->
+      <section id="view-reviews" class="hidden space-y-5">
+        <div class="dd-card p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-extrabold text-white">Review Queue &amp; Assignments</h2>
+            <p class="text-xs text-dd-subtle">Review pending pupil submissions or create new class assignments.</p>
+          </div>
+          <button type="button" onclick="openAddAssignmentModal()" class="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl text-white cursor-pointer">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Create Assignment</span>
+          </button>
+        </div>
+        <div id="assignmentsList" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== 6. VIEW: ANNOUNCEMENTS & BROADCASTS ==================== -->
+      <section id="view-announcements" class="hidden space-y-5 max-w-4xl">
+        <div class="dd-card p-5 space-y-3">
+          <h2 class="text-sm font-extrabold text-white">Post New Announcement (Synced to Learners)</h2>
+          <form onsubmit="submitAnnouncement(event)" class="space-y-3">
+            <input id="annTitleInput" required placeholder="Announcement headline (e.g. Friday Coding Challenge!)" class="w-full px-3.5 py-2.5 text-xs rounded-xl bg-[#081028] border border-dd-border text-white focus:outline-none focus:border-dd-cyan" />
+            <textarea id="annBodyInput" required rows="2" placeholder="Write message for Ghanaian learners and guardians..." class="w-full px-3.5 py-2.5 text-xs rounded-xl bg-[#081028] border border-dd-border text-white focus:outline-none focus:border-dd-cyan"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="flex items-center gap-2 text-xs text-dd-muted cursor-pointer">
+                <input id="annPinInput" type="checkbox" class="rounded accent-dd-purple" />
+                <span>Pin to top of Learner Dashboard</span>
+              </label>
+              <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">Broadcast Announcement</button>
+            </div>
+          </form>
+        </div>
+        <div id="announcementsList" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== 7. VIEW: OFFLINE PACKS & HEALTH ==================== -->
+      <section id="view-offline" class="hidden space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" id="healthCardsGrid"></div>
+        <div class="dd-card p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-sm font-extrabold text-white">Offline Lesson Packs &amp; Storage Health</h2>
+              <p class="text-xs text-dd-subtle">Low-data bundles synced for intermittent school connectivity across Ghana.</p>
+            </div>
+            <button type="button" onclick="simulatePackSync()" class="px-3.5 py-2 rounded-xl bg-dd-cyan/15 text-dd-cyan border border-dd-cyan/30 text-xs font-bold hover:bg-dd-cyan/25 cursor-pointer">Simulate Sync All</button>
+          </div>
+          <div id="offlinePacksGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. VIEW: SETTINGS & DANGER ZONE ==================== -->
+      <section id="view-settings" class="hidden space-y-5 max-w-3xl">
+        <div class="dd-card p-5 space-y-4">
+          <h2 class="text-sm font-extrabold text-white">Portal Configuration</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-dd-muted mb-1">Portal Name</label>
+              <input id="settingPortalName" type="text" oninput="updatePortalName(this.value)" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white focus:outline-none focus:border-dd-purple" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-dd-muted mb-1">Daily Learner XP Goal</label>
+              <input id="settingDailyGoal" type="number" min="10" max="500" onchange="updateDailyGoal(this.value)" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white tabular-nums focus:outline-none focus:border-dd-purple" />
+            </div>
+          </div>
+        </div>
+
+        <div class="dd-card divide-y divide-dd-border">
+          <div class="p-5 flex items-center justify-between gap-4">
+            <div>
+              <h3 class="text-sm font-bold text-white">Default Low-Data Mode</h3>
+              <p class="text-xs text-dd-subtle mt-0.5">Serve compressed assets by default for new learner sessions.</p>
+            </div>
+            <button id="lowDataToggleBtn" type="button" onclick="toggleSetting('lowDataDefault')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer"></button>
+          </div>
+          <div class="p-5 flex items-center justify-between gap-4">
+            <div>
+              <h3 class="text-sm font-bold text-white">Admin Sound Effects</h3>
+              <p class="text-xs text-dd-subtle mt-0.5">Play subtle audio cues on approvals and sync completion.</p>
+            </div>
+            <button id="soundToggleBtn" type="button" onclick="toggleSetting('soundEnabled')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer"></button>
+          </div>
+          <div class="p-5 flex items-center justify-between gap-4">
+            <div>
+              <h3 class="text-sm font-bold text-white">Accent Theme</h3>
+              <p class="text-xs text-dd-subtle mt-0.5">Switch between Neon Purple (#CB3CFF) and Neon Cyan (#00C2FF).</p>
+            </div>
+            <button type="button" onclick="toggleAccentTheme()" class="px-3.5 py-1.5 rounded-xl bg-dd-cardHover border border-dd-border text-xs font-bold text-white cursor-pointer">Switch Accent</button>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="rounded-2xl border border-dd-rose/40 bg-dd-rose/5 p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="text-sm font-extrabold text-dd-rose">Danger Zone — Reset Demo Data</h3>
+            <p class="text-xs text-dd-muted mt-0.5">Clears localStorage and restores default pupils, lessons, announcements, and settings.</p>
+          </div>
+          <button type="button" onclick="resetDemoData()" class="px-4 py-2 rounded-xl bg-dd-rose text-white text-xs font-bold hover:opacity-90 transition cursor-pointer">Reset Demo Data</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SLIDE-OVER PUPIL PROFILE DRAWER -->
+  <div id="drawerOverlay" onclick="closePupilDrawer()" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs"></div>
+  <aside id="pupilDrawer" class="fixed top-0 right-0 z-50 h-screen w-full max-w-md bg-[#0B1739] border-l border-dd-border shadow-2xl transform translate-x-full transition-transform duration-250 flex flex-col">
+    <div class="px-6 py-5 border-b border-dd-border flex items-center justify-between">
+      <h3 class="text-base font-extrabold text-white">Pupil Profile</h3>
+      <button type="button" onclick="closePupilDrawer()" class="p-1.5 rounded-lg text-dd-subtle hover:text-white hover:bg-dd-cardHover cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="drawerBody" class="flex-1 overflow-y-auto p-6 space-y-5"></div>
+  </aside>
+
+  <!-- MODAL -->
+  <div id="modalOverlay" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="dd-card w-full max-w-md p-6 shadow-2xl relative">
+      <button type="button" onclick="closeModal()" class="absolute top-4 right-4 p-1.5 rounded-lg text-dd-subtle hover:text-white hover:bg-dd-cardHover cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="modalBody"></div>
     </div>
   </div>
 
-  <p class="mt-6 text-sm text-subtle">Live learner counts, assignments and progress are shown in the Instructor console. Use the links below to manage the platform.</p>
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-dd-card border border-dd-purple/50 text-xs font-semibold text-white shadow-2xl flex items-center gap-2"></div>
 
-  <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-    <a href="/lms" class="card block">
-      <div class="card-body py-5">
-        <h2 class="text-base font-medium text-default">Instructor console</h2>
-        <p class="mt-1 text-xs text-subtle">Cohorts, learners, review queue, assignments and analytics.</p>
-      </div>
-    </a>
-    <a href="/curriculum" class="card block">
-      <div class="card-body py-5">
-        <h2 class="text-base font-medium text-default">Curriculum</h2>
-        <p class="mt-1 text-xs text-subtle">3-month curriculum plan and lesson content.</p>
-      </div>
-    </a>
-    <a href="/admin/expansions" class="card block">
-      <div class="card-body py-5">
-        <h2 class="text-base font-medium text-default">Content expansions</h2>
-        <p class="mt-1 text-xs text-subtle">Expansion features and extra content tools.</p>
-      </div>
-    </a>
-    <a href="/home" class="card block">
-      <div class="card-body py-5">
-        <h2 class="text-base font-medium text-default">Learner dashboard</h2>
-        <p class="mt-1 text-xs text-subtle">View the learner experience.</p>
-      </div>
-    </a>
-    <a href="/settings" class="card block">
-      <div class="card-body py-5">
-        <h2 class="text-base font-medium text-default">Settings</h2>
-        <p class="mt-1 text-xs text-subtle">Portal and account settings.</p>
-      </div>
-    </a>
-    <a href="/account" class="card block">
-      <div class="card-body py-5">
-        <h2 class="text-base font-medium text-default">Account</h2>
-        <p class="mt-1 text-xs text-subtle">Sign-in and account management.</p>
-      </div>
-    </a>
-    <a href="/tests" class="card block">
-      <div class="card-body py-5">
-        <h2 class="text-base font-medium text-default">Tests</h2>
-        <p class="mt-1 text-xs text-subtle">Unit and term tests.</p>
-      </div>
-    </a>
-    <a href="/certificates" class="card block">
-      <div class="card-body py-5">
-        <h2 class="text-base font-medium text-default">Certificates</h2>
-        <p class="mt-1 text-xs text-subtle">Verified learner certificates.</p>
-      </div>
-    </a>
-    <a href="/offline-packs" class="card block">
-      <div class="card-body py-5">
-        <h2 class="text-base font-medium text-default">Offline packs</h2>
-        <p class="mt-1 text-xs text-subtle">Downloadable lesson packs.</p>
-      </div>
-    </a>
-    <a href="/tech" class="card block">
-      <div class="card-body py-5">
-        <h2 class="text-base font-medium text-default">Tech track</h2>
-        <p class="mt-1 text-xs text-subtle">Typing, coding and data lab.</p>
-      </div>
-    </a>
-    <a href="/review" class="card block">
-      <div class="card-body py-5">
-        <h2 class="text-base font-medium text-default">Review</h2>
-        <p class="mt-1 text-xs text-subtle">Spaced repetition review.</p>
-      </div>
-    </a>
-    <a href="/progress" class="card block">
-      <div class="card-body py-5">
-        <h2 class="text-base font-medium text-default">Progress</h2>
-        <p class="mt-1 text-xs text-subtle">Learner progress and badges.</p>
-      </div>
-    </a>
-    <a href="/profile" class="card block">
-      <div class="card-body py-5">
-        <h2 class="text-base font-medium text-default">Profile</h2>
-        <p class="mt-1 text-xs text-subtle">Learner profile and share code.</p>
-      </div>
-    </a>
-  </div>
-        </main>
-      </div>
-    </div>
-  </body>
+  <script>
+    const STORAGE_KEY = 'learninja_dashdark_admin_v2';
+
+    const DEFAULT_DATA = {
+      portalName: 'Learninja',
+      dailyXpGoal: 100,
+      accent: 'purple',
+      lowDataDefault: true,
+      soundEnabled: true,
+      lastSync: 'Today, 06:00 AM GMT',
+      pupils: [
+        { id: 'p1', name: 'Ama Mensah', level: 'B6', region: 'Greater Accra', xp: 1850, streak: 12, status: 'Approved', mastered: ['Maths', 'English', 'Computing', 'Science'], techPct: 86 },
+        { id: 'p2', name: 'Kwame Boateng', level: 'B5', region: 'Ashanti', xp: 1620, streak: 7, status: 'Pending', mastered: ['English', 'OWOP'], techPct: 68 },
+        { id: 'p3', name: 'Akosua Owusu', level: 'B7', region: 'Upper East', xp: 2340, streak: 19, status: 'Approved', mastered: ['Maths', 'Science', 'Computing', 'RME', 'Twi'], techPct: 92 },
+        { id: 'p4', name: 'Kofi Asante', level: 'B4', region: 'Northern', xp: 1180, streak: 4, status: 'Pending', mastered: ['Maths', 'English'], techPct: 54 },
+        { id: 'p5', name: 'Efua Osei', level: 'B3', region: 'Central', xp: 1410, streak: 9, status: 'Approved', mastered: ['Creative Arts', 'English', 'OWOP'], techPct: 71 },
+        { id: 'p6', name: 'Yaw Darko', level: 'B6', region: 'Western', xp: 1920, streak: 11, status: 'Approved', mastered: ['Maths', 'Computing', 'Science'], techPct: 80 },
+        { id: 'p7', name: 'Abena Frimpong', level: 'B2', region: 'Greater Accra', xp: 890, streak: 3, status: 'Pending', mastered: ['English'], techPct: 45 },
+      ],
+      lessons: [
+        { id: 'l1', title: 'Fractions with Cocoa Bags', subject: 'Mathematics', level: 'B6', xp: 30, status: 'Published' },
+        { id: 'l2', title: 'Living & Non-Living Things', subject: 'Science', level: 'B4', xp: 25, status: 'Published' },
+        { id: 'l3', title: 'Shared Computer Safety', subject: 'Computing', level: 'B4', xp: 20, status: 'Published' },
+        { id: 'l4', title: 'Algorithms & Flowcharts', subject: 'Computing', level: 'B7', xp: 35, status: 'Published' },
+        { id: 'l5', title: 'Adinkra Symbols & Meaning', subject: 'Creative Arts', level: 'B5', xp: 20, status: 'Draft' },
+        { id: 'l6', title: 'Place Value up to 10,000', subject: 'Mathematics', level: 'B3', xp: 25, status: 'Published' },
+        { id: 'l7', title: 'Clean Water & Sanitation', subject: 'OWOP', level: 'B2', xp: 20, status: 'Published' },
+      ],
+      techLabs: [
+        { name: 'Typing Tutor', sessions: 1240, avgScore: 88, color: '#CB3CFF' },
+        { name: 'Password Strength', sessions: 790, avgScore: 82, color: '#00C2FF' },
+        { name: 'Kente-Bot Coding', sessions: 980, avgScore: 76, color: '#14CA74' },
+        { name: 'Ghana Data Lab', sessions: 640, avgScore: 79, color: '#FDB52A' },
+        { name: 'AI Explorer', sessions: 560, avgScore: 85, color: '#FF5A65' },
+        { name: 'Hardware Quiz', sessions: 710, avgScore: 91, color: '#818CF8' },
+      ],
+      assignments: [
+        { id: 'a1', title: 'Fractions with Cocoa Bags', level: 'B6', subject: 'Mathematics', due: 'Dec 31, 2026', guardian: 'Madam Akosua', status: 'Pending' },
+        { id: 'a2', title: 'Parts of a Computer Quiz', level: 'B4', subject: 'Computing', due: 'Jan 2, 2027', guardian: 'Uncle Kofi', status: 'Pending' },
+        { id: 'a3', title: 'Proverbs Typing Challenge', level: 'B5', subject: 'Tech Track', due: 'Jan 4, 2027', guardian: 'Mrs. Boateng', status: 'Pending' },
+        { id: 'a4', title: 'Clean Water & Sanitation', level: 'B7', subject: 'Science', due: 'Dec 28, 2026', guardian: 'Mr. Mensah', status: 'Reviewed' },
+      ],
+      announcements: [
+        { id: 'an1', title: 'Friday Kente-Bot Coding Challenge!', body: 'All B4–B7 pupils can earn double XP in the Coding lab this Friday.', pinned: true, date: 'Dec 29, 2026' },
+        { id: 'an2', title: 'Offline Packs Updated for Term 2', body: 'New Maths and Science lesson packs are ready for low-data download.', pinned: false, date: 'Dec 28, 2026' },
+      ],
+      offlinePacks: [
+        { name: 'Mathematics Pack (B1–B7)', size: '12.4 MB', schools: 42, status: 'Synced' },
+        { name: 'English Language Pack (B1–B7)', size: '14.1 MB', schools: 39, status: 'Synced' },
+        { name: 'Integrated Science Pack (B1–B7)', size: '9.8 MB', schools: 36, status: 'Synced' },
+        { name: 'Computing & Tech Track Bundle', size: '18.2 MB', schools: 41, status: 'Updating' },
+        { name: 'Ghanaian Language (Twi/Ga/Ewe)', size: '8.6 MB', schools: 29, status: 'Synced' },
+        { name: 'OWOP, RME & Creative Arts', size: '11.0 MB', schools: 34, status: 'Synced' },
+      ],
+      activityFeed: [
+        { text: 'Akosua Owusu completed Algorithms & Flowcharts (+35 XP)', time: '2m ago', color: 'dd-emerald' },
+        { text: 'Kwame Boateng joined B5 Ashanti cohort (Pending)', time: '14m ago', color: 'dd-amber' },
+        { text: 'Curriculum sync refreshed 74.1 MB offline packs', time: '1h ago', color: 'dd-cyan' },
+        { text: 'Ama Mensah reached a 12-day study streak', time: '2h ago', color: 'dd-purple' },
+      ],
+    };
+
+    let state = loadState();
+    let weeklyChart = null;
+    let overviewTechChart = null;
+    let fullTechChart = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...JSON.parse(JSON.stringify(DEFAULT_DATA)), ...JSON.parse(raw) } : JSON.parse(JSON.stringify(DEFAULT_DATA));
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function logActivity(text, color = 'dd-cyan') {
+      state.activityFeed.unshift({ text, time: 'Just now', color });
+      state.activityFeed = state.activityFeed.slice(0, 12);
+      saveState();
+      renderActivityFeed();
+    }
+
+    function playChime() {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = 660;
+        gain.gain.value = 0.04;
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.08);
+      } catch {}
+    }
+
+    function showToast(msg, icon = 'check-circle-2') {
+      playChime();
+      const el = document.getElementById('toast');
+      el.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 text-dd-emerald shrink-0"></i><span>${msg}</span>`;
+      el.classList.remove('hidden');
+      lucide.createIcons({ nodes: [el] });
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function toggleMobileSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('sidebarOverlay').classList.toggle('hidden', !open);
+    }
+
+    function toggleAccentTheme() {
+      state.accent = state.accent === 'purple' ? 'cyan' : 'purple';
+      applyAccent();
+      saveState();
+      showToast(`Accent switched to ${state.accent === 'purple' ? 'Neon Purple' : 'Neon Cyan'}`);
+    }
+
+    function applyAccent() {
+      document.body.classList.toggle('accent-cyan', state.accent === 'cyan');
+      document.getElementById('sidebarBrandName').textContent = state.portalName;
+      const lbl = document.getElementById('accentLabel');
+      if (lbl) {
+        lbl.textContent = state.accent === 'purple' ? 'Purple' : 'Cyan';
+        lbl.className = state.accent === 'purple' ? 'text-[11px] font-bold text-dd-purple' : 'text-[11px] font-bold text-dd-cyan';
+      }
+    }
+
+    function switchView(view) {
+      const views = ['overview', 'pupils', 'curriculum', 'tech', 'reviews', 'announcements', 'offline', 'settings'];
+      views.forEach((v) => document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view));
+      document.querySelectorAll('.nav-item').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === view));
+
+      const titles = {
+        overview: ['Welcome back, Admin', 'Monitor Ghanaian NaCCA/GES learners, Tech Track labs, and school sync health.'],
+        pupils: ['Pupils Management', 'Search, filter, approve/reject, export CSV, and share guardian progress links.'],
+        curriculum: ['Curriculum (B1–B7)', 'Manage NaCCA/GES lessons, publish states, and run daily sync.'],
+        tech: ['Tech Track Analytics', 'Track performance across all 6 Ghanaian interactive digital literacy labs.'],
+        reviews: ['Review Queue & Assignments', 'Review pending pupil submissions and assign new class work.'],
+        announcements: ['Announcements & Broadcasts', 'Post, pin, and delete notices synced to learners.'],
+        offline: ['Offline Packs & Health', 'System health and low-data offline bundle sync status.'],
+        settings: ['Settings & Danger Zone', 'Configure portal defaults, daily XP goal, low-data mode, and reset data.'],
+      };
+      document.getElementById('pageTitle').textContent = titles[view][0];
+      document.getElementById('pageSubtitle').textContent = titles[view][1];
+      toggleMobileSidebar(false);
+      if (view === 'tech') renderFullTechChart();
+    }
+
+    function statusPill(status) {
+      if (['Approved', 'Reviewed', 'Synced', 'Published'].includes(status)) {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-dd-emerald/15 text-dd-emerald"><span class="w-1.5 h-1.5 rounded-full bg-dd-emerald"></span>${status}</span>`;
+      }
+      if (['Pending', 'Updating', 'Draft'].includes(status)) {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-dd-amber/15 text-dd-amber"><span class="w-1.5 h-1.5 rounded-full bg-dd-amber"></span>${status}</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-dd-rose/15 text-dd-rose"><span class="w-1.5 h-1.5 rounded-full bg-dd-rose"></span>${status}</span>`;
+    }
+
+    function updateBadges() {
+      const pending = state.pupils.filter((p) => p.status === 'Pending').length;
+      const revPending = state.assignments.filter((a) => a.status === 'Pending').length;
+      const pBadge = document.getElementById('sidebarPendingBadge');
+      const rBadge = document.getElementById('sidebarReviewBadge');
+      const aBadge = document.getElementById('sidebarAnnBadge');
+      pBadge.textContent = pending; pBadge.classList.toggle('hidden', pending === 0);
+      rBadge.textContent = revPending; rBadge.classList.toggle('hidden', revPending === 0);
+      aBadge.textContent = state.announcements.length;
+      document.getElementById('kpiPendingInline').textContent = pending;
+    }
+
+    // ---- OVERVIEW ----
+    function renderActivityFeed() {
+      document.getElementById('activityFeedList').innerHTML = state.activityFeed.map((a) => `
+        <div class="flex items-start gap-3 p-3 rounded-xl bg-[#081028] border border-dd-border/70">
+          <span class="w-2 h-2 rounded-full bg-${a.color} mt-1.5 shrink-0"></span>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-medium text-white leading-snug">${a.text}</p>
+            <p class="text-[11px] text-dd-subtle mt-0.5">${a.time}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRegionalBars() {
+      const regions = [
+        { name: 'Greater Accra', pct: 34, count: '436 pupils', color: '#CB3CFF' },
+        { name: 'Ashanti', pct: 26, count: '334 pupils', color: '#00C2FF' },
+        { name: 'Upper East', pct: 16, count: '205 pupils', color: '#14CA74' },
+        { name: 'Western', pct: 14, count: '180 pupils', color: '#FDB52A' },
+        { name: 'Central', pct: 10, count: '129 pupils', color: '#FF5A65' },
+      ];
+      document.getElementById('regionalBars').innerHTML = regions.map((r) => `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-white">${r.name}</span>
+            <span class="text-dd-subtle tabular-nums">${r.count} · <strong class="text-white">${r.pct}%</strong></span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[#081028] overflow-hidden">
+            <div class="h-full rounded-full" style="width:${r.pct}%; background-color:${r.color}"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---- PUPILS ----
+    function renderPupilsDirectory() {
+      const q = (document.getElementById('dirSearch')?.value || '').toLowerCase();
+      const cf = document.getElementById('dirClassFilter')?.value || 'all';
+      const sf = document.getElementById('dirStatusFilter')?.value || 'all';
+      const rows = state.pupils.filter((p) => {
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.region.toLowerCase().includes(q);
+        const matchC = cf === 'all' || p.level === cf;
+        const matchS = sf === 'all' || p.status === sf;
+        return matchQ && matchC && matchS;
+      });
+      document.getElementById('dirPupilsTbody').innerHTML = rows.length ? rows.map((p) => `
+        <tr class="hover:bg-dd-cardHover/60 transition">
+          <td class="py-3 pr-3 font-bold text-white">
+            <button type="button" onclick="openPupilDrawer('${p.id}')" class="hover:text-dd-cyan transition text-left cursor-pointer">${p.name}</button>
+          </td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-md bg-dd-purple/15 text-dd-purple font-bold">${p.level}</span></td>
+          <td class="py-3 px-3 text-dd-muted">${p.region}</td>
+          <td class="py-3 px-3 text-right tabular-nums font-bold text-dd-cyan">${p.xp.toLocaleString()}</td>
+          <td class="py-3 px-3 text-right tabular-nums">${p.streak}🔥</td>
+          <td class="py-3 px-3">${statusPill(p.status)}</td>
+          <td class="py-3 pl-3 text-right space-x-1 whitespace-nowrap">
+            ${p.status === 'Pending' ? `
+              <button type="button" onclick="setPupilStatus('${p.id}', 'Approved')" class="px-2 py-1 rounded-lg bg-dd-emerald/15 text-dd-emerald text-[11px] font-bold hover:bg-dd-emerald/25 cursor-pointer">Approve</button>
+              <button type="button" onclick="setPupilStatus('${p.id}', 'Rejected')" class="px-2 py-1 rounded-lg bg-dd-rose/15 text-dd-rose text-[11px] font-bold hover:bg-dd-rose/25 cursor-pointer">Reject</button>
+            ` : ''}
+            <button type="button" onclick="copyGuardianLink('${p.id}')" class="px-2 py-1 rounded-lg bg-dd-cyan/15 text-dd-cyan text-[11px] font-bold hover:bg-dd-cyan/25 cursor-pointer" title="Copy Guardian Share Link">Share</button>
+            <button type="button" onclick="openPupilDrawer('${p.id}')" class="px-2 py-1 rounded-lg bg-[#081028] border border-dd-border text-dd-muted hover:text-white text-[11px] font-semibold cursor-pointer">Profile</button>
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="7" class="py-8 text-center text-dd-subtle">No pupils match your filters.</td></tr>`;
+    }
+
+    function setPupilStatus(id, status) {
+      const p = state.pupils.find((x) => x.id === id);
+      if (!p) return;
+      p.status = status;
+      saveState();
+      renderPupilsDirectory();
+      updateBadges();
+      logActivity(`${p.name} (${p.level}) marked as ${status}`, status === 'Approved' ? 'dd-emerald' : 'dd-rose');
+      showToast(`${p.name} marked as ${status}`);
+    }
+
+    function bulkApprovePending() {
+      const pending = state.pupils.filter((p) => p.status === 'Pending');
+      if (!pending.length) {
+        showToast('No pending pupils to approve.');
+        return;
+      }
+      pending.forEach((p) => (p.status = 'Approved'));
+      saveState();
+      renderPupilsDirectory();
+      updateBadges();
+      logActivity(`Bulk approved ${pending.length} pending pupil(s)`, 'dd-emerald');
+      showToast(`Approved ${pending.length} pending pupil(s)!`);
+    }
+
+    function copyGuardianLink(id) {
+      const p = state.pupils.find((x) => x.id === id);
+      if (!p) return;
+      const link = `https://learninja.gh/share/${p.id}-${p.level.toLowerCase()}`;
+      const ta = document.createElement('textarea');
+      ta.value = link;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+      showToast(`Copied guardian link for ${p.name}!`, 'link-2');
+    }
+
+    function openPupilDrawer(id) {
+      const p = state.pupils.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById('drawerBody').innerHTML = `
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-dd-purple to-dd-cyan flex items-center justify-center text-lg font-extrabold">
+            ${p.name.split(' ').map((n) => n[0]).join('')}
+          </div>
+          <div>
+            <h4 class="text-lg font-extrabold text-white">${p.name}</h4>
+            <p class="text-xs text-dd-subtle">${p.level} · ${p.region}</p>
+            <div class="mt-1.5">${statusPill(p.status)}</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-[#081028] border border-dd-border">
+            <p class="text-[11px] text-dd-subtle">Total XP</p>
+            <p class="text-xl font-extrabold text-dd-cyan tabular-nums mt-0.5">${p.xp.toLocaleString()}</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#081028] border border-dd-border">
+            <p class="text-[11px] text-dd-subtle">Study Streak</p>
+            <p class="text-xl font-extrabold text-dd-amber tabular-nums mt-0.5">${p.streak} days 🔥</p>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs font-semibold">
+            <span class="text-dd-muted">Tech Track Progress</span>
+            <span class="text-white tabular-nums">${p.techPct}%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#081028] overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-dd-purple to-dd-cyan" style="width:${p.techPct}%"></div>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-bold text-dd-muted mb-2">Mastered Subjects</p>
+          <div class="flex flex-wrap gap-1.5">
+            ${p.mastered.map((m) => `<span class="px-2.5 py-1 rounded-lg bg-dd-emerald/15 text-dd-emerald text-[11px] font-bold">${m}</span>`).join('')}
+          </div>
+        </div>
+        <div class="p-4 rounded-xl bg-[#081028] border border-dd-border space-y-2">
+          <p class="text-xs font-bold text-white">Guardian Progress Link</p>
+          <p class="text-[11px] text-dd-subtle font-mono break-all">https://learninja.gh/share/${p.id}-${p.level.toLowerCase()}</p>
+          <button type="button" onclick="copyGuardianLink('${p.id}')" class="w-full py-2 rounded-xl bg-dd-cyan/15 text-dd-cyan text-xs font-bold hover:bg-dd-cyan/25 cursor-pointer">Copy Share Link</button>
+        </div>
+      `;
+      document.getElementById('drawerOverlay').classList.remove('hidden');
+      document.getElementById('pupilDrawer').classList.remove('translate-x-full');
+      lucide.createIcons();
+    }
+
+    function closePupilDrawer() {
+      document.getElementById('drawerOverlay').classList.add('hidden');
+      document.getElementById('pupilDrawer').classList.add('translate-x-full');
+    }
+
+    function openAddPupilModal() {
+      openModal(`
+        <h3 class="text-base font-extrabold text-white">Add New Pupil</h3>
+        <form onsubmit="submitNewPupil(event)" class="space-y-3 mt-4">
+          <input id="npName" required placeholder="Full Name (e.g. Samuel Tetteh)" class="w-full px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="npLevel" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white">
+              <option>B1</option><option>B2</option><option>B3</option><option selected>B4</option><option>B5</option><option>B6</option><option>B7</option>
+            </select>
+            <select id="npRegion" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white">
+              <option>Greater Accra</option><option>Ashanti</option><option>Upper East</option><option>Northern</option><option>Western</option><option>Central</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full btn-primary py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">Enroll Pupil</button>
+        </form>
+      `);
+    }
+
+    function submitNewPupil(e) {
+      e.preventDefault();
+      const name = document.getElementById('npName').value.trim();
+      if (!name) return;
+      const p = {
+        id: 'p' + Date.now(),
+        name,
+        level: document.getElementById('npLevel').value,
+        region: document.getElementById('npRegion').value,
+        xp: 0,
+        streak: 0,
+        status: 'Pending',
+        mastered: [],
+        techPct: 0,
+      };
+      state.pupils.unshift(p);
+      saveState();
+      closeModal();
+      renderPupilsDirectory();
+      updateBadges();
+      logActivity(`Enrolled new pupil: ${p.name} (${p.level})`, 'dd-amber');
+      showToast(`Added ${name} to Pending Approvals`);
+    }
+
+    // ---- CURRICULUM ----
+    function renderCurriculum() {
+      document.getElementById('lastSyncText').textContent = state.lastSync;
+      document.getElementById('curriculumTbody').innerHTML = state.lessons.map((l) => `
+        <tr class="hover:bg-dd-cardHover/60 transition">
+          <td class="py-3 pr-3 font-bold text-white">${l.title}</td>
+          <td class="py-3 px-3 text-dd-muted">${l.subject}</td>
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-md bg-dd-purple/15 text-dd-purple font-bold">${l.level}</span></td>
+          <td class="py-3 px-3 text-right tabular-nums text-dd-cyan font-bold">+${l.xp} XP</td>
+          <td class="py-3 px-3">${statusPill(l.status)}</td>
+          <td class="py-3 pl-3 text-right">
+            <button type="button" onclick="openEditLessonModal('${l.id}')" class="px-2.5 py-1 rounded-lg bg-[#081028] border border-dd-border text-dd-muted hover:text-white text-[11px] font-semibold cursor-pointer">Edit</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openAddLessonModal() {
+      openModal(`
+        <h3 class="text-base font-extrabold text-white">Add New NaCCA Lesson</h3>
+        <form onsubmit="submitLesson(event)" class="space-y-3 mt-4">
+          <input id="lesTitle" required placeholder="Lesson Title" class="w-full px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="lesSubject" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white">
+              <option>Mathematics</option><option>English Language</option><option>Science</option><option>Computing</option><option>OWOP</option><option>RME</option><option>Creative Arts</option><option>Ghanaian Language</option>
+            </select>
+            <select id="lesLevel" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white">
+              <option>B1</option><option>B2</option><option>B3</option><option selected>B4</option><option>B5</option><option>B6</option><option>B7</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="lesXp" type="number" value="25" min="5" max="100" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white tabular-nums" />
+            <select id="lesStatus" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white">
+              <option>Published</option><option>Draft</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full btn-primary py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">Save Lesson</button>
+        </form>
+      `);
+    }
+
+    function openEditLessonModal(id) {
+      const l = state.lessons.find((x) => x.id === id);
+      if (!l) return;
+      openModal(`
+        <h3 class="text-base font-extrabold text-white">Edit Lesson</h3>
+        <form onsubmit="submitLesson(event, '${l.id}')" class="space-y-3 mt-4">
+          <input id="lesTitle" required value="${l.title}" class="w-full px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="lesSubject" required value="${l.subject}" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white" />
+            <select id="lesLevel" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white">
+              ${['B1','B2','B3','B4','B5','B6','B7'].map((lv) => `<option ${l.level === lv ? 'selected' : ''}>${lv}</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="lesXp" type="number" value="${l.xp}" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white tabular-nums" />
+            <select id="lesStatus" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white">
+              <option ${l.status === 'Published' ? 'selected' : ''}>Published</option>
+              <option ${l.status === 'Draft' ? 'selected' : ''}>Draft</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full btn-primary py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">Update Lesson</button>
+        </form>
+      `);
+    }
+
+    function submitLesson(e, editId) {
+      e.preventDefault();
+      const payload = {
+        id: editId || 'l' + Date.now(),
+        title: document.getElementById('lesTitle').value.trim(),
+        subject: document.getElementById('lesSubject').value.trim(),
+        level: document.getElementById('lesLevel').value,
+        xp: parseInt(document.getElementById('lesXp').value, 10) || 25,
+        status: document.getElementById('lesStatus').value,
+      };
+      if (editId) {
+        const idx = state.lessons.findIndex((x) => x.id === editId);
+        if (idx >= 0) state.lessons[idx] = payload;
+      } else {
+        state.lessons.unshift(payload);
+      }
+      saveState();
+      closeModal();
+      renderCurriculum();
+      logActivity(`${editId ? 'Updated' : 'Added'} lesson: ${payload.title}`, 'dd-purple');
+      showToast(`Lesson ${editId ? 'updated' : 'added'}!`);
+    }
+
+    function runCurriculumSync() {
+      state.lastSync = `Synced at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+      saveState();
+      document.getElementById('lastSyncText').textContent = state.lastSync;
+      logActivity('Manual NaCCA/GES curriculum sync completed', 'dd-cyan');
+      showToast('Curriculum sync completed!');
+    }
+
+    // ---- TECH TRACK ----
+    function renderTechLabsGrid() {
+      document.getElementById('techLabsGrid').innerHTML = state.techLabs.map((lab) => `
+        <div class="dd-card p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-white">${lab.name}</h3>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${lab.color}"></span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span class="text-xl font-extrabold tabular-nums">${lab.sessions.toLocaleString()}</span>
+            <span class="text-xs font-bold text-dd-emerald tabular-nums">${lab.avgScore}% avg score</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[#081028] overflow-hidden">
+            <div class="h-full rounded-full" style="width:${lab.avgScore}%; background-color:${lab.color}"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---- REVIEWS & ASSIGNMENTS ----
+    function renderAssignments() {
+      document.getElementById('assignmentsList').innerHTML = state.assignments.map((a) => `
+        <div class="dd-card p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-dd-cyan">${a.subject} · ${a.level}</span>
+              ${statusPill(a.status)}
+            </div>
+            <h3 class="text-sm font-extrabold text-white mt-2">${a.title}</h3>
+            <p class="text-xs text-dd-subtle mt-1">Assigned by ${a.guardian} · Due ${a.due}</p>
+          </div>
+          <div class="pt-3 border-t border-dd-border flex justify-end">
+            ${a.status === 'Pending'
+              ? `<button type="button" onclick="markReviewed('${a.id}')" class="px-3 py-1.5 rounded-lg bg-dd-emerald/15 text-dd-emerald text-xs font-bold hover:bg-dd-emerald/25 cursor-pointer">Mark Reviewed</button>`
+              : `<span class="text-xs text-dd-subtle font-semibold">Completed</span>`}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function markReviewed(id) {
+      const a = state.assignments.find((x) => x.id === id);
+      if (!a) return;
+      a.status = 'Reviewed';
+      saveState();
+      renderAssignments();
+      updateBadges();
+      logActivity(`Reviewed assignment: ${a.title}`, 'dd-emerald');
+      showToast(`Marked "${a.title}" as Reviewed`);
+    }
+
+    function openAddAssignmentModal() {
+      openModal(`
+        <h3 class="text-base font-extrabold text-white">Create Assignment</h3>
+        <form onsubmit="submitNewAssignment(event)" class="space-y-3 mt-4">
+          <input id="naTitle" required placeholder="Assignment Title" class="w-full px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="naSubject" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white">
+              <option>Mathematics</option><option>English Language</option><option>Science</option><option>Computing</option><option>Tech Track</option>
+            </select>
+            <select id="naLevel" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white">
+              <option>B1</option><option>B2</option><option>B3</option><option selected>B4</option><option>B5</option><option>B6</option><option>B7</option>
+            </select>
+          </div>
+          <input id="naDue" required value="Jan 10, 2027" class="w-full px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white" />
+          <button type="submit" class="w-full btn-primary py-2.5 rounded-xl text-xs font-bold text-white cursor-pointer">Assign Lesson</button>
+        </form>
+      `);
+    }
+
+    function submitNewAssignment(e) {
+      e.preventDefault();
+      state.assignments.unshift({
+        id: 'a' + Date.now(),
+        title: document.getElementById('naTitle').value.trim(),
+        subject: document.getElementById('naSubject').value,
+        level: document.getElementById('naLevel').value,
+        due: document.getElementById('naDue').value.trim(),
+        guardian: 'Admin HQ',
+        status: 'Pending',
+      });
+      saveState();
+      closeModal();
+      renderAssignments();
+      updateBadges();
+      showToast('Assignment created!');
+    }
+
+    // ---- ANNOUNCEMENTS ----
+    function openPostAnnouncementFocus() {
+      setTimeout(() => document.getElementById('annTitleInput')?.focus(), 100);
+    }
+
+    function renderAnnouncements() {
+      const sorted = [...state.announcements].sort((a, b) => Number(b.pinned) - Number(a.pinned));
+      document.getElementById('announcementsList').innerHTML = sorted.length ? sorted.map((a) => `
+        <div class="dd-card p-5 flex items-start justify-between gap-4 ${a.pinned ? 'border-dd-purple/50' : ''}">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              ${a.pinned ? `<span class="px-2 py-0.5 rounded-md bg-dd-purple/20 text-dd-purple text-[10px] font-bold">PINNED</span>` : ''}
+              <h3 class="text-sm font-extrabold text-white">${a.title}</h3>
+            </div>
+            <p class="text-xs text-dd-muted">${a.body}</p>
+            <p class="text-[11px] text-dd-subtle">${a.date}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="togglePinAnnouncement('${a.id}')" class="px-2.5 py-1 rounded-lg bg-[#081028] border border-dd-border text-xs font-semibold text-dd-cyan hover:border-dd-cyan/50 cursor-pointer">${a.pinned ? 'Unpin' : 'Pin'}</button>
+            <button type="button" onclick="deleteAnnouncement('${a.id}')" class="px-2.5 py-1 rounded-lg bg-dd-rose/15 text-dd-rose text-xs font-semibold hover:bg-dd-rose/25 cursor-pointer">Delete</button>
+          </div>
+        </div>
+      `).join('') : `<div class="dd-card p-6 text-center text-xs text-dd-subtle">No announcements posted yet.</div>`;
+    }
+
+    function submitAnnouncement(e) {
+      e.preventDefault();
+      const title = document.getElementById('annTitleInput').value.trim();
+      const body = document.getElementById('annBodyInput').value.trim();
+      const pinned = document.getElementById('annPinInput').checked;
+      if (!title || !body) return;
+      state.announcements.unshift({ id: 'an' + Date.now(), title, body, pinned, date: 'Just now' });
+      e.target.reset();
+      saveState();
+      renderAnnouncements();
+      updateBadges();
+      logActivity(`Broadcast announcement: ${title}`, 'dd-cyan');
+      showToast('Announcement broadcasted!');
+    }
+
+    function togglePinAnnouncement(id) {
+      const a = state.announcements.find((x) => x.id === id);
+      if (!a) return;
+      a.pinned = !a.pinned;
+      saveState();
+      renderAnnouncements();
+    }
+
+    function deleteAnnouncement(id) {
+      state.announcements = state.announcements.filter((x) => x.id !== id);
+      saveState();
+      renderAnnouncements();
+      updateBadges();
+      showToast('Announcement deleted');
+    }
+
+    // ---- OFFLINE PACKS & HEALTH ----
+    function renderOfflineAndHealth() {
+      const health = [
+        { name: 'API Gateway', status: 'Operational', metric: '42 ms avg', color: 'dd-emerald' },
+        { name: 'Neon PostgreSQL DB', status: 'Healthy', metric: '99.98% uptime', color: 'dd-emerald' },
+        { name: 'Daily Curriculum Sync', status: 'Completed', metric: state.lastSync, color: 'dd-cyan' },
+        { name: 'Offline Storage Used', status: '74.1 MB', metric: 'Low-data optimized', color: 'dd-purple' },
+      ];
+      document.getElementById('healthCardsGrid').innerHTML = health.map((h) => `
+        <div class="dd-card p-5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-dd-muted">${h.name}</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-${h.color}"></span>
+          </div>
+          <p class="text-lg font-extrabold text-white">${h.status}</p>
+          <p class="text-[11px] text-dd-subtle tabular-nums">${h.metric}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('offlinePacksGrid').innerHTML = state.offlinePacks.map((p) => `
+        <div class="p-4 rounded-xl bg-[#081028] border border-dd-border space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold text-white">${p.name}</p>
+            ${statusPill(p.status)}
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-dd-subtle tabular-nums">
+            <span>Size: ${p.size}</span>
+            <span>${p.schools} schools cached</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function simulatePackSync() {
+      state.offlinePacks.forEach((p) => (p.status = 'Synced'));
+      saveState();
+      renderOfflineAndHealth();
+      showToast('All offline packs synced & verified!');
+    }
+
+    // ---- SETTINGS ----
+    function renderSettings() {
+      document.getElementById('settingPortalName').value = state.portalName;
+      document.getElementById('settingDailyGoal').value = state.dailyXpGoal;
+      const lBtn = document.getElementById('lowDataToggleBtn');
+      const sBtn = document.getElementById('soundToggleBtn');
+      lBtn.textContent = state.lowDataDefault ? 'ON' : 'OFF';
+      lBtn.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${state.lowDataDefault ? 'bg-dd-cyan/15 text-dd-cyan' : 'bg-dd-rose/15 text-dd-rose'}`;
+      sBtn.textContent = state.soundEnabled ? 'ON' : 'OFF';
+      sBtn.className = `px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${state.soundEnabled ? 'bg-dd-emerald/15 text-dd-emerald' : 'bg-dd-rose/15 text-dd-rose'}`;
+    }
+
+    function updatePortalName(v) {
+      state.portalName = v.trim() || 'Learninja';
+      document.getElementById('sidebarBrandName').textContent = state.portalName;
+      saveState();
+    }
+
+    function updateDailyGoal(v) {
+      state.dailyXpGoal = Math.max(10, parseInt(v, 10) || 100);
+      saveState();
+      showToast(`Daily XP Goal set to ${state.dailyXpGoal} XP`);
+    }
+
+    function toggleSetting(key) {
+      state[key] = !state[key];
+      saveState();
+      renderSettings();
+      showToast('Setting updated!');
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      applyAccent();
+      renderAll();
+      showToast('Demo data restored to defaults!');
+    }
+
+    function handleGlobalSearch(q) {
+      const d = document.getElementById('dirSearch');
+      if (d) d.value = q;
+      renderPupilsDirectory();
+    }
+
+    function handleDateRangeChange(val) {
+      const map = {
+        '30d': ['1,284', '18,450', '4,920', '78.6%'],
+        'term': ['1,420', '54,820', '14,310', '81.2%'],
+        '7d': ['942', '4,680', '1,340', '76.9%'],
+      };
+      const [p, l, t, r] = map[val];
+      document.getElementById('kpiPupils').textContent = p;
+      document.getElementById('kpiLessons').textContent = l;
+      document.getElementById('kpiTech').textContent = t;
+      document.getElementById('kpiReadiness').textContent = r;
+      showToast(`Filtered metrics for ${val === '30d' ? 'Last 30 days' : val === 'term' ? 'This Term' : 'This Week'}`);
+    }
+
+    function exportCsv() {
+      const headers = ['Name', 'Class', 'Region', 'XP', 'Streak', 'Status'];
+      const lines = [headers.join(',')].concat(
+        state.pupils.map((p) => [p.name, p.level, p.region, p.xp, p.streak, p.status].join(','))
+      );
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'learninja-pupils-export.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported learninja-pupils-export.csv');
+    }
+
+    function openModal(html) {
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalOverlay').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeModal() { document.getElementById('modalOverlay').classList.add('hidden'); }
+    document.getElementById('modalOverlay').addEventListener('click', (e) => { if (e.target.id === 'modalOverlay') closeModal(); });
+
+    // ---- CHARTS ----
+    function initCharts() {
+      const wCtx = document.getElementById('weeklyActivityChart').getContext('2d');
+      const gP = wCtx.createLinearGradient(0, 0, 0, 260);
+      gP.addColorStop(0, 'rgba(203, 60, 255, 0.32)');
+      gP.addColorStop(1, 'rgba(203, 60, 255, 0.0)');
+      const gC = wCtx.createLinearGradient(0, 0, 0, 260);
+      gC.addColorStop(0, 'rgba(0, 194, 255, 0.28)');
+      gC.addColorStop(1, 'rgba(0, 194, 255, 0.0)');
+
+      weeklyChart = new Chart(wCtx, {
+        type: 'line',
+        data: {
+          labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+          datasets: [
+            { label: 'Active Learners', data: [840, 920, 1050, 990, 1180, 1090, 1284], borderColor: '#CB3CFF', backgroundColor: gP, borderWidth: 2.5, tension: 0.4, fill: true, pointRadius: 3, pointBackgroundColor: '#CB3CFF' },
+            { label: 'Lessons Completed', data: [2100, 2450, 2680, 2590, 3120, 2890, 3420], borderColor: '#00C2FF', backgroundColor: gC, borderWidth: 2.5, tension: 0.4, fill: true, pointRadius: 3, pointBackgroundColor: '#00C2FF' },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: { backgroundColor: '#081028', borderColor: '#1E2D5B', borderWidth: 1, titleColor: '#FFFFFF', bodyColor: '#AEB9E1', padding: 10, cornerRadius: 10 },
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#7E89AC', font: { size: 11 } } },
+            y: { grid: { color: 'rgba(30, 45, 91, 0.5)' }, ticks: { color: '#7E89AC', font: { size: 11 } } },
+          },
+        },
+      });
+
+      const tCtx = document.getElementById('overviewTechBarChart').getContext('2d');
+      overviewTechChart = new Chart(tCtx, {
+        type: 'bar',
+        data: {
+          labels: state.techLabs.map((l) => l.name.split(' ')[0]),
+          datasets: [{
+            label: 'Completion %',
+            data: state.techLabs.map((l) => l.avgScore),
+            backgroundColor: state.techLabs.map((l) => l.color),
+            borderRadius: 6,
+            maxBarThickness: 26,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#7E89AC', font: { size: 10 } } },
+            y: { max: 100, grid: { color: 'rgba(30, 45, 91, 0.45)' }, ticks: { color: '#7E89AC', font: { size: 10 } } },
+          },
+        },
+      });
+    }
+
+    function renderFullTechChart() {
+      const ctx = document.getElementById('techTrackFullChart').getContext('2d');
+      if (fullTechChart) fullTechChart.destroy();
+      fullTechChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: state.techLabs.map((l) => l.name),
+          datasets: [{
+            label: 'Sessions Completed',
+            data: state.techLabs.map((l) => l.sessions),
+            backgroundColor: state.techLabs.map((l) => l.color),
+            borderRadius: 8,
+            maxBarThickness: 48,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#AEB9E1', font: { size: 11 } } },
+            y: { grid: { color: 'rgba(30, 45, 91, 0.5)' }, ticks: { color: '#7E89AC', font: { size: 11 } } },
+          },
+        },
+      });
+    }
+
+    function renderAll() {
+      updateBadges();
+      renderActivityFeed();
+      renderRegionalBars();
+      renderPupilsDirectory();
+      renderCurriculum();
+      renderTechLabsGrid();
+      renderAssignments();
+      renderAnnouncements();
+      renderOfflineAndHealth();
+      renderSettings();
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyAccent();
+      renderAll();
+      initCharts();
+    });
+  </script>
+</body>
 </html>
