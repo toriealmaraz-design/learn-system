@@ -70,10 +70,6 @@ const ParentLessonPreview = lazy(() =>
 const AuthScreen = lazy(() =>
   import('./features/auth/auth-screen').then((module) => ({ default: module.AuthScreen })),
 )
-const LandingPage = lazy(() =>
-  import('./features/landing/landing').then((module) => ({ default: module.LandingPage })),
-)
-
 const CurriculumPage = lazy(() =>
   import('./features/curriculum/curriculum-page').then((module) => ({ default: module.CurriculumPage })),
 )
@@ -151,7 +147,7 @@ function AppRoutes() {
               <ErrorBoundary>
                 <Suspense fallback={<RouteLoading />}>
                   <Routes>
-                  <Route path="/" element={<LandingPage />} />
+                  <Route path="/" element={<Navigate to="/landing.html" replace />} />
                   <Route path="/start" element={<Navigate to="/signin" replace />} />
                   <Route path="/setup" element={<Navigate to="/signin" replace />} />
                   <Route path="/signin" element={<SignInPage />} />

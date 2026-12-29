@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "predev": "node scripts/check-content.ts",
-    "build:css": "tailwindcss -i ./src/home-input.css -o ./public/home.css --minify", "build:css-admin": "tailwindcss -c ./tailwind.admin.config.js -i ./src/admin-input.css -o ./public/admin/admin.css --minify", "build": "npm run build:css && npm run build:css-admin && tsc -b && vite build",
+    "build:css": "tailwindcss -i ./src/home-input.css -o ./public/home.css --minify", "build:css-admin": "tailwindcss -c ./tailwind.admin.config.js -i ./src/admin-input.css -o ./public/admin/admin.css --minify", "build:css-landing": "tailwindcss -c ./tailwind.landing.config.js -i ./src/landing-input.css -o ./public/landing.css --minify", "build": "npm run build:css && npm run build:css-admin && npm run build:css-landing && tsc -b && vite build",
     "prebuild": "node scripts/check-content.ts",
     "preview": "vite preview",
     "test": "vitest run",

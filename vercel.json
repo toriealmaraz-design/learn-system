@@ -3,7 +3,7 @@
   "rewrites": [
     { "source": "/admin/expansions", "destination": "/index.html" },
     { "source": "/admin/preview/:lessonId", "destination": "/index.html" },
-    { "source": "/((?!api/|assets/|icons/|pyodide/|admin/|home\\.html|home\\.css|favicon\\.svg|sw\\.js|workbox-.*|registerSW\\.js|manifest\\.webmanifest).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|icons/|pyodide/|admin/|home\\.html|home\\.css|landing\\.html|landing\\.css|favicon\\.svg|sw\\.js|workbox-.*|registerSW\\.js|manifest\\.webmanifest).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

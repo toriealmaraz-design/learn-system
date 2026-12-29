@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { font-family: 'Inter', system-ui, sans-serif; }
+  .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold transition; }
+  .btn-primary { @apply bg-teal-600 text-white hover:bg-teal-700; }
+  .btn-secondary { @apply bg-white text-slate-900 border border-slate-200 hover:bg-slate-50; }
+  .btn-lg { @apply px-6 py-3 text-base; }
+  .btn-sm { @apply px-3 py-1.5 text-sm; }
+  .card { @apply bg-white rounded-2xl border border-slate-200 p-6; }
+}
