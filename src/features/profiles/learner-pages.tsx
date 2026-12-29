@@ -83,6 +83,12 @@ export function ProfilePage() {
   const badgeRecords = useBadgeRecords(profileId)
   const xp = activity.reduce((s, d) => s + d.xp, 0)
   const streak = computeCurrentStreak(activeDatesFrom(activity), todayKey())
+  const LEVEL_SIZE = 100
+  const level = Math.min(10, Math.floor(xp / LEVEL_SIZE) + 1)
+  const xpIntoLevel = xp % LEVEL_SIZE
+  const xpToNext = (level >= 10) ? 0 : (LEVEL_SIZE - xpIntoLevel)
+  const levelTitles = ['Newcomer','Explorer','Learner','Practiser','Thinker','Solver','Scholar','Master','Champion','Legend']
+  const levelTitle = levelTitles[Math.min(level - 1, levelTitles.length - 1)]
   const [nickname, setNickname] = useState(profile.nickname)
   const [avatarId, setAvatarId] = useState(profile.avatarId)
   const [editMessage, setEditMessage] = useState('')
@@ -90,6 +96,18 @@ export function ProfilePage() {
   const [shareCode, setShareCode] = useState('')
   const [shareBusy, setShareBusy] = useState(false)
   const [shareMessage, setShareMessage] = useState('')
+  const [mates, setMates] = useState<string[]>(() => {
+    try { return JSON.parse(localStorage.getItem(`study-mates:${profileId}`) || '[]') } catch { return [] }
+  })
+  const [mateInput, setMateInput] = useState('')
+  function addMate() {
+    const name = mateInput.trim()
+    if (!name) return
+    const next = [...mates, name]
+    setMates(next)
+    localStorage.setItem(`study-mates:${profileId}`, JSON.stringify(next))
+    setMateInput('')
+  }
 
   async function makeShareCode() {
     setShareBusy(true)
@@ -144,6 +162,39 @@ export function ProfilePage() {
         </div>
         <button className="btn btn--secondary" type="button" onClick={clearProfile}>Sign out / Switch learner</button>
       </Card>
+      <Card className="stack">
+        <h2 className="card__title">Level and rewards</h2>
+        <div className="row" style={{ alignItems: 'center', gap: 12 }}>
+          <span className="pill pill--brand">Level {level}</span>
+          <span className="muted">{levelTitle}</span>
+        </div>
+        <p className="muted" style={{ margin: 0 }}>{level >= 10 ? 'Max level reached.' : `${xpToNext} XP to level ${level + 1}`}</p>
+        <ProgressBar value={xpIntoLevel} max={LEVEL_SIZE} label="Level progress" />
+        <div className="card-grid">
+          {[1,2,3,5,7,10].map((lvl) => (
+            <Card key={lvl} style={{ opacity: level >= lvl ? 1 : 0.5 }}>
+              <p className="eyebrow">{level >= lvl ? 'Unlocked' : 'Locked'}</p>
+              <p className="card__title">Level {lvl} reward</p>
+              <p className="muted">{lvl === 1 ? 'Starter badge' : lvl === 3 ? 'Star shades' : lvl === 5 ? 'Golden frame' : lvl === 7 ? 'Champion badge' : lvl === 10 ? 'Legend outfit' : 'Bonus XP'}</p>
+            </Card>
+          ))}
+        </div>
+      </Card>
+
+      <Card className="stack">
+        <h2 className="card__title">Study mates</h2>
+        <p className="muted">Invite classmates to study together. Share your profile code and add theirs.</p>
+        <div className="row" style={{ gap: 8 }}>
+          <input className="input" placeholder="Mate name or code" value={mateInput} onChange={(e) => setMateInput(e.target.value)} />
+          <button className="btn btn--primary btn--sm" type="button" onClick={addMate}>Add</button>
+        </div>
+        {mates.length === 0 ? <p className="muted">No mates yet.</p> : (
+          <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+            {mates.map((m, i) => <li key={i} className="pill pill--brand">{m}</li>)}
+          </ul>
+        )}
+      </Card>
+
       <Card className="stack">
         <h2 className="card__title">Edit profile</h2>
         <label className="field">

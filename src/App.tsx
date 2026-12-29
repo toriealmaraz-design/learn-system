@@ -141,10 +141,36 @@ function PupilSessionCheck() {
 }
 
 /** Must render inside ProfileProvider, otherwise the profile is always empty. */
+function PageTitle() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      '/': 'Learninja — Learn it. Try it. Remember it.',
+      '/home': 'Home — Learninja',
+      '/progress': 'Progress — Learninja',
+      '/badges': 'Badges — Learninja',
+      '/profile': 'Profile — Learninja',
+      '/settings': 'Settings — Learninja',
+      '/review': 'Review — Learninja',
+      '/curriculum': 'Curriculum — Learninja',
+      '/lms': 'Admin Console — Learninja',
+      '/signin': 'Sign in — Learninja',
+      '/tests': 'Tests — Learninja',
+      '/certificates': 'Certificates — Learninja',
+      '/offline-packs': 'Offline packs — Learninja',
+      '/tech': 'Tech track — Learninja',
+    }
+    const title = titles[pathname] || 'Learninja'
+    document.title = title
+  }, [pathname])
+  return null
+}
+
 function AppRoutes() {
   const { profile } = useProfile()
   return (
               <ErrorBoundary>
+                <PageTitle />
                 <Suspense fallback={<RouteLoading />}>
                   <Routes>
                   <Route path="/" element={<Navigate to="/landing.html" replace />} />
