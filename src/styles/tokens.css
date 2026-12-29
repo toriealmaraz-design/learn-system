@@ -54,13 +54,13 @@
   --text-muted: #555E73;
   --text-subtle: #7A8296;
 
-  --brand: #3B4CE2;
-  --brand-hover: #2C3AC7;
-  --brand-soft: #ECEEFD;
-  --brand-border: #BFC5F7;
+  --brand: #0D9488;
+  --brand-hover: #0F766E;
+  --brand-soft: #CCFBF1;
+  --brand-border: #99F6E4;
   --on-brand: #FFFFFF;
 
-  --accent: #E9A23B;
+  --accent: #F59E0B;
   --accent-hover: #F0B45A;
   --accent-soft: #FDF1DF;
   --on-accent: #2B1B02;
@@ -81,9 +81,9 @@
 
   --shadow: 0 1px 2px rgba(27, 35, 56, 0.05), 0 14px 30px -22px rgba(27, 35, 56, 0.28);
   --shadow-lg: 0 2px 4px rgba(27, 35, 56, 0.05), 0 28px 50px -30px rgba(27, 35, 56, 0.4);
-  --focus-ring: #3B4CE2;
-  --hero-glow: radial-gradient(1100px 520px at 100% -10%, rgba(59, 76, 226, 0.07), transparent 62%),
-    radial-gradient(800px 420px at -10% 10%, rgba(233, 162, 59, 0.08), transparent 60%);
+  --focus-ring: #0D9488;
+  --hero-glow: radial-gradient(1100px 520px at 100% -10%, rgba(13, 148, 136, 0.07), transparent 62%),
+    radial-gradient(800px 420px at -10% 10%, rgba(245, 158, 11, 0.08), transparent 60%);
 }
 
 :root[data-theme='dark'] {
@@ -100,13 +100,13 @@
   --text-muted: #B6C0DA;
   --text-subtle: #8995B5;
 
-  --brand: #8D9AFF;
-  --brand-hover: #A6B0FF;
-  --brand-soft: rgba(141, 154, 255, 0.16);
-  --brand-border: rgba(141, 154, 255, 0.42);
+  --brand: #2DD4BF;
+  --brand-hover: #5EEAD4;
+  --brand-soft: rgba(45, 212, 191, 0.16);
+  --brand-border: rgba(45, 212, 191, 0.42);
   --on-brand: #101736;
 
-  --accent: #F2B24C;
+  --accent: #FBBF24;
   --accent-hover: #F7C26B;
   --accent-soft: rgba(242, 178, 76, 0.16);
   --on-accent: #2A1B03;
@@ -126,7 +126,7 @@
 
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 36px -26px rgba(0, 0, 0, 0.85);
   --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.4), 0 30px 60px -32px rgba(0, 0, 0, 0.9);
-  --focus-ring: #8D9AFF;
-  --hero-glow: radial-gradient(1100px 520px at 100% -10%, rgba(141, 154, 255, 0.12), transparent 62%),
-    radial-gradient(800px 420px at -10% 10%, rgba(242, 178, 76, 0.07), transparent 60%);
+  --focus-ring: #2DD4BF;
+  --hero-glow: radial-gradient(1100px 520px at 100% -10%, rgba(45, 212, 191, 0.12), transparent 62%),
+    radial-gradient(800px 420px at -10% 10%, rgba(251, 191, 36, 0.07), transparent 60%);
 }

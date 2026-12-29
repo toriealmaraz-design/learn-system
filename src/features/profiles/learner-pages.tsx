@@ -317,6 +317,13 @@ export function ProfilePage() {
 export function SettingsPage() {
   const { profile, profileId, settings } = useActiveProfile()
   const { appSettings, clearProfile } = useProfile()
+  const signOut = async () => {
+    try {
+      const { signOutPupil } = await import('../../lib/pupil/session')
+      await signOutPupil()
+    } catch { /* ignore */ }
+    clearProfile()
+  }
   const { state, playText, stop } = useReadAloud()
   const [message, setMessage] = useState('')
 
@@ -386,7 +393,7 @@ export function SettingsPage() {
       <Card className="stack">
         <h2 className="card__title">Account</h2>
         <p className="muted">Signed in as {profile.nickname} ({CLASS_LABELS[profile.classId]}).</p>
-        <button className="btn btn--secondary" type="button" onClick={clearProfile}>Sign out</button>
+        <button className="btn btn--danger" type="button" onClick={() => void signOut()}>Log out</button>
       </Card>
     </main>
   )
