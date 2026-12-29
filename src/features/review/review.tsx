@@ -231,6 +231,15 @@ export function ReviewSession() {
         <div className="review__progress">
           <ProgressBar value={answered} max={total} label="Review progress" showValue size="sm" />
         </div>
+        {items.length > 1 ? (
+          <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginTop: 8 }}>
+            {Array.from(new Set(items.map((i) => i.lesson.subjectId))).map((sid) => (
+              <span key={sid} className="pill" style={{ fontSize: 11 }}>
+                {sid} · {items.filter((i) => i.lesson.subjectId === sid).length}
+              </span>
+            ))}
+          </div>
+        ) : null}
       </header>
 
       {!ttsState.supported ? (

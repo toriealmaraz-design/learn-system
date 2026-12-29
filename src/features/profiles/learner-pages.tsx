@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/card'
 import { PageHeader } from '../../components/page-header'
@@ -11,6 +11,7 @@ import { BADGES } from '../../lib/learning/badges'
 import { buildPath, summariseSubjectProgress } from '../../lib/learning/path'
 import { computeCurrentStreak } from '../../lib/learning/streak'
 import { useActiveProfile, useProfile } from '../../lib/profile-context'
+import { getLocalPupilSession } from '../../lib/pupil/session'
 import { activeDatesFrom } from '../../lib/storage/activity'
 import { useActivity, useBadgeRecords, useCatalog, useProgressMap } from '../../lib/storage/hooks'
 import { saveAppSettings, saveProfileSettings } from '../../lib/storage/settings'
@@ -83,6 +84,8 @@ export function ProfilePage() {
   const badgeRecords = useBadgeRecords(profileId)
   const xp = activity.reduce((s, d) => s + d.xp, 0)
   const streak = computeCurrentStreak(activeDatesFrom(activity), todayKey())
+  const focusMinutes = Math.round(activity.reduce((s, d) => s + (d.activeMs ?? 0), 0) / 60000)
+  const sessionsCount = activity.reduce((s, d) => s + (d.sessions ?? 0), 0)
   const LEVEL_SIZE = 100
   const level = Math.min(10, Math.floor(xp / LEVEL_SIZE) + 1)
   const xpIntoLevel = xp % LEVEL_SIZE
@@ -97,16 +100,73 @@ export function ProfilePage() {
   const [shareBusy, setShareBusy] = useState(false)
   const [shareMessage, setShareMessage] = useState('')
   const [mates, setMates] = useState<string[]>(() => {
-    try { return JSON.parse(localStorage.getItem(`study-mates:${profileId}`) || '[]') } catch { return [] }
+    try { const raw = localStorage.getItem(`study-mates:${profileId}`); return raw ? JSON.parse(raw) : [] } catch { return [] }
   })
   const [mateInput, setMateInput] = useState('')
+  const pupilSession = getLocalPupilSession()
+  // Sync study mates with the server when the learner is signed in.
+  useEffect(() => {
+    if (!pupilSession) return
+    let active = true
+    void fetch('/api/study-mates', { credentials: 'same-origin' })
+      .then((r) => r.json())
+      .then((data: { ok?: boolean; mates?: { name: string }[] }) => {
+        if (!active || !data.ok || !Array.isArray(data.mates)) return
+        const names = data.mates.map((m) => m.name)
+        setMates(names)
+        try { localStorage.setItem(`study-mates:${profileId}`, JSON.stringify(names)) } catch { /* ignore storage errors */ }
+      })
+      .catch(() => { /* ignore network errors */ })
+    return () => { active = false }
+  }, [profileId, pupilSession])
   function addMate() {
     const name = mateInput.trim()
     if (!name) return
+    if (mates.some((m) => m.toLowerCase() === name.toLowerCase())) { setMateInput(''); return }
+    if (pupilSession) {
+      void fetch('/api/study-mates', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ username: name }),
+      })
+        .then((r) => r.json())
+        .then((data: { ok?: boolean; mate?: { username: string } }) => {
+          if (data.ok) {
+            const next = [...mates, data.mate?.username ?? name]
+            setMates(next)
+            try { localStorage.setItem(`study-mates:${profileId}`, JSON.stringify(next)) } catch { /* ignore storage errors */ }
+          } else {
+            const next = [...mates, name]
+            setMates(next)
+            try { localStorage.setItem(`study-mates:${profileId}`, JSON.stringify(next)) } catch { /* ignore storage errors */ }
+          }
+        })
+        .catch(() => {
+          const next = [...mates, name]
+          setMates(next)
+          try { localStorage.setItem(`study-mates:${profileId}`, JSON.stringify(next)) } catch { /* ignore storage errors */ }
+        })
+      setMateInput('')
+      return
+    }
     const next = [...mates, name]
     setMates(next)
     localStorage.setItem(`study-mates:${profileId}`, JSON.stringify(next))
     setMateInput('')
+  }
+  function removeMate(name: string) {
+    const next = mates.filter((m) => m !== name)
+    setMates(next)
+    try { localStorage.setItem(`study-mates:${profileId}`, JSON.stringify(next)) } catch { /* ignore storage errors */ }
+    if (pupilSession) {
+      void fetch('/api/study-mates', {
+        method: 'DELETE',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ username: name }),
+      }).catch(() => { /* ignore network errors */ })
+    }
   }
 
   async function makeShareCode() {
@@ -154,6 +214,8 @@ export function ProfilePage() {
           <Card><p className="eyebrow">XP</p><p className="hero__goal-count">{xp}</p></Card>
           <Card><p className="eyebrow">Streak</p><p className="hero__goal-count">{streak} day{streak === 1 ? '' : 's'}</p></Card>
           <Card><p className="eyebrow">Badges</p><p className="hero__goal-count">{badgeRecords.length}</p></Card>
+          <Card><p className="eyebrow">Focus time</p><p className="hero__goal-count">{focusMinutes} min</p></Card>
+          <Card><p className="eyebrow">Sessions</p><p className="hero__goal-count">{sessionsCount}</p></Card>
         </div>
         <div className="row">
           <Link className="btn btn--secondary btn--sm" to="/progress">Progress</Link>
@@ -188,11 +250,17 @@ export function ProfilePage() {
           <input className="input" placeholder="Mate name or code" value={mateInput} onChange={(e) => setMateInput(e.target.value)} />
           <button className="btn btn--primary btn--sm" type="button" onClick={addMate}>Add</button>
         </div>
-        {mates.length === 0 ? <p className="muted">No mates yet.</p> : (
-          <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-            {mates.map((m, i) => <li key={i} className="pill pill--brand">{m}</li>)}
+        {mates.length === 0 ? <p className="muted">No mates yet. Add a classmate by name or share code.</p> : (
+          <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0, gap: 8 }}>
+            {mates.map((m, i) => (
+              <li key={i} className="row" style={{ justifyContent: 'space-between', alignItems: 'center', padding: '6px 10px', borderRadius: 10, background: 'var(--surface-2, #f1f5f9)' }}>
+                <span className="pill pill--brand" style={{ margin: 0 }}>{m}</span>
+                <button type="button" className="btn btn--ghost btn--sm" onClick={() => removeMate(m)} aria-label={`Remove ${m}`}>Remove</button>
+              </li>
+            ))}
           </ul>
         )}
+        <p className="muted" style={{ margin: 0, fontSize: 12 }}>Study mates are saved on this device. Share your profile code so a mate can add you.</p>
       </Card>
 
       <Card className="stack">

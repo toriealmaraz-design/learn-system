@@ -141,27 +141,43 @@ function PupilSessionCheck() {
 }
 
 /** Must render inside ProfileProvider, otherwise the profile is always empty. */
+function pageTitleFor(pathname: string): string {
+  const exact: Record<string, string> = {
+    '/': 'Learninja — Learn it. Try it. Remember it.',
+    '/home': 'Home — Learninja',
+    '/progress': 'Progress — Learninja',
+    '/badges': 'Badges — Learninja',
+    '/profile': 'Profile — Learninja',
+    '/settings': 'Settings — Learninja',
+    '/review': 'Review — Learninja',
+    '/curriculum': 'Curriculum — Learninja',
+    '/lms': 'Admin Console — Learninja',
+    '/signin': 'Sign in — Learninja',
+    '/tests': 'Tests — Learninja',
+    '/certificates': 'Certificates — Learninja',
+    '/offline-packs': 'Offline packs — Learninja',
+    '/tech': 'Tech track — Learninja',
+    '/tech/typing': 'Typing Tutor — Learninja',
+    '/tech/coding': 'Coding Playground — Learninja',
+    '/tech/data-lab': 'Data Lab — Learninja',
+    '/privacy': 'Privacy — Learninja',
+    '/help': 'Help — Learninja',
+    '/account': 'Account — Learninja',
+    '/complete-onboarding': 'Complete onboarding — Learninja',
+  }
+  if (exact[pathname]) return exact[pathname]
+  if (pathname.startsWith('/subject/')) return 'Subject — Learninja'
+  if (pathname.startsWith('/lesson/')) return 'Lesson — Learninja'
+  if (pathname.startsWith('/share/')) return 'Shared progress — Learninja'
+  if (pathname.startsWith('/dashboard/')) return 'Dashboard — Learninja'
+  if (pathname.startsWith('/admin')) return 'Admin — Learninja'
+  if (pathname.startsWith('/tech')) return 'Tech track — Learninja'
+  return 'Learninja'
+}
 function PageTitle() {
   const { pathname } = useLocation()
   useEffect(() => {
-    const titles: Record<string, string> = {
-      '/': 'Learninja — Learn it. Try it. Remember it.',
-      '/home': 'Home — Learninja',
-      '/progress': 'Progress — Learninja',
-      '/badges': 'Badges — Learninja',
-      '/profile': 'Profile — Learninja',
-      '/settings': 'Settings — Learninja',
-      '/review': 'Review — Learninja',
-      '/curriculum': 'Curriculum — Learninja',
-      '/lms': 'Admin Console — Learninja',
-      '/signin': 'Sign in — Learninja',
-      '/tests': 'Tests — Learninja',
-      '/certificates': 'Certificates — Learninja',
-      '/offline-packs': 'Offline packs — Learninja',
-      '/tech': 'Tech track — Learninja',
-    }
-    const title = titles[pathname] || 'Learninja'
-    document.title = title
+    document.title = pageTitleFor(pathname)
   }, [pathname])
   return null
 }
