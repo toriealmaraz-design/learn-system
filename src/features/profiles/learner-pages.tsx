@@ -118,7 +118,8 @@ export function ProfilePage() {
       })
       .catch(() => { /* ignore network errors */ })
     return () => { active = false }
-  }, [profileId, pupilSession])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profileId, pupilSession?.id])
   function addMate() {
     const name = mateInput.trim()
     if (!name) return
