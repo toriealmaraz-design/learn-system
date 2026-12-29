@@ -30,7 +30,7 @@ const BadgesPage = lazy(() => import('./features/profiles/learner-pages').then(m
 const ProfilePage = lazy(() => import('./features/profiles/learner-pages').then(m => ({ default: m.ProfilePage })))
 const ShareProgressView = lazy(() => import('./features/profiles/share-view').then(m => ({ default: m.ShareProgressView })))
 const SettingsPage = lazy(() => import('./features/profiles/learner-pages').then(m => ({ default: m.SettingsPage })))
-const LearninjaDashboard = lazy(() => import('./features/dashboard/learninja-dashboard').then(m => ({ default: m.LearninjaDashboard })))
+
 
 const Dashboard = lazy(() =>
   import('./features/dashboard/dashboard').then((module) => ({ default: module.Dashboard })),
@@ -148,9 +148,9 @@ function AppRoutes() {
                   <Route path="/complete-onboarding" element={<CompleteOnboardingPage />} />
                   <Route path="/join" element={<Navigate to="/signin" replace />} />
                   <Route path="/admin/signin" element={<Navigate to="/signin" replace />} />
-                  <Route path="/admin" element={<LearninjaDashboard />} />
-                  <Route path="/admin/dashboard" element={<Navigate to="/admin" replace />} />
-                  <Route path="/dashboard/learninja" element={<Navigate to="/admin" replace />} />
+                  <Route path="/admin" element={<Navigate to="/dashdark/index.html" replace />} />
+                  <Route path="/admin/dashboard" element={<Navigate to="/dashdark/index.html" replace />} />
+                  <Route path="/dashboard/learninja" element={<Navigate to="/dashdark/index.html" replace />} />
                   <Route path="/privacy" element={<PrivacyPage />} />
                   <Route path="/help" element={<HelpPage />} />
                   <Route path="/account" element={<AuthScreen />} />
