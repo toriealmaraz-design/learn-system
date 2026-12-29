@@ -54,6 +54,7 @@ const TechTrack = lazy(() =>
 const AiTutor = lazy(() => import('./features/ai/ai-tutor').then((m) => ({ default: m.AiTutor })))
 const FocusTimer = lazy(() => import('./features/focus/focus-timer').then((m) => ({ default: m.FocusTimer })))
 const CoursesPage = lazy(() => import('./features/courses/courses').then((m) => ({ default: m.CoursesPage })))
+const PodcastsPage = lazy(() => import('./features/podcasts/podcasts').then((m) => ({ default: m.PodcastsPage })))
 const TypingTrainer = lazy(() =>
   import('./features/tech/typing/typing-trainer').then((module) => ({ default: module.TypingTrainer })),
 )
@@ -163,6 +164,7 @@ function pageTitleFor(pathname: string): string {
     '/ai': 'AI tutor — Learninja',
     '/focus': 'Focus timer — Learninja',
     '/courses': 'My courses — Learninja',
+    '/podcasts': 'Podcasts — Learninja',
     '/tech/typing': 'Typing Tutor — Learninja',
     '/tech/coding': 'Coding Playground — Learninja',
     '/tech/data-lab': 'Data Lab — Learninja',
@@ -233,6 +235,7 @@ function AppRoutes() {
                   <Route path="/ai" element={guard(<AiTutor />)} />
                   <Route path="/focus" element={guard(<FocusTimer />)} />
                   <Route path="/courses" element={guard(<CoursesPage />)} />
+                  <Route path="/podcasts" element={guard(<PodcastsPage />)} />
                   <Route path="/admin" element={<AdminDashboardRedirect />} />
                   <Route path="/share/:code" element={<ShareProgressView />} />
                   <Route path="/tests" element={guard(<TestsPage />)} />

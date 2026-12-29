@@ -18,6 +18,7 @@ export function AiTutor() {
     { role: 'assistant', text: 'Hi! Ask me a question about your lessons and I will help.' },
   ])
   const [busy, setBusy] = useState(false)
+  const [listening, setListening] = useState(false)
   const [courses, setCourses] = useState<CourseRecord[]>([])
   const [courseId, setCourseId] = useState<string>(searchParams.get('course') ?? '')
 
@@ -80,6 +81,19 @@ export function AiTutor() {
         </div>
         <form className="row" style={{ gap: 8 }} onSubmit={(e) => void ask(e)}>
           <input className="input" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Ask about fractions, reading, science..." disabled={busy} />
+          <button type="button" className="btn btn--secondary btn--sm" onClick={() => {
+            const SR = (window as unknown as { SpeechRecognition?: new () => any; webkitSpeechRecognition?: new () => any }).SpeechRecognition || (window as unknown as { webkitSpeechRecognition?: new () => any }).webkitSpeechRecognition
+            if (!SR) { alert('Voice input is not supported in this browser.'); return }
+            if (listening) return
+            const rec = new SR()
+            rec.lang = 'en-US'
+            rec.interimResults = false
+            rec.onresult = (ev: any) => { const t = ev.results?.[0]?.[0]?.transcript; if (t) setQuestion((q) => (q ? q + ' ' + t : t)) }
+            rec.onend = () => setListening(false)
+            rec.onerror = () => setListening(false)
+            setListening(true)
+            rec.start()
+          }} disabled={busy || listening}>{listening ? 'Listening…' : 'Mic'}</button>
           <button className="btn btn--primary btn--sm" type="submit" disabled={busy || !question.trim()}>{busy ? '...' : 'Ask'}</button>
         </form>
       </Card>
