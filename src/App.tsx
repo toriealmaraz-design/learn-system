@@ -6,6 +6,7 @@ import { ToastProvider } from './components/toast'
 import { Loader } from './components/loader'
 import { AddCourse } from './features/dashboard/AddCourse'
 import { Cart } from './features/dashboard/Cart'
+
 import { EnrolledCourses } from './features/dashboard/EnrolledCourses'
 import { Instructor } from './features/dashboard/Instructor'
 import { EditCourse } from './features/dashboard/EditCourse'
