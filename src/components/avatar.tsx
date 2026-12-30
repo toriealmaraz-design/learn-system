@@ -33,12 +33,16 @@ export function Avatar({
   avatarId: string
   size?: 'sm' | 'md' | 'lg'
 }) {
-  const known = AVATARS.some((avatar) => avatar.id === avatarId) ? avatarId : 'sun'
+  // Always render a 3D avatar figure. Any avatarId that is not one of the
+  // 3D figures falls back to a 3D figure, so the avatar button never shows
+  // a colored initial.
+  const resolvedId = isImageAvatar(avatarId) ? avatarId : 'male-1'
+  const known = AVATARS.some((avatar) => avatar.id === resolvedId) ? resolvedId : 'sun'
   const initial = nickname.trim().charAt(0).toUpperCase() || '?'
-  if (isImageAvatar(avatarId)) {
+  if (isImageAvatar(resolvedId)) {
     return (
       <span className={`avatar avatar--${size} avatar--image`} aria-hidden="true">
-        <img src={AVATAR_IMAGES[avatarId]} alt="" />
+        <img src={AVATAR_IMAGES[resolvedId]} alt="" />
       </span>
     )
   }

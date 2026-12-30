@@ -215,7 +215,7 @@ export function useActiveProfile(): {
     // Return default values instead of throwing - this prevents the "must be used inside Provider" crash
     logStorage('useActiveProfile: no active profile, returning defaults')
     return {
-      profile: { id: '', nickname: '', avatarId: '', classId: 'B4', accountType: 'student' as const, createdAt: '' } as Profile,
+      profile: { id: '', nickname: '', avatarId: 'male-1', classId: 'B4', accountType: 'student' as const, createdAt: '' } as Profile,
       profileId: '',
       settings: { dailyGoal: 1, unlockAll: false, ttsVoiceURI: null, ttsRate: 1, textSize: 'normal' },
     }

@@ -15,7 +15,7 @@ export async function createFirstProfile(
       const profile = {
         id,
         nickname,
-        avatarId: 'sun',
+        avatarId: 'male-1',
         classId,
         createdAt: new Date().toISOString(),
         accountType: 'student',

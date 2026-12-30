@@ -1,6 +1,6 @@
 /** Keeps a signed-in pupil connected to a local learner profile across browser closes. */
 import { CLASS_IDS, type ClassId } from '../../content/classes'
-import { AVATAR_IDS, createProfile, getProfile, listProfiles, updateProfile } from '../storage/profiles'
+import { createProfile, getProfile, listProfiles, updateProfile } from '../storage/profiles'
 
 export const ACTIVE_PROFILE_KEY = 'study-portal:active-profile'
 const PUPIL_PROFILE_PREFIX = 'study-portal:pupil-profile:'
@@ -22,9 +22,10 @@ function nicknameFor(pupil: SignedInPupil): string {
 }
 
 function avatarFor(pupilId: string): string {
+  const threeD = ['male-1', 'male-2', 'female-1', 'female-2']
   let hash = 0
   for (let i = 0; i < pupilId.length; i += 1) hash = (hash * 31 + pupilId.charCodeAt(i)) | 0
-  return AVATAR_IDS[Math.abs(hash) % AVATAR_IDS.length]
+  return threeD[Math.abs(hash) % threeD.length]
 }
 
 function setActive(profileId: string) {
