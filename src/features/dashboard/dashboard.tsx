@@ -16,6 +16,7 @@ import { db } from '../../lib/db'
 import { BADGES, badgeById } from '../../lib/learning/badges'
 import { buildPath, summariseSubjectProgress, type PathLessonNode } from '../../lib/learning/path'
 import { useActiveProfile } from '../../lib/profile-context'
+import { FEATURE_FLAGS } from '../../lib/flags'
 import {
   useActivity,
   useBadgeRecords,
@@ -47,6 +48,9 @@ function pickContinue(
 }
 
 export function Dashboard() {
+  const certificates = FEATURE_FLAGS.certificates
+  const offlineLessonPacks = FEATURE_FLAGS.offlineLessonPacks
+  const unitTermTests = FEATURE_FLAGS.unitTermTests
   const { profile, profileId, settings } = useActiveProfile()
   const { publishedEntries: entries, ready } = useCatalog()
   const progressMap = useProgressMap(profileId)
@@ -129,9 +133,9 @@ export function Dashboard() {
   return (
     <div className="page dashboard">
       <div className="row" aria-label="Learning tools">
-        <ButtonLink to="/tests" variant="secondary">Unit & term tests</ButtonLink>
-        <ButtonLink to="/certificates" variant="secondary">Certificates</ButtonLink>
-        <ButtonLink to="/offline-packs" variant="secondary">Offline lesson packs</ButtonLink>
+        {unitTermTests && <ButtonLink to="/tests" variant="secondary">Unit & term tests</ButtonLink>}
+        {certificates && <ButtonLink to="/certificates" variant="secondary">Certificates</ButtonLink>}
+        {offlineLessonPacks && <ButtonLink to="/offline-packs" variant="secondary">Offline lesson packs</ButtonLink>}
       </div>
       {showTour ? (
         <Card className="stack" role="dialog" aria-labelledby="tour-title">
