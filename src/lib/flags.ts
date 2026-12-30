@@ -1,11 +1,12 @@
 /** Expansion features are now permanent parts of the app. */
 export const FEATURE_FLAGS = {
+  guardianView: true,
   moreClasses: true,
   unitTermTests: true,
-  projects: true,
+  projects: false,
   certificates: true,
   offlineLessonPacks: true,
-  localLanguages: true,
+  localLanguages: false,
 } as const
 
 
