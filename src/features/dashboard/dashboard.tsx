@@ -1,14 +1,24 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 import { Icon } from '../../components/icon'
 import { ButtonLink } from '../../components/button'
-import { useActiveProfile } from '../../lib/profile-context'
+import { Avatar } from '../../components/avatar'
+import { useActiveProfile, useProfile } from '../../lib/profile-context'
+import { getLocalPupilSession, signOutPupil } from '../../lib/pupil/session'
 import './dashboard.css'
 
 export function Dashboard() {
   const navigate = useNavigate()
   const [ask, setAsk] = useState('')
+  const [profileOpen, setProfileOpen] = useState(false)
   const { profile } = useActiveProfile()
+  const { clearProfile } = useProfile()
+
+  async function onSignOut() {
+    await signOutPupil()
+    clearProfile()
+    window.location.assign('/signin')
+  }
 
   function submitAsk(event: React.FormEvent) {
     event.preventDefault()
@@ -17,7 +27,6 @@ export function Dashboard() {
 
   return (
     <div className="flaevo-page">
-      {/* Top navigation bar */}
       <header className="flaevo-topbar">
         <div className="flaevo-topbar__left">
           <span className="flaevo-topbar__brand">
@@ -31,14 +40,39 @@ export function Dashboard() {
           <button type="button" className="flaevo-upgrade">
             <span aria-hidden="true">👑</span> Upgrade
           </button>
-          <span className="flaevo-avatar" aria-hidden="true">
-            <img src="/cat-mascot.jpg" alt="" />
-          </span>
+          <div className="flaevo-profilewrap">
+            <button
+              type="button"
+              className="flaevo-avatar flaevo-avatar--btn"
+              onClick={() => setProfileOpen((v) => !v)}
+              aria-haspopup="menu"
+              aria-expanded={profileOpen}
+              aria-label="Your profile"
+            >
+              <Avatar nickname={profile.nickname} avatarId={profile.avatarId} size="sm" />
+            </button>
+            {profileOpen ? (
+              <div className="flaevo-profilemenu" role="menu">
+                <div className="flaevo-profilemenu__head">
+                  <Avatar nickname={profile.nickname} avatarId={profile.avatarId} size="md" />
+                  <div>
+                    <p className="flaevo-profilemenu__name">{profile.nickname}</p>
+                    <p className="flaevo-profilemenu__meta">Joined {new Date(profile.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</p>
+                  </div>
+                </div>
+                <Link to="/profile" className="flaevo-profilemenu__item" role="menuitem" onClick={() => setProfileOpen(false)}>Your profile</Link>
+                <Link to="/settings" className="flaevo-profilemenu__item" role="menuitem" onClick={() => setProfileOpen(false)}>Settings</Link>
+                <button type="button" className="flaevo-profilemenu__item" role="menuitem" onClick={() => setProfileOpen(false)}>Subscription</button>
+                {getLocalPupilSession() ? (
+                  <button type="button" className="flaevo-profilemenu__item flaevo-profilemenu__item--danger" role="menuitem" onClick={() => void onSignOut()}>Sign out</button>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
         </div>
       </header>
 
       <div className="flaevo-shell">
-        {/* Left column */}
         <aside className="flaevo-col flaevo-col--left" aria-label="Courses and league">
           <section className="flaevo-block">
             <div className="flaevo-block__head">
@@ -79,7 +113,6 @@ export function Dashboard() {
           </section>
         </aside>
 
-        {/* Center column */}
         <main className="flaevo-col flaevo-col--center" aria-label="Main study area">
           <section className="flaevo-greetcard" aria-labelledby="dashboard-greeting">
             <img className="flaevo-mascot flaevo-mascot--animated" src="/cat-mascot.jpg" alt="" />
@@ -139,7 +172,6 @@ export function Dashboard() {
           </section>
         </main>
 
-        {/* Right column */}
         <aside className="flaevo-col flaevo-col--right" aria-label="Courses and tools">
           <div className="flaevo-block">
             <div className="flaevo-block__head">

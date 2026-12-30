@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Card } from '../../components/card'
 import { PageHeader } from '../../components/page-header'
-import { Avatar, AVATARS } from '../../components/avatar'
+import { Avatar } from '../../components/avatar'
 import { updateProfile } from '../../lib/storage/profiles'
 import { ProgressBar } from '../../components/progress-bar'
 import { SUBJECTS } from '../../content/catalog-meta'
@@ -94,6 +94,7 @@ export function ProfilePage() {
   const levelTitle = levelTitles[Math.min(level - 1, levelTitles.length - 1)]
   const [nickname, setNickname] = useState(profile.nickname)
   const [avatarId, setAvatarId] = useState(profile.avatarId)
+  const [gender, setGender] = useState<'male' | 'female'>(profile.avatarId.startsWith('female') ? 'female' : 'male')
   const [editMessage, setEditMessage] = useState('')
   const [saving, setSaving] = useState(false)
   const [shareCode, setShareCode] = useState('')
@@ -272,10 +273,14 @@ export function ProfilePage() {
         </label>
         <div className="field">
           <span className="field__label">Avatar</span>
-          <div className="avatar-picker__grid" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            {AVATARS.map((a) => (
-              <button key={a.id} type="button" className={`btn btn--sm ${avatarId === a.id ? 'btn--primary' : 'btn--secondary'}`} onClick={() => setAvatarId(a.id)}>
-                <Avatar nickname={nickname || profile.nickname} avatarId={a.id} size="sm" />
+          <div className="row" style={{ gap: 8, marginBottom: 8 }}>
+            <button type="button" className={`btn btn--sm ${gender === 'male' ? 'btn--primary' : 'btn--secondary'}`} onClick={() => setGender('male')}>Male</button>
+            <button type="button" className={`btn btn--sm ${gender === 'female' ? 'btn--primary' : 'btn--secondary'}`} onClick={() => setGender('female')}>Female</button>
+          </div>
+          <div className="avatar-picker__grid" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', maxHeight: 220, overflowY: 'auto', padding: 4 }}>
+            {(gender === 'male' ? ['male-1', 'male-2'] : ['female-1', 'female-2']).map((id) => (
+              <button key={id} type="button" className={`btn btn--sm ${avatarId === id ? 'btn--primary' : 'btn--secondary'}`} onClick={() => setAvatarId(id)} style={{ padding: 4 }}>
+                <Avatar nickname={nickname || profile.nickname} avatarId={id} size="lg" />
               </button>
             ))}
           </div>
@@ -333,11 +338,31 @@ export function SettingsPage() {
     window.setTimeout(() => setMessage(''), 1500)
   }
 
+  const [section, setSection] = useState('teaching')
+  const sections = [
+    { id: 'teaching', label: 'Teaching, memory, web search' },
+    { id: 'notifications', label: 'Notifications' },
+    { id: 'reminders', label: 'Reminders, Daily 3' },
+    { id: 'friends', label: 'Friends and League' },
+    { id: 'others', label: 'What others see' },
+    { id: 'look', label: 'Look and sound' },
+    { id: 'account', label: 'Account' },
+    { id: 'help', label: 'Help' },
+  ]
+
   return (
-    <main id="main" className="page stack" style={{ maxWidth: 760 }}>
+    <main id="main" className="page stack" style={{ maxWidth: 960 }}>
       <p className="eyebrow">Settings</p>
       <h1>Settings</h1>
-      <div className="row"><Link className="btn btn--ghost btn--sm" to="/profile">Profile</Link><Link className="btn btn--ghost btn--sm" to="/badges">Badges</Link></div>
+      <div style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: 16 }}>
+        <nav className="stack" aria-label="Settings sections" style={{ gap: 4 }}>
+          {sections.map((s) => (
+            <button key={s.id} type="button" className={`btn btn--sm ${section === s.id ? 'btn--primary' : 'btn--ghost'}`} style={{ textAlign: 'left', justifyContent: 'flex-start' }} onClick={() => setSection(s.id)}>{s.label}</button>
+          ))}
+        </nav>
+        <div className="stack">
+      {section === 'teaching' ? (
+      <>
       <Card className="stack">
         <h2 className="card__title">Read aloud</h2>
         {!state.supported ? <p className="muted">Read-aloud is not available on this device.</p> : (
@@ -366,14 +391,6 @@ export function SettingsPage() {
         )}
       </Card>
       <Card className="stack">
-        <h2 className="card__title">Appearance</h2>
-        <p className="muted">Choose light or dark mode. The choice applies across the whole portal.</p>
-        <div className="row">
-          <button className={`btn btn--sm ${appSettings.theme === 'light' ? 'btn--primary' : 'btn--secondary'}`} type="button" onClick={() => void saveAppSettings({ theme: 'light' })}>Light</button>
-          <button className={`btn btn--sm ${appSettings.theme === 'dark' ? 'btn--primary' : 'btn--secondary'}`} type="button" onClick={() => void saveAppSettings({ theme: 'dark' })}>Dark</button>
-        </div>
-      </Card>
-      <Card className="stack">
         <h2 className="card__title">Learning</h2>
         <label className="field">
           <span>Daily goal (lessons)</span>
@@ -390,11 +407,33 @@ export function SettingsPage() {
         </label>
         {message ? <p className="muted" role="status">{message}</p> : null}
       </Card>
+      </>
+      ) : null}
+      {section === 'look' ? (
+      <Card className="stack">
+        <h2 className="card__title">Appearance</h2>
+        <p className="muted">Choose light or dark mode. The choice applies across the whole portal.</p>
+        <div className="row">
+          <button className={`btn btn--sm ${appSettings.theme === 'light' ? 'btn--primary' : 'btn--secondary'}`} type="button" onClick={() => void saveAppSettings({ theme: 'light' })}>Light</button>
+          <button className={`btn btn--sm ${appSettings.theme === 'dark' ? 'btn--primary' : 'btn--secondary'}`} type="button" onClick={() => void saveAppSettings({ theme: 'dark' })}>Dark</button>
+        </div>
+      </Card>
+      ) : null}
+      {section === 'account' ? (
       <Card className="stack">
         <h2 className="card__title">Account</h2>
         <p className="muted">Signed in as {profile.nickname} ({CLASS_LABELS[profile.classId]}).</p>
         <button className="btn btn--danger" type="button" onClick={() => void signOut()}>Log out</button>
       </Card>
+      ) : null}
+      {section === 'notifications' || section === 'reminders' || section === 'friends' || section === 'others' || section === 'help' ? (
+        <Card className="stack">
+          <h2 className="card__title">{sections.find((s) => s.id === section)?.label}</h2>
+          <p className="muted">This section is coming soon.</p>
+        </Card>
+      ) : null}
+        </div>
+      </div>
     </main>
   )
 }
