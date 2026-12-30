@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { Icon } from '../../components/icon'
 import { ButtonLink } from '../../components/button'
@@ -11,7 +11,19 @@ export function Dashboard() {
   const navigate = useNavigate()
   const [ask, setAsk] = useState('')
   const [profileOpen, setProfileOpen] = useState(false)
+  const profileRef = useRef<HTMLDivElement>(null)
   const { profile } = useActiveProfile()
+
+  useEffect(() => {
+    if (!profileOpen) return
+    function onDocClick(event: MouseEvent) {
+      if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
+        setProfileOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', onDocClick)
+    return () => document.removeEventListener('mousedown', onDocClick)
+  }, [profileOpen])
   const { clearProfile } = useProfile()
 
   async function onSignOut() {
@@ -40,7 +52,7 @@ export function Dashboard() {
           <button type="button" className="flaevo-upgrade">
             <span aria-hidden="true">👑</span> Upgrade
           </button>
-          <div className="flaevo-profilewrap">
+          <div className="flaevo-profilewrap" ref={profileRef}>
             <button
               type="button"
               className="flaevo-avatar flaevo-avatar--btn"
