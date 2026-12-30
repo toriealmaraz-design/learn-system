@@ -55,7 +55,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     // Full navigation avoids the /home guard redirecting before sign-in loads.
     window.location.assign('/signin')
   }
-  const inLearnerArea = Boolean(profile) && isLearnerRoute(location.pathname)
+  const inLearnerArea = Boolean(profile) && isLearnerRoute(location.pathname) && location.pathname !== '/home'
   const inLesson = location.pathname.startsWith('/lesson/')
 
   const [moreOpen, setMoreOpen] = useState(false)
@@ -116,7 +116,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const overflowNav = navItems.slice(5)
 
   const isAdmin = location.pathname.startsWith('/admin')
-  const hideTopbar = location.pathname === '/' || isAdmin
+  const hideTopbar = location.pathname === '/' || isAdmin || location.pathname === '/home'
 
   return (
     <div className={`shell${inLearnerArea ? ' shell--with-nav' : ''}${isAdmin ? ' shell--admin' : ''}`}>
