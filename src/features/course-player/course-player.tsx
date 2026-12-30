@@ -12,6 +12,7 @@ import {
   type CourseLesson,
 } from './storage'
 import { sampleCourse, SAMPLE_COURSE_ID } from './sample-course'
+import { YOUTUBE_COURSES } from './youtube-courses'
 import { QAPanel } from './qa-panel'
 import { AnnouncementsPanel } from './announcements-panel'
 import './course-player.css'
@@ -49,6 +50,10 @@ export function CoursePlayer() {
     if (!c && id === SAMPLE_COURSE_ID) {
       saveStructuredCourse(sampleCourse)
       c = sampleCourse
+    }
+    if (!c) {
+      const yc = YOUTUBE_COURSES.find((course) => course.id === id)
+      if (yc) { saveStructuredCourse(yc); c = yc }
     }
     if (!c) {
       setError('Course not found.')

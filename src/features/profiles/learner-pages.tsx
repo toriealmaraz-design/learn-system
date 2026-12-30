@@ -201,15 +201,34 @@ export function ProfilePage() {
 
   return (
     <main id="main" className="page stack" style={{ maxWidth: 760 }}>
-      <p className="eyebrow">Profile</p>
-      <h1>{profile.nickname}</h1>
-      <Card className="stack">
-        <div className="row" style={{ alignItems: 'center', gap: 16 }}>
-          <Avatar nickname={profile.nickname} avatarId={profile.avatarId} size="lg" />
-          <div>
-            <h2 className="card__title" style={{ margin: 0 }}>{profile.nickname}</h2>
-            <p className="muted" style={{ margin: 0 }}>{CLASS_LABELS[profile.classId]}</p>
+      <div style={{ background: 'linear-gradient(135deg, #58cc02 0%, #1cb0f6 100%)', borderRadius: 20, padding: 24, color: '#fff', marginBottom: 16 }}>
+        <div className="row" style={{ alignItems: 'center', gap: 20, flexWrap: 'wrap' }}>
+          <div style={{ position: 'relative' }}>
+            <Avatar nickname={profile.nickname} avatarId={profile.avatarId} size="lg" />
+            <span style={{ position: 'absolute', bottom: -6, right: -6, background: '#ff9600', color: '#fff', borderRadius: 999, padding: '2px 8px', fontSize: 12, fontWeight: 700 }}>Lv {level}</span>
           </div>
+          <div style={{ flex: 1 }}>
+            <h1 style={{ margin: 0, color: '#fff' }}>{profile.nickname}</h1>
+            <p style={{ margin: 0, opacity: 0.9 }}>{CLASS_LABELS[profile.classId]} · {levelTitle}</p>
+            <div style={{ marginTop: 8, height: 10, background: 'rgba(255,255,255,0.3)', borderRadius: 999, overflow: 'hidden' }}>
+              <div style={{ width: `${(xpIntoLevel / LEVEL_SIZE) * 100}%`, height: '100%', background: '#fff' }} />
+            </div>
+            <p style={{ margin: '4px 0 0', fontSize: 12, opacity: 0.9 }}>{xp} XP · {xpToNext} XP to next level</p>
+          </div>
+          <div style={{ textAlign: 'center' }}>
+            <div style={{ fontSize: 28 }}>🔥</div>
+            <div style={{ fontWeight: 700 }}>{streak}</div>
+            <div style={{ fontSize: 11, opacity: 0.9 }}>day streak</div>
+          </div>
+        </div>
+      </div>
+      <Card className="stack">
+        <div className="card-grid">
+          <Card><p className="eyebrow">XP</p><p className="hero__goal-count">{xp}</p></Card>
+          <Card><p className="eyebrow">Streak</p><p className="hero__goal-count">{streak} day{streak === 1 ? '' : 's'}</p></Card>
+          <Card><p className="eyebrow">Badges</p><p className="hero__goal-count">{badgeRecords.length}</p></Card>
+          <Card><p className="eyebrow">Focus time</p><p className="hero__goal-count">{focusMinutes} min</p></Card>
+          <Card><p className="eyebrow">Sessions</p><p className="hero__goal-count">{sessionsCount}</p></Card>
         </div>
         <p className="muted">Your progress is saved on this device and synced when online.</p>
         <div className="card-grid">

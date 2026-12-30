@@ -29,11 +29,20 @@ export default async function handler(request: Request): Promise<Response> {
     courseTitle: z.string().trim().max(200).optional(),
     lessonTitle: z.string().trim().max(200).optional(),
     progress: z.string().trim().max(500).optional(),
+    apiKey: z.string().trim().max(500).optional(),
+    model: z.string().trim().max(120).optional(),
+    baseUrl: z.string().trim().max(500).optional(),
+    systemPrompt: z.string().trim().max(4000).optional(),
+    enabled: z.boolean().optional(),
   }).safeParse(await readJson(request))
   if (!parsed.success) return error('Question required')
 
-  const apiKey = process.env.OPENAI_API_KEY || process.env.AI_API_KEY
-  if (!apiKey) {
+  if (parsed.data.enabled === false) {
+    return json({ ok: true, answer: 'Nexus AI is disabled in settings.' })
+  }
+
+  const resolvedKey = (parsed.data.apiKey && parsed.data.apiKey.trim()) || process.env.OPENAI_API_KEY || process.env.AI_API_KEY
+  if (!resolvedKey) {
     return json({
       ok: true,
       answer:
@@ -49,17 +58,30 @@ export default async function handler(request: Request): Promise<Response> {
   if (parsed.data.progress) extraParts.push(`Progress: ${parsed.data.progress}`)
   const extra = extraParts.length ? extraParts.join('\n') : undefined
 
+  const baseUrl = ((parsed.data.baseUrl && parsed.data.baseUrl.trim()) || 'https://api.openai.com/v1').replace(/\/$/, '')
+  const model = (parsed.data.model && parsed.data.model.trim()) || process.env.AI_MODEL || 'gpt-4o-mini'
+
+  let finalSystem: string
+  if (parsed.data.systemPrompt && parsed.data.systemPrompt.trim()) {
+    const base = 'You are a friendly study helper for school learners. Never share personal data.'
+    const grounded = parsed.data.context ? `\n\nUse this course material to answer when relevant. If the answer is not in the material, say so and answer from general knowledge.\n\nCOURSE MATERIAL:\n${parsed.data.context}` : ''
+    const ctx = extra ? `\n\nADDITIONAL CONTEXT:\n${extra}` : ''
+    finalSystem = `${base}\n\n${parsed.data.systemPrompt.trim()}${grounded}${ctx}`
+  } else {
+    finalSystem = systemPromptFor(parsed.data.mode ?? 'default', parsed.data.context, extra)
+  }
+
   try {
-    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    const res = await fetch(`${baseUrl}/chat/completions`, {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        authorization: `Bearer ${apiKey}`,
+        authorization: `Bearer ${resolvedKey}`,
       },
       body: JSON.stringify({
-        model: process.env.AI_MODEL || 'gpt-4o-mini',
+        model,
         messages: [
-          { role: 'system', content: systemPromptFor(parsed.data.mode ?? 'default', parsed.data.context, extra) },
+          { role: 'system', content: finalSystem },
           { role: 'user', content: parsed.data.question },
         ],
         max_tokens: 200,

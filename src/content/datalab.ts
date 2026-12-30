@@ -83,7 +83,7 @@ export const DATALAB_ACTIVITIES: DataLabActivity[] = [
   {
     kind: 'sort',
     id: 'sort-market',
-    classIds: ['B4'],
+    classIds: ['B1', 'B2', 'B3', 'B4', 'B5', 'B6'],
     title: 'Sort the market goods',
     context: 'Practice data: Ama spread her shopping on the table. Sort each item into the right group.',
     groups: [
@@ -105,7 +105,7 @@ export const DATALAB_ACTIVITIES: DataLabActivity[] = [
   {
     kind: 'sort',
     id: 'sort-prices',
-    classIds: ['B7'],
+    classIds: ['B7', 'B8', 'B9', 'SHS1', 'SHS2', 'SHS3'],
     title: 'Cheap or expensive?',
     context:
       'Practice data: prices of items at a market, in Ghana cedis. Sort each item: under GH₵5 is "Cheap", GH₵5 or more is "Expensive".',
@@ -126,7 +126,7 @@ export const DATALAB_ACTIVITIES: DataLabActivity[] = [
   {
     kind: 'tally',
     id: 'tally-stall',
-    classIds: ['B4'],
+    classIds: ['B1', 'B2', 'B3', 'B4', 'B5', 'B6'],
     title: 'Tally the fruit stall',
     context:
       'Practice data: the tally marks show how many fruits a stall sold today. Count the marks and type each number.',
@@ -140,7 +140,7 @@ export const DATALAB_ACTIVITIES: DataLabActivity[] = [
   {
     kind: 'bar-build',
     id: 'bar-attendance',
-    classIds: ['B4'],
+    classIds: ['B1', 'B2', 'B3', 'B4', 'B5', 'B6'],
     title: 'Build a bar chart of attendance',
     context:
       'Practice data: the number of learners present each day last week. Use the buttons under each bar to make the chart match the table, then check.',
@@ -157,7 +157,7 @@ export const DATALAB_ACTIVITIES: DataLabActivity[] = [
   {
     kind: 'bar-read',
     id: 'bar-savings',
-    classIds: ['B7'],
+    classIds: ['B7', 'B8', 'B9', 'SHS1', 'SHS2', 'SHS3'],
     title: 'Read the savings chart',
     context: 'Practice data: cedis saved each week by a learner. Read the chart and answer the questions.',
     unit: 'GH₵',
@@ -185,7 +185,7 @@ export const DATALAB_ACTIVITIES: DataLabActivity[] = [
   {
     kind: 'pie-read',
     id: 'pie-travel',
-    classIds: ['B7'],
+    classIds: ['B7', 'B8', 'B9', 'SHS1', 'SHS2', 'SHS3'],
     title: 'How we come to school',
     context:
       'Practice data: 30 learners were asked how they travel to school. Look at the pie chart, then answer.',
@@ -219,7 +219,7 @@ export const DATALAB_ACTIVITIES: DataLabActivity[] = [
   {
     kind: 'average',
     id: 'average-books',
-    classIds: ['B7'],
+    classIds: ['B7', 'B8', 'B9', 'SHS1', 'SHS2', 'SHS3'],
     title: 'Mean, mode and range',
     context:
       'Practice data: the number of books read in a month by 7 learners: 2, 4, 3, 4, 5, 1, 2.',

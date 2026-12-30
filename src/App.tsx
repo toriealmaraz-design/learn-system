@@ -49,6 +49,7 @@ const TechTrack = lazy(() =>
   import('./features/tech/tech-track').then((module) => ({ default: module.TechTrack })),
 )
 const AiTutor = lazy(() => import('./features/ai/ai-tutor').then((m) => ({ default: m.AiTutor })))
+const AiSettings = lazy(() => import('./features/ai/ai-settings').then((m) => ({ default: m.AiSettings })))
 const AiWidget = lazy(() => import('./features/ai/ai-widget').then((m) => ({ default: m.AiWidget })))
 const FocusTimer = lazy(() => import('./features/focus/focus-timer').then((m) => ({ default: m.FocusTimer })))
 const CoursesPage = lazy(() => import('./features/courses/courses').then((m) => ({ default: m.CoursesPage })))
@@ -209,7 +210,13 @@ function PageTitle() {
 }
 
 function LandingRedirect() {
-  if (typeof window !== 'undefined') window.location.replace('/landing.html')
+  if (typeof window !== 'undefined') {
+    if (getLocalPupilSession()) {
+      window.location.replace('/home')
+    } else {
+      window.location.replace('/landing.html')
+    }
+  }
   return null
 }
 
@@ -256,6 +263,7 @@ function AppRoutes() {
                   <Route path="/tech/coding" element={guard(<CodingPlayground />)} />
                   <Route path="/tech/data-lab" element={guard(<DataLab />)} />
                   <Route path="/ai" element={guard(<AiTutor />)} />
+                  <Route path="/admin/ai-settings" element={guard(<AiSettings />)} />
                   <Route path="/focus" element={guard(<FocusTimer />)} />
                   <Route path="/courses" element={guard(<CoursesPage />)} />
                   <Route path="/course/:courseId" element={guard(<CoursePlayerPage />)} />

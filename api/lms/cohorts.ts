@@ -46,7 +46,7 @@ export default async function handler(request: Request): Promise<Response> {
       const term = String(body?.term ?? '').trim().slice(0, 40)
       const academicYear = String(body?.academicYear ?? '').trim().slice(0, 40)
       if (!name) return error('Cohort name is required')
-      if (!['B1','B2','B3','B4','B5','B6','B7','B8','B9'].includes(level)) return error('Invalid level')
+      if (!['B1','B2','B3','B4','B5','B6','B7','B8','B9','SHS1','SHS2','SHS3'].includes(level)) return error('Invalid level')
       const id = `cohort-${crypto.randomUUID().slice(0, 8)}`
       await sql`
         insert into lms_cohorts (id, name, level, term, academic_year, created_by)

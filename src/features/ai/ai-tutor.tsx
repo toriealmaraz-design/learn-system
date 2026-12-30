@@ -4,6 +4,7 @@ import { Card } from '../../components/card'
 import { PageHeader } from '../../components/page-header'
 import { listCourses, type CourseRecord } from '../../lib/storage/courses'
 import { useActiveProfile } from '../../lib/profile-context'
+import { getAiConfig } from '../../lib/storage/ai-config'
 
 type Message = { role: 'user' | 'assistant'; text: string }
 
@@ -36,10 +37,20 @@ export function AiTutor() {
     try {
       const selected = courses.find((c) => c.id === courseId)
       const context = selected ? selected.text.slice(0, 6000) : undefined
+      const aiConfig = await getAiConfig().catch(() => null)
       const res = await fetch('/api/ai-tutor', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ question: q, mode, context }),
+        body: JSON.stringify({
+          question: q,
+          mode,
+          context,
+          apiKey: aiConfig?.apiKey,
+          model: aiConfig?.model,
+          baseUrl: aiConfig?.baseUrl,
+          systemPrompt: aiConfig?.systemPrompt,
+          enabled: aiConfig?.enabled,
+        }),
         credentials: 'same-origin',
       })
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; answer?: string; error?: string }

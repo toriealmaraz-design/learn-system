@@ -19,7 +19,7 @@ export const TYPING_STAGES: TypingStage[] = [
     keys: 'home',
     drills: ['asdf jkl;', 'dad sad lad', 'fall had all', 'ask a lad; add a salad'],
     targetAccuracy: 90,
-    classIds: ['B4', 'B7'],
+    classIds: ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'SHS1', 'SHS2', 'SHS3'],
   },
   {
     id: 'top-row',
@@ -28,7 +28,7 @@ export const TYPING_STAGES: TypingStage[] = [
     keys: 'top',
     drills: ['type write quiet', 'power tower', 'pretty quiet tree', 'we type our work'],
     targetAccuracy: 90,
-    classIds: ['B4', 'B7'],
+    classIds: ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'SHS1', 'SHS2', 'SHS3'],
   },
   {
     id: 'bottom-row',
@@ -37,7 +37,7 @@ export const TYPING_STAGES: TypingStage[] = [
     keys: 'bottom',
     drills: ['zoo box van', 'cabin buzz', 'mix cab and van', 'zoom in by the bench'],
     targetAccuracy: 90,
-    classIds: ['B4', 'B7'],
+    classIds: ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'SHS1', 'SHS2', 'SHS3'],
   },
   {
     id: 'capitals-punctuation',
@@ -46,7 +46,7 @@ export const TYPING_STAGES: TypingStage[] = [
     keys: 'all',
     drills: ['Ama and Kofi went to Accra.', 'Is it ready? Yes, it is!', 'On Monday, we read, wrote and counted.'],
     targetAccuracy: 90,
-    classIds: ['B4', 'B7'],
+    classIds: ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'SHS1', 'SHS2', 'SHS3'],
   },
   {
     id: 'sentences',
@@ -59,7 +59,7 @@ export const TYPING_STAGES: TypingStage[] = [
       'A little practice every day makes typing easier.',
     ],
     targetAccuracy: 90,
-    classIds: ['B4', 'B7'],
+    classIds: ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7', 'B8', 'B9', 'SHS1', 'SHS2', 'SHS3'],
   },
 ]
 

@@ -87,7 +87,7 @@ export function LmsAdmin() {
           <label className="field"><span className="field__label">Cohort name</span><input className="input" value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. B4 Term 1 Group A" /></label>
           <label className="field"><span className="field__label">Level</span>
             <select className="input" value={level} onChange={e=>setLevel(e.target.value)}>
-              {['B1','B2','B3','B4','B5','B6','B7','B8','B9'].map(l=><option key={l} value={l}>{l}</option>)}
+              {['B1','B2','B3','B4','B5','B6','B7','B8','B9','SHS1','SHS2','SHS3'].map(l=><option key={l} value={l}>{l}</option>)}
             </select>
           </label>
           <label className="field"><span className="field__label">Term</span><input className="input" value={term} onChange={e=>setTerm(e.target.value)} /></label>

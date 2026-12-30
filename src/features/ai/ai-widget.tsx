@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { Brain, X, Send, Loader2 } from 'lucide-react'
 import { useActiveProfile } from '../../lib/profile-context'
 import { getStructuredCourse, type StructuredCourse } from '../course-player/storage'
+import { getAiConfig } from '../../lib/storage/ai-config'
 import './ai-widget.css'
 
 interface Message {
@@ -102,6 +103,7 @@ export function AiWidget() {
     setBusy(true)
     try {
       const ctx = await buildContext()
+      const aiConfig = await getAiConfig().catch(() => null)
       const res = await fetch('/api/ai-tutor', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -114,6 +116,11 @@ export function AiWidget() {
           courseTitle: ctx.courseTitle,
           lessonTitle: ctx.lessonTitle,
           progress: ctx.progress,
+          apiKey: aiConfig?.apiKey,
+          model: aiConfig?.model,
+          baseUrl: aiConfig?.baseUrl,
+          systemPrompt: aiConfig?.systemPrompt,
+          enabled: aiConfig?.enabled,
         }),
         credentials: 'same-origin',
       })

@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Button, ButtonLink } from '../../components/button'
-import { Card } from '../../components/card'
 import { Icon } from '../../components/icon'
 import { ProgressBar } from '../../components/progress-bar'
 import { useToast } from '../../components/toast'
@@ -130,35 +129,7 @@ export function ReviewSession() {
   }
 
   if (total === 0) {
-    const nextDue = (cardsQuery?.cards ?? [])
-      .map((c) => c.dueAt)
-      .filter(Boolean)
-      .sort()[0]
-    return (
-      <div className="page review">
-        <nav aria-label="Breadcrumb">
-          <Link to="/home" className="back-link">
-            <Icon name="arrowLeft" size={18} />
-            Home
-          </Link>
-        </nav>
-        <Card className="review__empty">
-          <span className="review__empty-icon" aria-hidden="true">
-            <Icon name="review" size={26} />
-          </span>
-          <h1>Nothing to review right now</h1>
-          <p className="muted">
-            When you miss a question in a lesson, it comes here the next day. Answering it correctly
-            moves it further away: 1 day, then 3 days, then 7 days, then 14 days. A wrong answer
-            brings it back to tomorrow.
-          </p>
-          {nextDue ? <p className="muted" style={{ fontWeight: 600 }}>Next review due {nextDue}.</p> : null}
-          <ButtonLink to="/home" variant="secondary">
-            Back to home
-          </ButtonLink>
-        </Card>
-      </div>
-    )
+    return <Navigate to="/home" replace />
   }
 
   if (finished) {

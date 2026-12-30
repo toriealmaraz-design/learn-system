@@ -415,5 +415,9 @@ export const CODING_LEVELS: CodingLevel[] = [
 ]
 
 export function codingLevelsForClass(classId: ClassId): CodingLevel[] {
-  return CODING_LEVELS.filter((level) => level.classId === classId)
+  const primary = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6']
+  if (primary.includes(classId)) {
+    return CODING_LEVELS.filter((level) => level.id === 'blocks')
+  }
+  return CODING_LEVELS.filter((level) => level.id !== 'blocks')
 }

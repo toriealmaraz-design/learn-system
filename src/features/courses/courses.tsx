@@ -9,6 +9,7 @@ import { useToast } from '../../components/toast'
 import { readMaterialFile } from '../../lib/material/read-material'
 import { listCourses, saveCourse, deleteCourse, type CourseRecord } from '../../lib/storage/courses'
 import { SAMPLE_COURSE_ID } from '../course-player/sample-course'
+import { YOUTUBE_COURSES } from '../course-player/youtube-courses'
 import { pluralise } from '../../lib/text'
 import { countWords } from '../../lib/learning/material-lesson'
 
@@ -87,6 +88,22 @@ export function CoursesPage() {
         {error ? <p role="alert" style={{ color: 'var(--error, #ef4444)' }}>{error}</p> : null}
         {message ? <p role="status" className="muted">{message}</p> : null}
         <Button onClick={() => void handleSave()} disabled={busy || !text.trim()}>{busy ? 'Saving…' : 'Save course'}</Button>
+      </Card>
+
+      <Card className="stack">
+        <h2 className="card__title">Free YouTube courses (class 1 to SHS 3)</h2>
+        <p className="muted">Short courses built from free YouTube videos and online resources.</p>
+        <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0, gap: 8 }}>
+          {YOUTUBE_COURSES.map((c) => (
+            <li key={c.id} className="row" style={{ justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', borderRadius: 10, background: 'var(--surface-2, #f1f5f9)' }}>
+              <div>
+                <strong>{c.title}</strong>
+                <p className="muted" style={{ margin: 0, fontSize: 12 }}>{c.description}</p>
+              </div>
+              <Link className="btn btn--primary btn--sm" to={`/course/${c.id}`}>Start course</Link>
+            </li>
+          ))}
+        </ul>
       </Card>
 
       <Card className="stack">

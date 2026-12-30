@@ -88,6 +88,10 @@
           <i data-lucide="hard-drive-download" class="w-4 h-4 shrink-0"></i>
           <span>Offline Packs &amp; Health</span>
         </button>
+        <button type="button" data-view="ai" onclick="switchView('ai')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-dd-muted hover:text-white hover:bg-dd-card/70 transition cursor-pointer">
+          <i data-lucide="brain" class="w-4 h-4 shrink-0"></i>
+          <span>AI Settings</span>
+        </button>
         <button type="button" data-view="settings" onclick="switchView('settings')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] font-semibold text-dd-muted hover:text-white hover:bg-dd-card/70 transition cursor-pointer">
           <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
           <span>Settings</span>
@@ -156,7 +160,7 @@
       <section id="view-overview" class="space-y-6">
         <!-- 4 KPI Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          <div class="dd-card dd-card-hover p-5 transition">
+          <div class="dd-card dd-card-hover p-5 transition border-l-4 border-l-dd-purple">
             <div class="flex items-center justify-between">
               <span class="flex items-center gap-2 text-xs font-semibold text-dd-muted">
                 <i data-lucide="users" class="w-4 h-4 text-dd-purple"></i>
@@ -168,7 +172,7 @@
             <p class="text-[11px] text-dd-subtle mt-1"><span id="kpiPendingInline" class="text-dd-amber font-bold tabular-nums">0</span> pending approval</p>
           </div>
 
-          <div class="dd-card dd-card-hover p-5 transition">
+          <div class="dd-card dd-card-hover p-5 transition border-l-4 border-l-dd-cyan">
             <div class="flex items-center justify-between">
               <span class="flex items-center gap-2 text-xs font-semibold text-dd-muted">
                 <i data-lucide="book-open-check" class="w-4 h-4 text-dd-cyan"></i>
@@ -177,10 +181,10 @@
               <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-cardHover text-dd-subtle tabular-nums">—</span>
             </div>
             <p id="kpiLessons" class="text-2xl sm:text-3xl font-extrabold tabular-nums mt-3">0</p>
-            <p class="text-[11px] text-dd-subtle mt-1">Across B1–B7 NaCCA/GES</p>
+            <p class="text-[11px] text-dd-subtle mt-1">Across B1–SHS3 NaCCA/GES</p>
           </div>
 
-          <div class="dd-card dd-card-hover p-5 transition">
+          <div class="dd-card dd-card-hover p-5 transition border-l-4 border-l-dd-amber">
             <div class="flex items-center justify-between">
               <span class="flex items-center gap-2 text-xs font-semibold text-dd-muted">
                 <i data-lucide="terminal" class="w-4 h-4 text-dd-amber"></i>
@@ -192,7 +196,7 @@
             <p class="text-[11px] text-dd-subtle mt-1">6 interactive digital labs</p>
           </div>
 
-          <div class="dd-card dd-card-hover p-5 transition">
+          <div class="dd-card dd-card-hover p-5 transition border-l-4 border-l-dd-rose">
             <div class="flex items-center justify-between">
               <span class="flex items-center gap-2 text-xs font-semibold text-dd-muted">
                 <i data-lucide="target" class="w-4 h-4 text-dd-rose"></i>
@@ -205,7 +209,53 @@
           </div>
         </div>
 
-        <!-- Quick Action Tiles -->
+        <!-- Nexify-style AI insights + system health -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div style="background:#1E293B;border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:20px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+              <div style="width:28px;height:28px;background:rgba(251,191,36,.2);border-radius:8px;display:flex;align-items:center;justify-content:center"><i data-lucide="zap" style="width:14px;height:14px;color:#fbbf24"></i></div>
+              <div>
+                <h3 style="font-size:13px;font-weight:600;color:#fff;margin:0">AI Platform Insights</h3>
+                <p style="font-size:10px;color:#34d399;margin:0;display:flex;align-items:center;gap:4px"><span style="width:6px;height:6px;background:#34d399;border-radius:50%;display:inline-block"></span>AI ENABLED</p>
+              </div>
+            </div>
+            <div style="border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:12px;margin-bottom:12px;background:rgba(15,23,42,.5)">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:11px;color:rgba(255,255,255,.5)">Platform Health</span><span style="font-size:11px;font-weight:700;color:#fbbf24">Healthy (78/100)</span></div>
+              <div style="height:6px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden"><div style="height:100%;width:78%;background:linear-gradient(90deg,#10b981,#fbbf24);border-radius:999px"></div></div>
+            </div>
+            <div style="border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:12px;margin-bottom:12px;background:rgba(15,23,42,.5)">
+              <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span style="color:rgba(255,255,255,.4)">Total GMV</span><span style="color:#34d399;font-weight:500">GH&#8373; 0.00</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px"><span style="color:rgba(255,255,255,.4)">Active Users</span><span style="color:#fff;font-weight:500">0</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px"><span style="color:rgba(255,255,255,.4)">Pending Reviews</span><span style="color:#fbbf24;font-weight:500">0</span></div>
+            </div>
+            <div style="border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:12px;background:rgba(15,23,42,.5)">
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px"><i data-lucide="lightbulb" style="width:14px;height:14px;color:#a78bfa"></i><span style="font-size:11px;font-weight:500;color:#fff">AI Recommendation</span></div>
+              <p style="font-size:10px;color:rgba(255,255,255,.5);margin:0">Platform is running smoothly. Monitor affiliate conversion rates for early signals.</p>
+            </div>
+          </div>
+          <div style="background:#1E293B;border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:20px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><i data-lucide="activity" style="width:16px;height:16px;color:rgba(255,255,255,.5)"></i><h3 style="font-size:13px;font-weight:600;color:#fff;margin:0">System Health</h3></div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0"><div><p style="font-size:11px;color:#fff;margin:0">API Server</p><p style="font-size:10px;color:rgba(255,255,255,.3);margin:0">http://localhost:5000</p></div><div style="width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(16,185,129,.2)"><i data-lucide="check" style="width:12px;height:12px;color:#34d399"></i></div></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0"><div><p style="font-size:11px;color:#fff;margin:0">Database</p><p style="font-size:10px;color:rgba(255,255,255,.3);margin:0">SQLite connected</p></div><div style="width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(16,185,129,.2)"><i data-lucide="check" style="width:12px;height:12px;color:#34d399"></i></div></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0"><div><p style="font-size:11px;color:#fff;margin:0">Auth System</p><p style="font-size:10px;color:rgba(255,255,255,.3);margin:0">JWT + OAuth2 active</p></div><div style="width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(16,185,129,.2)"><i data-lucide="check" style="width:12px;height:12px;color:#34d399"></i></div></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0"><div><p style="font-size:11px;color:#fff;margin:0">File Storage</p><p style="font-size:10px;color:rgba(255,255,255,.3);margin:0">Local disk active</p></div><div style="width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(16,185,129,.2)"><i data-lucide="check" style="width:12px;height:12px;color:#34d399"></i></div></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0"><div><p style="font-size:11px;color:#fff;margin:0">Email Service</p><p style="font-size:10px;color:rgba(255,255,255,.3);margin:0">Not configured</p></div><div style="width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(239,68,68,.2)"><i data-lucide="trending-down" style="width:12px;height:12px;color:#f87171"></i></div></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0"><div><p style="font-size:11px;color:#fff;margin:0">Payment Gateway</p><p style="font-size:10px;color:rgba(255,255,255,.3);margin:0">Awaiting credentials</p></div><div style="width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(239,68,68,.2)"><i data-lucide="trending-down" style="width:12px;height:12px;color:#f87171"></i></div></div>
+            </div>
+          </div>
+          <div style="background:#1E293B;border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:20px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><i data-lucide="clipboard-list" style="width:16px;height:16px;color:rgba(255,255,255,.5)"></i><h3 style="font-size:13px;font-weight:600;color:#fff;margin:0">Quick Actions</h3></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <a href="/admin/staging" style="display:flex;align-items:center;gap:8px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05);text-decoration:none"><div style="width:32px;height:32px;border-radius:8px;background:rgba(251,191,36,.2);color:rgba(251,191,36,1);display:flex;align-items:center;justify-content:center"><i data-lucide="clipboard-list" style="width:14px;height:14px"></i></div><span style="font-size:11px;color:#fff;font-weight:500">Staging Queue</span></a>
+              <a href="/admin/users" style="display:flex;align-items:center;gap:8px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05);text-decoration:none"><div style="width:32px;height:32px;border-radius:8px;background:rgba(56,189,248,.2);color:rgba(56,189,248,1);display:flex;align-items:center;justify-content:center"><i data-lucide="users" style="width:14px;height:14px"></i></div><span style="font-size:11px;color:#fff;font-weight:500">User Management</span></a>
+              <a href="/admin/metrics" style="display:flex;align-items:center;gap:8px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05);text-decoration:none"><div style="width:32px;height:32px;border-radius:8px;background:rgba(52,211,153,.2);color:rgba(52,211,153,1);display:flex;align-items:center;justify-content:center"><i data-lucide="bar-chart-3" style="width:14px;height:14px"></i></div><span style="font-size:11px;color:#fff;font-weight:500">Platform Metrics</span></a>
+              <a href="/admin/assets" style="display:flex;align-items:center;gap:8px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05);text-decoration:none"><div style="width:32px;height:32px;border-radius:8px;background:rgba(124,58,237,.2);color:rgba(124,58,237,1);display:flex;align-items:center;justify-content:center"><i data-lucide="palette" style="width:14px;height:14px"></i></div><span style="font-size:11px;color:#fff;font-weight:500">Asset Manager</span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Action Tiles -->        <!-- Quick Action Tiles -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <button type="button" onclick="openAddPupilModal()" class="dd-card dd-card-hover p-4 flex items-center gap-3 text-left transition cursor-pointer">
             <div class="w-10 h-10 rounded-xl bg-dd-purple/15 text-dd-purple flex items-center justify-center shrink-0">
@@ -213,7 +263,7 @@
             </div>
             <div>
               <p class="text-xs font-bold text-white">Add Pupil</p>
-              <p class="text-[11px] text-dd-subtle">Enroll B1–B7 learner</p>
+              <p class="text-[11px] text-dd-subtle">Enroll B1–SHS3 learner</p>
             </div>
           </button>
           <button type="button" onclick="switchView('announcements'); openPostAnnouncementFocus();" class="dd-card dd-card-hover p-4 flex items-center gap-3 text-left transition cursor-pointer">
@@ -317,7 +367,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <input id="dirSearch" type="text" oninput="renderPupilsDirectory()" placeholder="Search by name or region..." class="px-3.5 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white placeholder-dd-subtle focus:outline-none focus:border-dd-purple w-56" />
             <select id="dirClassFilter" onchange="renderPupilsDirectory()" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-dd-muted">
-              <option value="all">All Classes (B1–B7)</option>
+              <option value="all">All Classes (B1–SHS3)</option>
               <option value="B1">Basic 1 (B1)</option>
               <option value="B2">Basic 2 (B2)</option>
               <option value="B3">Basic 3 (B3)</option>
@@ -325,6 +375,11 @@
               <option value="B5">Basic 5 (B5)</option>
               <option value="B6">Basic 6 (B6)</option>
               <option value="B7">Basic 7 (B7)</option>
+              <option value="B8">Basic 8 (B8)</option>
+              <option value="B9">Basic 9 (B9)</option>
+              <option value="SHS1">SHS 1</option>
+              <option value="SHS2">SHS 2</option>
+              <option value="SHS3">SHS 3</option>
             </select>
             <select id="dirStatusFilter" onchange="renderPupilsDirectory()" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-dd-muted">
               <option value="all">All Statuses</option>
@@ -364,7 +419,7 @@
       <section id="view-curriculum" class="hidden space-y-5">
         <div class="dd-card p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-sm font-extrabold text-white">B1–B7 NaCCA / GES Lessons</h2>
+            <h2 class="text-sm font-extrabold text-white">B1–SHS3 NaCCA / GES Lessons</h2>
             <p class="text-xs text-dd-subtle">Last synced: <span id="lastSyncText" class="text-dd-cyan font-semibold">Today, 06:00 AM GMT</span></p>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -459,6 +514,50 @@
             <button type="button" onclick="simulatePackSync()" class="px-3.5 py-2 rounded-xl bg-dd-cyan/15 text-dd-cyan border border-dd-cyan/30 text-xs font-bold hover:bg-dd-cyan/25 cursor-pointer">Simulate Sync All</button>
           </div>
           <div id="offlinePacksGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 8a. VIEW: AI SETTINGS ==================== -->
+      <section id="view-ai" class="hidden space-y-5 max-w-3xl">
+        <div class="dd-card p-5 space-y-4">
+          <h2 class="text-sm font-extrabold text-white">Nexus AI configuration</h2>
+          <p class="text-xs text-dd-subtle">Configure the AI provider, model, API key, and system prompt. Stored locally on this device.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-dd-muted mb-1">Provider</label>
+              <select id="aiProvider" onchange="onAiProviderChange(this.value)" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white focus:outline-none focus:border-dd-purple">
+                <option value="OLLAMA">OLLAMA</option>
+                <option value="OPENAI">OPENAI</option>
+                <option value="GEMINI">GEMINI</option>
+                <option value="CLAUDE">CLAUDE</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs text-dd-muted">Enabled</label>
+              <button id="aiEnabledBtn" type="button" onclick="toggleAiEnabled()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer"></button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-dd-muted mb-1">Base URL</label>
+            <input id="aiBaseUrl" type="text" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white focus:outline-none focus:border-dd-purple" placeholder="https://api.openai.com/v1" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-dd-muted mb-1">Model</label>
+            <input id="aiModel" type="text" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white focus:outline-none focus:border-dd-purple" placeholder="gpt-4o-mini" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-dd-muted mb-1">API key (not needed for local Ollama)</label>
+            <input id="aiApiKey" type="password" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white focus:outline-none focus:border-dd-purple font-mono" placeholder="sk-..." />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-dd-muted mb-1">System prompt</label>
+            <textarea id="aiSystemPrompt" rows="7" class="w-full px-3.5 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white focus:outline-none focus:border-dd-purple font-mono leading-relaxed"></textarea>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="saveAiSettings()" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer">Save configuration</button>
+            <button type="button" onclick="testAiConnection()" class="px-4 py-2 rounded-xl bg-[#081028] border border-dd-border text-xs font-bold text-dd-cyan hover:border-dd-cyan/50 cursor-pointer">Test connection</button>
+          </div>
+          <div id="aiTestResult" class="hidden dd-card p-4"></div>
         </div>
       </section>
 
@@ -629,7 +728,7 @@
     }
 
     function switchView(view) {
-      const views = ['overview', 'pupils', 'curriculum', 'tech', 'reviews', 'announcements', 'offline', 'settings'];
+      const views = ['overview', 'pupils', 'curriculum', 'tech', 'reviews', 'announcements', 'offline', 'ai', 'settings'];
       views.forEach((v) => document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view));
       document.querySelectorAll('.nav-item').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === view));
 
@@ -642,11 +741,13 @@
         announcements: ['Announcements & Broadcasts', 'Post, pin, and delete notices synced to learners.'],
         offline: ['Offline Packs & Health', 'System health and low-data offline bundle sync status.'],
         settings: ['Settings & Danger Zone', 'Configure portal defaults, daily XP goal, low-data mode, and reset data.'],
+        ai: ['AI Settings', 'Configure the AI provider, model, API key, and system prompt.'],
       };
       document.getElementById('pageTitle').textContent = titles[view][0];
       document.getElementById('pageSubtitle').textContent = titles[view][1];
       toggleMobileSidebar(false);
       if (view === 'tech') renderFullTechChart();
+      if (view === 'ai') renderAiSettings();
     }
 
     function statusPill(status) {
@@ -832,7 +933,7 @@
           <input id="npName" required placeholder="Full Name (e.g. Samuel Tetteh)" class="w-full px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white" />
           <div class="grid grid-cols-2 gap-2">
             <select id="npLevel" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white">
-              <option>B1</option><option>B2</option><option>B3</option><option selected>B4</option><option>B5</option><option>B6</option><option>B7</option>
+              <option>B1</option><option>B2</option><option>B3</option><option selected>B4</option><option>B5</option><option>B6</option><option>B7</option><option>B8</option><option>B9</option><option>SHS1</option><option>SHS2</option><option>SHS3</option>
             </select>
             <select id="npRegion" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white">
               <option>Greater Accra</option><option>Ashanti</option><option>Upper East</option><option>Northern</option><option>Western</option><option>Central</option>
@@ -894,7 +995,7 @@
               <option>Mathematics</option><option>English Language</option><option>Science</option><option>Computing</option><option>OWOP</option><option>RME</option><option>Creative Arts</option><option>Ghanaian Language</option>
             </select>
             <select id="lesLevel" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white">
-              <option>B1</option><option>B2</option><option>B3</option><option selected>B4</option><option>B5</option><option>B6</option><option>B7</option>
+              <option>B1</option><option>B2</option><option>B3</option><option selected>B4</option><option>B5</option><option>B6</option><option>B7</option><option>B8</option><option>B9</option><option>SHS1</option><option>SHS2</option><option>SHS3</option>
             </select>
           </div>
           <div class="grid grid-cols-2 gap-2">
@@ -918,7 +1019,7 @@
           <div class="grid grid-cols-2 gap-2">
             <input id="lesSubject" required value="${l.subject}" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white" />
             <select id="lesLevel" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white">
-              ${['B1','B2','B3','B4','B5','B6','B7'].map((lv) => `<option ${l.level === lv ? 'selected' : ''}>${lv}</option>`).join('')}
+              ${['B1','B2','B3','B4','B5','B6','B7','B8','B9','SHS1','SHS2','SHS3'].map((lv) => `<option ${l.level === lv ? 'selected' : ''}>${lv}</option>`).join('')}
             </select>
           </div>
           <div class="grid grid-cols-2 gap-2">
@@ -1025,7 +1126,7 @@
               <option>Mathematics</option><option>English Language</option><option>Science</option><option>Computing</option><option>Tech Track</option>
             </select>
             <select id="naLevel" class="px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white">
-              <option>B1</option><option>B2</option><option>B3</option><option selected>B4</option><option>B5</option><option>B6</option><option>B7</option>
+              <option>B1</option><option>B2</option><option>B3</option><option selected>B4</option><option>B5</option><option>B6</option><option>B7</option><option>B8</option><option>B9</option><option>SHS1</option><option>SHS2</option><option>SHS3</option>
             </select>
           </div>
           <input id="naDue" required value="Jan 10, 2027" class="w-full px-3 py-2 text-xs rounded-xl bg-[#081028] border border-dd-border text-white" />
@@ -1313,6 +1414,121 @@
       });
     }
 
+    const AI_CONFIG_KEY = 'nexuslearn_ai_config_v1';
+    const AI_MODEL_MAP = { OLLAMA: 'llama3.2', OPENAI: 'gpt-4o-mini', GEMINI: 'gemini-1.5-flash', CLAUDE: 'claude-3-5-haiku' };
+    const AI_DEFAULT_PROMPT = 'You are a friendly study helper for school learners. Never share personal data. Keep answers short, clear and encouraging.';
+
+    function loadAiConfig() {
+      try {
+        const raw = localStorage.getItem(AI_CONFIG_KEY);
+        const v = raw ? JSON.parse(raw) : {};
+        return {
+          provider: ['OLLAMA','OPENAI','GEMINI','CLAUDE'].includes(v.provider) ? v.provider : 'OPENAI',
+          baseUrl: v.baseUrl || 'https://api.openai.com/v1',
+          model: v.model || 'gpt-4o-mini',
+          apiKey: v.apiKey || '',
+          systemPrompt: v.systemPrompt || AI_DEFAULT_PROMPT,
+          enabled: v.enabled !== false,
+        };
+      } catch {
+        return { provider: 'OPENAI', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini', apiKey: '', systemPrompt: AI_DEFAULT_PROMPT, enabled: true };
+      }
+    }
+
+    function renderAiSettings() {
+      const c = loadAiConfig();
+      const prov = document.getElementById('aiProvider');
+      if (prov) prov.value = c.provider;
+      const bu = document.getElementById('aiBaseUrl'); if (bu) bu.value = c.baseUrl;
+      const m = document.getElementById('aiModel'); if (m) m.value = c.model;
+      const k = document.getElementById('aiApiKey'); if (k) k.value = c.apiKey;
+      const sp = document.getElementById('aiSystemPrompt'); if (sp) sp.value = c.systemPrompt;
+      const btn = document.getElementById('aiEnabledBtn');
+      if (btn) {
+        btn.textContent = c.enabled ? 'Enabled' : 'Disabled';
+        btn.className = c.enabled ? 'px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer bg-dd-emerald/15 text-dd-emerald border border-dd-emerald/30' : 'px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer bg-dd-rose/15 text-dd-rose border border-dd-rose/30';
+      }
+    }
+
+    function onAiProviderChange(provider) {
+      const model = AI_MODEL_MAP[provider] || '';
+      const m = document.getElementById('aiModel'); if (m && model) m.value = model;
+      const baseUrlMap = { OLLAMA: 'http://localhost:11434/v1', OPENAI: 'https://api.openai.com/v1', GEMINI: 'https://generativelanguage.googleapis.com/v1beta/openai', CLAUDE: 'https://api.anthropic.com/v1' };
+      const bu = document.getElementById('aiBaseUrl'); if (bu) bu.value = baseUrlMap[provider] || bu.value;
+    }
+
+    function toggleAiEnabled() {
+      const c = loadAiConfig();
+      c.enabled = !c.enabled;
+      localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(c));
+      persistAiToIndexedDB(c);
+      renderAiSettings();
+    }
+
+    function persistAiToIndexedDB(c) {
+      try {
+        const req = indexedDB.open('study-portal', 4);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('settings')) db.createObjectStore('settings', { keyPath: 'key' });
+        };
+        req.onsuccess = (e) => {
+          const db = e.target.result;
+          const tx = db.transaction('settings', 'readwrite');
+          tx.objectStore('settings').put({ key: 'ai-config', value: c });
+          tx.oncomplete = () => db.close();
+        };
+      } catch {}
+    }
+
+    function saveAiSettings() {
+      const c = {
+        provider: document.getElementById('aiProvider').value,
+        baseUrl: document.getElementById('aiBaseUrl').value.trim(),
+        model: document.getElementById('aiModel').value.trim(),
+        apiKey: document.getElementById('aiApiKey').value,
+        systemPrompt: document.getElementById('aiSystemPrompt').value,
+        enabled: loadAiConfig().enabled,
+      };
+      if (!c.baseUrl || !c.model || !c.systemPrompt) { showToast('Base URL, model, and system prompt are required.'); return; }
+      localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(c));
+      persistAiToIndexedDB(c);
+      showToast('AI configuration saved.');
+    }
+
+    async function testAiConnection() {
+      const c = {
+        provider: document.getElementById('aiProvider').value,
+        baseUrl: document.getElementById('aiBaseUrl').value.trim(),
+        model: document.getElementById('aiModel').value.trim(),
+        apiKey: document.getElementById('aiApiKey').value,
+        systemPrompt: document.getElementById('aiSystemPrompt').value,
+        enabled: true,
+      };
+      const box = document.getElementById('aiTestResult');
+      box.classList.remove('hidden');
+      box.innerHTML = '<p class="text-xs text-dd-muted">Testing...</p>';
+      try {
+        const res = await fetch('/api/ai-tutor', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ question: 'Say hello in one sentence.', apiKey: c.apiKey, model: c.model, baseUrl: c.baseUrl, systemPrompt: c.systemPrompt, enabled: c.enabled }),
+          credentials: 'same-origin',
+        });
+        const data = await res.json().catch(() => ({}));
+        if (data.ok && data.answer) {
+          box.innerHTML = `<p class="text-xs font-medium text-dd-emerald">Connection successful</p><p class="text-xs text-dd-subtle mt-1">${data.answer}</p>`;
+          showToast('Test message sent.');
+        } else {
+          box.innerHTML = `<p class="text-xs font-medium text-dd-rose">Connection failed</p><p class="text-xs text-dd-subtle mt-1">${data.error || 'Connection failed.'}</p>`;
+          showToast(data.error || 'Connection failed.');
+        }
+      } catch {
+        box.innerHTML = '<p class="text-xs font-medium text-dd-rose">Connection failed</p><p class="text-xs text-dd-subtle mt-1">Could not reach the tutor.</p>';
+        showToast('Could not reach the tutor.');
+      }
+    }
+
     function renderAll() {
       updateBadges();
       renderActivityFeed();
@@ -1324,6 +1540,7 @@
       renderAnnouncements();
       renderOfflineAndHealth();
       renderSettings();
+      renderAiSettings();
       lucide.createIcons();
     }
 

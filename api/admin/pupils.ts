@@ -95,7 +95,7 @@ export default async function handler(request: Request): Promise<Response> {
     if (action === 'assign') {
       const level = body?.level === undefined ? undefined : String(body.level).trim()
       const classId = body?.classId === undefined ? undefined : String(body.classId).trim()
-      if (level !== undefined && !['B1','B2','B3','B4','B5','B6','B7','B8','B9'].includes(level)) {
+      if (level !== undefined && !['B1','B2','B3','B4','B5','B6','B7','B8','B9','SHS1','SHS2','SHS3'].includes(level)) {
         return error('Invalid learning level')
       }
       if (classId !== undefined && classId !== '') {
