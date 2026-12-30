@@ -58,6 +58,29 @@ export function AppShell({ children }: { children: ReactNode }) {
   const inLearnerArea = Boolean(profile) && isLearnerRoute(location.pathname)
   const inLesson = location.pathname.startsWith('/lesson/')
 
+  const [moreOpen, setMoreOpen] = useState(false)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
+    try {
+      const stored = localStorage.getItem('sidebar:collapsed')
+      if (stored !== null) return stored === '1'
+    } catch {
+      /* ignore */
+    }
+    return typeof window !== 'undefined' && window.innerWidth < 1024
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('sidebar:collapsed', sidebarCollapsed ? '1' : '0')
+    } catch {
+      /* ignore */
+    }
+  }, [sidebarCollapsed])
+
+  useEffect(() => {
+    setMoreOpen(false)
+  }, [location.pathname])
+
   const cards = useReviewCards(profileId)
   const activity = useActivity(profileId)
   const progress = useLessonProgressList(profileId)
@@ -88,6 +111,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     ],
     [dueCount],
   )
+
+  const primaryNav = navItems.slice(0, 5)
+  const overflowNav = navItems.slice(5)
 
   const isAdmin = location.pathname.startsWith('/admin')
   const hideTopbar = location.pathname === '/' || isAdmin
@@ -147,7 +173,16 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="shell__body">
         {inLearnerArea ? (
-          <nav className="sidenav" aria-label="Study navigation">
+          <nav className={`sidenav${sidebarCollapsed ? ' sidenav--collapsed' : ''}`} aria-label="Study navigation">
+            <button
+              type="button"
+              className="sidenav__toggle"
+              onClick={() => setSidebarCollapsed((c) => !c)}
+              aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              aria-expanded={!sidebarCollapsed}
+            >
+              <Icon name={sidebarCollapsed ? 'chevronRight' : 'chevronLeft'} size={18} />
+            </button>
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -155,6 +190,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 className={({ isActive }) =>
                   `sidenav__link${isActive || item.match(location.pathname) ? ' sidenav__link--active' : ''}`
                 }
+                title={sidebarCollapsed ? item.label : undefined}
               >
                 <Icon name={item.icon} size={20} />
                 <span>{item.label}</span>
@@ -169,8 +205,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
 
       {inLearnerArea ? (
+        <>
         <nav className="bottomnav" aria-label="Study navigation">
-          {navItems.map((item) => {
+          {primaryNav.map((item) => {
             const active = item.match(location.pathname)
             return (
               <NavLink
@@ -184,7 +221,47 @@ export function AppShell({ children }: { children: ReactNode }) {
               </NavLink>
             )
           })}
+          {overflowNav.length > 0 ? (
+            <button
+              type="button"
+              className={`bottomnav__link${overflowNav.some((item) => item.match(location.pathname)) ? ' bottomnav__link--active' : ''}`}
+              onClick={() => setMoreOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={moreOpen}
+            >
+              <Icon name="more" size={22} />
+              <span>More</span>
+            </button>
+          ) : null}
         </nav>
+
+        {moreOpen ? (
+          <div className="more-menu" role="dialog" aria-modal="true" aria-label="More navigation">
+            <button
+              type="button"
+              className="more-menu__backdrop"
+              aria-label="Close menu"
+              onClick={() => setMoreOpen(false)}
+            />
+            <div className="more-menu__sheet">
+              {overflowNav.map((item) => {
+                const active = item.match(location.pathname)
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    className={`more-menu__link${active ? ' more-menu__link--active' : ''}`}
+                    onClick={() => setMoreOpen(false)}
+                  >
+                    <Icon name={item.icon} size={20} />
+                    <span>{item.label}</span>
+                  </NavLink>
+                )
+              })}
+            </div>
+          </div>
+        ) : null}
+        </>
       ) : null}
 
       {inLesson ? null : <UpdateNotice />}
