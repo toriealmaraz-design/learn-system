@@ -39,9 +39,9 @@ export function LandingPage() {
     <div className="landing">
       <header className="landing-header">
         <div className="landing-header__inner">
-          <Link className="brand" to="/" aria-label="Study Portal home">
-            <span className="brand__mark" aria-hidden="true">S</span>
-            <span className="brand__word">Study <span className="brand__word-accent">Portal</span></span>
+          <Link className="brand" to="/" aria-label="Learninja home">
+            <span className="brand__mark" aria-hidden="true">L</span>
+            <span className="brand__word">Learn<span className="brand__word-accent">inja</span></span>
           </Link>
           <nav className="landing-header__nav" aria-label="Main">
             <Link className="btn btn--ghost btn--sm" to="/signin">Sign in</Link>
@@ -54,7 +54,7 @@ export function LandingPage() {
         <section className="landing-hero page">
           <div className="landing-hero__grid" aria-hidden="true" />
           <div className="landing-hero__copy">
-            <p className="eyebrow landing-eyebrow"><span className="landing-dot" aria-hidden="true" /> Study Portal · Ghana</p>
+            <p className="eyebrow landing-eyebrow"><span className="landing-dot" aria-hidden="true" /> Learninja · Ghana</p>
             <h1 className="landing-hero__title">
               A proper learning system for every class.
               <span className="landing-hero__accent"> Learn it. Try it. Remember it.</span>
@@ -200,7 +200,7 @@ export function LandingPage() {
             <p className="eyebrow">For guardians</p>
             <h2 id="guardians-title">Safe, simple, and clear</h2>
             <p className="muted landing-section__lead">
-              Study Portal is made for learning. It does not show adverts, and learners do not chat with strangers.
+              Learninja is made for learning. It does not show adverts, and learners do not chat with strangers.
             </p>
           </div>
           <div className="landing-guardians__grid">
@@ -247,7 +247,7 @@ export function LandingPage() {
       <footer className="landing-footer">
         <div className="landing-footer__inner page">
           <div>
-            <p className="landing-footer__brand">Study Portal</p>
+            <p className="landing-footer__brand">Learninja</p>
             <p className="muted">Learn it. Try it. Remember it.</p>
           </div>
           <div className="landing-footer__links">
