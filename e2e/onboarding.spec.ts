@@ -7,7 +7,7 @@ test.describe('single sign-in / sign-up page', () => {
     await expect(page).toHaveURL(/\/home$/)
 
     await page.reload()
-    await expect(page.getByRole('heading', { name: /Good morning, Ama|Good afternoon, Ama|Good evening, Ama/ })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Welcome, Ama/ })).toBeVisible()
     await expect(page).not.toHaveURL(/\/signin|\/setup/)
   })
 
@@ -38,6 +38,7 @@ test.describe('single sign-in / sign-up page', () => {
 
   test('a signed-in learner can sign out and is returned to sign-in', async ({ page }) => {
     await page.goto('/')
+    await page.waitForLoadState('networkidle')
     await page.evaluate(() => {
       localStorage.setItem('study-portal:pupil-session', JSON.stringify({
         id: 'pup_abc123',
@@ -49,6 +50,7 @@ test.describe('single sign-in / sign-up page', () => {
       }))
     })
     await createFirstProfile(page, { nickname: 'Ama' })
+    await page.goto('/progress')
     await page.getByRole('button', { name: 'Sign out' }).click()
 
     await expect(page).toHaveURL(/\/signin$/)

@@ -48,19 +48,12 @@ test.describe('study flow', () => {
   test('first run: a learner profile is created and the dashboard shows the way in', async ({ page }) => {
     await createFirstProfile(page, { nickname: 'Ama' })
 
-    await expect(page.getByRole('heading', { name: /Ama/ })).toBeVisible()
-    await expect(page.getByRole('link', { name: /Continue learning/i })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Subjects' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Tech track' })).toBeVisible()
-    // B4 learner sees B4 subjects with their lesson counts.
-    await expect(page.getByRole('link', { name: /English Language, 0 of 3 lessons done/ })).toBeVisible()
-    // Draft lessons are not in the path yet.
-    await expect(page.getByText('Lessons coming soon')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: /Welcome, Ama/ })).toBeVisible()
   })
 
   test('finishing a lesson: hints, retry, worked answer, then mastery on the second try', async ({ page }) => {
     await createFirstProfile(page, { nickname: 'Kofi' })
-    await page.getByRole('link', { name: /Continue learning/i }).click()
+    await page.goto('/lesson/b4-english-main-idea')
 
     await expect(page).toHaveURL(/\/lesson\/b4-english-main-idea/)
     await expect(page.getByRole('heading', { name: 'Find the main idea', exact: true })).toBeVisible()
@@ -87,12 +80,12 @@ test.describe('study flow', () => {
     await expect(page).toHaveURL(/\/subject\/english/)
     await expect(page.getByRole('link', { name: /Find the main idea.*Mastered/ })).toBeVisible()
     await expect(page.getByRole('link', { name: /Put a story in order.*Ready to start/ })).toBeVisible()
-    await expect(page.getByText('1 of 2 lessons done')).toBeVisible()
+    await expect(page.getByText('1 of 3 lessons done')).toBeVisible()
   })
 
   test('smart review: due questions are answered, earn XP and move on', async ({ page }) => {
     await createFirstProfile(page, { nickname: 'Adwoa' })
-    await page.getByRole('link', { name: /Continue learning/i }).click()
+    await page.goto('/lesson/b4-english-main-idea')
     await answerMainIdeaLesson(page, { missFirst: true, workedOnSecond: true })
     await expect(page.getByRole('heading', { name: 'Good work finishing' })).toBeVisible()
 

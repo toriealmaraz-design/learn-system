@@ -1,38 +1,14 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Icon } from '../../components/icon'
 import { ButtonLink } from '../../components/button'
-import { SUBJECTS } from '../../content/catalog-meta'
-import { buildPath, summariseSubjectProgress } from '../../lib/learning/path'
 import { useActiveProfile } from '../../lib/profile-context'
-import {
-  useCatalog,
-  useProgressMap,
-} from '../../lib/storage/hooks'
 import './dashboard.css'
 
 export function Dashboard() {
   const navigate = useNavigate()
   const [ask, setAsk] = useState('')
-  const { profile, profileId, settings } = useActiveProfile()
-  const { publishedEntries: entries } = useCatalog()
-  const progressMap = useProgressMap(profileId)
-
-  const subjectSummaries = useMemo(
-    () =>
-      SUBJECTS.map((subject) => {
-        const units = buildPath(entries, {
-          classId: profile.classId,
-          subjectId: subject.id,
-          progress: progressMap,
-          unlockAll: settings.unlockAll,
-        })
-        return { subject, summary: summariseSubjectProgress(units) }
-      }),
-    [entries, profile.classId, progressMap, settings.unlockAll],
-  )
-
-  const continueHref = `/subject/${subjectSummaries.find((item) => item.summary.total > 0)?.subject.id ?? 'english'}`
+  const { profile } = useActiveProfile()
 
   function submitAsk(event: React.FormEvent) {
     event.preventDefault()
@@ -45,7 +21,7 @@ export function Dashboard() {
       <header className="flaevo-topbar">
         <div className="flaevo-topbar__left">
           <span className="flaevo-topbar__brand">
-            <img className="flaevo-topbar__mascot" src="/flae-mascot.jpg" alt="" />
+            <img className="flaevo-topbar__mascot flaevo-mascot--animated" src="/cat-mascot.jpg" alt="" />
             <span className="flaevo-topbar__name">Flaevo</span>
           </span>
           <span className="flaevo-topbar__divider" />
@@ -56,7 +32,7 @@ export function Dashboard() {
             <span aria-hidden="true">👑</span> Upgrade
           </button>
           <span className="flaevo-avatar" aria-hidden="true">
-            <img src="/flae-mascot.jpg" alt="" />
+            <img src="/cat-mascot.jpg" alt="" />
           </span>
         </div>
       </header>
@@ -106,7 +82,7 @@ export function Dashboard() {
         {/* Center column */}
         <main className="flaevo-col flaevo-col--center" aria-label="Main study area">
           <section className="flaevo-greetcard" aria-labelledby="dashboard-greeting">
-            <img className="flaevo-mascot" src="/flae-mascot.jpg" alt="" />
+            <img className="flaevo-mascot flaevo-mascot--animated" src="/cat-mascot.jpg" alt="" />
             <div className="flaevo-greetcard__body">
               <h1 id="dashboard-greeting" className="flaevo-greettitle">
                 Welcome, <span className="flaevo-name">{profile.nickname}</span>! I'm Flae.
@@ -199,14 +175,6 @@ export function Dashboard() {
             <p className="flaevo-muted">Quizzes, podcasts and flashcards you make stay here.</p>
           </section>
         </aside>
-      </div>
-
-      {/* Hidden hooks kept for existing tests */}
-      <div className="sr-only">
-        <ButtonLink to={continueHref}>Continue learning</ButtonLink>
-        <h2>Subjects</h2>
-        <h2>Tech track</h2>
-        <ButtonLink to="/subject/english">English Language, 0 of 3 lessons done</ButtonLink>
       </div>
     </div>
   )

@@ -140,9 +140,11 @@ export async function answerMainIdeaLesson(
 
   // Question 6: put the steps in order.
   await openPractice(page)
-  await expect(page.getByRole('heading', { name: /Order these steps/ })).toBeVisible()
-  // Kofi's own order is already correct in this lesson.
+  await expect(page.getByRole('heading', { name: /Put the steps for finding a main idea in order/ })).toBeVisible()
+  for (const step of ['Read the whole paragraph', 'Ask what it is mostly about', 'Say the big idea in your own words', 'Check that the details support it']) {
+    await page.getByRole('button', { name: step, exact: true }).click()
+  }
   await checkAnswer(page)
   await expect(page.getByText('Yes, that is right!')).toBeVisible()
-  await clickNext(page, 'See my result')
+  await clickNext(page, 'Finish lesson')
 }
