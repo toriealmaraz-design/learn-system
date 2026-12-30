@@ -49,8 +49,10 @@ const TechTrack = lazy(() =>
   import('./features/tech/tech-track').then((module) => ({ default: module.TechTrack })),
 )
 const AiTutor = lazy(() => import('./features/ai/ai-tutor').then((m) => ({ default: m.AiTutor })))
+const AiWidget = lazy(() => import('./features/ai/ai-widget').then((m) => ({ default: m.AiWidget })))
 const FocusTimer = lazy(() => import('./features/focus/focus-timer').then((m) => ({ default: m.FocusTimer })))
 const CoursesPage = lazy(() => import('./features/courses/courses').then((m) => ({ default: m.CoursesPage })))
+const CoursePlayerPage = lazy(() => import('./features/course-player/course-player').then((m) => ({ default: m.CoursePlayer })))
 const PodcastsPage = lazy(() => import('./features/podcasts/podcasts').then((m) => ({ default: m.PodcastsPage })))
 const QuizPage = lazy(() => import('./features/quiz/quiz').then((m) => ({ default: m.QuizPage })))
 const RoomsPage = lazy(() => import('./features/rooms/rooms').then((m) => ({ default: m.RoomsPage })))
@@ -191,6 +193,7 @@ function pageTitleFor(pathname: string): string {
   if (exact[pathname]) return exact[pathname]
   if (pathname.startsWith('/subject/')) return 'Subject — NexusLearn'
   if (pathname.startsWith('/lesson/')) return 'Lesson — NexusLearn'
+  if (pathname.startsWith('/course/')) return 'Course — NexusLearn'
   if (pathname.startsWith('/share/')) return 'Shared progress — NexusLearn'
   if (pathname.startsWith('/dashboard/')) return 'Dashboard — NexusLearn'
   if (pathname.startsWith('/admin')) return 'Admin — NexusLearn'
@@ -255,6 +258,7 @@ function AppRoutes() {
                   <Route path="/ai" element={guard(<AiTutor />)} />
                   <Route path="/focus" element={guard(<FocusTimer />)} />
                   <Route path="/courses" element={guard(<CoursesPage />)} />
+                  <Route path="/course/:courseId" element={guard(<CoursePlayerPage />)} />
                   <Route path="/podcasts" element={guard(<PodcastsPage />)} />
                   <Route path="/quiz" element={guard(<QuizPage />)} />
                   <Route path="/rooms" element={guard(<RoomsPage />)} />
@@ -267,6 +271,9 @@ function AppRoutes() {
                   <Route path="/admin/preview/:lessonId" element={<ParentLessonPreview />} />
                   <Route path="*" element={<Navigate to={profile ? '/home' : '/'} replace />} />
                 </Routes>
+                <Suspense fallback={null}>
+                  <AiWidget />
+                </Suspense>
                 </Suspense>
               </ErrorBoundary>
   )

@@ -42,8 +42,8 @@
   background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
   background-size: 24px 24px;
   opacity: 0.6;
-  mask-image: radial-gradient(ellipse 70% 60% at 78% 42%, #000 20%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 78% 42%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 78% 42%, black 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 78% 42%, black 20%, transparent 100%);
 }
 .landing-hero__copy {
   position: relative;

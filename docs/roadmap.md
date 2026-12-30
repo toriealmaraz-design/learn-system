@@ -40,6 +40,15 @@ This document tracks expansion-ready areas. Guardian view, unit/term tests, cert
 - Purpose: local-language support for instructions/content.
 - Needed: translation workflow, language switcher, reviewed translations, TTS voice mapping.
 
+## Course delivery (NexusLearn course track)
+
+- **Course player** (`/course/:courseId`): immersive two-pane shell with video, module tree, progress, previous/next, tabs (Syllabus, Q&A, Announcements). Coexists with the subject lesson player (`/lesson/:id`).
+- **Sample course:** "Digital Marketing Basics" (id `sample-digital-marketing`), stored locally; progress in `nexuslearn_course_progress_*`.
+- **Q&A and announcements:** per-lesson/per-course, stored in `localStorage` (`nexuslearn_qa_*`, `nexuslearn_ann_*`); instructors/admins can post announcements.
+- **AI widget:** floating "Nexus AI" on signed-in screens; passes course/lesson/progress context to `/api/ai-tutor`.
+- **Themes:** both light and dark supported via `:root[data-theme]` tokens; course player and AI widget verified in both modes.
+- **Tests:** `e2e/course-player.spec.ts` covers render, progress, Q&A, announcements, AI widget, navigation (laptop + 360px phone).
+
 ## Engineering notes
 - Keep interface work separated from auth/DB/API security changes.
 - Use typed mock services only in development (`import.meta.env.DEV`); production must never show fake success.

@@ -1,7 +1,7 @@
 /* Flaevo-style dashboard */
 .flaevo-page {
   min-height: 100vh;
-  background: #f3f4f6;
+  background: var(--surface-2);
   font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
 }
 
@@ -34,15 +34,15 @@
 .flaevo-topbar__name {
   font-weight: 700;
   font-size: 18px;
-  color: #111827;
+  color: var(--text);
 }
 .flaevo-topbar__divider {
   width: 1px;
   height: 20px;
-  background: #d1d5db;
+  background: var(--border-strong);
 }
 .flaevo-topbar__tab {
-  color: #4b5563;
+  color: var(--text-muted);
   font-size: 15px;
 }
 .flaevo-topbar__right {
@@ -55,10 +55,10 @@
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: #ffffff;
-  color: #111827;
+  background: var(--surface);
+  color: var(--text);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -68,7 +68,7 @@
   height: 36px;
   border-radius: 50%;
   overflow: hidden;
-  background: #e5e7eb;
+  background: var(--border);
 }
 .flaevo-avatar img {
   width: 100%;
@@ -108,8 +108,8 @@
 
 /* Blocks */
 .flaevo-block {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 14px;
 }
@@ -122,18 +122,18 @@
 .flaevo-block__title {
   font-size: 16px;
   font-weight: 700;
-  color: #111827;
+  color: var(--text);
   margin: 0;
 }
 .flaevo-collapse {
   border: 0;
   background: transparent;
-  color: #6b7280;
+  color: var(--text-muted);
   cursor: pointer;
   font-size: 16px;
 }
 .flaevo-addcourse {
-  color: #2563eb;
+  color: var(--color-blue);
   font-weight: 600;
   text-decoration: none;
   display: inline-flex;
@@ -143,8 +143,8 @@
 
 /* Cards */
 .flaevo-card {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 14px;
 }
@@ -157,11 +157,11 @@
 .flaevo-card__head h2 {
   font-size: 15px;
   font-weight: 700;
-  color: #111827;
+  color: var(--text);
   margin: 0;
 }
 .flaevo-muted {
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 13px;
   margin: 4px 0 0;
 }
@@ -186,26 +186,26 @@
   font-size: 14px;
 }
 .flaevo-league__rank {
-  color: #6b7280;
+  color: var(--text-muted);
   font-weight: 600;
 }
 .flaevo-league__avatar {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #e5e7eb;
+  background: var(--border);
   display: grid;
   place-items: center;
   font-size: 12px;
   font-weight: 700;
-  color: #374151;
+  color: var(--text-muted);
 }
 .flaevo-league__name {
-  color: #111827;
+  color: var(--text);
   font-weight: 500;
 }
 .flaevo-league__xp {
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -214,8 +214,8 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 20px;
 }
@@ -229,24 +229,24 @@
 .flaevo-greettitle {
   font-size: 22px;
   font-weight: 700;
-  color: #111827;
+  color: var(--text);
   margin: 0 0 6px;
 }
 .flaevo-name {
   text-decoration: underline;
-  text-decoration-color: #facc15;
+  text-decoration-color: var(--color-amber);
   text-decoration-thickness: 3px;
 }
 .flaevo-greetlead {
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 14px;
   margin: 0;
 }
 
 /* Ask bar */
 .flaevo-askbar {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 24px;
   padding: 12px;
   display: flex;
@@ -257,7 +257,7 @@
   border: 0;
   outline: none;
   font-size: 14px;
-  color: #111827;
+  color: var(--text);
   background: transparent;
   width: 100%;
 }
@@ -271,8 +271,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  border: 1px solid #e5e7eb;
-  background: #ffffff;
+  border: 1px solid var(--border);
+  background: var(--surface);
   cursor: pointer;
   font-size: 16px;
 }
@@ -282,9 +282,9 @@
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid #e5e7eb;
-  background: #ffffff;
-  color: #111827;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
   font-size: 13px;
   text-decoration: none;
 }
@@ -295,8 +295,8 @@
   padding: 6px 14px;
   border-radius: 999px;
   border: 0;
-  background: #111827;
-  color: #ffffff;
+  background: var(--text);
+  color: var(--surface);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -306,8 +306,8 @@
   height: 32px;
   border-radius: 50%;
   border: 0;
-  background: #e5e7eb;
-  color: #6b7280;
+  background: var(--border);
+  color: var(--text-muted);
   cursor: pointer;
   font-size: 16px;
 }
@@ -321,23 +321,23 @@
 .flaevo-pill {
   padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid #e5e7eb;
-  background: #ffffff;
-  color: #111827;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
   font-size: 13px;
   text-decoration: none;
 }
 
 /* Get started */
 .flaevo-getstarted {
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 14px;
 }
 .flaevo-getstarted__meta {
   font-size: 13px;
-  color: #6b7280;
+  color: var(--text-muted);
   margin: 0 0 10px;
 }
 .flaevo-getstarted__row {
@@ -355,7 +355,7 @@
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: #fee2e2;
+  background: var(--danger-soft);
   display: grid;
   place-items: center;
   font-size: 18px;
@@ -363,11 +363,11 @@
 .flaevo-getstarted__title {
   font-size: 14px;
   font-weight: 700;
-  color: #111827;
+  color: var(--text);
   margin: 0;
 }
 .flaevo-getstarted__add {
-  color: #16a34a;
+  color: var(--color-green);
   font-weight: 600;
   text-decoration: none;
   display: inline-flex;
@@ -387,8 +387,8 @@
   gap: 12px;
   padding: 10px 12px;
   border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--border);
   text-decoration: none;
   color: inherit;
 }
@@ -398,13 +398,13 @@
   border-radius: 8px;
   display: grid;
   place-items: center;
-  color: #ffffff;
+  color: var(--surface);
 }
-.flaevo-featureicon--blue { background: #2563eb; }
-.flaevo-featureicon--green { background: #16a34a; }
-.flaevo-featureicon--orange { background: #ea580c; }
-.flaevo-featureicon--gray { background: #9ca3af; }
-.flaevo-featureicon--red { background: #dc2626; }
+.flaevo-featureicon--blue { background: var(--color-blue); }
+.flaevo-featureicon--green { background: var(--color-green); }
+.flaevo-featureicon--orange { background: var(--color-orange); }
+.flaevo-featureicon--gray { background: var(--text-subtle); }
+.flaevo-featureicon--red { background: var(--color-red); }
 .flaevo-featuretext {
   display: flex;
   flex-direction: column;
@@ -414,14 +414,14 @@
 .flaevo-featuretitle {
   font-size: 14px;
   font-weight: 600;
-  color: #111827;
+  color: var(--text);
 }
 .flaevo-featuresub {
   font-size: 12px;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 .flaevo-chevron {
-  color: #9ca3af;
+  color: var(--text-subtle);
   font-size: 18px;
 }
 
@@ -429,7 +429,7 @@
 .flaevo-card h2 {
   font-size: 15px;
   font-weight: 700;
-  color: #111827;
+  color: var(--text);
   margin: 0 0 6px;
 }
 
@@ -456,8 +456,8 @@
   top: calc(100% + 8px);
   right: 0;
   width: 260px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   box-shadow: 0 12px 32px rgba(0,0,0,0.12);
   padding: 14px;
@@ -471,22 +471,22 @@
   align-items: center;
   gap: 10px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--border);
   margin-bottom: 6px;
 }
 .flaevo-profilemenu__name { margin: 0; font-weight: 700; font-size: 15px; }
-.flaevo-profilemenu__meta { margin: 0; font-size: 12px; color: #6b7280; }
+.flaevo-profilemenu__meta { margin: 0; font-size: 12px; color: var(--text-muted); }
 .flaevo-profilemenu__item {
   text-align: left;
   padding: 8px 10px;
   border-radius: 10px;
   border: 0;
   background: transparent;
-  color: #111827;
+  color: var(--text);
   font-size: 14px;
   cursor: pointer;
   text-decoration: none;
   display: block;
 }
-.flaevo-profilemenu__item:hover { background: #f3f4f6; }
-.flaevo-profilemenu__item--danger { color: #b91c1c; }
+.flaevo-profilemenu__item:hover { background: var(--surface-2); }
+.flaevo-profilemenu__item--danger { color: var(--danger); }

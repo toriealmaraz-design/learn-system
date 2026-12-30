@@ -8,6 +8,7 @@ import { useActiveProfile } from '../../lib/profile-context'
 import { useToast } from '../../components/toast'
 import { readMaterialFile } from '../../lib/material/read-material'
 import { listCourses, saveCourse, deleteCourse, type CourseRecord } from '../../lib/storage/courses'
+import { SAMPLE_COURSE_ID } from '../course-player/sample-course'
 import { pluralise } from '../../lib/text'
 import { countWords } from '../../lib/learning/material-lesson'
 
@@ -86,6 +87,20 @@ export function CoursesPage() {
         {error ? <p role="alert" style={{ color: 'var(--error, #ef4444)' }}>{error}</p> : null}
         {message ? <p role="status" className="muted">{message}</p> : null}
         <Button onClick={() => void handleSave()} disabled={busy || !text.trim()}>{busy ? 'Saving…' : 'Save course'}</Button>
+      </Card>
+
+      <Card className="stack">
+        <h2 className="card__title">Learning courses</h2>
+        <p className="muted">Try the sample course to see the new course player.</p>
+        <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0, gap: 8 }}>
+          <li className="row" style={{ justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', borderRadius: 10, background: 'var(--surface-2, #f1f5f9)' }}>
+            <div>
+              <strong>Digital Marketing Basics</strong>
+              <p className="muted" style={{ margin: 0, fontSize: 12 }}>Sample course · 3 modules</p>
+            </div>
+            <Link className="btn btn--primary btn--sm" to={`/course/${SAMPLE_COURSE_ID}`}>Start course</Link>
+          </li>
+        </ul>
       </Card>
 
       <Card className="stack">

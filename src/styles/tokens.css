@@ -84,6 +84,15 @@
   --focus-ring: #0D9488;
   --hero-glow: radial-gradient(1100px 520px at 100% -10%, rgba(13, 148, 136, 0.07), transparent 62%),
     radial-gradient(800px 420px at -10% 10%, rgba(245, 158, 11, 0.08), transparent 60%);
+
+  /* Nexify-derived accent + decorative icon colors */
+  --accent-violet: #7c3aed;
+  --color-blue: #2563eb;
+  --color-green: #16a34a;
+  --color-orange: #ea580c;
+  --color-gray: #9ca3af;
+  --color-red: #dc2626;
+  --color-amber: #facc15;
 }
 
 :root[data-theme='dark'] {
@@ -129,4 +138,13 @@
   --focus-ring: #2DD4BF;
   --hero-glow: radial-gradient(1100px 520px at 100% -10%, rgba(45, 212, 191, 0.12), transparent 62%),
     radial-gradient(800px 420px at -10% 10%, rgba(251, 191, 36, 0.07), transparent 60%);
+
+  /* Nexify-derived accent + decorative icon colors */
+  --accent-violet: #8b5cf6;
+  --color-blue: #2563eb;
+  --color-green: #16a34a;
+  --color-orange: #ea580c;
+  --color-gray: #9ca3af;
+  --color-red: #dc2626;
+  --color-amber: #facc15;
 }

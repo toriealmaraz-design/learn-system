@@ -5,6 +5,14 @@
     :root {
       --accent-primary: #CB3CFF;
       --accent-secondary: #00C2FF;
+      --admin-bg: #081028;
+      --admin-surface: #0B1739;
+      --admin-border: #1E2D5B;
+      --admin-border-strong: #314585;
+      --admin-surface-2: #0E1C44;
+      --admin-text: #FFFFFF;
+      --accent-primary-dark: #7F25FB;
+      --accent-secondary-dark: #0077FF;
     }
     body.accent-cyan {
       --accent-primary: #00C2FF;
@@ -12,39 +20,39 @@
     }
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background-color: #081028;
-      color: #FFFFFF;
+      background-color: var(--admin-bg);
+      color: var(--admin-text);
       -webkit-font-smoothing: antialiased;
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .dd-card {
-      background-color: #0B1739;
-      border: 1px solid #1E2D5B;
+      background-color: var(--admin-surface);
+      border: 1px solid var(--admin-border);
       border-radius: 14px;
     }
     .dd-card-hover:hover {
-      border-color: #314585;
-      background-color: #0E1C44;
+      border-color: var(--admin-border-strong);
+      background-color: var(--admin-surface-2);
     }
     .nav-item.active {
       background: linear-gradient(90deg, rgba(203, 60, 255, 0.16) 0%, rgba(203, 60, 255, 0.03) 100%);
       border-left: 3px solid var(--accent-primary);
-      color: #FFFFFF;
+      color: var(--admin-text);
     }
     body.accent-cyan .nav-item.active {
       background: linear-gradient(90deg, rgba(0, 194, 255, 0.16) 0%, rgba(0, 194, 255, 0.03) 100%);
     }
     .btn-primary {
-      background: linear-gradient(90deg, #CB3CFF 0%, #7F25FB 100%);
+      background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-primary-dark) 100%);
     }
     body.accent-cyan .btn-primary {
-      background: linear-gradient(90deg, #00C2FF 0%, #0077FF 100%);
+      background: linear-gradient(90deg, var(--accent-secondary) 0%, var(--accent-secondary-dark) 100%);
     }
     /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #081028; }
-    ::-webkit-scrollbar-thumb { background: #1E2D5B; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #314585; }
+    ::-webkit-scrollbar-track { background: var(--admin-bg); }
+    ::-webkit-scrollbar-thumb { background: var(--admin-border); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--admin-border-strong); }
   
 @font-face {
   font-family: 'Plus Jakarta Sans';

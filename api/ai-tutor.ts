@@ -5,13 +5,14 @@ declare const process: { env: Record<string, string | undefined> }
 
 export const config = { runtime: 'edge' }
 
-function systemPromptFor(mode: string, context?: string): string {
+function systemPromptFor(mode: string, context?: string, extra?: string): string {
   const base = 'You are a friendly study helper for school learners. Never share personal data.'
   const grounded = context ? `\n\nUse this course material to answer when relevant. If the answer is not in the material, say so and answer from general knowledge.\n\nCOURSE MATERIAL:\n${context}` : ''
-  if (mode === 'deep') return base + ' Slow down and reason carefully, step by step. Show every step. Use analogies. End with a checkpoint question.' + grounded
-  if (mode === 'task') return base + ' End every explanation with a "Your Turn" challenge and do not move on until the learner attempts it. If they are stuck, give a hint only.' + grounded
-  if (mode === 'homework') return base + ' Start with the answer first, fast, no lesson and no small talk. Keep it short.' + grounded
-  return base + ' Keep answers short, clear and encouraging.' + grounded
+  const ctx = extra ? `\n\nADDITIONAL CONTEXT:\n${extra}` : ''
+  if (mode === 'deep') return base + ' Slow down and reason carefully, step by step. Show every step. Use analogies. End with a checkpoint question.' + grounded + ctx
+  if (mode === 'task') return base + ' End every explanation with a "Your Turn" challenge and do not move on until the learner attempts it. If they are stuck, give a hint only.' + grounded + ctx
+  if (mode === 'homework') return base + ' Start with the answer first, fast, no lesson and no small talk. Keep it short.' + grounded + ctx
+  return base + ' Keep answers short, clear and encouraging.' + grounded + ctx
 }
 
 export default async function handler(request: Request): Promise<Response> {
@@ -23,6 +24,11 @@ export default async function handler(request: Request): Promise<Response> {
     question: z.string().trim().min(1).max(2000),
     mode: z.enum(['default', 'deep', 'task', 'homework']).optional(),
     context: z.string().trim().max(8000).optional(),
+    courseId: z.string().trim().max(120).optional(),
+    lessonId: z.string().trim().max(120).optional(),
+    courseTitle: z.string().trim().max(200).optional(),
+    lessonTitle: z.string().trim().max(200).optional(),
+    progress: z.string().trim().max(500).optional(),
   }).safeParse(await readJson(request))
   if (!parsed.success) return error('Question required')
 
@@ -35,6 +41,14 @@ export default async function handler(request: Request): Promise<Response> {
     })
   }
 
+  const extraParts: string[] = []
+  if (parsed.data.courseTitle) extraParts.push(`Course: ${parsed.data.courseTitle}`)
+  if (parsed.data.lessonTitle) extraParts.push(`Lesson: ${parsed.data.lessonTitle}`)
+  if (parsed.data.courseId) extraParts.push(`Course ID: ${parsed.data.courseId}`)
+  if (parsed.data.lessonId) extraParts.push(`Lesson ID: ${parsed.data.lessonId}`)
+  if (parsed.data.progress) extraParts.push(`Progress: ${parsed.data.progress}`)
+  const extra = extraParts.length ? extraParts.join('\n') : undefined
+
   try {
     const res = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
@@ -45,7 +59,7 @@ export default async function handler(request: Request): Promise<Response> {
       body: JSON.stringify({
         model: process.env.AI_MODEL || 'gpt-4o-mini',
         messages: [
-          { role: 'system', content: systemPromptFor(parsed.data.mode ?? 'default', parsed.data.context) },
+          { role: 'system', content: systemPromptFor(parsed.data.mode ?? 'default', parsed.data.context, extra) },
           { role: 'user', content: parsed.data.question },
         ],
         max_tokens: 200,
