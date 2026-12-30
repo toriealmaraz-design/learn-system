@@ -342,3 +342,9 @@
     align-items: start;
   }
 }
+
+.flaevo-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
