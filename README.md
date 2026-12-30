@@ -1,4 +1,4 @@
-# Study Portal
+# NexusLearn
 
 A calm, offline-first study portal for two Ghanaian classes: **Basic 4** and **JHS 1 (Basic 7)**.
 It has short reading-and-practice lessons for English, Mathematics, Science and Computing, a

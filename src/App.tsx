@@ -160,42 +160,42 @@ function PupilSessionCheck() {
 /** Must render inside ProfileProvider, otherwise the profile is always empty. */
 function pageTitleFor(pathname: string): string {
   const exact: Record<string, string> = {
-    '/': 'Learninja — Learn it. Try it. Remember it.',
-    '/home': 'Home — Learninja',
-    '/progress': 'Progress — Learninja',
-    '/badges': 'Badges — Learninja',
-    '/profile': 'Profile — Learninja',
-    '/settings': 'Settings — Learninja',
-    '/review': 'Review — Learninja',
-    '/curriculum': 'Curriculum — Learninja',
-    '/lms': 'Admin Console — Learninja',
-    '/signin': 'Sign in — Learninja',
-    '/tests': 'Tests — Learninja',
-    '/certificates': 'Certificates — Learninja',
-    '/offline-packs': 'Offline packs — Learninja',
-    '/tech': 'Tech track — Learninja',
-    '/ai': 'AI tutor — Learninja',
-    '/focus': 'Focus timer — Learninja',
-    '/courses': 'My courses — Learninja',
-    '/podcasts': 'Podcasts — Learninja',
-    '/quiz': 'Quiz — Learninja',
-    '/rooms': 'Study rooms — Learninja',
-    '/tech/typing': 'Typing Tutor — Learninja',
-    '/tech/coding': 'Coding Playground — Learninja',
-    '/tech/data-lab': 'Data Lab — Learninja',
-    '/privacy': 'Privacy — Learninja',
-    '/help': 'Help — Learninja',
-    '/account': 'Account — Learninja',
-    '/complete-onboarding': 'Complete onboarding — Learninja',
+    '/': 'NexusLearn — Learn it. Try it. Remember it.',
+    '/home': 'Home — NexusLearn',
+    '/progress': 'Progress — NexusLearn',
+    '/badges': 'Badges — NexusLearn',
+    '/profile': 'Profile — NexusLearn',
+    '/settings': 'Settings — NexusLearn',
+    '/review': 'Review — NexusLearn',
+    '/curriculum': 'Curriculum — NexusLearn',
+    '/lms': 'Admin Console — NexusLearn',
+    '/signin': 'Sign in — NexusLearn',
+    '/tests': 'Tests — NexusLearn',
+    '/certificates': 'Certificates — NexusLearn',
+    '/offline-packs': 'Offline packs — NexusLearn',
+    '/tech': 'Tech track — NexusLearn',
+    '/ai': 'AI tutor — NexusLearn',
+    '/focus': 'Focus timer — NexusLearn',
+    '/courses': 'My courses — NexusLearn',
+    '/podcasts': 'Podcasts — NexusLearn',
+    '/quiz': 'Quiz — NexusLearn',
+    '/rooms': 'Study rooms — NexusLearn',
+    '/tech/typing': 'Typing Tutor — NexusLearn',
+    '/tech/coding': 'Coding Playground — NexusLearn',
+    '/tech/data-lab': 'Data Lab — NexusLearn',
+    '/privacy': 'Privacy — NexusLearn',
+    '/help': 'Help — NexusLearn',
+    '/account': 'Account — NexusLearn',
+    '/complete-onboarding': 'Complete onboarding — NexusLearn',
   }
   if (exact[pathname]) return exact[pathname]
-  if (pathname.startsWith('/subject/')) return 'Subject — Learninja'
-  if (pathname.startsWith('/lesson/')) return 'Lesson — Learninja'
-  if (pathname.startsWith('/share/')) return 'Shared progress — Learninja'
-  if (pathname.startsWith('/dashboard/')) return 'Dashboard — Learninja'
-  if (pathname.startsWith('/admin')) return 'Admin — Learninja'
-  if (pathname.startsWith('/tech')) return 'Tech track — Learninja'
-  return 'Learninja'
+  if (pathname.startsWith('/subject/')) return 'Subject — NexusLearn'
+  if (pathname.startsWith('/lesson/')) return 'Lesson — NexusLearn'
+  if (pathname.startsWith('/share/')) return 'Shared progress — NexusLearn'
+  if (pathname.startsWith('/dashboard/')) return 'Dashboard — NexusLearn'
+  if (pathname.startsWith('/admin')) return 'Admin — NexusLearn'
+  if (pathname.startsWith('/tech')) return 'Tech track — NexusLearn'
+  return 'NexusLearn'
 }
 function PageTitle() {
   const { pathname } = useLocation()

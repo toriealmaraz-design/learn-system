@@ -1,6 +1,7 @@
 import { expansionCall } from '../../lib/expansion/client'
 import { getLocalPupilSession } from '../../lib/pupil/session'
 import { useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Icon } from '../../components/icon'
 import { ButtonLink } from '../../components/button'
@@ -31,12 +32,6 @@ import { activeDatesFrom } from '../../lib/storage/activity'
 import { computeCurrentStreak } from '../../lib/learning/streak'
 import './dashboard.css'
 
-function greetingFor(hour: number): string {
-  if (hour < 12) return 'Good morning'
-  if (hour < 17) return 'Good afternoon'
-  return 'Good evening'
-}
-
 function pickContinue(
   summaries: { subject: (typeof SUBJECTS)[number]; summary: ReturnType<typeof summariseSubjectProgress> }[],
 ): { lesson: PathLessonNode; subjectId: string } | null {
@@ -51,6 +46,8 @@ export function Dashboard() {
   const certificates = FEATURE_FLAGS.certificates
   const offlineLessonPacks = FEATURE_FLAGS.offlineLessonPacks
   const unitTermTests = FEATURE_FLAGS.unitTermTests
+  const navigate = useNavigate()
+  const [ask, setAsk] = useState('')
   const { profile, profileId, settings } = useActiveProfile()
   const { publishedEntries: entries, ready } = useCatalog()
   const progressMap = useProgressMap(profileId)
@@ -130,8 +127,21 @@ export function Dashboard() {
     setShowTour(false)
   }
 
+  function submitAsk(event: React.FormEvent) {
+    event.preventDefault()
+    navigate('/ai')
+  }
+
+  const quickActions = [
+    { label: 'Add your first course', to: '/courses', icon: 'plus' as const },
+    { label: 'Snap a question', to: '/ai', icon: 'sparkles' as const },
+    { label: 'Teach me a JHS or SHS topic', to: '/ai', icon: 'book' as const },
+    { label: 'Host a quiz', to: '/quiz', icon: 'star' as const },
+    { label: 'Play with friends', to: '/rooms', icon: 'user' as const },
+  ]
+
   return (
-    <div className="page dashboard">
+    <div className="page dashboard dashboard--flaevo">
       <div className="row" aria-label="Learning tools">
         {unitTermTests && <ButtonLink to="/tests" variant="secondary">Unit & term tests</ButtonLink>}
         {certificates && <ButtonLink to="/certificates" variant="secondary">Certificates</ButtonLink>}
@@ -149,22 +159,29 @@ export function Dashboard() {
           </div>
         </Card>
       ) : null}
-      <section className="hero" aria-labelledby="dashboard-greeting">
-        <div className="hero__text">
-          <p className="eyebrow">
-            {profile.classId} · {CLASS_LABELS[profile.classId]}
-          </p>
-          <h1 id="dashboard-greeting" className="hero__title">
-            {greetingFor(new Date().getHours())}, {profile.nickname}
+
+      <section className="flaevo-hero" aria-labelledby="dashboard-greeting">
+        <div className="flaevo-hero__main">
+          <p className="eyebrow">{profile.classId} · {CLASS_LABELS[profile.classId]}</p>
+          <h1 id="dashboard-greeting" className="flaevo-hero__title">
+            Welcome, {profile.nickname}! I'm NexusLearn.
           </h1>
-          <p className="hero__lead">
-            {goalMet
-              ? 'Goal reached for today. Anything else you do now is a bonus.'
-              : 'One short lesson at a time. Read, practise, and the review questions will help you remember.'}
+          <p className="flaevo-hero__lead">
+            Tell me what you're studying, or drop in your slides and I'll teach them to you.
           </p>
+          <form className="flaevo-ask" onSubmit={submitAsk}>
+            <input
+              type="text"
+              value={ask}
+              onChange={(event) => setAsk(event.target.value)}
+              placeholder="Ask anything, paste a question, or drop in your slides..."
+              aria-label="Ask NexusLearn"
+            />
+            <button className="btn btn--primary" type="submit">Ask</button>
+          </form>
           <div className="row">
             <ButtonLink to={continueHref} size="lg" icon={<Icon name="play" size={18} />}>
-              {continueTarget ? 'Continue learning' : 'Open a subject'}
+              Continue learning
             </ButtonLink>
             {dueCount > 0 ? (
               <ButtonLink
@@ -179,16 +196,34 @@ export function Dashboard() {
           </div>
         </div>
 
-        <Card className="hero__goal">
-          <div className="hero__goal-head">
-            <span className="eyebrow">Today’s goal</span>
-            <span className="pill pill--accent">
-              <Icon name="flame" size={16} />
-              {streak} day{streak === 1 ? '' : 's'}
+        <Card className="flaevo-profile">
+          <div className="flaevo-profile__head">
+            <span className="flaevo-avatar" aria-hidden="true">
+              <Icon name="user" size={28} />
             </span>
+            <div>
+              <p className="eyebrow">Your profile</p>
+              <p className="flaevo-profile__name">{profile.nickname}</p>
+            </div>
           </div>
-          <p className="hero__goal-count">
-            {lessonsToday} of {settings.dailyGoal} lesson{settings.dailyGoal === 1 ? '' : 's'}
+          <div className="flaevo-stats">
+            <div>
+              <span className="flaevo-stat__value">{xp}</span>
+              <span className="flaevo-stat__label">total XP</span>
+            </div>
+            <div>
+              <span className="flaevo-stat__value">{streak}</span>
+              <span className="flaevo-stat__label">day streak</span>
+            </div>
+            <div>
+              <span className="flaevo-stat__value">{earnedBadges.length}</span>
+              <span className="flaevo-stat__label">badges</span>
+            </div>
+          </div>
+          <p className="subtle">
+            {goalMet
+              ? 'Goal reached for today. Anything else you do now is a bonus.'
+              : `${lessonsToday} of ${settings.dailyGoal} lessons today`}
           </p>
           <ProgressBar
             value={lessonsToday}
@@ -196,174 +231,279 @@ export function Dashboard() {
             label="Lessons finished today against the daily goal"
             tone={goalMet ? 'success' : 'brand'}
           />
-          <p className="subtle">
-            {xp} XP so far · {earnedBadges.length} badge{earnedBadges.length === 1 ? '' : 's'}
-          </p>
         </Card>
       </section>
 
-      <section className="dashboard__section" aria-labelledby="announce-heading">
+      <section className="dashboard__section" aria-labelledby="quick-actions-heading">
         <div className="dashboard__section-head">
           <div>
-            <p className="eyebrow">Announcements</p>
-            <h2 id="announce-heading">For you</h2>
+            <p className="eyebrow">Get started</p>
+            <h2 id="quick-actions-heading">Quick actions</h2>
           </div>
         </div>
-        <Card>
-          <p className="muted">{dueCount > 0 ? `You have ${dueCount} review question${dueCount === 1 ? '' : 's'} waiting.` : 'No new announcements. When your teacher posts one, you will see it here.'}</p>
-        </Card>
+        <div className="flaevo-actions">
+          {quickActions.map((action) => (
+            <ButtonLink key={action.label} to={action.to} variant="secondary" className="flaevo-action">
+              <Icon name={action.icon} size={20} />
+              <span>{action.label}</span>
+            </ButtonLink>
+          ))}
+        </div>
       </section>
 
-      {openAssignments.length > 0 ? (
-        <section className="dashboard__section" aria-labelledby="assignments-heading">
-          <div className="dashboard__section-head">
-            <div>
-              <p className="eyebrow">From your grown-up</p>
-              <h2 id="assignments-heading">Assigned for you</h2>
+      <div className="flaevo-grid">
+        <div className="flaevo-grid__main">
+          <section className="dashboard__section" aria-labelledby="review-heading">
+            <div className="dashboard__section-head">
+              <div>
+                <p className="eyebrow">Memory</p>
+                <h2 id="review-heading">Review</h2>
+              </div>
             </div>
-          </div>
-          <div className="card-grid">
-            {openAssignments.map((item) => {
-              const lesson = entries.find((entry) => entry.id === item.lessonId)
-              return (
-                <Card key={item.id}>
-                  <div className="stack">
-                    <p className="eyebrow">{item.dueDate ? `Due ${item.dueDate}` : 'Any time'}</p>
-                    <h3>{lesson?.title ?? item.lessonId}</h3>
-                    {item.note ? <p className="muted">{item.note}</p> : null}
-                    <ButtonLink to={`/lesson/${item.lessonId}`} variant="secondary" icon={<Icon name="play" size={16} />}>
-                      Open lesson
-                    </ButtonLink>
-                  </div>
-                </Card>
-              )
-            })}
-          </div>
-        </section>
-      ) : null}
+            <Card>
+              <p className="muted">
+                {dueCount > 0
+                  ? `Your cards, due today: ${dueCount} question${dueCount === 1 ? '' : 's'}.`
+                  : 'Your cards, due today: none right now.'}
+              </p>
+              {dueCount > 0 ? (
+                <ButtonLink to="/review" variant="secondary" icon={<Icon name="review" size={16} />}>
+                  Review now
+                </ButtonLink>
+              ) : null}
+            </Card>
+          </section>
 
-      <section className="dashboard__section" aria-labelledby="subjects-heading">
-        <div className="dashboard__section-head">
-          <div>
-            <p className="eyebrow">Learning</p>
-            <h2 id="subjects-heading">Subjects</h2>
-          </div>
-        </div>
+          <section className="dashboard__section" aria-labelledby="daily3-heading">
+            <div className="dashboard__section-head">
+              <div>
+                <p className="eyebrow">Practice</p>
+                <h2 id="daily3-heading">Daily 3</h2>
+              </div>
+            </div>
+            <Card>
+              <p className="muted">Three questions a day to keep your memory strong.</p>
+              <ProgressBar
+                value={Math.min(lessonsToday, 3)}
+                max={3}
+                label="Daily practice progress"
+                tone="accent"
+              />
+            </Card>
+          </section>
 
-        {!ready ? (
-          <p className="muted" role="status">
-            Loading lessons…
-          </p>
-        ) : (
-          <div className="card-grid">
-            {subjectSummaries.map(({ subject, summary }) => {
-              const isContinue = continueTarget?.subjectId === subject.id
-              const isEmpty = summary.total === 0
-              return (
-                <CardLink
-                  key={subject.id}
-                  to={`/subject/${subject.id}`}
-                  className={`subject-card subject-card--${subject.accent}`}
-                  aria-label={`${subject.name}${isEmpty ? ', lessons coming soon' : `, ${summary.completed} of ${summary.total} lessons done`}`}
-                >
-                  <span className="subject-card__icon" aria-hidden="true">
-                    <Icon name={subject.icon} size={24} />
-                  </span>
-                  <span className="subject-card__name">{subject.name}</span>
-                  {isEmpty ? (
-                    <span className="subject-card__meta">Lessons coming soon</span>
-                  ) : (
-                    <>
-                      <span className="subject-card__meta">
-                        {summary.completed} of {summary.total} lessons done
-                        {summary.mastered > 0 ? ` · ${summary.mastered} mastered` : ''}
+          <section className="dashboard__section" aria-labelledby="podcast-heading">
+            <div className="dashboard__section-head">
+              <div>
+                <p className="eyebrow">Listen</p>
+                <h2 id="podcast-heading">Podcast</h2>
+              </div>
+            </div>
+            <Card>
+              <p className="muted">Pick a course first, then listen to a short audio lesson.</p>
+              <ButtonLink to="/podcasts" variant="secondary" icon={<Icon name="play" size={16} />}>
+                Open podcasts
+              </ButtonLink>
+            </Card>
+          </section>
+
+          <section className="dashboard__section" aria-labelledby="notes-heading">
+            <div className="dashboard__section-head">
+              <div>
+                <p className="eyebrow">Saved work</p>
+                <h2 id="notes-heading">Notes</h2>
+              </div>
+            </div>
+            <Card>
+              <p className="muted">Quizzes, podcasts and flashcards you make stay here.</p>
+            </Card>
+          </section>
+
+          <section className="dashboard__section" aria-labelledby="subjects-heading">
+            <div className="dashboard__section-head">
+              <div>
+                <p className="eyebrow">Learning</p>
+                <h2 id="subjects-heading">Subjects</h2>
+              </div>
+            </div>
+
+            {!ready ? (
+              <p className="muted" role="status">
+                Loading lessons…
+              </p>
+            ) : (
+              <div className="card-grid">
+                {subjectSummaries.map(({ subject, summary }) => {
+                  const isContinue = continueTarget?.subjectId === subject.id
+                  const isEmpty = summary.total === 0
+                  return (
+                    <CardLink
+                      key={subject.id}
+                      to={`/subject/${subject.id}`}
+                      className={`subject-card subject-card--${subject.accent}`}
+                      aria-label={`${subject.name}${isEmpty ? ', lessons coming soon' : `, ${summary.completed} of ${summary.total} lessons done`}`}
+                    >
+                      <span className="subject-card__icon" aria-hidden="true">
+                        <Icon name={subject.icon} size={24} />
                       </span>
-                      <ProgressBar
-                        value={summary.completed}
-                        max={summary.total}
-                        label={`${subject.name} progress`}
-                        tone={subject.accent === 'success' ? 'success' : subject.accent === 'accent' ? 'accent' : 'brand'}
-                        size="sm"
-                      />
-                    </>
-                  )}
-                  {isContinue ? <span className="subject-card__tag">Continue here</span> : null}
-                </CardLink>
-              )
-            })}
-          </div>
-        )}
-      </section>
+                      <span className="subject-card__name">{subject.name}</span>
+                      {isEmpty ? (
+                        <span className="subject-card__meta">Lessons coming soon</span>
+                      ) : (
+                        <>
+                          <span className="subject-card__meta">
+                            {summary.completed} of {summary.total} lessons done
+                            {summary.mastered > 0 ? ` · ${summary.mastered} mastered` : ''}
+                          </span>
+                          <ProgressBar
+                            value={summary.completed}
+                            max={summary.total}
+                            label={`${subject.name} progress`}
+                            tone={subject.accent === 'success' ? 'success' : subject.accent === 'accent' ? 'accent' : 'brand'}
+                            size="sm"
+                          />
+                        </>
+                      )}
+                      {isContinue ? <span className="subject-card__tag">Continue here</span> : null}
+                    </CardLink>
+                  )
+                })}
+              </div>
+            )}
+          </section>
 
-      <section className="dashboard__section" aria-labelledby="tech-heading">
-        <div className="dashboard__section-head">
-          <div>
-            <p className="eyebrow">Technology</p>
-            <h2 id="tech-heading">Tech track</h2>
-          </div>
-        </div>
-        <div className="card-grid">
-          {TECH_TOOLS.map((tool) => {
-            const progress = techProgress[tool.id] ?? { done: 0, total: 0 }
-            return (
-              <CardLink
-                key={tool.id}
-                to={tool.path}
-                className="subject-card subject-card--accent"
-                aria-label={`${tool.name}, ${progress.done} of ${progress.total} complete`}
-              >
-                <span className="subject-card__icon" aria-hidden="true">
-                  <Icon name={tool.icon} size={24} />
-                </span>
-                <span className="subject-card__name">{tool.name}</span>
-                <span className="subject-card__meta">{tool.levels[profile.classId]}</span>
-                <ProgressBar
-                  value={progress.done}
-                  max={Math.max(1, progress.total)}
-                  label={`${tool.name} progress`}
-                  tone="accent"
-                  size="sm"
-                />
-                <span className="subject-card__meta">
-                  {progress.done === 0
-                    ? 'Not started yet'
-                    : `${progress.done} of ${progress.total} complete`}
-                </span>
-              </CardLink>
-            )
-          })}
-        </div>
-      </section>
+          <section className="dashboard__section" aria-labelledby="tech-heading">
+            <div className="dashboard__section-head">
+              <div>
+                <p className="eyebrow">Technology</p>
+                <h2 id="tech-heading">Tech track</h2>
+              </div>
+            </div>
+            <div className="card-grid">
+              {TECH_TOOLS.map((tool) => {
+                const progress = techProgress[tool.id] ?? { done: 0, total: 0 }
+                return (
+                  <CardLink
+                    key={tool.id}
+                    to={tool.path}
+                    className="subject-card subject-card--accent"
+                    aria-label={`${tool.name}, ${progress.done} of ${progress.total} complete`}
+                  >
+                    <span className="subject-card__icon" aria-hidden="true">
+                      <Icon name={tool.icon} size={24} />
+                    </span>
+                    <span className="subject-card__name">{tool.name}</span>
+                    <span className="subject-card__meta">{tool.levels[profile.classId]}</span>
+                    <ProgressBar
+                      value={progress.done}
+                      max={Math.max(1, progress.total)}
+                      label={`${tool.name} progress`}
+                      tone="accent"
+                      size="sm"
+                    />
+                    <span className="subject-card__meta">
+                      {progress.done === 0
+                        ? 'Not started yet'
+                        : `${progress.done} of ${progress.total} complete`}
+                    </span>
+                  </CardLink>
+                )
+              })}
+            </div>
+          </section>
 
-      <section className="dashboard__section" aria-labelledby="badges-heading">
-        <div className="dashboard__section-head">
-          <div>
-            <p className="eyebrow">Effort and mastery</p>
-            <h2 id="badges-heading">Your badges</h2>
-          </div>
+          <section className="dashboard__section" aria-labelledby="badges-heading">
+            <div className="dashboard__section-head">
+              <div>
+                <p className="eyebrow">Effort and mastery</p>
+                <h2 id="badges-heading">Your badges</h2>
+              </div>
+            </div>
+            {earnedBadges.length === 0 ? (
+              <Card>
+                <p className="muted">
+                  No badges yet. Finish a lesson or a typing stage to earn your first one.
+                </p>
+              </Card>
+            ) : (
+              <ul className="badge-list">
+                {earnedBadges.map((badge) => (
+                  <li key={badge.id} className="badge-tile">
+                    <span className={`badge-tile__icon badge-tile__icon--${badge.kind}`} aria-hidden="true">
+                      <Icon name={badge.icon} size={22} />
+                    </span>
+                    <span>
+                      <span className="badge-tile__name">{badge.name}</span>
+                      <span className="badge-tile__text">{badge.description}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         </div>
-        {earnedBadges.length === 0 ? (
-          <Card>
-            <p className="muted">
-              No badges yet. Finish a lesson or a typing stage to earn your first one.
-            </p>
+
+        <aside className="flaevo-grid__side">
+          <Card className="flaevo-side-card">
+            <p className="eyebrow">Study mates</p>
+            <h2>Study mates</h2>
+            <p className="muted">Add a classmate with your link or QR code.</p>
+            <ButtonLink to="/rooms" variant="secondary" icon={<Icon name="user" size={16} />}>
+              Add study mates
+            </ButtonLink>
           </Card>
-        ) : (
-          <ul className="badge-list">
-            {earnedBadges.map((badge) => (
-              <li key={badge.id} className="badge-tile">
-                <span className={`badge-tile__icon badge-tile__icon--${badge.kind}`} aria-hidden="true">
-                  <Icon name={badge.icon} size={22} />
-                </span>
-                <span>
-                  <span className="badge-tile__name">{badge.name}</span>
-                  <span className="badge-tile__text">{badge.description}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+
+          <Card className="flaevo-side-card">
+            <p className="eyebrow">League</p>
+            <h2>Last week's League</h2>
+            <p className="muted">Study once to join this week.</p>
+            <div className="flaevo-league">
+              <span>You: {xp} XP</span>
+              <span>Study once to join this week.</span>
+            </div>
+          </Card>
+
+          {openAssignments.length > 0 ? (
+            <section className="dashboard__section" aria-labelledby="assignments-heading">
+              <div className="dashboard__section-head">
+                <div>
+                  <p className="eyebrow">From your grown-up</p>
+                  <h2 id="assignments-heading">Assigned for you</h2>
+                </div>
+              </div>
+              <div className="card-grid">
+                {openAssignments.map((item) => {
+                  const lesson = entries.find((entry) => entry.id === item.lessonId)
+                  return (
+                    <Card key={item.id}>
+                      <div className="stack">
+                        <p className="eyebrow">{item.dueDate ? `Due ${item.dueDate}` : 'Any time'}</p>
+                        <h3>{lesson?.title ?? item.lessonId}</h3>
+                        {item.note ? <p className="muted">{item.note}</p> : null}
+                        <ButtonLink to={`/lesson/${item.lessonId}`} variant="secondary" icon={<Icon name="play" size={16} />}>
+                          Open lesson
+                        </ButtonLink>
+                      </div>
+                    </Card>
+                  )
+                })}
+              </div>
+            </section>
+          ) : null}
+
+          <section className="dashboard__section" aria-labelledby="announce-heading">
+            <div className="dashboard__section-head">
+              <div>
+                <p className="eyebrow">Announcements</p>
+                <h2 id="announce-heading">For you</h2>
+              </div>
+            </div>
+            <Card>
+              <p className="muted">{dueCount > 0 ? `You have ${dueCount} review question${dueCount === 1 ? '' : 's'} waiting.` : 'No new announcements. When your teacher posts one, you will see it here.'}</p>
+            </Card>
+          </section>
+        </aside>
+      </div>
     </div>
   )
 }

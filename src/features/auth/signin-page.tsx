@@ -150,7 +150,7 @@ export function SignInPage() {
     <main id="main" className="page auth-page">
       <div className="auth-shell">
         <aside className="auth-aside">
-          <Link to="/" className="brand" aria-label="Learninja home">
+          <Link to="/" className="brand" aria-label="NexusLearn home">
             <span className="brand__mark" aria-hidden="true">L</span>
             <span className="brand__word">Learn<span className="brand__word-accent">inja</span></span>
           </Link>

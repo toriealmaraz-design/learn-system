@@ -215,3 +215,130 @@
   }
   .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+.dashboard--flaevo .flaevo-hero {
+  display: grid;
+  gap: var(--space-5);
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: var(--radius-xl);
+  background: var(--ink-panel);
+  color: var(--on-ink);
+  box-shadow: var(--shadow-lg);
+}
+
+.flaevo-hero__title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--on-ink);
+}
+
+.flaevo-hero__lead {
+  color: var(--on-ink-muted);
+  max-width: 52ch;
+}
+
+.flaevo-ask {
+  display: flex;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 640px;
+}
+
+.flaevo-ask input {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--on-ink) 24%, transparent);
+  background: color-mix(in srgb, var(--on-ink) 6%, transparent);
+  color: var(--on-ink);
+}
+
+.flaevo-profile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.flaevo-profile__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.flaevo-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.flaevo-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.flaevo-stat__value {
+  display: block;
+  font-size: var(--text-xl);
+  font-weight: 800;
+}
+
+.flaevo-stat__label {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.flaevo-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.flaevo-action {
+  justify-content: flex-start;
+  gap: var(--space-3);
+}
+
+.flaevo-grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.flaevo-grid__side .flaevo-side-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.flaevo-league {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .flaevo-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  .flaevo-hero {
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+    align-items: center;
+  }
+  .flaevo-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .flaevo-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+    align-items: start;
+  }
+}

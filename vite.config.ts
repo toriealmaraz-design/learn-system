@@ -102,8 +102,8 @@ export default defineConfig({
       injectRegister: null,
       includeAssets: ['favicon.svg', 'icons/icon-192.png', 'icons/icon-512.png'],
       manifest: {
-        name: 'Study Portal',
-        short_name: 'Study',
+        name: 'NexusLearn',
+        short_name: 'NexusLearn',
         description: 'Short lessons, practice and read-aloud for Ghana Basic 4 and JHS 1 learners.',
         theme_color: '#F5F3EE',
         background_color: '#F5F3EE',

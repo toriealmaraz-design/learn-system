@@ -1,4 +1,4 @@
-# Study Portal roadmap
+# NexusLearn roadmap
 
 This document tracks expansion-ready areas. Guardian view, unit/term tests, certificates and offline lesson packs are implemented and enabled; see `docs/expansions.md` for setup, policies and verification limits. Other unfinished features remain behind OFF flags. Do not show "coming soon" buttons to users.
 

@@ -1,4 +1,4 @@
-# Study Portal expansions
+# NexusLearn expansions
 
 These additions extend the existing React + Vite application, existing edge handlers, cookie sessions and optional Neon database. No Lovable services or new dependencies are required. Local lessons, profiles and practice still work without the cloud. Nothing in this archive changes your GitHub repository automatically.
 
@@ -61,7 +61,7 @@ Learners view issued certificates, print/save as PDF using their browser, or dow
 
 ## Offline lesson packs
 
-Select checked lessons in your class, prepare a pack, then use the separate **Download prepared pack** button. Transfer the JSON file yourself to another device, load/install Study Portal on that device first, and import the pack. No pupil data is bundled or uploaded to a third-party service.
+Select checked lessons in your class, prepare a pack, then use the separate **Download prepared pack** button. Transfer the JSON file yourself to another device, load/install NexusLearn on that device first, and import the pack. No pupil data is bundled or uploaded to a third-party service.
 
 - Versioned manifest with lesson IDs, validated lesson content, and a SHA-256 digest per lesson.
 - UTF-8 size budget: 2 MB, 1–100 unique lessons. The limit applies before importing too.

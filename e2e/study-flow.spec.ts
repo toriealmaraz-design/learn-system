@@ -53,7 +53,7 @@ test.describe('study flow', () => {
     await expect(page.getByRole('heading', { name: 'Subjects' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Tech track' })).toBeVisible()
     // B4 learner sees B4 subjects with their lesson counts.
-    await expect(page.getByRole('link', { name: /English Language, 0 of 2 lessons done/ })).toBeVisible()
+    await expect(page.getByRole('link', { name: /English Language, 0 of 3 lessons done/ })).toBeVisible()
     // Draft lessons are not in the path yet.
     await expect(page.getByText('Lessons coming soon')).toHaveCount(0)
   })

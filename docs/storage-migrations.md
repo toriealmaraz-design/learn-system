@@ -1,6 +1,6 @@
 # Local storage migrations
 
-Study Portal stores learner data in IndexedDB via Dexie (`src/lib/db.ts`).
+NexusLearn stores learner data in IndexedDB via Dexie (`src/lib/db.ts`).
 
 ## Rules for changing the schema
 

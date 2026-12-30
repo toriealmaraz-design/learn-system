@@ -1,9 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/home.html", "destination": "/home", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/admin/expansions", "destination": "/index.html" },
     { "source": "/admin/preview/:lessonId", "destination": "/index.html" },
-    { "source": "/((?!api/|assets/|icons/|pyodide/|admin/|home\\.html|home\\.css|landing\\.html|landing\\.css|favicon\\.svg|sw\\.js|workbox-.*|registerSW\\.js|manifest\\.webmanifest).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|icons/|pyodide/|admin/|landing\\.html|landing\\.css|favicon\\.svg|sw\\.js|workbox-.*|registerSW\\.js|manifest\\.webmanifest).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

@@ -7,7 +7,7 @@ export function PrivacyPage() {
     <main id="main" className="page stack" style={{ maxWidth: 800 }}>
       <PageHeader eyebrow="Privacy" title="Privacy and data" />
       <Card className="stack">
-        <p>Study Portal collects only what is needed for learning.</p>
+        <p>NexusLearn collects only what is needed for learning.</p>
         <ul className="landing-checks landing-checks--plain" style={{ display: 'grid', gap: 12 }}>
           <li><span>We collect learner name or nickname, username, class, lesson progress, practice answers, and review schedule.</span></li>
           <li><span>We use this information to sign learners in, show the right lessons, save progress, and help teachers support learners.</span></li>

@@ -126,12 +126,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       {!hideTopbar ? (
       <header className="topbar">
         <div className="topbar__inner">
-          <Link to={profile ? '/home' : '/'} className="brand" aria-label="Learninja home">
+          <Link to={profile ? '/home' : '/'} className="brand" aria-label="NexusLearn home">
             <span className="brand__mark" aria-hidden="true">
-              L
+              N
             </span>
             <span className="brand__word">
-              Learn<span className="brand__word-accent">inja</span>
+              Nexus<span className="brand__word-accent">Learn</span>
             </span>
           </Link>
 

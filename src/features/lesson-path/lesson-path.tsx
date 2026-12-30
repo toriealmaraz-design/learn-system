@@ -47,7 +47,7 @@ export function LessonPath() {
       <div className="page path">
         <Card>
           <h1>Subject not found</h1>
-          <p className="muted">That subject is not part of Study Portal.</p>
+          <p className="muted">That subject is not part of NexusLearn.</p>
           <Link to="/home">Back to home</Link>
         </Card>
       </div>

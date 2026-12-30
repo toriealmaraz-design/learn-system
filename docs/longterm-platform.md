@@ -1,6 +1,6 @@
 # Long-term platform notes
 
-Study Portal is designed to run for many years across **Primary 1 → SHS 3**.
+NexusLearn is designed to run for many years across **Primary 1 → SHS 3**.
 
 ## Graduation path
 

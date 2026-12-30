@@ -98,7 +98,7 @@ export function AuthScreen() {
     if (!recoveryCodes) return
     const blob = new Blob(
       [
-        'Study Portal — parent recovery codes\n\n',
+        'NexusLearn — parent recovery codes\n\n',
         'Keep these somewhere safe. Each code can be used once to reset your password.\n\n',
         recoveryCodes.join('\n'),
         '\n',

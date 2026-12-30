@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Learninja Admin — Dashdark X Console</title>
+  <title>NexusLearn Admin — Dashdark X Console</title>
   <link rel="stylesheet" href="/admin/admin.css" />
   <!-- Chart.js -->
   <script src="/admin/chart.umd.min.js"></script>
@@ -30,7 +30,7 @@
           </div>
           <div>
             <div class="flex items-center gap-1.5">
-              <span id="sidebarBrandName" class="font-extrabold text-[17px] tracking-tight leading-none">Learninja</span>
+              <span id="sidebarBrandName" class="font-extrabold text-[17px] tracking-tight leading-none">NexusLearn</span>
               <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-dd-purple/20 text-dd-purple border border-dd-purple/30">Admin</span>
             </div>
             <p class="text-[11px] text-dd-subtle mt-0.5">NaCCA / GES Portal</p>
@@ -543,7 +543,7 @@
     const STORAGE_KEY = 'learninja_dashdark_admin_v2';
 
     const DEFAULT_DATA = {
-      portalName: 'Learninja',
+      portalName: 'NexusLearn',
       dailyXpGoal: 100,
       accent: 'purple',
       lowDataDefault: true,
@@ -1161,7 +1161,7 @@
     }
 
     function updatePortalName(v) {
-      state.portalName = v.trim() || 'Learninja';
+      state.portalName = v.trim() || 'NexusLearn';
       document.getElementById('sidebarBrandName').textContent = state.portalName;
       saveState();
     }
