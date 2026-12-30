@@ -13,6 +13,13 @@ import { YOUTUBE_COURSES } from '../course-player/youtube-courses'
 import { pluralise } from '../../lib/text'
 import { countWords } from '../../lib/learning/material-lesson'
 
+type CourseItem = { id: string; title: string; subtitle: string }
+
+const ALL_COURSES: CourseItem[] = [
+  { id: SAMPLE_COURSE_ID, title: 'Digital Marketing Basics', subtitle: 'Sample course · 3 modules' },
+  ...YOUTUBE_COURSES.map((c) => ({ id: c.id, title: c.title, subtitle: c.description })),
+]
+
 export function CoursesPage() {
   const { profileId } = useActiveProfile()
   const toast = useToast()
@@ -69,7 +76,7 @@ export function CoursesPage() {
 
   return (
     <main id="main" className="page stack">
-      <PageHeader eyebrow="My courses" title="My courses" subtitle="Upload or paste your notes. The AI tutor can answer from them." actions={<Link className="btn btn--ghost btn--sm" to="/home">Home</Link>} />
+      <PageHeader eyebrow="Courses" title="Courses" subtitle="Your courses and free lessons from class 1 to SHS 3." actions={<Link className="btn btn--ghost btn--sm" to="/home">Home</Link>} />
       <Card className="stack">
         <h2 className="card__title">Add a course</h2>
         <div className="row" style={{ gap: 8 }}>
@@ -91,14 +98,14 @@ export function CoursesPage() {
       </Card>
 
       <Card className="stack">
-        <h2 className="card__title">Free YouTube courses (class 1 to SHS 3)</h2>
-        <p className="muted">Short courses built from free YouTube videos and online resources.</p>
+        <h2 className="card__title">Courses</h2>
+        <p className="muted">Free courses built from YouTube videos and online resources, plus your saved courses.</p>
         <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0, gap: 8 }}>
-          {YOUTUBE_COURSES.map((c) => (
+          {ALL_COURSES.map((c) => (
             <li key={c.id} className="row" style={{ justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', borderRadius: 10, background: 'var(--surface-2, #f1f5f9)' }}>
               <div>
                 <strong>{c.title}</strong>
-                <p className="muted" style={{ margin: 0, fontSize: 12 }}>{c.description}</p>
+                <p className="muted" style={{ margin: 0, fontSize: 12 }}>{c.subtitle}</p>
               </div>
               <Link className="btn btn--primary btn--sm" to={`/course/${c.id}`}>Start course</Link>
             </li>
@@ -107,22 +114,8 @@ export function CoursesPage() {
       </Card>
 
       <Card className="stack">
-        <h2 className="card__title">Learning courses</h2>
-        <p className="muted">Try the sample course to see the new course player.</p>
-        <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0, gap: 8 }}>
-          <li className="row" style={{ justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', borderRadius: 10, background: 'var(--surface-2, #f1f5f9)' }}>
-            <div>
-              <strong>Digital Marketing Basics</strong>
-              <p className="muted" style={{ margin: 0, fontSize: 12 }}>Sample course · 3 modules</p>
-            </div>
-            <Link className="btn btn--primary btn--sm" to={`/course/${SAMPLE_COURSE_ID}`}>Start course</Link>
-          </li>
-        </ul>
-      </Card>
-
-      <Card className="stack">
         <h2 className="card__title">Saved courses</h2>
-        {courses.length === 0 ? <p className="muted">No courses yet.</p> : (
+        {courses.length === 0 ? <p className="muted">No saved courses yet.</p> : (
           <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0, gap: 8 }}>
             {courses.map((c) => (
               <li key={c.id} className="row" style={{ justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', borderRadius: 10, background: 'var(--surface-2, #f1f5f9)' }}>
