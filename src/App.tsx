@@ -20,6 +20,9 @@ import { CompleteOnboardingPage } from './features/auth/complete-onboarding'
 const SignInPage = lazy(() =>
   import('./features/auth/signin-page').then((module) => ({ default: module.SignInPage })),
 )
+const HomeDashboard = lazy(() =>
+  import('./features/dashboard/dashboard').then((module) => ({ default: module.Dashboard })),
+)
 const PrivacyPage = lazy(() =>
   import('./features/info/simple-page').then((module) => ({ default: module.PrivacyPage })),
 )
@@ -33,12 +36,6 @@ const ShareProgressView = lazy(() => import('./features/profiles/share-view').th
 const SettingsPage = lazy(() => import('./features/profiles/learner-pages').then(m => ({ default: m.SettingsPage })))
 
 
-function LearnerDashboardRedirect() {
-  useEffect(() => {
-    window.location.replace('/home.html')
-  }, [])
-  return <Loader full label="Loading..." />
-}
 const LessonPath = lazy(() =>
   import('./features/lesson-path/lesson-path').then((module) => ({ default: module.LessonPath })),
 )
@@ -233,7 +230,7 @@ function AppRoutes() {
                   <Route path="/account" element={<AuthScreen />} />
                   <Route path="/curriculum" element={<CurriculumPage />} />
                   <Route path="/lms" element={<LmsAdmin />} />
-                  <Route path="/home" element={guard(<LearnerDashboardRedirect />)} />
+                  <Route path="/home" element={guard(<HomeDashboard />)} />
                   <Route path="/subject/:subjectId" element={guard(<LessonPath />)} />
                   <Route path="/lesson/:lessonId" element={guard(<LessonPlayer />)} />
                   <Route path="/review" element={guard(<ReviewSession />)} />
