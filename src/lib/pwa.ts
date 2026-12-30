@@ -32,6 +32,9 @@ export function initPwa(): void {
     onNeedRefresh() {
       needRefresh = true
       emit()
+      // Apply the new service worker at once so a stale cached app shell
+      // cannot block the home page from loading after a deploy.
+      void update(true)
     },
     onOfflineReady() {
       // Nothing to announce: the app simply keeps working offline.
