@@ -162,7 +162,7 @@
                 <i data-lucide="users" class="w-4 h-4 text-dd-purple"></i>
                 Active Learners
               </span>
-              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-emerald/15 text-dd-emerald tabular-nums">+14.2%</span>
+              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-cardHover text-dd-subtle tabular-nums">—</span>
             </div>
             <p id="kpiPupils" class="text-2xl sm:text-3xl font-extrabold tabular-nums mt-3">0</p>
             <p class="text-[11px] text-dd-subtle mt-1"><span id="kpiPendingInline" class="text-dd-amber font-bold tabular-nums">0</span> pending approval</p>
@@ -174,7 +174,7 @@
                 <i data-lucide="book-open-check" class="w-4 h-4 text-dd-cyan"></i>
                 Lessons Completed
               </span>
-              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-emerald/15 text-dd-emerald tabular-nums">+22.8%</span>
+              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-cardHover text-dd-subtle tabular-nums">—</span>
             </div>
             <p id="kpiLessons" class="text-2xl sm:text-3xl font-extrabold tabular-nums mt-3">0</p>
             <p class="text-[11px] text-dd-subtle mt-1">Across B1–B7 NaCCA/GES</p>
@@ -186,7 +186,7 @@
                 <i data-lucide="terminal" class="w-4 h-4 text-dd-amber"></i>
                 Tech Track Sessions
               </span>
-              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-emerald/15 text-dd-emerald tabular-nums">+31.4%</span>
+              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-cardHover text-dd-subtle tabular-nums">—</span>
             </div>
             <p id="kpiTech" class="text-2xl sm:text-3xl font-extrabold tabular-nums mt-3">0</p>
             <p class="text-[11px] text-dd-subtle mt-1">6 interactive digital labs</p>
@@ -198,7 +198,7 @@
                 <i data-lucide="target" class="w-4 h-4 text-dd-rose"></i>
                 Avg. Term Readiness
               </span>
-              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-rose/15 text-dd-rose tabular-nums">-1.2%</span>
+              <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-cardHover text-dd-subtle tabular-nums">—</span>
             </div>
             <p id="kpiReadiness" class="text-2xl sm:text-3xl font-extrabold tabular-nums mt-3">0%</p>
             <p class="text-[11px] text-dd-subtle mt-1">Target: 85% before exams</p>
@@ -254,7 +254,7 @@
                 <p class="text-xs font-semibold text-dd-muted">Weekly Active Learners &amp; Lessons</p>
                 <div class="flex items-baseline gap-2.5 mt-1">
                   <span id="chartTotalMetric" class="text-2xl font-extrabold tabular-nums">0</span>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-emerald/15 text-dd-emerald tabular-nums">+24.6%</span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-dd-cardHover text-dd-subtle tabular-nums">—</span>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-3 text-xs">
@@ -303,7 +303,7 @@
                   <h2 class="text-sm font-extrabold text-white">Regional Engagement (Ghana)</h2>
                   <p class="text-xs text-dd-subtle mt-0.5">Active learners across key regions</p>
                 </div>
-                <span class="text-xs font-bold text-dd-emerald">Ashanti +18.4%</span>
+                <span class="text-xs font-bold text-dd-subtle">No regional data yet</span>
               </div>
               <div id="regionalBars" class="space-y-4"></div>
             </div>
@@ -404,7 +404,7 @@
               <h2 class="text-sm font-extrabold text-white">Tech Track Lab Analytics (6 Labs)</h2>
               <p class="text-xs text-dd-subtle">Sessions completed &amp; average mastery score across Ghanaian digital literacy labs</p>
             </div>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-dd-purple/20 text-dd-purple tabular-nums">4,920 Total Sessions</span>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-dd-purple/20 text-dd-purple tabular-nums">0 Total Sessions</span>
           </div>
           <div class="relative h-[280px] w-full">
             <canvas id="techTrackFullChart"></canvas>
@@ -1194,16 +1194,13 @@
     }
 
     function handleDateRangeChange(val) {
-      const map = {
-        '30d': ['1,284', '18,450', '4,920', '78.6%'],
-        'term': ['1,420', '54,820', '14,310', '81.2%'],
-        '7d': ['942', '4,680', '1,340', '76.9%'],
-      };
-      const [p, l, t, r] = map[val];
-      document.getElementById('kpiPupils').textContent = p;
-      document.getElementById('kpiLessons').textContent = l;
-      document.getElementById('kpiTech').textContent = t;
-      document.getElementById('kpiReadiness').textContent = r;
+      const pupils = state.pupils.length;
+      const lessons = state.lessons.length;
+      const tech = state.techLabs.reduce((s, x) => s + (x.sessions || 0), 0);
+      document.getElementById('kpiPupils').textContent = pupils.toLocaleString();
+      document.getElementById('kpiLessons').textContent = lessons.toLocaleString();
+      document.getElementById('kpiTech').textContent = tech.toLocaleString();
+      document.getElementById('kpiReadiness').textContent = '0%';
       showToast(`Filtered metrics for ${val === '30d' ? 'Last 30 days' : val === 'term' ? 'This Term' : 'This Week'}`);
     }
 
@@ -1245,8 +1242,8 @@
         data: {
           labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
           datasets: [
-            { label: 'Active Learners', data: [840, 920, 1050, 990, 1180, 1090, 1284], borderColor: '#CB3CFF', backgroundColor: gP, borderWidth: 2.5, tension: 0.4, fill: true, pointRadius: 3, pointBackgroundColor: '#CB3CFF' },
-            { label: 'Lessons Completed', data: [2100, 2450, 2680, 2590, 3120, 2890, 3420], borderColor: '#00C2FF', backgroundColor: gC, borderWidth: 2.5, tension: 0.4, fill: true, pointRadius: 3, pointBackgroundColor: '#00C2FF' },
+            { label: 'Active Learners', data: [0, 0, 0, 0, 0, 0, 0], borderColor: '#CB3CFF', backgroundColor: gP, borderWidth: 2.5, tension: 0.4, fill: true, pointRadius: 3, pointBackgroundColor: '#CB3CFF' },
+            { label: 'Lessons Completed', data: [0, 0, 0, 0, 0, 0, 0], borderColor: '#00C2FF', backgroundColor: gC, borderWidth: 2.5, tension: 0.4, fill: true, pointRadius: 3, pointBackgroundColor: '#00C2FF' },
           ],
         },
         options: {

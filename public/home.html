@@ -8,16 +8,51 @@
   <!-- Load Tailwind CSS -->
   <!-- Fonts: Plus Jakarta Sans & Inter -->
 </head>
-<body class="min-h-screen flex flex-col pb-24" data-theme="emerald">
+<body class="min-h-screen" data-theme="emerald">
 
   <!-- Kente Accent Bar -->
-  <div class="kente-bar sticky top-0 z-40"></div>
+  <div class="kente-bar sticky top-0 z-50"></div>
 
-  <!-- TOP APP BAR -->
-  <header class="sticky top-[6px] z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/70">
+  <div class="flex min-h-[calc(100vh-6px)]">
+    <!-- SIDEBAR (tablet + desktop) -->
+    <aside class="hidden md:flex md:flex-col sticky top-[6px] h-[calc(100vh-6px)] w-60 shrink-0 bg-white border-r border-slate-200/70 overflow-y-auto no-scrollbar z-30">
+      <div class="px-4 pt-5 pb-3 flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" fill="#14B8A6" stroke="#14B8A6"/>
+            <path d="M2 17l10 5 10-5" stroke="#F59E0B" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12l10 5 10-5" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="font-display font-extrabold text-base tracking-tight text-slate-900">Learninja<span class="text-amber-500">.</span><span class="text-xs font-bold text-emerald-700 ml-1">GH</span></span>
+      </div>
+      <nav class="flex-1 px-3 space-y-1 pb-4" aria-label="Dashboard navigation">
+        <p class="px-2 pt-2 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Learn</p>
+        <button type="button" data-sb="home:overview" onclick="switchTab('home');switchHomeSubTab('overview')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer"><span>🏠</span><span>Home</span></button>
+        <button type="button" data-sb="home:subjects" onclick="switchTab('home');switchHomeSubTab('subjects')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer"><span>📚</span><span>Subjects</span></button>
+        <button type="button" data-sb="home:tech" onclick="switchTab('home');switchHomeSubTab('tech')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer"><span>💻</span><span>Tech Track</span></button>
+        <button type="button" data-sb="home:culture" onclick="switchTab('home');switchHomeSubTab('culture')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer"><span>🏺</span><span>Culture &amp; Games</span></button>
+        <button type="button" data-sb="home:planner" onclick="switchTab('home');switchHomeSubTab('planner')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer"><span>🗓️</span><span>Planner &amp; Focus</span></button>
+        <button type="button" data-sb="review" onclick="switchTab('review')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer"><span>🔁</span><span>Review</span></button>
+        <button type="button" data-sb="progress" onclick="switchTab('progress')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer"><span>📈</span><span>Progress</span></button>
+        <button type="button" data-sb="settings" onclick="switchTab('settings')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer"><span>⚙️</span><span>Settings</span></button>
+        <p class="px-2 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Tools</p>
+        <a href="/ai" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition"><span>🤖</span><span>AI Tutor</span></a>
+        <a href="/focus" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition"><span>⏱️</span><span>Focus Timer</span></a>
+        <a href="/courses" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition"><span>📚</span><span>My Courses</span></a>
+        <a href="/podcasts" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition"><span>🎧</span><span>Podcasts</span></a>
+        <a href="/quiz" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition"><span>📝</span><span>Timed Quiz</span></a>
+        <a href="/rooms" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition"><span>👥</span><span>Study Rooms</span></a>
+      </nav>
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="flex-1 min-w-0 md:pb-0 pb-24">
+      <!-- TOP APP BAR -->
+      <header class="sticky top-[6px] z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <!-- Brand -->
-      <div class="flex items-center gap-2.5 min-w-0">
+      <div class="flex items-center gap-2.5 min-w-0 md:hidden">
         <div class="w-9 h-9 rounded-xl bg-slate-900 flex items-center justify-center shadow-sm shrink-0">
           <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L2 7l10 5 10-5-10-5z" fill="#14B8A6" stroke="#14B8A6"/>
@@ -26,13 +61,13 @@
           </svg>
         </div>
         <div class="truncate">
-          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900">Learninja<span class="text-amber-500">.</span><span class="text-xs font-bold text-emerald-700 ml-1">GH</span></span>
+          <a href="/" class="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900">Learninja<span class="text-amber-500">.</span><span class="text-xs font-bold text-emerald-700 ml-1">GH</span></a>
           <span id="routeBadge" class="ml-2 hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500">/home</span>
         </div>
       </div>
 
       <!-- Right Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 shrink-0">
         <!-- Offline / Low-Data Mode -->
         <button id="offlineToggleBtn" type="button" onclick="toggleOfflineMode()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
           <span id="offlineDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -148,11 +183,39 @@
               <div class="w-10 h-10 rounded-xl bg-sage-soft text-emerald-700 flex items-center justify-center font-bold">📦</div>
               <div>
                 <p class="text-sm font-bold text-slate-900">Offline lesson packs</p>
-                <p class="text-xs text-slate-500" id="quickOfflineSubtitle">3 saved · 29 MB</p>
+                <p class="text-xs text-slate-500" id="quickOfflineSubtitle">0 saved · 0 MB</p>
               </div>
             </div>
             <span class="text-slate-400">›</span>
           </button>
+        </section>
+
+        <!-- 1b. MORE TOOLS (Flaevo-inspired features) -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <a href="/ai" class="flex items-center gap-2.5 p-3 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-200 transition">
+            <span class="w-9 h-9 rounded-xl bg-lavender-soft text-indigo-600 flex items-center justify-center font-bold shrink-0">🤖</span>
+            <span class="text-xs font-bold text-slate-900">AI Tutor</span>
+          </a>
+          <a href="/focus" class="flex items-center gap-2.5 p-3 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-teal-200 transition">
+            <span class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold shrink-0">⏱️</span>
+            <span class="text-xs font-bold text-slate-900">Focus Timer</span>
+          </a>
+          <a href="/courses" class="flex items-center gap-2.5 p-3 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-emerald-200 transition">
+            <span class="w-9 h-9 rounded-xl bg-sage-soft text-emerald-700 flex items-center justify-center font-bold shrink-0">📚</span>
+            <span class="text-xs font-bold text-slate-900">My Courses</span>
+          </a>
+          <a href="/podcasts" class="flex items-center gap-2.5 p-3 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-amber-200 transition">
+            <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold shrink-0">🎧</span>
+            <span class="text-xs font-bold text-slate-900">Podcasts</span>
+          </a>
+          <a href="/quiz" class="flex items-center gap-2.5 p-3 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-rose-200 transition">
+            <span class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold shrink-0">📝</span>
+            <span class="text-xs font-bold text-slate-900">Timed Quiz</span>
+          </a>
+          <a href="/rooms" class="flex items-center gap-2.5 p-3 bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-sky-200 transition">
+            <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center font-bold shrink-0">👥</span>
+            <span class="text-xs font-bold text-slate-900">Study Rooms</span>
+          </a>
         </section>
 
         <!-- 2. WELCOME TOUR -->
@@ -192,8 +255,8 @@
 
             <div class="relative z-10 flex flex-wrap items-center gap-2.5 mt-5">
               <button type="button" onclick="openLessonReader('Mathematics', 'Fractions with Cocoa Bags')" class="px-4 py-2.5 rounded-xl theme-btn text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">Continue learning →</button>
-              <button type="button" onclick="switchTab('review')" class="px-4 py-2.5 rounded-xl bg-coral-soft text-orange-700 text-xs sm:text-sm font-semibold cursor-pointer" id="heroReviewBtnText">Review (4 due)</button>
-              <button type="button" onclick="openRewardShopModal()" class="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-bold cursor-pointer">🛍️ Shop (<span id="heroCoinsText" class="tabular-nums">250</span>)</button>
+              <button type="button" onclick="switchTab('review')" class="px-4 py-2.5 rounded-xl bg-coral-soft text-orange-700 text-xs sm:text-sm font-semibold cursor-pointer" id="heroReviewBtnText">Review (0 due)</button>
+              <button type="button" onclick="openRewardShopModal()" class="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-bold cursor-pointer">🛍️ Shop (<span id="heroCoinsText" class="tabular-nums">0</span>)</button>
             </div>
           </div>
 
@@ -201,29 +264,29 @@
           <div class="lg:col-span-4 bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <h2 class="font-display text-sm font-extrabold text-slate-900">Today’s goal</h2>
-              <span class="px-2 py-0.5 rounded-full theme-soft text-[11px] font-bold tabular-nums" id="goalBadgeText">2 / 3</span>
+              <span class="px-2 py-0.5 rounded-full theme-soft text-[11px] font-bold tabular-nums" id="goalBadgeText">0 / 3</span>
             </div>
             <div class="mt-3">
               <div class="flex justify-between text-[11px] text-slate-500 mb-1">
                 <span>Progress</span>
-                <span class="font-bold text-slate-700 tabular-nums" id="goalPctText">67%</span>
+                <span class="font-bold text-slate-700 tabular-nums" id="goalPctText">0%</span>
               </div>
               <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                <div id="goalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 rounded-full" style="width: 67%"></div>
+                <div id="goalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 rounded-full" style="width: 0%"></div>
               </div>
             </div>
             <div id="weekDots" class="flex justify-between gap-1 mt-3" aria-label="This week's streak"></div>
             <div class="grid grid-cols-3 gap-1.5 mt-4 text-center">
               <div class="p-2 rounded-xl bg-orange-50">
-                <p class="text-sm font-extrabold text-orange-600 tabular-nums" id="streakCountText">7🔥</p>
+                <p class="text-sm font-extrabold text-orange-600 tabular-nums" id="streakCountText">0🔥</p>
                 <p class="text-[10px] text-slate-600">Streak</p>
               </div>
               <div class="p-2 rounded-xl bg-indigo-50">
-                <p class="text-sm font-extrabold text-indigo-600 tabular-nums" id="xpCountText">1,450</p>
+                <p class="text-sm font-extrabold text-indigo-600 tabular-nums" id="xpCountText">0</p>
                 <p class="text-[10px] text-slate-600">Rank XP</p>
               </div>
               <div class="p-2 rounded-xl bg-emerald-50">
-                <p class="text-sm font-extrabold text-emerald-700 tabular-nums" id="goalBadgesCount">4</p>
+                <p class="text-sm font-extrabold text-emerald-700 tabular-nums" id="goalBadgesCount">0</p>
                 <p class="text-[10px] text-slate-600">Badges</p>
               </div>
             </div>
@@ -254,7 +317,7 @@
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center shrink-0">🔔</div>
             <div>
-              <p id="announcementTitle" class="text-sm font-bold text-slate-900">4 review flashcards waiting for you</p>
+              <p id="announcementTitle" class="text-sm font-bold text-slate-900">Review flashcards waiting for you</p>
               <p id="announcementDesc" class="text-xs text-slate-500">Quick spaced-repetition check from Math, English, Science &amp; Computing.</p>
             </div>
           </div>
@@ -446,7 +509,7 @@
           <h1 class="font-display text-2xl font-extrabold text-slate-900">Review Flashcards</h1>
           <p class="text-xs text-slate-500">Tap to flip, then rate recall.</p>
         </div>
-        <span id="reviewDuePill" class="px-3 py-1 rounded-full bg-coral-soft text-orange-700 text-xs font-bold tabular-nums">4 due</span>
+        <span id="reviewDuePill" class="px-3 py-1 rounded-full bg-coral-soft text-orange-700 text-xs font-bold tabular-nums">0 due</span>
       </div>
       <div id="flashcardStage"></div>
     </div>
@@ -537,9 +600,11 @@
       </div>
     </div>
   </main>
+    </div> <!-- /content -->
+  </div> <!-- /flex -->
 
-  <!-- BOTTOM NAV -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80">
+  <!-- BOTTOM NAV (mobile only) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80">
     <div class="max-w-lg mx-auto px-4 h-16 grid grid-cols-4 gap-1">
       <button type="button" data-nav="home" onclick="switchTab('home')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-900 font-bold cursor-pointer">
         <div class="nav-pill px-4 py-1 rounded-full bg-slate-900 text-white">🏠</div>
@@ -658,6 +723,7 @@
     const state = {
       ...loadState(),
       activeTab: 'home',
+      activeSubtab: 'overview',
       wbPicked: [],
       pomoSeconds: 15 * 60,
       pomoTotal: 15 * 60,
@@ -804,6 +870,7 @@
       renderLeaderboard();
       renderAvatars();
       renderPomodoro();
+      syncSidebarActive();
     }
 
     function renderSubjects() {
@@ -1257,6 +1324,7 @@
 
     // Nav & Settings
     function switchHomeSubTab(subtab) {
+      state.activeSubtab = subtab;
       ['overview', 'subjects', 'tech', 'culture', 'planner'].forEach(id => {
         const el = document.getElementById(`subtab-${id}`);
         if (el) el.classList.toggle('hidden', id !== subtab);
@@ -1267,10 +1335,23 @@
           ? 'home-subtab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm cursor-pointer transition'
           : 'home-subtab shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer transition';
       });
+      syncSidebarActive();
     }
 
+    function syncSidebarActive() {
+      const activeKey = state.activeTab === 'home' ? `home:${state.activeSubtab || 'overview'}` : state.activeTab;
+      document.querySelectorAll('[data-sb]').forEach(btn => {
+        const on = btn.dataset.sb === activeKey;
+        btn.classList.toggle('bg-slate-900', on);
+        btn.classList.toggle('text-white', on);
+        btn.classList.toggle('font-bold', on);
+        if (!on) { btn.classList.add('text-slate-700'); btn.classList.add('hover:bg-slate-100'); }
+        else { btn.classList.remove('text-slate-700'); btn.classList.remove('hover:bg-slate-100'); }
+      });
+    }
     function switchTab(tab) {
       state.activeTab = tab;
+      if (tab === 'home' && !state.activeSubtab) state.activeSubtab = 'overview';
       ['home', 'review', 'progress', 'settings'].forEach(t => document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab));
       document.getElementById('routeBadge').textContent = `/${tab}`;
       document.querySelectorAll('.nav-btn').forEach(b => {
@@ -1279,14 +1360,10 @@
         b.querySelector('.nav-pill').classList.toggle('bg-slate-900', on);
         b.querySelector('.nav-pill').classList.toggle('text-white', on);
       });
+      syncSidebarActive();
       if (tab === 'review') renderFlashcard();
     }
     function toggleOfflineMode() { state.offlineMode = !state.offlineMode; saveState(); syncUI(); }
-    function resetDemoData() {
-      localStorage.removeItem(STORAGE_KEY);
-      Object.assign(state, JSON.parse(JSON.stringify(DEFAULT_STATE)));
-      saveState(); syncUI(); showToast('Demo data reset!');
-    }
     function dismissWelcomeTour() { state.tourDismissed = true; saveState(); syncUI(); }
     function replayWelcomeTour() { state.tourDismissed = false; saveState(); syncUI(); switchTab('home'); }
     function toggleAnnouncementState() {
