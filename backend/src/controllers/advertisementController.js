@@ -139,17 +139,6 @@ async function seedAds(req, res) {
         active: true,
       },
       {
-        title: 'Start Earning as an Affiliate',
-        body: 'Promote courses you love and earn up to 30% commission on every sale. No following required.',
-        imageUrl: null,
-        linkUrl: '/affiliate',
-        ctaText: 'Become an Affiliate',
-        placement: 'LANDING_BANNER',
-        targetRoles: '',
-        priority: 90,
-        active: true,
-      },
-      {
         title: 'Create & Sell Your First Course',
         body: 'Share your expertise with thousands of learners across Ghana and West Africa. Approval in 24 hours.',
         imageUrl: null,

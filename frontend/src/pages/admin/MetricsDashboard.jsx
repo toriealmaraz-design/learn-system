@@ -62,7 +62,6 @@ export default function MetricsDashboard() {
           { label: 'Total Revenue', value: `GH\u8373 ${(financials.totalRevenueGhs || 0).toFixed(2)}`, icon: DollarSign, color: 'text-emerald-400' },
           { label: 'Platform Fees', value: `GH\u8373 ${(financials.totalPlatformFeesGhs || 0).toFixed(2)}`, icon: Lock, color: 'text-[#7C3AED]' },
           { label: 'Creator Earnings', value: `GH\u8373 ${(financials.totalCreatorEarningsGhs || 0).toFixed(2)}`, icon: GraduationCap, color: 'text-sky-400' },
-          { label: 'Affiliate Earnings', value: `GH\u8373 ${(financials.totalAffiliateEarningsGhs || 0).toFixed(2)}`, icon: Link2, color: 'text-[#7C3AED]' },
         ].map(stat => {
           const Icon = stat.icon;
           return (
@@ -129,7 +128,6 @@ export default function MetricsDashboard() {
                   <th className="text-left py-2 font-medium text-white/40 text-xs uppercase tracking-wider">Course</th>
                   <th className="text-left py-2 font-medium text-white/40 text-xs uppercase tracking-wider">Student</th>
                   <th className="text-right py-2 font-medium text-white/40 text-xs uppercase tracking-wider">Amount</th>
-                  <th className="text-left py-2 font-medium text-white/40 text-xs uppercase tracking-wider">Affiliate</th>
                 </tr>
               </thead>
               <tbody>
@@ -140,7 +138,6 @@ export default function MetricsDashboard() {
                     </td>
                     <td className="py-3 text-white/60">{order.student?.fullName}</td>
                     <td className="py-3 text-right font-medium text-white">GH\u8373 {((order.totalAmountGhs || 0)).toFixed(2)}</td>
-                    <td className="py-3 text-white/40">{order.affiliateLink?.affiliateCode || '—'}</td>
                   </tr>
                 ))}
               </tbody>

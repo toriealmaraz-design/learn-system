@@ -26,11 +26,6 @@ async function buildSystemContext(userId, role) {
       const earnings = await prisma.order.aggregate({ where: { course: { creatorId: userId }, paymentStatus: 'SUCCESSFUL' }, _sum: { creatorShareGhs: true } });
       lines.push(`[COURSES] You have ${courses.length} course(s). Total earnings: GH₵${(earnings._sum.creatorShareGhs || 0).toFixed(2)}.`);
       for (const c of courses.slice(0, 5)) lines.push(` - "${c.title}" (${c.status}, GHS${c.priceGhs}, ${c._count?.id || 0} enrolled)`);
-    } else if (role === 'AFFILIATE') {
-      const links = await prisma.affiliateLink.findMany({ where: { affiliateId: userId }, select: { id: true, clickCount: true, _count: { select: { orders: { where: { paymentStatus: 'SUCCESSFUL' } } } } } });
-      const commissions = await prisma.commission.aggregate({ where: { affiliateId: userId }, _sum: { amountGhs: true } });
-      lines.push(`[AFFILIATE] Total links: ${links.length}. Total earned: GH₵${(commissions._sum.amountGhs || 0).toFixed(2)}.`);
-      for (const l of links.slice(0, 3)) lines.push(` Link ${l.id.slice(0,8)}: ${l.clickCount} clicks, ${l._count.id} sales.`);
     } else if (role === 'STUDENT') {
       const enrollments = await prisma.enrollment.findMany({ where: { studentId: userId }, include: { course: { select: { title: true } } } });
       const completed = enrollments.filter(e => e.progress >= 100).length;

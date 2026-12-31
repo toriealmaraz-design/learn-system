@@ -36,7 +36,6 @@ async function buildAdminContext() {
     totalRevenue,
     totalPlatformFees,
     totalCreatorEarnings,
-    totalAffiliateEarnings,
     userRoleStats,
   ] = await Promise.all([
     prisma.course.findMany({
@@ -52,7 +51,6 @@ async function buildAdminContext() {
     prisma.order.aggregate({ where: { paymentStatus: 'SUCCESSFUL' }, _sum: { totalAmountGhs: true } }),
     prisma.order.aggregate({ where: { paymentStatus: 'SUCCESSFUL' }, _sum: { platformFeeGhs: true } }),
     prisma.order.aggregate({ where: { paymentStatus: 'SUCCESSFUL' }, _sum: { creatorShareGhs: true } }),
-    prisma.commission.aggregate({ where: { status: 'CLEARED' }, _sum: { amountGhs: true } }),
     prisma.user.groupBy({ by: ['role'], _count: { id: true } }),
   ]);
 
@@ -64,7 +62,6 @@ async function buildAdminContext() {
       totalAmountGhs: true, paymentStatus: true, createdAt: true,
       course: { select: { title: true, slug: true } },
       student: { select: { fullName: true } },
-      affiliateLink: { select: { affiliateCode: true } },
     },
   });
 
@@ -83,7 +80,6 @@ async function buildAdminContext() {
       totalGMVGhs: totalGmv,
       platformFeesGhs: totalFees,
       creatorEarningsGhs: totalCreatorEarnings._sum.creatorShareGhs || 0,
-      affiliateEarningsGhs: totalAffiliateEarnings._sum.amountGhs || 0,
       platformMarginPercent: margin,
     },
     pendingQueue,
@@ -124,48 +120,6 @@ async function buildCreatorContext(userId) {
       moduleCount: c.modules.length,
       lessonCount: c.modules.reduce((s, m) => s + m.lessons.length, 0),
     })),
-  };
-}
-
-async function buildAffiliateContext(userId) {
-  const [links, commissions] = await Promise.all([
-    prisma.affiliateLink.findMany({
-      where: { affiliateId: userId },
-      include: {
-        course: { select: { id: true, title: true, slug: true, priceGhs: true, affiliateRate: true } },
-        orders: { where: { paymentStatus: 'SUCCESSFUL' }, select: { totalAmountGhs: true, affiliateShareGhs: true, createdAt: true } },
-      },
-    }),
-    prisma.commission.findMany({
-      where: { affiliateId: userId },
-      orderBy: { createdAt: 'desc' },
-    }),
-  ]);
-
-  const totalClicks = links.reduce((sum, l) => sum + l.clickCount, 0);
-  const totalConversions = links.reduce((sum, l) => sum + l.orders.length, 0);
-  const clearedCommission = commissions.filter(c => c.status === 'CLEARED').reduce((sum, c) => sum + c.amountGhs, 0);
-  const pendingCommission = commissions.filter(c => c.status === 'PENDING').reduce((sum, c) => sum + c.amountGhs, 0);
-  const conversionRate = totalClicks > 0 ? ((totalConversions / totalClicks) * 100).toFixed(2) : '0.00';
-
-  return {
-    role: 'AFFILIATE',
-    userId,
-    summary: {
-      totalClicks, totalConversions, conversionRate,
-      clearedCommissionGhs: clearedCommission,
-      pendingCommissionGhs: pendingCommission,
-    },
-    links: links.map(l => ({
-      code: l.affiliateCode,
-      sourceTag: l.sourceTag,
-      clickCount: l.clickCount,
-      courseTitle: l.course.title,
-      courseSlug: l.course.slug,
-      salesCount: l.orders.length,
-      revenueGhs: l.orders.reduce((s, o) => s + o.affiliateShareGhs, 0),
-    })),
-    commissionCount: commissions.length,
   };
 }
 
@@ -210,14 +164,11 @@ async function matchReply(prompt, userRole, pageContext = null) {
     '/creator/earnings':   ['earning', 'payout', 'withdraw', 'commission', 'payment'],
     '/creator/staging':    ['staging', 'pending', 'review', 'approve', 'submit'],
     '/admin/staging':      ['staging', 'pending', 'review', 'approve', 'reject', 'course'],
-    '/admin/users':        ['user', 'creator', 'student', 'affiliate', 'role'],
+    '/admin/users':        ['user', 'creator', 'student', 'role'],
     '/admin/nexa':         ['nexa', 'chatbot', 'ai', 'prompt', 'widget', 'settings'],
     '/admin/analytics':    ['analytics', 'stats', 'metrics', 'platform'],
     '/student/courses':    ['course', 'enroll', 'my course', 'progress'],
     '/student/course':     ['lesson', 'video', 'watch', 'continue', 'course'],
-    '/affiliate/tools':     ['script', 'whatsapp', 'tiktok', 'email', 'banner', 'promo', 'template'],
-    '/affiliate/links':     ['link', 'affiliate', 'tracking', 'generate'],
-    '/affiliate/earnings':  ['earning', 'commission', 'payout', 'withdraw'],
   } : {};
 
   const replies = await prisma.chatbotReply.findMany({
@@ -409,7 +360,6 @@ async function chat(req, res) {
       switch (userRole) {
         case 'ADMIN':     systemContext = await buildAdminContext(); break;
         case 'CREATOR':   systemContext = await buildCreatorContext(userId); break;
-        case 'AFFILIATE': systemContext = await buildAffiliateContext(userId); break;
         case 'STUDENT':   systemContext = await buildStudentContext(userId); break;
         default:
           return res.status(403).json({ success: false, statusCode: 403, error: 'FORBIDDEN', message: 'Invalid role for Nexa.' });

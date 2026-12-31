@@ -18,7 +18,7 @@ model User {
   passwordHash String
   fullName     String
   // Role stored as string (SQLite doesn't support enums)
-  // Values: ADMIN, CREATOR, AFFILIATE, STUDENT
+  // Values: ADMIN, CREATOR, STUDENT
   role         String   @default("STUDENT")
   phone        String?
   provider     String?  // 'google' | 'apple' | null
@@ -31,13 +31,9 @@ model User {
   // Relations
   createdCourses  Course[]        @relation("CreatorCourses")
   studentOrders   Order[]         @relation("StudentOrders")
-  affiliateLinks  AffiliateLink[] @relation("AffiliateUserLinks")
-  commissions     Commission[]    @relation("AffiliateCommissions")
   enrollments     Enrollment[]
   reviews         Review[]
   subscriptions   Subscription[]
-  subAffiliates   SubAffiliate[]  @relation("RecruiterSubAffiliates")
-  recruitedBy     SubAffiliate[]  @relation("SubAffiliateRecruitedBy")
   wishlists       Wishlist[]
   notifications   Notification[]
   payouts         Payout[]
@@ -63,7 +59,6 @@ model Course {
   // Status stored as string: DRAFT, PENDING_APPROVAL, PUBLISHED, REJECTED
   status             String   @default("DRAFT")
   priceGhs           Float
-  affiliateRate      Float    @default(0.30)
 
   teaserUrl          String  // Required 30-90s trailer
   coverImageUrl      String?
@@ -92,7 +87,6 @@ model Course {
   creator        User          @relation("CreatorCourses", fields: [creatorId], references: [id], onDelete: Cascade)
   modules        Module[]
   orders         Order[]
-  affiliateLinks AffiliateLink[]
   swipeAssets    SwipeAsset[]
   venue          Venue?       @relation(fields: [venueId], references: [id])
   instructor     Instructor?  @relation(fields: [instructorId], references: [id])
@@ -226,28 +220,11 @@ model NexaMessage {
   @@map("nexa_messages")
 }
 
-model AffiliateLink {
-  id            String   @id @default(uuid())
-  affiliateId   String
-  courseId      String
-  affiliateCode String   @unique
-  clickCount    Int      @default(0)
-  sourceTag     String?  // September 2026: channel attribution
-  createdAt     DateTime @default(now())
-
-  affiliate User     @relation("AffiliateUserLinks", fields: [affiliateId], references: [id], onDelete: Cascade)
-  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  orders    Order[]
-  subAffiliates SubAffiliate[] @relation("RecruitedLink")
-
-  @@map("affiliate_links")
-}
 
 model Order {
   id               String   @id @default(uuid())
   studentId        String
   courseId         String
-  affiliateLinkId  String?
 
   // Financials (GH₵)
   basePriceGhs     Float
@@ -256,7 +233,6 @@ model Order {
   totalAmountGhs   Float
   platformFeeGhs   Float
   creatorShareGhs  Float
-  affiliateShareGhs Float   @default(0.0)
 
   // Payment channel stored as string: MOMO_MTN, MOMO_TELECEL, MOMO_AT, CARD_SIMULATED
   paymentChannel   String   @default("MOMO_MTN")
@@ -277,28 +253,12 @@ model Order {
   // Relations
   student       User        @relation("StudentOrders", fields: [studentId], references: [id], onDelete: Cascade)
   course        Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
-  affiliateLink AffiliateLink? @relation(fields: [affiliateLinkId], references: [id], onDelete: SetNull)
-  commission    Commission?
   paymentLog    PaymentLog?
   enrollment    Enrollment?
 
   @@map("orders")
 }
 
-model Commission {
-  id          String   @id @default(uuid())
-  orderId     String   @unique
-  affiliateId String
-  amountGhs   Float
-  // Status stored as string: PENDING, CLEARED, FLAGGED
-  status      String   @default("PENDING")
-  createdAt   DateTime @default(now())
-
-  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  affiliate User   @relation("AffiliateCommissions", fields: [affiliateId], references: [id], onDelete: Cascade)
-
-  @@map("commissions")
-}
 
 model PaymentLog {
   id             String   @id @default(uuid())
@@ -433,7 +393,7 @@ model Wishlist {
 model Notification {
   id        String   @id @default(uuid())
   userId    String
-  type      String   // ORDER_COMPLETE | COURSE_APPROVED | COURSE_REJECTED | PAYOUT_PROCESSED | AFFILIATE_SALE | NEW_REVIEW
+  type      String   // ORDER_COMPLETE | COURSE_APPROVED | COURSE_REJECTED | PAYOUT_PROCESSED | NEW_REVIEW
   title     String
   message   String
   read      Boolean  @default(false)
@@ -472,20 +432,6 @@ model Subscription {
   @@map("subscriptions")
 }
 
-model SubAffiliate {
-  id            String   @id @default(uuid())
-  recruiterId   String   // The affiliate who recruited
-  recruitId     String   // The recruited affiliate
-  overrideRate  Float    @default(0.05) // Smaller override commission
-  createdAt     DateTime @default(now())
-
-  recruiter   User @relation("RecruiterSubAffiliates", fields: [recruiterId], references: [id], onDelete: Cascade)
-  recruitedBy User @relation("SubAffiliateRecruitedBy", fields: [recruitId], references: [id], onDelete: Cascade)
-  link        AffiliateLink? @relation("RecruitedLink", fields: [linkId], references: [id], onDelete: SetNull)
-  linkId      String?
-
-  @@map("sub_affiliates")
-}
 
 model SystemAuditLog {
   id         String   @id @default(uuid())
@@ -518,8 +464,8 @@ model NexaAIConfig {
 
 model ChatbotReply {
   id        String   @id @default(uuid())
-  key       String   @unique  // e.g. "GREETING", "AFFILIATE_HOW_TO"
-  role      String   @default("ALL")  // ADMIN, CREATOR, AFFILIATE, STUDENT, ALL
+  key       String   @unique  // e.g. "GREETING", "STUDENT_HOW_TO"
+  role      String   @default("ALL")  // ADMIN, CREATOR, STUDENT, ALL
   trigger   String            // keywords or pattern (comma-separated)
   question  String?            // example question (for admin reference)
   answer    String            // the reply text
@@ -586,19 +532,6 @@ model Payout {
   @@map("payouts")
 }
 
-// ─── Referrals / Leaderboard ──────────────────────────────────
-
-model Referral {
-  id          String   @id @default(uuid())
-  affiliateId String
-  refereeId   String?
-  courseId    String?
-  conversions Int      @default(0)
-  earningsGhs Float    @default(0)
-  createdAt   DateTime @default(now())
-
-  @@map("referrals")
-}
 
 // ─── Certificates ─────────────────────────────────────────────
 

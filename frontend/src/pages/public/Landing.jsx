@@ -292,10 +292,6 @@ export default function Landing() {
                   <RotateCcw className="w-4 h-4" />
                   Create a Course
                 </Link>
-                <Link to="/register?role=AFFILIATE" className="border border-white/30 text-white px-5 py-3 rounded-xl font-semibold hover:bg-white/10 transition-colors flex items-center gap-2">
-                  <Users className="w-4 h-4" />
-                  Become an Affiliate
-                </Link>
                 <Link to="/register?role=STUDENT" className="border border-white/30 text-white px-5 py-3 rounded-xl font-semibold hover:bg-white/10 transition-colors flex items-center gap-2">
                   <BookOpen className="w-4 h-4" />
                   Start Learning

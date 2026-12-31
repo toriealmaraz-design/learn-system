@@ -3,7 +3,6 @@
  * Handles checkout, order bumps, seat holds, and revenue partitioning.
  *
  * Covers: Checkout & Funnels Layer (REQ-GRO-01, REQ-GRO-02, REQ-GRO-03)
- *         Affiliate Network Layer (REQ-DIG-03 — Automated Revenue Partitioning)
  *
  * ⚠️ NEEDS REVIEW — Touches payments, commissions, and revenue splits.
  * This controller executes the financial split math. Route to a stronger
@@ -42,7 +41,6 @@ async function checkout(req, res) {
       studentName,
       studentPhone,
       includeOrderBump = false,
-      affiliateCode,
       paymentChannel = 'MOMO_MTN',
     } = req.body;
 
@@ -70,7 +68,6 @@ async function checkout(req, res) {
       where: { id: courseId },
       include: {
         creator: { select: { id: true, fullName: true } },
-        affiliateLinks: { where: { affiliateCode }, select: { id: true, affiliateId: true } },
       },
     });
 
@@ -133,19 +130,7 @@ async function checkout(req, res) {
     const platformFee = Math.round((totalAmount * platformFeeRate) * 100) / 100;
     const distributablePool = Math.round((totalAmount - platformFee) * 100) / 100;
 
-    // Determine affiliate share
-    let affiliateShare = 0;
-    let affiliateLinkId = null;
-
-    if (affiliateCode) {
-      const link = course.affiliateLinks[0];
-      if (link) {
-        affiliateLinkId = link.id;
-        affiliateShare = Math.round((distributablePool * course.affiliateRate) * 100) / 100;
-      }
-    }
-
-    const creatorShare = Math.round((distributablePool - affiliateShare) * 100) / 100;
+    const creatorShare = Math.round(distributablePool * 100) / 100;
 
     // ── Find or create student user ──
     let student = await prisma.user.findUnique({ where: { email: studentEmail } });
@@ -185,7 +170,7 @@ async function checkout(req, res) {
             totalPaidGhs: totalAmount,
             breakdown: {
               platformFeeGhs: platformFee,
-              affiliateCommissionGhs: affiliateShare,
+              commissionGhs: 0,
               creatorNetGhs: creatorShare,
             },
           },
@@ -201,14 +186,12 @@ async function checkout(req, res) {
           id: crypto.randomUUID(),
           studentId: student.id,
           courseId: course.id,
-          affiliateLinkId,
           basePriceGhs: basePrice,
           includedBump: includeOrderBump && course.hasOrderBump,
           bumpPriceGhs: bumpPrice,
           totalAmountGhs: totalAmount,
           platformFeeGhs: platformFee,
           creatorShareGhs: creatorShare,
-          affiliateShareGhs: affiliateShare,
           paymentChannel: paymentChannel.toUpperCase(),
           paymentStatus: 'PENDING',
           idempotencyKey,
@@ -247,26 +230,6 @@ async function checkout(req, res) {
         },
       });
 
-      // If affiliate commission > 0, create commission record
-      if (affiliateShare > 0 && affiliateLinkId) {
-        const link = await tx.affiliateLink.findUnique({
-          where: { id: affiliateLinkId },
-          select: { affiliateId: true },
-        });
-
-        if (link) {
-          await tx.commission.create({
-            data: {
-              id: crypto.randomUUID(),
-              orderId: newOrder.id,
-              affiliateId: link.affiliateId,
-              amountGhs: affiliateShare,
-              status: 'PENDING', // PENDING until refund window passes (PRD 3.3)
-            },
-          });
-        }
-      }
-
       // Create enrollment for student
       await tx.enrollment.create({
         data: {
@@ -297,7 +260,7 @@ async function checkout(req, res) {
           totalPaidGhs: totalAmount,
           breakdown: {
             platformFeeGhs: platformFee,
-            affiliateCommissionGhs: affiliateShare,
+            commissionGhs: 0,
             creatorNetGhs: creatorShare,
           },
         },
@@ -330,8 +293,6 @@ async function getOrder(req, res) {
       include: {
         course: { select: { title: true, slug: true } },
         student: { select: { fullName: true, email: true } },
-        affiliateLink: { select: { affiliateCode: true } },
-        commission: { select: { amountGhs: true, status: true } },
       },
     });
 
@@ -370,7 +331,6 @@ async function getStudentOrders(req, res) {
       orderBy: { createdAt: 'desc' },
       include: {
         course: { select: { title: true, slug: true, coverImageUrl: true } },
-        affiliateLink: { select: { affiliateCode: true } },
       },
     });
 

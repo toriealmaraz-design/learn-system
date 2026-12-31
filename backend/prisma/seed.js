@@ -46,22 +46,6 @@ async function main() {
   });
   console.log(`[SEED] Creator user: ${creator.email} / creator123`);
 
-  // ── Create sample affiliate ──
-  const affiliatePasswordHash = await bcrypt.hash('affiliate123', 10);
-  const affiliate = await prisma.user.upsert({
-    where: { email: 'affiliate@nexuslearn.app' },
-    update: {},
-    create: {
-      id: crypto.randomUUID(),
-      email: 'affiliate@nexuslearn.app',
-      passwordHash: affiliatePasswordHash,
-      fullName: 'Kwame Appiah',
-      role: 'AFFILIATE',
-      phone: '+233209876543',
-    },
-  });
-  console.log(`[SEED] Affiliate user: ${affiliate.email} / affiliate123`);
-
   // ── Create sample student ──
   const studentPasswordHash = await bcrypt.hash('student123', 10);
   const student = await prisma.user.upsert({
@@ -91,7 +75,6 @@ async function main() {
       type: 'DIGITAL',
       status: 'PUBLISHED',
       priceGhs: 250.00,
-      affiliateRate: 0.30,
       teaserUrl: 'https://cdn.nexuslearn.app/trailers/digital-marketing.mp4',
       hasOrderBump: true,
       orderBumpTitle: 'Include VIP Copywriting Swipe Files',
@@ -113,7 +96,6 @@ async function main() {
       type: 'IN_PERSON_LAB',
       status: 'PUBLISHED',
       priceGhs: 800.00,
-      affiliateRate: 0.25,
       teaserUrl: 'https://cdn.nexuslearn.app/trailers/sales-intensive.mp4',
       hasOrderBump: true,
       orderBumpTitle: 'Add 1-on-1 Direct Consulting Call',
@@ -161,18 +143,6 @@ async function main() {
     ],
   });
   console.log(`[SEED] Module + 2 lessons created for ${course1.title}`);
-
-  // ── Create affiliate link ──
-  const affLink = await prisma.affiliateLink.create({
-    data: {
-      id: crypto.randomUUID(),
-      affiliateId: affiliate.id,
-      courseId: course1.id,
-      affiliateCode: 'AFF-KWAME-77',
-      clickCount: 342,
-    },
-  });
-  console.log(`[SEED] Affiliate link: ${affLink.affiliateCode}`);
 
   // ── Create system assets ──
   const systemAssets = [

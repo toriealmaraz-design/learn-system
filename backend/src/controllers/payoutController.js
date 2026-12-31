@@ -66,15 +66,8 @@ async function requestPayout(req, res) {
     }
 
     // Compute cleared balance
-    const commissions = await prisma.commission.findMany({
-      where: {
-        affiliateId: req.user.userId,
-        status: 'CLEARED',
-      },
-      select: { amountGhs: true },
-    });
-
-    const totalEarned = commissions.reduce((sum, c) => sum + c.amountGhs, 0);
+    const commissions = [];
+    const totalEarned = 0;
 
     // Subtract already-paid-out amounts (COMPLETED payouts)
     const paidOut = await prisma.payout.findMany({
@@ -146,15 +139,8 @@ async function requestPayout(req, res) {
 // GET /api/v1/payouts/balance
 async function getBalance(req, res) {
   try {
-    const commissions = await prisma.commission.findMany({
-      where: {
-        affiliateId: req.user.userId,
-        status: 'CLEARED',
-      },
-      select: { amountGhs: true },
-    });
-
-    const totalEarned = commissions.reduce((sum, c) => sum + c.amountGhs, 0);
+    const commissions = [];
+    const totalEarned = 0;
 
     const paidOut = await prisma.payout.findMany({
       where: {

@@ -14,12 +14,11 @@ const constants = require('../config/constants');
  *
  * Permission matrix (from 03_SAD.md Section 5.2):
  * ┌─────────────────────────────┬─────────┬──────────┬───────────┬────────┐
- * │ Endpoint Group              │ STUDENT │ CREATOR  │ AFFILIATE │ ADMIN  │
+ * │ Endpoint Group              │ STUDENT │ CREATOR  │ ADMIN  │
  * ├─────────────────────────────┼─────────┼──────────┼───────────┼────────┤
  * │ GET /api/courses/published  │   ✅    │    ✅    │    ✅     │   ✅   │
  * │ POST /api/courses           │   ❌    │    ✅    │    ❌     │   ✅   │
  * │ PUT /api/courses/:id/status │   ❌    │    ❌    │    ❌     │   ✅   │
- * │ GET /api/affiliates/links   │   ❌    │    ❌    │    ✅     │   ✅   │
  * │ GET /api/admin/metrics      │   ❌    │    ❌    │    ❌     │   ✅   │
  * │ POST /api/admin/branding    │   ❌    │    ❌    │    ❌     │   ✅   │
  * └─────────────────────────────┴─────────┴──────────┴───────────┴────────┘
@@ -29,18 +28,13 @@ const ROLE_PERMISSIONS = {
   // Course CRUD
   'course:create':    ['CREATOR', 'ADMIN'],
   'course:publish':   ['ADMIN'],
-  'course:read_all':  ['ADMIN', 'CREATOR', 'AFFILIATE', 'STUDENT'],
+  'course:read_all':  ['ADMIN', 'CREATOR', 'STUDENT'],
   'course:read_own':  ['ADMIN', 'CREATOR'],
 
   // Order / Checkout
   'order:create':     ['ADMIN', 'CREATOR', 'STUDENT'],
   'order:read_own':   ['ADMIN', 'STUDENT'],
   'order:read_all':   ['ADMIN'],
-
-  // Affiliate
-  'affiliate:manage': ['ADMIN', 'AFFILIATE'],
-  'affiliate:read':   ['ADMIN', 'AFFILIATE'],
-  'affiliate:dashboard': ['ADMIN', 'AFFILIATE'],
 
   // Admin
   'admin:staging':    ['ADMIN'],
@@ -49,7 +43,7 @@ const ROLE_PERMISSIONS = {
   'admin:users':      ['ADMIN'],
 
   // Nexa
-  'nexa:chat':        ['ADMIN', 'CREATOR', 'AFFILIATE', 'STUDENT'],
+  'nexa:chat':        ['ADMIN', 'CREATOR', 'STUDENT'],
 };
 
 /**

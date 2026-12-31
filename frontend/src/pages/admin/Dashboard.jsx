@@ -1,6 +1,6 @@
 /**
  * Admin Dashboard — Full Platform Command Center
- * Global metrics, AI insights, affiliate leaderboard, onboarding tracker, system health, and asset management.
+ * Global metrics, AI insights, onboarding tracker, system health, and asset management.
  */
 
 import React, { useState, useEffect } from 'react';
@@ -134,51 +134,13 @@ function AIInsightsCard({ stats }) {
         <p className="text-[11px] text-white/50">
           {pending > 5
             ? `${pending} courses are awaiting review. Prioritize creator approval to keep the marketplace active.`
-            : `Platform is running smoothly. Monitor affiliate conversion rates for early signals.`}
+            : `Platform is running smoothly. Monitor conversion rates for early signals.`}
         </p>
       </div>
     </div>
   );
 }
 
-// ─── Affiliate Leaderboard (Admin View) ───────────────────────────
-function AffiliateLeaderboard({ affiliates }) {
-  const top = affiliates.slice(0, 5);
-  return (
-    <div className="bg-[#1E293B] border border-white/5 rounded-xl p-5">
-      <div className="flex items-center justify-between mb-4">
-        <SectionHeader title="Top Affiliates" badge="ADMIN" badgeColor="bg-[#7C3AED]/20 text-[#7C3AED]" />
-        <Trophy className="w-4 h-4 text-amber-400" />
-      </div>
-      {top.length === 0 ? (
-        <div className="text-center py-6">
-          <Users className="w-8 h-8 text-white/20 mx-auto mb-2" />
-          <p className="text-white/40 text-xs">No affiliates yet</p>
-        </div>
-      ) : (
-        <div className="space-y-1">
-          {top.map((aff, i) => (
-            <div key={aff.id || i} className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/5 transition-colors">
-              <span className={`text-sm font-bold w-5 ${i === 0 ? 'text-amber-400' : i === 1 ? 'text-white/50' : i === 2 ? 'text-amber-700' : 'text-white/30'}`}>
-                #{i + 1}
-              </span>
-              <div className="w-7 h-7 bg-[#7C3AED]/20 rounded-full flex items-center justify-center flex-shrink-0">
-                <span className="text-[10px] text-[#7C3AED] font-bold">{aff.fullName?.[0] || '?'}</span>
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm text-white truncate">{aff.fullName || 'Unknown'}</p>
-                <p className="text-[11px] text-white/40">{aff.totalClicks || 0} clicks \u00b7 {aff.totalConversions || 0} sales</p>
-              </div>
-              <div className="text-right">
-                <p className="text-sm font-bold text-emerald-400">GH&#8373; {aff.totalEarnedGhs?.toFixed(2) || '0.00'}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
 
 // ─── Platform Health ──────────────────────────────────────────────
 function PlatformHealthCard({ stats }) {
@@ -219,9 +181,7 @@ function PlatformHealthCard({ stats }) {
 // ─── Recent Activity Feed ─────────────────────────────────────────
 function RecentActivityCard() {
   const activities = [
-    { user: 'New affiliate registered', time: '2m ago', icon: Users, color: 'text-sky-400' },
     { user: 'Course submitted for review', time: '14m ago', icon: ClipboardList, color: 'text-amber-400' },
-    { user: 'Affiliate earned GH&#8373; 150.00', time: '1h ago', icon: DollarSign, color: 'text-emerald-400' },
     { user: 'New student enrolled', time: '2h ago', icon: ShoppingCart, color: 'text-purple-400' },
     { user: 'Creator account verified', time: '3h ago', icon: Shield, color: 'text-emerald-400' },
   ];
@@ -251,7 +211,6 @@ function OnboardingTracker({ stats }) {
   const steps = [
     { label: 'Configure platform fee', done: true },
     { label: 'Approve first course', done: stats?.totalCourses > 0 || false },
-    { label: 'First affiliate sale', done: stats?.totalSales > 0 || false },
     { label: 'First payout processed', done: false },
   ];
   const progress = (steps.filter(s => s.done).length / steps.length) * 100;
@@ -329,17 +288,12 @@ function MetricCard({ label, value, icon: Icon, color }) {
 export default function AdminDashboard() {
   const { user, logout, api } = useAuth();
   const [stats, setStats] = useState(null);
-  const [affiliates, setAffiliates] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.all([
-      api.get('/admin/metrics'),
-      api.get('/admin/affiliates'),
-    ]).then(api.spread((metricsRes, affiliatesRes) => {
+    api.get('/admin/metrics').then((metricsRes) => {
       setStats(metricsRes.data.data || {});
-      setAffiliates(affiliatesRes.data.data || []);
-    })).catch(() => {}).finally(() => setLoading(false));
+    }).catch(() => {}).finally(() => setLoading(false));
   }, [api]);
 
   const totalGMV = stats?.financials?.totalRevenueGhs || 0;
@@ -405,7 +359,6 @@ export default function AdminDashboard() {
 
         {/* Middle: leaderboard + onboarding */}
         <div className="space-y-4">
-          <AffiliateLeaderboard affiliates={affiliates} />
           <OnboardingTracker stats={{ totalCourses, totalSales }} />
         </div>
 

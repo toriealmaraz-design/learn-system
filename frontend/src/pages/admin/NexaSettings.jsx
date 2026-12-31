@@ -15,7 +15,6 @@ import {
 const DEFAULT_SYSTEM_PROMPTS = {
   ADMIN: `You are Nexa, operating in Executive Administrative Mode on the NexusLearn Platform. Provide platform-wide summaries, staging queue insights, and revenue analytics. Maintain an authoritative, concise tone. Use clean Markdown formatting. Never expose another user's private data.`,
   CREATOR: `You are Nexa, the Creator Course & Funnel Strategist on NexusLearn. Assist course authors with curriculum structuring, conversion optimization, and earnings analysis. Use GH\u8373 for all monetary figures. Remind creators about the 30-90s trailer requirement and the staging review process. Use clean Markdown formatting.`,
-  AFFILIATE: `You are Nexa, the Affiliate Network Promotional Coach on NexusLearn. Help affiliates maximize conversions, write promotional copy, and analyze their metrics. Use GH\u8373 for all figures. Generate copy that can be pasted directly into WhatsApp, TikTok, or email. Never expose other affiliates' data. Use clean Markdown formatting.`,
   STUDENT: `You are Nexa, the dedicated learning assistant on the NexusLearn Platform. Help students with course materials, clarify topics, track their progress, and navigate enrolled courses. Use a friendly, encouraging tone. Never reveal platform financials or other users' data. Use clean Markdown formatting.`,
 };
 
@@ -63,7 +62,6 @@ function FallbackResponsesPanel({ api, replies, setReplies, editingReply, setEdi
     ALL: 'bg-white/10 text-white/60',
     ADMIN: 'bg-purple-500/20 text-purple-400',
     CREATOR: 'bg-sky-500/20 text-sky-400',
-    AFFILIATE: 'bg-emerald-500/20 text-emerald-400',
     STUDENT: 'bg-amber-500/20 text-amber-400',
   }[role] || 'bg-white/10 text-white/40');
 
@@ -91,7 +89,7 @@ function FallbackResponsesPanel({ api, replies, setReplies, editingReply, setEdi
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
         <div className="lg:col-span-3 space-y-2 max-h-[600px] overflow-y-auto pr-1">
           <div className="flex items-center gap-1 mb-2 flex-wrap">
-            {['ALL', 'ADMIN', 'CREATOR', 'AFFILIATE', 'STUDENT'].map(r => (
+            {['ALL', 'ADMIN', 'CREATOR', 'STUDENT'].map(r => (
               <button key={r} onClick={() => setFilterRole(r)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors ${filterRole === r ? 'bg-[#7C3AED] text-white' : 'bg-[#1E293B] border border-white/10 text-white/50 hover:text-white'}`}>{r}</button>
             ))}
@@ -135,7 +133,7 @@ function FallbackResponsesPanel({ api, replies, setReplies, editingReply, setEdi
                 <label className="block text-[11px] font-medium text-white/60 mb-1">Role Scope</label>
                 <select value={replyForm.role} onChange={e => setReplyForm(f => ({ ...f, role: e.target.value }))}
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]">
-                  {['ALL', 'ADMIN', 'CREATOR', 'AFFILIATE', 'STUDENT'].map(r => <option key={r} value={r}>{r}</option>)}
+                  {['ALL', 'ADMIN', 'CREATOR', 'STUDENT'].map(r => <option key={r} value={r}>{r}</option>)}
                 </select>
               </div>
               <div>

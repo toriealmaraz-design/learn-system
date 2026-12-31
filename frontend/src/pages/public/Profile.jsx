@@ -41,7 +41,6 @@ function RoleBadge({ role }) {
   const colors = {
     ADMIN: 'bg-amber-500/20 text-amber-400 border-amber-500/30',
     CREATOR: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
-    AFFILIATE: 'bg-sky-500/20 text-sky-400 border-sky-500/30',
     STUDENT: 'bg-[#7C3AED]/20 text-purple-400 border-[#7C3AED]/30',
   };
   const cls = colors[role] || 'bg-white/10 text-white/60 border-white/20';

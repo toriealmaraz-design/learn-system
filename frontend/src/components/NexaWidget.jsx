@@ -155,16 +155,7 @@ export default function NexaWidget() {
         '/creator/assets':{ page: 'Asset Manager', note: 'Managing course media: videos, images, PDFs' },
         '/creator/analytics':{ page: 'Analytics', note: 'Course performance, student metrics, revenue' },
         '/creator/earnings':{ page: 'Earnings & Payouts', note: 'Revenue, pending payouts, payout settings' },
-        '/creator/referrals':{ page: 'Referral Program', note: 'Affiliate links and referral performance' },
         '/creator/staging':{ page: 'Staging Queue', note: 'Courses awaiting admin review before publishing' },
-        '/profile':       { page: 'My Profile', note: 'Account settings and payout info' },
-      },
-      AFFILIATE: {
-        '/':              { page: 'Public Landing', note: 'Explore and promote courses' },
-        '/affiliate':     { page: 'Affiliate Dashboard', note: 'Overview: referrals, commissions, promo tools' },
-        '/affiliate/tools':{ page: 'Promoter Tools', note: 'WhatsApp scripts, TikTok hooks, email templates, banners' },
-        '/affiliate/links':{ page: 'Link Generator', note: 'Create and manage affiliate tracking links' },
-        '/affiliate/earnings':{ page: 'Earnings', note: 'Commission history and pending payouts' },
         '/profile':       { page: 'My Profile', note: 'Account settings and payout info' },
       },
       ADMIN: {
@@ -200,9 +191,8 @@ export default function NexaWidget() {
       route,
       // Role capability summary for Nexa to reason with
       roleCapabilities: {
-        STUDENT:  ['enroll in courses', 'watch lessons', 'track progress', 'refer friends for rewards', 'earn commission'],
+        STUDENT:  ['enroll in courses', 'watch lessons', 'track progress'],
         CREATOR:  ['create courses', 'upload content', 'set pricing', 'view analytics', 'manage staging courses', 'request payouts'],
-        AFFILIATE:['promote courses', 'generate tracking links', 'use promo templates', 'earn commission on sales', 'request payouts'],
         ADMIN:    ['approve/reject courses', 'manage users', 'set platform fees', 'configure Nexa', 'view all metrics'],
       }[role] || [],
     };

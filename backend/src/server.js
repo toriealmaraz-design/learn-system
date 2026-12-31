@@ -46,7 +46,6 @@ app.get('/health', (req, res) => {
 app.use('/api/v1/auth', require('./routes/authRoutes'));
 app.use('/api/v1/courses', require('./routes/courseRoutes'));
 app.use('/api/v1/orders', require('./routes/orderRoutes'));
-app.use('/api/v1/affiliates', require('./routes/affiliateRoutes'));
 app.use('/api/v1/nexa', require('./routes/nexaRoutes'));
 app.use('/api/v1/nexa-config', require('./routes/nexaConfigRoutes'));
 app.use('/api/v1/nexa-global-config', require('./routes/nexaGlobalConfigRoutes'));
@@ -60,7 +59,6 @@ app.use('/api/v1/enrollments', require('./routes/progressRoutes'));
 app.use('/api/v1/waitlist', require('./routes/waitlistRoutes'));
 app.use('/api/v1/coupons', require('./routes/couponRoutes'));
 app.use('/api/v1/payouts', require('./routes/payoutRoutes'));
-app.use('/api/v1/referrals', require('./routes/referralRoutes'));
 app.use('/api/v1/certificates', require('./routes/certificateRoutes'));
 app.use('/api/v1/questions', require('./routes/questionRoutes'));
 app.use('/api/v1/announcements', require('./routes/announcementRoutes'));

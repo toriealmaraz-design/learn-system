@@ -9,13 +9,13 @@ const { requirePermission } = require('../middleware/rbac');
 const payoutController = require('../controllers/payoutController');
 
 // Authenticated: payout history
-router.get('/', authenticate, requirePermission('affiliate:read'), payoutController.getPayoutHistory);
+router.get('/', authenticate, payoutController.getPayoutHistory);
 
 // Authenticated: request a payout
-router.post('/request', authenticate, requirePermission('affiliate:manage'), payoutController.requestPayout);
+router.post('/request', authenticate, payoutController.requestPayout);
 
 // Authenticated: get available balance
-router.get('/balance', authenticate, requirePermission('affiliate:read'), payoutController.getBalance);
+router.get('/balance', authenticate, payoutController.getBalance);
 
 // Admin: list all payouts with filters
 router.get('/admin', authenticate, requirePermission('admin:metrics'), payoutController.listAllPayouts);

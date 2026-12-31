@@ -76,7 +76,7 @@ async function register(req, res) {
     }
 
     // Validate role
-    const validRoles = ['ADMIN', 'CREATOR', 'AFFILIATE', 'STUDENT'];
+    const validRoles = ['ADMIN', 'CREATOR', 'STUDENT'];
     const userRole = validRoles.includes(role) ? role : 'STUDENT';
 
     // Hash password only if not social login (bcryptjs, salt rounds >= 10 per SRS 7.2)

@@ -115,7 +115,6 @@ async function getGlobalMetrics(req, res) {
       totalRevenue,
       totalPlatformFees,
       totalCreatorEarnings,
-      totalAffiliateEarnings,
       recentOrders,
     ] = await Promise.all([
       prisma.course.count(),
@@ -134,10 +133,6 @@ async function getGlobalMetrics(req, res) {
         where: { paymentStatus: 'SUCCESSFUL' },
         _sum: { creatorShareGhs: true },
       }),
-      prisma.commission.aggregate({
-        where: { status: 'CLEARED' },
-        _sum: { amountGhs: true },
-      }),
       prisma.order.findMany({
         where: { paymentStatus: 'SUCCESSFUL' },
         orderBy: { createdAt: 'desc' },
@@ -145,7 +140,6 @@ async function getGlobalMetrics(req, res) {
         include: {
           course: { select: { title: true, slug: true } },
           student: { select: { fullName: true, email: true } },
-          affiliateLink: { select: { affiliateCode: true } },
         },
       }),
     ]);
@@ -173,7 +167,6 @@ async function getGlobalMetrics(req, res) {
           totalRevenueGhs: totalRevenue._sum.totalAmountGhs || 0,
           totalPlatformFeesGhs: totalPlatformFees._sum.platformFeeGhs || 0,
           totalCreatorEarningsGhs: totalCreatorEarnings._sum.creatorShareGhs || 0,
-          totalAffiliateEarningsGhs: totalAffiliateEarnings._sum.amountGhs || 0,
           platformMarginPercent: totalRevenue._sum.totalAmountGhs > 0
             ? parseFloat((((totalPlatformFees._sum.platformFeeGhs || 0) / (totalRevenue._sum.totalAmountGhs || 1)) * 100).toFixed(2))
             : 0,
@@ -184,60 +177,6 @@ async function getGlobalMetrics(req, res) {
 
   } catch (error) {
     console.error('getGlobalMetrics error:', error);
-    return res.status(500).json({ success: false, statusCode: 500, message: 'Internal server error' });
-  }
-}
-
-// ─── AFFILIATE LEADERBOARD ───────────────────────────────────────
-async function getAffiliateLeaderboard(req, res) {
-  try {
-    const affiliates = await prisma.user.findMany({
-      where: { role: 'AFFILIATE' },
-      select: {
-        id: true,
-        fullName: true,
-        email: true,
-        createdAt: true,
-        _count: { select: { affiliateLinks: { where: { clickCount: { gt: 0 } } } } },
-        affiliateLinks: {
-          select: {
-            clickCount: true,
-            orders: { where: { paymentStatus: 'SUCCESSFUL' } },
-          },
-        },
-        commissions: {
-          where: { status: 'CLEARED' },
-          select: { amountGhs: true },
-        },
-      },
-      orderBy: { createdAt: 'desc' },
-      take: 20,
-    });
-
-    const enriched = affiliates
-      .map(a => {
-        const totalClicks = a.affiliateLinks.reduce((sum, l) => sum + (l.clickCount || 0), 0);
-        const totalConversions = a.affiliateLinks.reduce((sum, l) => sum + (l.orders?.length || 0), 0);
-        const totalEarnedGhs = a.commissions.reduce((sum, c) => sum + parseFloat(c.amountGhs || 0), 0);
-        return {
-          id: a.id,
-          fullName: a.fullName,
-          email: a.email,
-          totalClicks,
-          totalConversions,
-          totalEarnedGhs,
-        };
-      })
-      .sort((a, b) => b.totalEarnedGhs - a.totalEarnedGhs);
-
-    return res.status(200).json({
-      success: true,
-      statusCode: 200,
-      message: 'Affiliate leaderboard retrieved.',
-      data: enriched,
-    });
-  } catch (error) {
-    console.error('getAffiliateLeaderboard error:', error);
     return res.status(500).json({ success: false, statusCode: 500, message: 'Internal server error' });
   }
 }
@@ -265,7 +204,7 @@ async function getUserGrid(req, res) {
           role: true,
           phone: true,
           createdAt: true,
-          _count: { select: { createdCourses: true, studentOrders: true, affiliateLinks: true } },
+          _count: { select: { createdCourses: true, studentOrders: true } },
         },
       }),
       prisma.user.count({ where }),
@@ -302,7 +241,7 @@ async function updateUserRole(req, res) {
     const { userId } = req.params;
     const { role } = req.body;
 
-    const validRoles = ['ADMIN', 'CREATOR', 'AFFILIATE', 'STUDENT'];
+    const validRoles = ['ADMIN', 'CREATOR', 'STUDENT'];
     if (!validRoles.includes(role)) {
       return res.status(400).json({
         success: false,
@@ -602,7 +541,6 @@ module.exports = {
   rejectCourse,
   updateCourseStatus,
   getGlobalMetrics,
-  getAffiliateLeaderboard,
   getUserGrid,
   updateUserRole,
   getSystemAssets,

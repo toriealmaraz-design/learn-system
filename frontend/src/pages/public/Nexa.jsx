@@ -21,7 +21,6 @@ import NexaAvatar from '../../components/common/NexaAvatar';
 const MOCK_CONVERSATIONS = [
   { id: 'c1', title: 'Creator earnings overview', date: 'Today' },
   { id: 'c2', title: 'How to increase course sales', date: 'Yesterday' },
-  { id: 'c3', title: 'Affiliate link strategy', date: 'Jul 12' },
   { id: 'c4', title: 'Student progress help', date: 'Jul 10' },
   { id: 'c5', title: 'Platform analytics', date: 'Jul 08' },
 ];
@@ -30,7 +29,6 @@ const MOCK_CONVERSATIONS = [
 const SUGGESTED_PROMPTS = [
   { icon: Zap, text: 'Give me a platform overview' },
   { icon: Zap, text: 'How are my courses performing?' },
-  { icon: Zap, text: 'Summarize my affiliate metrics' },
   { icon: Zap, text: 'What courses are pending review?' },
 ];
 

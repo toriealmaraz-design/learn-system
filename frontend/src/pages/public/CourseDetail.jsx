@@ -126,7 +126,6 @@ export default function CourseDetail() {
               { label: 'Course Type', value: course.type === 'IN_PERSON_LAB' ? 'In-Person Lab' : 'Digital' },
               { label: 'Duration', value: course.labDates || 'Self-paced' },
               { label: 'Platform Fee', value: '10%' },
-              { label: 'Affiliate Rate', value: `${(course.affiliateRate || 0) * 100}%` },
             ].map(item => (
               <div key={item.label} className="bg-white/5 rounded-nexuslearn p-3">
                 <p className="text-xs text-white/50 uppercase tracking-wider mb-1">{item.label}</p>

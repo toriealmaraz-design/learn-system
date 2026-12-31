@@ -40,11 +40,6 @@ const TYPE_CONFIG = {
     color: 'text-emerald-400 bg-emerald-500/20',
     label: 'Payout Processed',
   },
-  AFFILIATE_SALE: {
-    Icon: ShoppingBag,
-    color: 'text-purple-400 bg-purple-500/20',
-    label: 'Affiliate Sale',
-  },
   NEW_REVIEW: {
     Icon: Star,
     color: 'text-amber-400 bg-amber-500/20',

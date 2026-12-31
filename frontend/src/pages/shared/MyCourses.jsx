@@ -1,5 +1,5 @@
 /**
- * Shared MyCourses Page — STUDENT & AFFILIATE portals
+ * Shared MyCourses Page — STUDENT portal
  * Browse all published courses or enrolled courses with progress tracking.
  *
  * Design: Dark #0F172A body, white cards, purple #7C3AED accents, Inter font

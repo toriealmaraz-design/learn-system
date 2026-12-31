@@ -60,22 +60,6 @@ async function nexaScopeMiddleware(req, res, next) {
         });
         break;
 
-      case 'AFFILIATE':
-        scopedContextData = await prisma.affiliateLink.findMany({
-          where: { affiliateId: decoded.userId },
-          include: {
-            course: { select: { title: true, priceGhs: true, affiliateRate: true, type: true } },
-            orders: { where: { paymentStatus: 'SUCCESSFUL' } },
-          },
-        });
-        // Add commission summary
-        const commissions = await prisma.commission.findMany({
-          where: { affiliateId: decoded.userId },
-          select: { amountGhs: true, status: true },
-        });
-        scopedContextData.commissionSummary = commissions;
-        break;
-
       case 'CREATOR':
         scopedContextData = await prisma.course.findMany({
           where: { creatorId: decoded.userId },
@@ -99,7 +83,7 @@ async function nexaScopeMiddleware(req, res, next) {
         });
         const totalOrders = await prisma.order.aggregate({
           where: { paymentStatus: 'SUCCESSFUL' },
-          _sum: { totalAmountGhs: true, platformFeeGhs: true, creatorShareGhs: true, affiliateShareGhs: true },
+          _sum: { totalAmountGhs: true, platformFeeGhs: true, creatorShareGhs: true },
           _count: { id: true },
         });
         const userStats = await prisma.user.groupBy({

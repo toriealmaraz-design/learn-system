@@ -26,13 +26,10 @@ const CreatorDashboard = lazy(() => import('./pages/creator/Dashboard'));
 const CreatorEarnings = lazy(() => import('./pages/creator/Earnings'));
 const CourseBuilder = lazy(() => import('./pages/creator/CourseBuilder'));
 const CoursePlayer = lazy(() => import('./pages/student/CoursePlayer'));
-const AffiliateDashboard = lazy(() => import('./pages/affiliate/Dashboard'));
-const LinkGenerator = lazy(() => import('./pages/affiliate/LinkGenerator'));
 const Nexa = lazy(() => import('./pages/public/Nexa'));
 const Profile = lazy(() => import('./pages/public/Profile'));
 const StudentProfile = lazy(() => import('./pages/student/Profile'));
 const CreatorProfile = lazy(() => import('./pages/creator/Profile'));
-const AffiliateProfile = lazy(() => import('./pages/affiliate/Profile'));
 const AdminStaging = lazy(() => import('./pages/admin/StagingQueue'));
 const AdminCourseApprovalDetail = lazy(() => import('./pages/admin/CourseApprovalDetail'));
 const AdminMetrics = lazy(() => import('./pages/admin/MetricsDashboard'));
@@ -46,8 +43,6 @@ const StudentWishlist = lazy(() => import('./pages/student/Wishlist'));
 const StudentCertificate = lazy(() => import('./pages/student/Certificate'));
 const StudentReviews = lazy(() => import('./pages/student/CourseReviews'));
 const StudentNexaHistory = lazy(() => import('./pages/student/NexaChatHistory'));
-const AffiliateLeaderboard = lazy(() => import('./pages/affiliate/Leaderboard'));
-const AffiliateReferral = lazy(() => import('./pages/affiliate/ReferralProgram'));
 const CreatorPayout = lazy(() => import('./pages/creator/Payout'));
 
 // ─── Loading fallback ────────────────────────────────────────
@@ -216,42 +211,13 @@ function AdminLayout({ children }) {
   );
 }
 
-// ─── Affiliate Layout (updated logout) ───────────────────────
-function AffiliateLayout({ children }) {
-  const { logout } = useAuth();
-  return (
-    <div className="min-h-screen bg-[#0F172A] text-white flex">
-      <aside className="w-60 min-h-screen bg-[#0B1120] border-r border-white/5 flex flex-col flex-shrink-0">
-        <div className="p-4 border-b border-white/5">
-          <PortalLogo portal="Affiliate" />
-        </div>
-        <nav className="flex-1 p-3 space-y-1">
-          <NavItem href="/affiliate" icon={Layout} label="Dashboard" />
-          <NavItem href="/affiliate/links" icon={Link2} label="My Links" />
-          <NavItem href="/affiliate/leaderboard" icon={Trophy} label="Leaderboard" />
-          <NavItem href="/affiliate/referral" icon={Users} label="Referral Program" />
-          <NavItem href="/affiliate/profile" icon={User} label="Profile" />
-        </nav>
-        <div className="p-3 border-t border-white/5">
-          <button onClick={logout} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-white/60 hover:bg-white/5 hover:text-white transition-all w-full">
-            <LogOut className="w-4 h-4 flex-shrink-0" /><span>Logout</span>
-          </button>
-        </div>
-      </aside>
-      <main className="flex-1 p-6 overflow-auto">
-        <Suspense fallback={<PageLoader />}>{children}</Suspense>
-      </main>
-    </div>
-  );
-}
-
 // ─── Protected Route ──────────────────────────────────────────
 function ProtectedRoute({ children, allowedRoles }) {
   const { isAuthenticated, user, loading } = useAuth();
   if (loading) return <PageLoader />;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
   if (allowedRoles && !allowedRoles.includes(user?.role)) {
-    const roleRoutes = { ADMIN: '/admin', CREATOR: '/creator', AFFILIATE: '/affiliate', STUDENT: '/student' };
+    const roleRoutes = { ADMIN: '/admin', CREATOR: '/creator', STUDENT: '/student' };
     return <Navigate to={roleRoutes[user.role] || '/'} replace />;
   }
   return children;
@@ -283,7 +249,6 @@ export default function App() {
                 <Route path="/profile" element={<Suspense fallback={<PageLoader />}><ProtectedRoute><Profile /></ProtectedRoute></Suspense>} />
                 <Route path="/student/profile" element={<Suspense fallback={<PageLoader />}><ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentProfile /></StudentLayout></ProtectedRoute></Suspense>} />
                 <Route path="/creator/profile" element={<Suspense fallback={<PageLoader />}><ProtectedRoute allowedRoles={['CREATOR']}><CreatorLayout><CreatorProfile /></CreatorLayout></ProtectedRoute></Suspense>} />
-                <Route path="/affiliate/profile" element={<Suspense fallback={<PageLoader />}><ProtectedRoute allowedRoles={['AFFILIATE']}><AffiliateLayout><AffiliateProfile /></AffiliateLayout></ProtectedRoute></Suspense>} />
                 <Route path="/admin" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminDashboard /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/staging" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminStaging /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/course/:courseId/review" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminCourseApprovalDetail /></AdminLayout></ProtectedRoute>} />
@@ -297,10 +262,6 @@ export default function App() {
                 <Route path="/creator/course/new" element={<ProtectedRoute allowedRoles={['CREATOR']}><CreatorLayout><CourseBuilder /></CreatorLayout></ProtectedRoute>} />
                 <Route path="/creator/course/:courseId/edit" element={<ProtectedRoute allowedRoles={['CREATOR']}><CreatorLayout><CourseBuilder /></CreatorLayout></ProtectedRoute>} />
                 <Route path="/creator/payout" element={<ProtectedRoute allowedRoles={['CREATOR']}><CreatorLayout><CreatorPayout /></CreatorLayout></ProtectedRoute>} />
-                <Route path="/affiliate" element={<ProtectedRoute allowedRoles={['AFFILIATE']}><AffiliateLayout><AffiliateDashboard /></AffiliateLayout></ProtectedRoute>} />
-                <Route path="/affiliate/links" element={<ProtectedRoute allowedRoles={['AFFILIATE']}><AffiliateLayout><LinkGenerator /></AffiliateLayout></ProtectedRoute>} />
-                <Route path="/affiliate/leaderboard" element={<ProtectedRoute allowedRoles={['AFFILIATE']}><AffiliateLayout><AffiliateLeaderboard /></AffiliateLayout></ProtectedRoute>} />
-                <Route path="/affiliate/referral" element={<ProtectedRoute allowedRoles={['AFFILIATE']}><AffiliateLayout><AffiliateReferral /></AffiliateLayout></ProtectedRoute>} />
                 <Route path="/student" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentDashboard /></StudentLayout></ProtectedRoute>} />
                 <Route path="/student/orders" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><OrderHistory /></StudentLayout></ProtectedRoute>} />
                 <Route path="/student/receipts/:orderId" element={<Suspense fallback={<PageLoader />}><ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><Receipt /></StudentLayout></ProtectedRoute></Suspense>} />

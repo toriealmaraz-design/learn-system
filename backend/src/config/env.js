@@ -35,7 +35,6 @@ module.exports = {
   platform: {
     feeRate: parseFloat(process.env.PLATFORM_FEE_RATE || '0.10'),
     labFeeRate: parseFloat(process.env.LAB_PLATFORM_FEE_RATE || '0.15'),
-    defaultAffiliateRate: parseFloat(process.env.DEFAULT_AFFILIATE_RATE || '0.30'),
   },
 
   nexa: {

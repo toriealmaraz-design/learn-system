@@ -46,7 +46,6 @@ module.exports = {
   // Revenue split defaults
   PLATFORM_FEE_RATE: platform.feeRate,        // 10% digital default
   LAB_PLATFORM_FEE_RATE: platform.labFeeRate, // 15% in-person lab default
-  DEFAULT_AFFILIATE_RATE: platform.defaultAffiliateRate, // 30% default
 
   // Commission clearing
   REFUND_WINDOW_HOURS: 7 * 24, // 7 days
