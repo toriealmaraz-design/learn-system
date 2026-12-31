@@ -71,7 +71,7 @@ function ModuleItem({ module, completedLessons, currentLessonId, onLessonSelect,
             const isCompleted = completedLessons.includes(lesson.id);
             const isCurrent = lesson.id === currentLessonId;
             return (
-              <div key={lesson.id} className={`flex items-center gap-2 px-4 py-2.5 transition-colors group ${isCurrent ? 'bg-[#7C3AED]/10' : 'hover:bg-slate-100 dark:hover:bg-white/5'}`}>
+              <div key={lesson.id} className={`flex items-center gap-2 px-4 py-3 transition-colors group ${isCurrent ? 'bg-[#7C3AED]/10' : 'hover:bg-slate-100 dark:hover:bg-white/5'}`}>
                 <button onClick={() => onLessonSelect(lesson)} className="flex items-center gap-2 flex-1 min-w-0 text-left">
                   {isCompleted ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /> : <Circle className="w-3.5 h-3.5 text-slate-900 dark:text-white/20 flex-shrink-0" />}
                   <LessonTypeIcon type={lesson.type} />
@@ -200,11 +200,11 @@ function LessonNav({ prev, next, onPrev, onNext }) {
   return (
     <div className="flex items-center justify-between mt-4">
       <button onClick={onPrev} disabled={!prev}
-        className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium transition-all ${prev ? 'bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-white/10' : 'bg-transparent border border-slate-200 dark:border-white/5 text-slate-900 dark:text-white/20 cursor-not-allowed'}`}>
+        className={`flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-medium transition-all ${prev ? 'bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-white/10' : 'bg-transparent border border-slate-200 dark:border-white/5 text-slate-900 dark:text-white/20 cursor-not-allowed'}`}>
         <ChevronLeft className="w-3.5 h-3.5" />{prev ? 'Previous' : 'First Lesson'}
       </button>
       <button onClick={onNext} disabled={!next}
-        className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium transition-all ${next ? 'bg-[#7C3AED] text-black hover:brightness-110' : 'bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white/20 cursor-not-allowed'}`}>
+        className={`flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-medium transition-all ${next ? 'bg-[#7C3AED] text-black hover:brightness-110' : 'bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white/20 cursor-not-allowed'}`}>
         {next ? 'Next Lesson' : 'Complete!'}<ChevronRightIcon className="w-3.5 h-3.5" />
       </button>
     </div>

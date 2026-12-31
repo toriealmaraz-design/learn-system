@@ -144,6 +144,53 @@ async function main() {
   });
   console.log(`[SEED] Module + 2 lessons created for ${course1.title}`);
 
+  // ── Create basic courses (included for all students) ──
+  const basicSubjects = [
+    { title: 'Basic English', slug: 'basic-english', desc: 'Core English reading, writing, and communication skills.' },
+    { title: 'Basic Math', slug: 'basic-math', desc: 'Fundamental arithmetic, algebra, and problem solving.' },
+    { title: 'Basic Science', slug: 'basic-science', desc: 'Introduction to science concepts and experiments.' },
+    { title: 'Basic Mathematics', slug: 'basic-mathematics', desc: 'Deeper mathematics foundations and applications.' },
+  ];
+
+  for (const subj of basicSubjects) {
+    const course = await prisma.course.upsert({
+      where: { slug: subj.slug },
+      update: {},
+      create: {
+        id: crypto.randomUUID(),
+        creatorId: creator.id,
+        title: subj.title,
+        slug: subj.slug,
+        description: subj.desc,
+        type: 'DIGITAL',
+        status: 'PUBLISHED',
+        priceGhs: 0,
+        isBasic: true,
+        teaserUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+      },
+    });
+    const mod = await prisma.module.create({
+      data: {
+        id: crypto.randomUUID(),
+        courseId: course.id,
+        title: 'Module 1: Getting Started',
+        orderIndex: 1,
+      },
+    });
+    await prisma.lesson.create({
+      data: {
+        id: crypto.randomUUID(),
+        moduleId: mod.id,
+        title: 'Lesson 1: Introduction',
+        videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+        content: 'Welcome to ' + subj.title + '.',
+        orderIndex: 1,
+        isFreePreview: true,
+      },
+    });
+    console.log(`[SEED] Basic course: ${course.title}`);
+  }
+
   // ── Create system assets ──
   const systemAssets = [
     { key: 'LOGO_MAIN', fileUrl: '/assets/branding/logo-main.svg', mimeType: 'image/svg+xml' },

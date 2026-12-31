@@ -14,7 +14,7 @@ async function getEnrollments(req, res) {
         course: {
           select: {
             id: true, title: true, slug: true, coverImageUrl: true,
-            type: true, priceGhs: true, hasOrderBump: true, orderBumpTitle: true,
+            type: true, priceGhs: true, isBasic: true, hasOrderBump: true, orderBumpTitle: true,
             creator: { select: { fullName: true } },
           },
         },

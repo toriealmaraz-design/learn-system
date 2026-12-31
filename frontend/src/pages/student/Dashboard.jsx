@@ -81,7 +81,7 @@ export default function StudentDashboard() {
           })().map(stat => {
             const Icon = stat.icon;
             return (
-              <div key={stat.label} className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-4 hover:border-white/20 transition-colors">
+              <div key={stat.label} className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-3 sm:p-4 hover:border-white/20 transition-colors">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-slate-600 dark:text-white/60"><Icon className="w-5 h-5" /></span>
                   <span className="text-xs font-medium text-slate-400 dark:text-white/40 uppercase tracking-wider">{stat.label}</span>
@@ -92,6 +92,23 @@ export default function StudentDashboard() {
           })}
         </div>
       )}
+
+      {/* My Basic Courses */}
+      <div className="mb-8">
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">My basic courses</h2>
+        {enrollments.filter(e => e.course?.isBasic).length === 0 ? (
+          <p className="text-sm text-slate-400 dark:text-white/40">No basic courses yet.</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {enrollments.filter(e => e.course?.isBasic).map(e => (
+              <Link key={e.id} to={`/student/course/${e.courseId}`} className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-3 sm:p-4 hover:border-white/20 transition-colors">
+                <h3 className="font-semibold text-slate-900 dark:text-white text-sm line-clamp-2">{e.course.title}</h3>
+                <p className="text-xs text-slate-400 dark:text-white/40 mt-1">{e.progress || 0}% complete</p>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
 
       {/* Course Marketplace Browse */}
       <section className="mb-8">

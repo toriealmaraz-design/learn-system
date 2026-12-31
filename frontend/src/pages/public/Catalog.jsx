@@ -79,6 +79,16 @@ function CourseCard({ course }) {
         <span className="absolute top-3 left-3 bg-[#7C3AED] text-white text-xs font-semibold px-2.5 py-1 rounded-full capitalize">
           {course.category || 'Other'}
         </span>
+        {course.isBasic && (
+          <span className="absolute top-3 right-3 bg-emerald-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full">
+            Basic (included)
+          </span>
+        )}
+        {!course.isBasic && (
+          <span className="absolute top-3 right-3 bg-slate-700 text-white text-xs font-semibold px-2.5 py-1 rounded-full">
+            Extra (marketplace)
+          </span>
+        )}
       </Link>
 
       {/* Card body */}
@@ -182,6 +192,7 @@ export default function Catalog() {
   const [category, setCategory] = useState('ALL');
   const [level, setLevel] = useState('ALL');
   const [priceFilter, setPriceFilter] = useState('ALL');
+  const [basicFilter, setBasicFilter] = useState('ALL');
   const [sort, setSort] = useState('NEWEST');
   const [error, setError] = useState(null);
 
@@ -202,6 +213,8 @@ export default function Catalog() {
       if (priceFilter === 'FREE') params.set('minPrice', '0');
       if (priceFilter === 'FREE') params.set('maxPrice', '0');
       if (priceFilter === 'PAID') params.set('minPrice', '0.01');
+      if (basicFilter === 'BASIC') params.set('basic', 'true');
+      if (basicFilter === 'EXTRA') params.set('basic', 'false');
       if (sort === 'NEWEST') params.set('sort', 'NEWEST');
       if (sort === 'POPULAR') params.set('sort', 'POPULAR');
       if (sort === 'PRICE_ASC') params.set('sort', 'PRICE_ASC');
@@ -215,7 +228,7 @@ export default function Catalog() {
     } finally {
       setLoading(false);
     }
-  }, [debouncedSearch, category, level, priceFilter, sort]);
+  }, [debouncedSearch, category, level, priceFilter, sort, basicFilter]);
 
   useEffect(() => {
     fetchCourses();
@@ -225,18 +238,21 @@ export default function Catalog() {
     category !== 'ALL' && { key: 'category', label: category, value: category },
     level !== 'ALL' && { key: 'level', label: level, value: level },
     priceFilter !== 'ALL' && { key: 'priceFilter', label: priceFilter === 'FREE' ? 'Free' : 'Paid', value: priceFilter },
+    basicFilter !== 'ALL' && { key: 'basicFilter', label: basicFilter === 'BASIC' ? 'Basic' : 'Extra', value: basicFilter },
   ].filter(Boolean);
 
   const removeFilter = key => {
     if (key === 'category') setCategory('ALL');
     if (key === 'level') setLevel('ALL');
     if (key === 'priceFilter') setPriceFilter('ALL');
+    if (key === 'basicFilter') setBasicFilter('ALL');
   };
 
   const clearAll = () => {
     setCategory('ALL');
     setLevel('ALL');
     setPriceFilter('ALL');
+    setBasicFilter('ALL');
     setSearch('');
   };
 
@@ -261,6 +277,12 @@ export default function Catalog() {
     { value: 'ALL', label: 'All Prices' },
     { value: 'FREE', label: 'Free' },
     { value: 'PAID', label: 'Paid' },
+  ];
+
+  const basicOptions = [
+    { value: 'ALL', label: 'All Courses' },
+    { value: 'BASIC', label: 'Basic' },
+    { value: 'EXTRA', label: 'Extra (Marketplace)' },
   ];
 
   const sortOptions = [
@@ -342,6 +364,13 @@ export default function Catalog() {
               onChange={setPriceFilter}
               options={priceOptions}
               className="w-40"
+            />
+
+            <SelectField
+              value={basicFilter}
+              onChange={setBasicFilter}
+              options={basicOptions}
+              className="w-44"
             />
 
             {/* Active filter pills */}
