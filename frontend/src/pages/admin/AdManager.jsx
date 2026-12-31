@@ -327,7 +327,7 @@ export default function AdManager() {
         title: 'Master New Skills Online',
         body: 'Join expert-led courses and learn at your own pace.',
         imageUrl: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&q=80',
-        linkUrl: 'https://nexuslearn.io/courses/high-ticket-sales',
+        linkUrl: '/courses',
         ctaText: 'Enroll Now',
         placement: 'LANDING_HERO',
         targetRoles: '',

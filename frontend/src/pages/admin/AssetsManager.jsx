@@ -16,9 +16,6 @@ const ASSET_LIST = [
   { key: 'LOGO_NEXA', label: 'Nexa Logo', description: 'Nexa AI assistant logo' },
   { key: 'PLACEHOLDER_COURSE', label: 'Course Placeholder', description: 'Default course cover image' },
   { key: 'PLACEHOLDER_AVATAR', label: 'Avatar Placeholder', description: 'Default user avatar' },
-  { key: 'PAYMENT_MOMO_MTN', label: 'MoMo MTN Badge', description: 'MTN Mobile Money payment icon' },
-  { key: 'PAYMENT_MOMO_TELECEL', label: 'MoMo Telecel Badge', description: 'Telecel Mobile Money payment icon' },
-  { key: 'PAYMENT_MOMO_AT', label: 'MoMo AT Badge', description: 'AT Mobile Money payment icon' },
 ];
 
 function AssetCard({ asset, existing, isEditing, onStartEdit, onSave, onCancel }) {

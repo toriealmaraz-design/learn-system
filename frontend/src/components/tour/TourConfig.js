@@ -220,7 +220,7 @@ export const TOUR_STEPS = {
       selector: '[data-tour="admin-asset-manager"]',
       title: 'Asset Manager — Platform Branding',
       subtitle: 'Branding',
-      body: 'Manage the platform\'s visual assets: main logo, light logo variant, Nexa avatar, course placeholder image, and payment method badges (MoMo MTN, Telecel, AT). Upload new versions to update branding across the entire platform instantly.',
+      body: 'Manage the platform\'s visual assets: main logo, light logo variant, Nexa avatar, and course placeholder image. Upload new versions to update branding across the entire platform instantly.',
       hint: 'Update the course placeholder to a branded image that matches your platform\'s style!',
       position: 'top',
       icon: 'Image',

@@ -20,7 +20,7 @@ import NexaAvatar from '../../components/common/NexaAvatar';
 // ─── Mock conversation history ──────────────────────────────────
 const MOCK_CONVERSATIONS = [
   { id: 'c1', title: 'Creator earnings overview', date: 'Today' },
-  { id: 'c2', title: 'How to increase course sales', date: 'Yesterday' },
+  { id: 'c2', title: 'How to study effectively', date: 'Yesterday' },
   { id: 'c4', title: 'Student progress help', date: 'Jul 10' },
   { id: 'c5', title: 'Platform analytics', date: 'Jul 08' },
 ];

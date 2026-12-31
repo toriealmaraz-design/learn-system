@@ -261,7 +261,6 @@ export default function Catalog() {
     { value: 'Technology', label: 'Technology' },
     { value: 'Business', label: 'Business' },
     { value: 'Design', label: 'Design' },
-    { value: 'Marketing', label: 'Marketing' },
     { value: 'Health', label: 'Health' },
     { value: 'Other', label: 'Other' },
   ];
