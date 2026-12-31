@@ -184,7 +184,7 @@ export default function CourseDetail() {
                 <div className="p-4 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#0F172A] flex items-center justify-between">
                   <div>
                     <span className="text-xs font-semibold text-slate-400 dark:text-white/40 uppercase tracking-wider">Module {mi + 1}</span>
-                    <h3 className="text-base font-bold text-slate-900 dark:text-white">{module.title}</h3>
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white">{module?.title}</h3>
                   </div>
                   <span className="text-sm text-slate-400 dark:text-white/40">{module.lessons?.length || 0} lessons</span>
                 </div>
@@ -193,7 +193,7 @@ export default function CourseDetail() {
                     <div key={lesson.id} className="flex items-center gap-3 py-2 border-b border-slate-200 dark:border-white/5 last:border-0">
                       <span className="text-xs font-mono text-slate-300 dark:text-white/30 w-6">{String(li + 1).padStart(2, '0')}</span>
                       <div className="flex-1">
-                        <p className="text-sm font-medium text-slate-900 dark:text-white">{lesson.title}</p>
+                        <p className="text-sm font-medium text-slate-900 dark:text-white">{lesson?.title}</p>
                         {lesson.isFreePreview && <span className="text-xs text-[#7C3AED] ml-2">Free Preview</span>}
                       </div>
                       <div className="flex items-center gap-2">

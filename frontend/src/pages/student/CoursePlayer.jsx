@@ -428,16 +428,16 @@ export default function CoursePlayer() {
             <><div className="skeleton-shimmer h-6 w-3/4 rounded mb-3" /><ModuleSkeleton /><ModuleSkeleton /></>
           ) : (
             <>
-              {activeTab === 'syllabus' && (
+              {activeTab === 'syllabus' && course && (
                 <>
                   <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-4">
                     <h2 className="text-base font-bold text-slate-900 dark:text-white mb-1 line-clamp-2">{course.title}</h2>
                     <p className="text-xs text-slate-400 dark:text-white/40 mb-4 line-clamp-2">{course.description}</p>
                     <ProgressBar completed={completedLessons.length} total={allLessons.length} />
-                    <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-white/40"><span>{allLessons.length} lessons</span><span>·</span><span>{course.modules?.length} modules</span></div>
+                    <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-white/40"><span>{allLessons.length} lessons</span><span>·</span><span>{course?.modules?.length} modules</span></div>
                   </div>
                   <div className="space-y-3">
-                    {course.modules?.map(module => (
+                    {course?.modules?.map(module => (
                       <ModuleItem key={module.id} module={module} completedLessons={completedLessons}
                         currentLessonId={currentLesson?.id} onLessonSelect={setCurrentLesson} onMarkComplete={markComplete} />
                     ))}
