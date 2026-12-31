@@ -47,7 +47,7 @@ export default function ForgotPassword() {
   return (
     <>
       <style>{ANIM_STYLES}</style>
-      <div className="min-h-screen bg-[#0F172A] text-white flex items-center justify-center px-4">
+      <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white flex items-center justify-center px-4">
         <div className="w-full max-w-md">
           {/* Logo */}
           <Link to="/" className="block text-center mb-6 animate-fade-slide-up hover:opacity-90 transition-opacity">
@@ -55,20 +55,20 @@ export default function ForgotPassword() {
               <div className="w-10 h-10 bg-[#7C3AED] rounded-lg flex items-center justify-center">
                 <span className="text-black font-bold text-xl">N</span>
               </div>
-              <span className="text-xl font-bold text-white">NexusLearn</span>
+              <span className="text-xl font-bold text-slate-900 dark:text-white">NexusLearn</span>
             </div>
           </Link>
 
           {/* Card */}
           <div
-            className="bg-[#1E1B4B] border border-white/10 rounded-2xl p-6 animate-fade-slide-up"
+            className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl p-6 animate-fade-slide-up"
             style={{ boxShadow: '0 0 0 1px rgba(124,58,237,0.1), 0 0 30px rgba(124,58,237,0.12), 0 10px 15px -3px rgba(15,23,42,0.4), 0 4px 6px -2px rgba(15,23,42,0.2)' }}
           >
             {!success ? (
               <>
                 <div className="mb-6 text-center">
-                  <h1 className="text-2xl font-bold text-white mb-1">Reset your password</h1>
-                  <p className="text-white/40 text-sm">Enter your email and we will send you a reset link</p>
+                  <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">Reset your password</h1>
+                  <p className="text-slate-400 dark:text-white/40 text-sm">Enter your email and we will send you a reset link</p>
                 </div>
 
                 {error && (
@@ -82,13 +82,13 @@ export default function ForgotPassword() {
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-white/80 mb-1.5">Email Address</label>
+                    <label className="block text-sm font-medium text-slate-800 dark:text-white/80 mb-1.5">Email Address</label>
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       autoComplete="email"
-                      className="w-full px-4 py-2.5 bg-[#0F172A] border border-white/20 rounded-xl text-white text-sm placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-opacity-50 focus:border-transparent transition-all duration-200 hover:border-white/30"
+                      className="w-full px-4 py-2.5 bg-slate-50 dark:bg-[#0F172A] border border-white/20 rounded-xl text-slate-900 dark:text-white text-sm placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-opacity-50 focus:border-transparent transition-all duration-200 hover:border-white/30"
                       placeholder="you@example.com"
                       required
                     />
@@ -118,11 +118,11 @@ export default function ForgotPassword() {
                 <div className="flex justify-center mb-4">
                   <CheckCircle className="w-12 h-12 text-[#7C3AED]" />
                 </div>
-                <h2 className="text-xl font-bold text-white mb-2">Check your email</h2>
-                <p className="text-white/50 text-sm mb-6">
-                  If <span className="text-white/70">{email}</span> is registered, a reset link has been sent.
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Check your email</h2>
+                <p className="text-slate-500 dark:text-white/50 text-sm mb-6">
+                  If <span className="text-slate-700 dark:text-white/70">{email}</span> is registered, a reset link has been sent.
                 </p>
-                <p className="text-white/30 text-xs mb-6">
+                <p className="text-slate-300 dark:text-white/30 text-xs mb-6">
                   You can close this tab.
                 </p>
                 <Link
@@ -135,7 +135,7 @@ export default function ForgotPassword() {
             )}
 
             <div className="mt-6 text-center">
-              <span className="text-white/40 text-sm">Remember your password? </span>
+              <span className="text-slate-400 dark:text-white/40 text-sm">Remember your password? </span>
               <Link to="/login" className="text-[#7C3AED] font-medium hover:underline text-sm">
                 Back to Sign In
               </Link>

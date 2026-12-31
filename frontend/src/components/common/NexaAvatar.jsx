@@ -24,7 +24,7 @@ export default function NexaAvatar({ size = 'md' }) {
       className={`${sizes[size] || sizes.md} bg-[#7C3AED] rounded-full flex items-center justify-center flex-shrink-0`}
       aria-label="Nexa AI Assistant"
     >
-      <Sparkles className={`${iconSizes[size] || iconSizes.md} text-white`} />
+      <Sparkles className={`${iconSizes[size] || iconSizes.md} text-slate-900 dark:text-white`} />
     </div>
   );
 }

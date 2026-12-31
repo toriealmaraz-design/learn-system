@@ -36,12 +36,12 @@ const STATUS_CONFIG = {
 };
 
 function SkeletonLine({ className = 'h-4 w-full' }) {
-  return <div className={`bg-white/5 rounded animate-pulse ${className}`} />;
+  return <div className={`bg-slate-100 dark:bg-white/5 rounded animate-pulse ${className}`} />;
 }
 
 function SkeletonCard({ className = '' }) {
   return (
-    <div className={`bg-[#1E293B] border border-white/10 rounded-xl p-6 ${className}`}>
+    <div className={`bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl p-6 ${className}`}>
       <SkeletonLine className="h-5 w-1/3 mb-4" />
       <div className="space-y-3">
         <SkeletonLine />
@@ -66,35 +66,35 @@ function LessonTypeIcon({ type }) {
   if (lower.includes('video')) return <Video className="w-4 h-4 text-[#7C3AED]" />;
   if (lower.includes('quiz') || lower.includes('exam')) return <HelpCircle className="w-4 h-4 text-amber-400" />;
   if (lower.includes('reading') || lower.includes('pdf') || lower.includes('doc')) return <FileText className="w-4 h-4 text-blue-400" />;
-  return <BookOpen className="w-4 h-4 text-white/40" />;
+  return <BookOpen className="w-4 h-4 text-slate-400 dark:text-white/40" />;
 }
 
 function ModuleAccordion({ module, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div className="border border-white/10 rounded-xl overflow-hidden">
+    <div className="border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden">
       <button
         onClick={() => setOpen(o => !o)}
-        className="w-full flex items-center justify-between px-5 py-4 bg-[#1E293B]/60 hover:bg-[#1E293B] transition-colors text-left"
+        className="w-full flex items-center justify-between px-5 py-4 bg-white dark:bg-[#1E293B]/60 hover:bg-white dark:bg-[#1E293B] transition-colors text-left"
       >
         <div className="flex items-center gap-3">
-          <span className="text-white font-medium">{module.title}</span>
-          <span className="text-xs text-white/40">{module.lessons?.length || 0} lessons</span>
+          <span className="text-slate-900 dark:text-white font-medium">{module.title}</span>
+          <span className="text-xs text-slate-400 dark:text-white/40">{module.lessons?.length || 0} lessons</span>
         </div>
         {open
-          ? <ChevronUp className="w-4 h-4 text-white/40 flex-shrink-0" />
-          : <ChevronDown className="w-4 h-4 text-white/40 flex-shrink-0" />
+          ? <ChevronUp className="w-4 h-4 text-slate-400 dark:text-white/40 flex-shrink-0" />
+          : <ChevronDown className="w-4 h-4 text-slate-400 dark:text-white/40 flex-shrink-0" />
         }
       </button>
       {open && (
         <div className="divide-y divide-white/5">
           {(module.lessons || []).map((lesson, i) => (
-            <div key={lesson.id || i} className="flex items-center gap-3 px-5 py-3 bg-[#0F172A]/50">
+            <div key={lesson.id || i} className="flex items-center gap-3 px-5 py-3 bg-slate-50 dark:bg-[#0F172A]/50">
               <LessonTypeIcon type={lesson.type} />
-              <span className="text-sm text-white/70 flex-1">{lesson.title}</span>
+              <span className="text-sm text-slate-700 dark:text-white/70 flex-1">{lesson.title}</span>
               {lesson.durationMinutes && (
-                <span className="text-xs text-white/30 flex items-center gap-1">
+                <span className="text-xs text-slate-300 dark:text-white/30 flex items-center gap-1">
                   <Clock className="w-3 h-3" />
                   {lesson.durationMinutes}m
                 </span>
@@ -111,10 +111,10 @@ function ActionModal({ title, children, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-[#1E293B] border border-white/10 rounded-2xl p-6 w-full max-w-md shadow-2xl">
+      <div className="relative bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-2xl p-6 w-full max-w-md shadow-2xl">
         <div className="flex items-center justify-between mb-5">
-          <h3 className="text-lg font-bold text-white">{title}</h3>
-          <button onClick={onClose} className="text-white/40 hover:text-white transition-colors">
+          <h3 className="text-lg font-bold text-slate-900 dark:text-white">{title}</h3>
+          <button onClick={onClose} className="text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -131,17 +131,17 @@ function ActivityLog({ entries }) {
         <div key={entry.id || i} className="flex gap-4">
           <div className="flex flex-col items-center">
             <div className={`w-3 h-3 rounded-full border-2 ${STATUS_CONFIG[entry.status]?.badge.split(' ')[0] || 'bg-white/20 border-white/20'}`} />
-            {i < entries.length - 1 && <div className="w-px flex-1 bg-white/10 mt-1" />}
+            {i < entries.length - 1 && <div className="w-px flex-1 bg-slate-200 dark:bg-white/10 mt-1" />}
           </div>
           <div className="pb-5">
             <div className="flex items-center gap-2 mb-1">
               <StatusBadge status={entry.status} />
-              <span className="text-xs text-white/40">
+              <span className="text-xs text-slate-400 dark:text-white/40">
                 {new Date(entry.timestamp).toLocaleString()}
               </span>
             </div>
             {entry.note && (
-              <p className="text-sm text-white/60 bg-white/5 rounded-lg px-3 py-2 border border-white/5 mt-1">
+              <p className="text-sm text-slate-600 dark:text-white/60 bg-slate-100 dark:bg-white/5 rounded-lg px-3 py-2 border border-slate-200 dark:border-white/5 mt-1">
                 {entry.note}
               </p>
             )}
@@ -234,10 +234,10 @@ export default function CourseApprovalDetail() {
   if (error || !course) {
     return (
       <div className="max-w-4xl">
-        <div className="bg-[#1E293B] border border-white/10 rounded-xl p-10 text-center">
+        <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl p-10 text-center">
           <XCircle className="w-10 h-10 text-red-400 mx-auto mb-4" />
-          <h2 className="text-lg font-bold text-white mb-2">Course Not Found</h2>
-          <p className="text-white/50 text-sm mb-6">{error || 'This course does not exist or is no longer in staging.'}</p>
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Course Not Found</h2>
+          <p className="text-slate-500 dark:text-white/50 text-sm mb-6">{error || 'This course does not exist or is no longer in staging.'}</p>
           <Link
             to="/admin/staging"
             className="inline-flex items-center gap-2 px-4 py-2 bg-[#7C3AED] text-black text-sm font-medium rounded-xl hover:bg-[#8b5cf6] transition-colors"
@@ -271,15 +271,15 @@ export default function CourseApprovalDetail() {
       <div className="mb-6">
         <Link
           to="/admin/staging"
-          className="inline-flex items-center gap-2 text-white/50 hover:text-white transition-colors text-sm mb-4"
+          className="inline-flex items-center gap-2 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:text-white transition-colors text-sm mb-4"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Staging Queue
         </Link>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-white leading-tight">{course.title}</h1>
-            <p className="text-white/40 text-sm mt-1">
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white leading-tight">{course.title}</h1>
+            <p className="text-slate-400 dark:text-white/40 text-sm mt-1">
               Submitted {new Date(course.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
             </p>
           </div>
@@ -289,24 +289,24 @@ export default function CourseApprovalDetail() {
 
       <div className="space-y-6 pb-32 md:pb-8">
         {/* Creator info */}
-        <div className="bg-[#1E293B] border border-white/10 rounded-xl p-6">
-          <h2 className="text-sm font-semibold text-white/40 uppercase tracking-wider mb-4">Creator</h2>
+        <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl p-6">
+          <h2 className="text-sm font-semibold text-slate-400 dark:text-white/40 uppercase tracking-wider mb-4">Creator</h2>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-white font-medium">{course.creator?.fullName || 'Unknown'}</p>
-              <p className="text-white/50 text-sm mt-0.5">{course.creator?.email || '—'}</p>
-              <p className="text-white/30 text-xs mt-1">
+              <p className="text-slate-900 dark:text-white font-medium">{course.creator?.fullName || 'Unknown'}</p>
+              <p className="text-slate-500 dark:text-white/50 text-sm mt-0.5">{course.creator?.email || '—'}</p>
+              <p className="text-slate-300 dark:text-white/30 text-xs mt-1">
                 {course.creator?._count?.createdCourses || 0} previously approved course{course.creator?._count?.createdCourses !== 1 ? 's' : ''}
               </p>
             </div>
             <div className="text-right">
-              <GraduationCap className="w-5 h-5 text-white/20 ml-auto mb-1" />
+              <GraduationCap className="w-5 h-5 text-slate-900 dark:text-white/20 ml-auto mb-1" />
             </div>
           </div>
         </div>
 
         {/* Course content preview */}
-        <div className="bg-[#1E293B] border border-white/10 rounded-xl overflow-hidden">
+        <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden">
           {/* Cover */}
           {course.coverImageUrl ? (
             <div className="h-48 overflow-hidden">
@@ -317,7 +317,7 @@ export default function CourseApprovalDetail() {
           )}
 
           <div className="p-6">
-            <h2 className="text-sm font-semibold text-white/40 uppercase tracking-wider mb-4">Course Details</h2>
+            <h2 className="text-sm font-semibold text-slate-400 dark:text-white/40 uppercase tracking-wider mb-4">Course Details</h2>
 
             <div className="grid grid-cols-2 gap-4 mb-6">
               {[
@@ -328,10 +328,10 @@ export default function CourseApprovalDetail() {
                 { icon: Clock,       label: 'Price',     value: `GH\u8373 ${(course.priceGhs || 0).toFixed(2)}` },
               ].map(({ icon: Icon, label, value }) => (
                 <div key={label} className="flex items-center gap-2">
-                  <Icon className="w-4 h-4 text-white/30 flex-shrink-0" />
+                  <Icon className="w-4 h-4 text-slate-300 dark:text-white/30 flex-shrink-0" />
                   <div>
-                    <p className="text-xs text-white/30">{label}</p>
-                    <p className="text-sm text-white font-medium">{value || '—'}</p>
+                    <p className="text-xs text-slate-300 dark:text-white/30">{label}</p>
+                    <p className="text-sm text-slate-900 dark:text-white font-medium">{value || '—'}</p>
                   </div>
                 </div>
               ))}
@@ -339,18 +339,18 @@ export default function CourseApprovalDetail() {
 
             {course.description && (
               <div className="mb-6">
-                <p className="text-xs text-white/30 mb-1">Description</p>
-                <p className="text-sm text-white/70 leading-relaxed">{course.description}</p>
+                <p className="text-xs text-slate-300 dark:text-white/30 mb-1">Description</p>
+                <p className="text-sm text-slate-700 dark:text-white/70 leading-relaxed">{course.description}</p>
               </div>
             )}
 
             {/* Prerequisites */}
             {course.prerequisites?.length > 0 && (
               <div className="mb-6">
-                <p className="text-xs text-white/30 mb-2">Prerequisites</p>
+                <p className="text-xs text-slate-300 dark:text-white/30 mb-2">Prerequisites</p>
                 <div className="flex flex-wrap gap-2">
                   {course.prerequisites.map((p, i) => (
-                    <span key={i} className="text-xs px-2 py-1 bg-white/5 border border-white/10 rounded-lg text-white/60">
+                    <span key={i} className="text-xs px-2 py-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg text-slate-600 dark:text-white/60">
                       {p}
                     </span>
                   ))}
@@ -360,8 +360,8 @@ export default function CourseApprovalDetail() {
 
             {/* Certificate */}
             <div className="flex items-center gap-2 mb-6">
-              <Award className={`w-4 h-4 ${course.certificateEligible ? 'text-emerald-400' : 'text-white/20'}`} />
-              <span className={`text-sm ${course.certificateEligible ? 'text-emerald-400' : 'text-white/40'}`}>
+              <Award className={`w-4 h-4 ${course.certificateEligible ? 'text-emerald-400' : 'text-slate-900 dark:text-white/20'}`} />
+              <span className={`text-sm ${course.certificateEligible ? 'text-emerald-400' : 'text-slate-400 dark:text-white/40'}`}>
                 {course.certificateEligible ? 'Eligible for certificate' : 'No certificate'}
               </span>
             </div>
@@ -369,7 +369,7 @@ export default function CourseApprovalDetail() {
             {/* Modules */}
             {course.modules?.length > 0 && (
               <div>
-                <p className="text-xs text-white/30 mb-3">Curriculum ({course.modules.length} module{course.modules.length !== 1 ? 's' : ''})</p>
+                <p className="text-xs text-slate-300 dark:text-white/30 mb-3">Curriculum ({course.modules.length} module{course.modules.length !== 1 ? 's' : ''})</p>
                 <div className="space-y-2">
                   {course.modules
                     .sort((a, b) => a.orderIndex - b.orderIndex)
@@ -383,14 +383,14 @@ export default function CourseApprovalDetail() {
         </div>
 
         {/* Activity log */}
-        <div className="bg-[#1E293B] border border-white/10 rounded-xl p-6">
-          <h2 className="text-sm font-semibold text-white/40 uppercase tracking-wider mb-6">Activity Log</h2>
+        <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl p-6">
+          <h2 className="text-sm font-semibold text-slate-400 dark:text-white/40 uppercase tracking-wider mb-6">Activity Log</h2>
           <ActivityLog entries={activityLog} />
         </div>
       </div>
 
       {/* Sticky action panel */}
-      <div className="fixed bottom-0 left-0 right-0 md:left-60 bg-[#0F172A]/95 backdrop-blur-md border-t border-white/10 p-4 flex gap-3 z-40">
+      <div className="fixed bottom-0 left-0 right-0 md:left-60 bg-slate-50 dark:bg-[#0F172A]/95 backdrop-blur-md border-t border-slate-200 dark:border-white/10 p-4 flex gap-3 z-40">
         <button
           onClick={() => setRejectModal(true)}
           className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-red-600/20 border border-red-500/30 text-red-400 text-sm font-medium rounded-xl hover:bg-red-600/30 transition-colors"
@@ -410,7 +410,7 @@ export default function CourseApprovalDetail() {
       {/* Approve modal */}
       {approveModal && (
         <ActionModal title="Approve Course" onClose={() => { setApproveModal(false); setApproveNote(''); }}>
-          <p className="text-white/60 text-sm mb-4">
+          <p className="text-slate-600 dark:text-white/60 text-sm mb-4">
             This course will be published and made available to students. Optionally add a note to the creator.
           </p>
           <textarea
@@ -418,7 +418,7 @@ export default function CourseApprovalDetail() {
             onChange={e => setApproveNote(e.target.value)}
             placeholder="Optional note to creator..."
             rows={3}
-            className="w-full bg-[#0F172A] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 resize-none focus:outline-none focus:border-[#7C3AED] transition-colors mb-4"
+            className="w-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder-white/30 resize-none focus:outline-none focus:border-[#7C3AED] transition-colors mb-4"
           />
           <button
             onClick={handleApprove}
@@ -433,7 +433,7 @@ export default function CourseApprovalDetail() {
       {/* Reject modal */}
       {rejectModal && (
         <ActionModal title="Reject Course" onClose={() => { setRejectModal(false); setRejectReason(''); }}>
-          <p className="text-white/60 text-sm mb-4">
+          <p className="text-slate-600 dark:text-white/60 text-sm mb-4">
             The course will be rejected and the creator will be notified. A reason is required.
           </p>
           <textarea
@@ -441,12 +441,12 @@ export default function CourseApprovalDetail() {
             onChange={e => setRejectReason(e.target.value)}
             placeholder="Reason for rejection (required)..."
             rows={3}
-            className="w-full bg-[#0F172A] border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/30 resize-none focus:outline-none focus:border-red-500/60 transition-colors mb-4"
+            className="w-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder-white/30 resize-none focus:outline-none focus:border-red-500/60 transition-colors mb-4"
           />
           <button
             onClick={handleReject}
             disabled={submitting}
-            className="w-full py-3 bg-red-600 text-white text-sm font-semibold rounded-xl hover:bg-red-700 disabled:opacity-50 transition-colors"
+            className="w-full py-3 bg-red-600 text-slate-900 dark:text-white text-sm font-semibold rounded-xl hover:bg-red-700 disabled:opacity-50 transition-colors"
           >
             {submitting ? 'Rejecting...' : 'Confirm Rejection'}
           </button>

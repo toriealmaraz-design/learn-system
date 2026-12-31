@@ -45,10 +45,10 @@ function api() {
 
 function SectionCard({ icon: Icon, title, children, className = '' }) {
   return (
-    <div className={`bg-[#1E1B4B] border border-white/10 rounded-2xl p-6 ${className}`}>
+    <div className={`bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl p-6 ${className}`}>
       <div className="flex items-center gap-2 mb-5">
         {Icon && <Icon className="w-4 h-4 text-[#7C3AED]" />}
-        <h2 className="text-sm font-semibold text-white uppercase tracking-wider">{title}</h2>
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">{title}</h2>
       </div>
       {children}
     </div>
@@ -56,7 +56,7 @@ function SectionCard({ icon: Icon, title, children, className = '' }) {
 }
 
 function FieldLabel({ children }) {
-  return <label className="block text-xs font-medium text-white/60 mb-1.5 uppercase tracking-wider">{children}</label>;
+  return <label className="block text-xs font-medium text-slate-600 dark:text-white/60 mb-1.5 uppercase tracking-wider">{children}</label>;
 }
 
 function TextInput({ value, onChange, placeholder, ...props }) {
@@ -66,7 +66,7 @@ function TextInput({ value, onChange, placeholder, ...props }) {
       value={value}
       onChange={e => onChange(e.target.value)}
       placeholder={placeholder}
-      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all"
+      className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all"
       {...props}
     />
   );
@@ -79,7 +79,7 @@ function Textarea({ value, onChange, placeholder, rows = 3, ...props }) {
       onChange={e => onChange(e.target.value)}
       placeholder={placeholder}
       rows={rows}
-      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all resize-none"
+      className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all resize-none"
       {...props}
     />
   );
@@ -90,11 +90,11 @@ function SelectInput({ value, onChange, options, ...props }) {
     <select
       value={value}
       onChange={e => onChange(e.target.value)}
-      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all appearance-none"
+      className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all appearance-none"
       {...props}
     >
       {options.map(opt => (
-        <option key={opt} value={opt} className="bg-[#0F172A]">{opt}</option>
+        <option key={opt} value={opt} className="bg-slate-50 dark:bg-[#0F172A]">{opt}</option>
       ))}
     </select>
   );
@@ -110,8 +110,8 @@ function PillToggle({ options, value, onChange }) {
           onClick={() => onChange(opt)}
           className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150
             ${value === opt
-              ? 'bg-[#7C3AED] border-[#7C3AED] text-white'
-              : 'bg-transparent border-white/20 text-white/50 hover:border-white/40 hover:text-white'}`}
+              ? 'bg-[#7C3AED] border-[#7C3AED] text-slate-900 dark:text-white'
+              : 'bg-transparent border-white/20 text-slate-500 dark:text-white/50 hover:border-white/40 hover:text-slate-900 dark:text-white'}`}
         >
           {opt.replace(/_/g, ' ')}
         </button>
@@ -130,7 +130,7 @@ function ToggleSwitch({ checked, onChange, label }) {
       <div className={`w-10 h-5 rounded-full transition-colors duration-200 relative ${checked ? 'bg-[#7C3AED]' : 'bg-white/20'}`}>
         <div className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-transform duration-200 ${checked ? 'translate-x-5' : 'translate-x-0.5'}`} />
       </div>
-      <span className="text-sm text-white/70 group-hover:text-white transition-colors">{label}</span>
+      <span className="text-sm text-slate-700 dark:text-white/70 group-hover:text-slate-900 dark:text-white transition-colors">{label}</span>
     </button>
   );
 }
@@ -138,7 +138,7 @@ function ToggleSwitch({ checked, onChange, label }) {
 function ImagePreview({ url }) {
   if (!url) return null;
   return (
-    <div className="mt-3 rounded-xl overflow-hidden border border-white/10 h-32 bg-white/5">
+    <div className="mt-3 rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 h-32 bg-slate-100 dark:bg-white/5">
       <img src={url} alt="Cover preview" className="w-full h-full object-cover" onError={e => e.target.style.display = 'none'} />
     </div>
   );
@@ -166,21 +166,21 @@ function ModuleAccordion({ module, index, onUpdate, onDeleteLesson, onAddLesson,
   };
 
   return (
-    <div className="border border-white/10 rounded-xl overflow-hidden bg-[#0F172A]/50">
+    <div className="border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden bg-slate-50 dark:bg-[#0F172A]/50">
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-colors"
+        className="w-full flex items-center gap-3 px-4 py-3 hover:bg-slate-100 dark:bg-white/5 transition-colors"
       >
-        <GripVertical className="w-4 h-4 text-white/20 flex-shrink-0" />
-        <span className="text-xs font-mono text-white/30 w-6">{String(index + 1).padStart(2, '0')}</span>
-        <span className="flex-1 text-left text-sm font-medium text-white">{module.title || `Module ${index + 1}`}</span>
-        <span className="text-xs text-white/40">{module.lessons?.length || 0} lessons</span>
-        <ChevronDown className={`w-4 h-4 text-white/40 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+        <GripVertical className="w-4 h-4 text-slate-900 dark:text-white/20 flex-shrink-0" />
+        <span className="text-xs font-mono text-slate-300 dark:text-white/30 w-6">{String(index + 1).padStart(2, '0')}</span>
+        <span className="flex-1 text-left text-sm font-medium text-slate-900 dark:text-white">{module.title || `Module ${index + 1}`}</span>
+        <span className="text-xs text-slate-400 dark:text-white/40">{module.lessons?.length || 0} lessons</span>
+        <ChevronDown className={`w-4 h-4 text-slate-400 dark:text-white/40 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
-        <div className="border-t border-white/5 p-4 space-y-4">
+        <div className="border-t border-slate-200 dark:border-white/5 p-4 space-y-4">
           {/* Module title */}
           <div>
             <FieldLabel>Module Title</FieldLabel>
@@ -206,33 +206,33 @@ function ModuleAccordion({ module, index, onUpdate, onDeleteLesson, onAddLesson,
             </div>
 
             {(!module.lessons || module.lessons.length === 0) && (
-              <p className="text-xs text-white/30 text-center py-4">No lessons yet. Add one above.</p>
+              <p className="text-xs text-slate-300 dark:text-white/30 text-center py-4">No lessons yet. Add one above.</p>
             )}
 
             {module.lessons?.map((lesson, li) => (
-              <div key={li} className="bg-white/5 border border-white/10 rounded-xl p-4 space-y-3">
+              <div key={li} className="bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl p-4 space-y-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-white/20">{lessonTypeIcon(lesson.type)}</span>
+                  <span className="text-slate-900 dark:text-white/20">{lessonTypeIcon(lesson.type)}</span>
                   <input
                     type="text"
                     value={lesson.title}
                     onChange={e => updateLesson(li, 'title', e.target.value)}
                     placeholder="Lesson title"
-                    className="flex-1 bg-transparent text-sm text-white placeholder-white/30 focus:outline-none"
+                    className="flex-1 bg-transparent text-sm text-slate-900 dark:text-white placeholder-white/30 focus:outline-none"
                   />
                   <select
                     value={lesson.type}
                     onChange={e => updateLesson(li, 'type', e.target.value)}
-                    className="bg-white/5 border border-white/10 rounded-lg px-2 py-1 text-xs text-white/70 focus:outline-none"
+                    className="bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-2 py-1 text-xs text-slate-700 dark:text-white/70 focus:outline-none"
                   >
                     {LESSON_TYPES.map(t => (
-                      <option key={t} value={t} className="bg-[#0F172A]">{t}</option>
+                      <option key={t} value={t} className="bg-slate-50 dark:bg-[#0F172A]">{t}</option>
                     ))}
                   </select>
                   <button
                     type="button"
                     onClick={() => removeLesson(li)}
-                    className="text-white/30 hover:text-red-400 transition-colors"
+                    className="text-slate-300 dark:text-white/30 hover:text-red-400 transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -242,7 +242,7 @@ function ModuleAccordion({ module, index, onUpdate, onDeleteLesson, onAddLesson,
                   value={lesson.contentUrl || ''}
                   onChange={e => updateLesson(li, 'contentUrl', e.target.value)}
                   placeholder={lesson.type === 'VIDEO' ? 'Video URL (YouTube, Vimeo...)' : lesson.type === 'QUIZ' ? 'Quiz ID or URL' : 'Text content URL'}
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#7C3AED]"
+                  className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#7C3AED]"
                 />
                 <div className="flex gap-3">
                   <input
@@ -250,14 +250,14 @@ function ModuleAccordion({ module, index, onUpdate, onDeleteLesson, onAddLesson,
                     value={lesson.duration || ''}
                     onChange={e => updateLesson(li, 'duration', e.target.value)}
                     placeholder="Duration (e.g. 10 min)"
-                    className="w-36 bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#7C3AED]"
+                    className="w-36 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#7C3AED]"
                   />
-                  <label className="flex items-center gap-1.5 text-xs text-white/50 cursor-pointer">
+                  <label className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-white/50 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={lesson.isFreePreview || false}
                       onChange={e => updateLesson(li, 'isFreePreview', e.target.checked)}
-                      className="w-3.5 h-3.5 rounded border-white/20 bg-white/5 text-[#7C3AED] focus:ring-[#7C3AED]"
+                      className="w-3.5 h-3.5 rounded border-white/20 bg-slate-100 dark:bg-white/5 text-[#7C3AED] focus:ring-[#7C3AED]"
                     />
                     Free preview
                   </label>
@@ -267,7 +267,7 @@ function ModuleAccordion({ module, index, onUpdate, onDeleteLesson, onAddLesson,
           </div>
 
           {/* Delete module */}
-          <div className="flex justify-end pt-2 border-t border-white/5">
+          <div className="flex justify-end pt-2 border-t border-slate-200 dark:border-white/5">
             <button
               type="button"
               onClick={() => onDeleteModule()}
@@ -287,7 +287,7 @@ function ModuleAccordion({ module, index, onUpdate, onDeleteLesson, onAddLesson,
 function FormSkeleton() {
   return (
     <div className="space-y-6">
-      <div className="bg-[#1E1B4B] border border-white/10 rounded-2xl p-6">
+      <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl p-6">
         <Skeleton height="14px" width="120px" className="mb-5" />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div><Skeleton height="38px" /></div>
@@ -299,7 +299,7 @@ function FormSkeleton() {
           <div><Skeleton height="38px" /></div>
         </div>
       </div>
-      <div className="bg-[#1E1B4B] border border-white/10 rounded-2xl p-6">
+      <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl p-6">
         <Skeleton height="14px" width="120px" className="mb-5" />
         <div className="grid grid-cols-2 gap-4">
           <div><Skeleton height="38px" /></div>
@@ -481,17 +481,17 @@ export default function CourseBuilder() {
       <div className="mb-8 flex items-center gap-4">
         <Link
           to="/creator"
-          className="text-sm text-white/40 hover:text-white transition-colors"
+          className="text-sm text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
           </svg>
         </Link>
         <div>
-          <h1 className="text-2xl font-bold text-white">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
             {isEdit ? 'Edit Course' : 'New Course'}
           </h1>
-          <p className="text-sm text-white/40 mt-0.5">
+          <p className="text-sm text-slate-400 dark:text-white/40 mt-0.5">
             {isEdit ? `Updating course` : 'Build your course from scratch'}
           </p>
         </div>
@@ -614,7 +614,7 @@ export default function CourseBuilder() {
       <SectionCard icon={Layers} title="Curriculum" className="mb-6">
         <div className="space-y-3">
           {modules.length === 0 && (
-            <p className="text-sm text-white/30 text-center py-6">No modules yet. Add one below to start building your curriculum.</p>
+            <p className="text-sm text-slate-300 dark:text-white/30 text-center py-6">No modules yet. Add one below to start building your curriculum.</p>
           )}
 
           {modules.map((mod, idx) => (
@@ -636,7 +636,7 @@ export default function CourseBuilder() {
           <button
             type="button"
             onClick={addModule}
-            className="w-full flex items-center justify-center gap-2 py-3 border border-dashed border-white/20 rounded-xl text-sm text-white/50 hover:border-white/40 hover:text-white transition-all"
+            className="w-full flex items-center justify-center gap-2 py-3 border border-dashed border-white/20 rounded-xl text-sm text-slate-500 dark:text-white/50 hover:border-white/40 hover:text-slate-900 dark:text-white transition-all"
           >
             <Plus className="w-4 h-4" />
             Add Module
@@ -648,13 +648,13 @@ export default function CourseBuilder() {
       <div className="flex items-center justify-between gap-4 pt-2">
         <Link
           to="/creator"
-          className="px-5 py-2.5 border border-white/10 text-white/60 rounded-xl text-sm font-medium hover:bg-white/5 transition-all"
+          className="px-5 py-2.5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 rounded-xl text-sm font-medium hover:bg-slate-100 dark:bg-white/5 transition-all"
         >
           Cancel
         </Link>
         <div className="flex items-center gap-3">
           {saving ? (
-            <div className="flex items-center gap-2 text-sm text-white/40">
+            <div className="flex items-center gap-2 text-sm text-slate-400 dark:text-white/40">
               <div className="w-4 h-4 border-2 border-white/20 border-t-[#7C3AED] rounded-full animate-spin" />
               Saving...
             </div>
@@ -664,7 +664,7 @@ export default function CourseBuilder() {
                 type="button"
                 onClick={saveAsDraft}
                 disabled={saving}
-                className="flex items-center gap-2 px-5 py-2.5 border border-white/10 text-white/70 rounded-xl text-sm font-medium hover:bg-white/5 transition-all disabled:opacity-50"
+                className="flex items-center gap-2 px-5 py-2.5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 rounded-xl text-sm font-medium hover:bg-slate-100 dark:bg-white/5 transition-all disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 Save as Draft
@@ -673,7 +673,7 @@ export default function CourseBuilder() {
                 type="button"
                 onClick={submitForReview}
                 disabled={saving}
-                className="flex items-center gap-2 bg-[#7C3AED] text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50"
+                className="flex items-center gap-2 bg-[#7C3AED] text-slate-900 dark:text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
                 Submit for Review

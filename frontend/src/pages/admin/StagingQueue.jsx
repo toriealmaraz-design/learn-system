@@ -44,7 +44,7 @@ export default function StagingQueue() {
       <div className="max-w-4xl space-y-4">
         <Skeleton height="36px" width="200px" className="mb-6" />
         {[1, 2, 3].map(i => (
-          <div key={i} className="bg-[#1E293B] border border-white/5 rounded-xl p-5">
+          <div key={i} className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-5">
             <Skeleton height="20px" width="60%" className="mb-3" />
             <Skeleton height="14px" width="40%" />
           </div>
@@ -56,21 +56,21 @@ export default function StagingQueue() {
   return (
     <div data-tour="admin-staging-queue" className="max-w-4xl">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-white mb-1">Staging Queue</h1>
-        <p className="text-white/40 text-sm">Course submissions awaiting admin review.</p>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">Staging Queue</h1>
+        <p className="text-slate-400 dark:text-white/40 text-sm">Course submissions awaiting admin review.</p>
       </div>
 
       {courses.length === 0 ? (
-        <div className="bg-[#1E293B] border border-white/5 rounded-xl p-10 text-center">
-          <p className="text-white/40">No courses awaiting review.</p>
+        <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-10 text-center">
+          <p className="text-slate-400 dark:text-white/40">No courses awaiting review.</p>
         </div>
       ) : (
         <div className="space-y-4">
           {courses.map(course => (
-            <div key={course.id} className="bg-[#1E293B] border border-white/5 rounded-xl p-5 flex flex-col md:flex-row md:items-center gap-4 hover:border-white/10 transition-colors">
+            <div key={course.id} className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-5 flex flex-col md:flex-row md:items-center gap-4 hover:border-slate-200 dark:border-white/10 transition-colors">
               <Link to={`/admin/course/${course.id}/review`} className="flex-1 min-w-0 flex flex-col gap-1">
-                <h3 className="font-bold text-white truncate">{course.title}</h3>
-                <div className="flex flex-wrap gap-2 text-xs text-white/40">
+                <h3 className="font-bold text-slate-900 dark:text-white truncate">{course.title}</h3>
+                <div className="flex flex-wrap gap-2 text-xs text-slate-400 dark:text-white/40">
                   <span>by {course.creator?.fullName}</span>
                   <span className="px-2 py-0.5 bg-[#7C3AED]/20 text-[#7C3AED] rounded-full">{course.type?.replace('_', ' ') || 'DIGITAL'}</span>
                   <span>GH&#8373; {course.priceGhs?.toFixed(2)}</span>

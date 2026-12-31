@@ -67,16 +67,16 @@ export default function ResetPassword() {
     return (
       <>
         <style>{ANIM_STYLES}</style>
-        <div className="min-h-screen bg-[#0F172A] text-white flex items-center justify-center px-4">
+        <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white flex items-center justify-center px-4">
           <div className="w-full max-w-md text-center">
-            <div className="bg-[#1E1B4B] border border-white/10 rounded-2xl p-8">
+            <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl p-8">
               <div className="mb-4 flex justify-center">
                 <svg className="w-12 h-12 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
                 </svg>
               </div>
-              <h2 className="text-xl font-bold text-white mb-2">Invalid reset link</h2>
-              <p className="text-white/40 text-sm mb-6">This password reset link is missing or has expired.</p>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Invalid reset link</h2>
+              <p className="text-slate-400 dark:text-white/40 text-sm mb-6">This password reset link is missing or has expired.</p>
               <Link
                 to="/forgot-password"
                 className="inline-flex items-center gap-2 bg-[#7C3AED] text-black px-5 py-2.5 rounded-xl font-semibold hover:brightness-110 transition-all text-sm"
@@ -93,7 +93,7 @@ export default function ResetPassword() {
   return (
     <>
       <style>{ANIM_STYLES}</style>
-      <div className="min-h-screen bg-[#0F172A] text-white flex items-center justify-center px-4">
+      <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white flex items-center justify-center px-4">
         <div className="w-full max-w-md">
           {/* Logo */}
           <div className="text-center mb-6 animate-fade-slide-up">
@@ -101,20 +101,20 @@ export default function ResetPassword() {
               <div className="w-10 h-10 bg-[#7C3AED] rounded-lg flex items-center justify-center">
                 <span className="text-black font-bold text-xl">N</span>
               </div>
-              <span className="text-xl font-bold text-white">NexusLearn</span>
+              <span className="text-xl font-bold text-slate-900 dark:text-white">NexusLearn</span>
             </div>
           </div>
 
           {/* Card */}
           <div
-            className="bg-[#1E1B4B] border border-white/10 rounded-2xl p-6 animate-fade-slide-up"
+            className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl p-6 animate-fade-slide-up"
             style={{ boxShadow: '0 0 0 1px rgba(124,58,237,0.1), 0 0 30px rgba(124,58,237,0.12), 0 10px 15px -3px rgba(15,23,42,0.4), 0 4px 6px -2px rgba(15,23,42,0.2)' }}
           >
             {!success ? (
               <>
                 <div className="mb-6 text-center">
-                  <h1 className="text-2xl font-bold text-white mb-1">Set new password</h1>
-                  <p className="text-white/40 text-sm">Choose a strong password to secure your account</p>
+                  <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">Set new password</h1>
+                  <p className="text-slate-400 dark:text-white/40 text-sm">Choose a strong password to secure your account</p>
                 </div>
 
                 {errors.form && (
@@ -129,20 +129,20 @@ export default function ResetPassword() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {/* New Password */}
                   <div>
-                    <label className="block text-sm font-medium text-white/80 mb-1.5">New Password</label>
+                    <label className="block text-sm font-medium text-slate-800 dark:text-white/80 mb-1.5">New Password</label>
                     <div className="relative">
                       <input
                         type={showNew ? 'text' : 'password'}
                         value={newPassword}
                         onChange={(e) => { setNewPassword(e.target.value); if (errors.newPassword) setErrors(prev => ({ ...prev, newPassword: '' })); }}
-                        className={`w-full px-4 py-2.5 pr-10 bg-[#0F172A] border rounded-xl text-white text-sm placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-opacity-50 transition-all duration-200 hover:border-white/30 ${errors.newPassword ? 'border-red-500/50' : 'border-white/20'}`}
+                        className={`w-full px-4 py-2.5 pr-10 bg-slate-50 dark:bg-[#0F172A] border rounded-xl text-slate-900 dark:text-white text-sm placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-opacity-50 transition-all duration-200 hover:border-white/30 ${errors.newPassword ? 'border-red-500/50' : 'border-white/20'}`}
                         placeholder="Min 8 characters"
                         required
                       />
                       <button
                         type="button"
                         onClick={() => setShowNew(v => !v)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70 transition-colors"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40 hover:text-slate-700 dark:text-white/70 transition-colors"
                         tabIndex={-1}
                       >
                         {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -155,20 +155,20 @@ export default function ResetPassword() {
 
                   {/* Confirm Password */}
                   <div>
-                    <label className="block text-sm font-medium text-white/80 mb-1.5">Confirm Password</label>
+                    <label className="block text-sm font-medium text-slate-800 dark:text-white/80 mb-1.5">Confirm Password</label>
                     <div className="relative">
                       <input
                         type={showConfirm ? 'text' : 'password'}
                         value={confirmPassword}
                         onChange={(e) => { setConfirmPassword(e.target.value); if (errors.confirmPassword) setErrors(prev => ({ ...prev, confirmPassword: '' })); }}
-                        className={`w-full px-4 py-2.5 pr-10 bg-[#0F172A] border rounded-xl text-white text-sm placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-opacity-50 transition-all duration-200 hover:border-white/30 ${errors.confirmPassword ? 'border-red-500/50' : 'border-white/20'}`}
+                        className={`w-full px-4 py-2.5 pr-10 bg-slate-50 dark:bg-[#0F172A] border rounded-xl text-slate-900 dark:text-white text-sm placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-opacity-50 transition-all duration-200 hover:border-white/30 ${errors.confirmPassword ? 'border-red-500/50' : 'border-white/20'}`}
                         placeholder="Repeat password"
                         required
                       />
                       <button
                         type="button"
                         onClick={() => setShowConfirm(v => !v)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70 transition-colors"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40 hover:text-slate-700 dark:text-white/70 transition-colors"
                         tabIndex={-1}
                       >
                         {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -203,8 +203,8 @@ export default function ResetPassword() {
                 <div className="flex justify-center mb-4">
                   <CheckCircle className="w-12 h-12 text-[#7C3AED]" />
                 </div>
-                <h2 className="text-xl font-bold text-white mb-2">Password reset</h2>
-                <p className="text-white/50 text-sm mb-6">Your password has been changed successfully.</p>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Password reset</h2>
+                <p className="text-slate-500 dark:text-white/50 text-sm mb-6">Your password has been changed successfully.</p>
                 <Link
                   to="/login"
                   className="inline-flex items-center gap-2 bg-[#7C3AED] text-black px-5 py-2.5 rounded-xl font-semibold hover:brightness-110 transition-all text-sm"
@@ -215,7 +215,7 @@ export default function ResetPassword() {
             )}
 
             <div className="mt-6 text-center">
-              <span className="text-white/40 text-sm">Remember your password? </span>
+              <span className="text-slate-400 dark:text-white/40 text-sm">Remember your password? </span>
               <Link to="/login" className="text-[#7C3AED] font-medium hover:underline text-sm">
                 Back to Sign In
               </Link>

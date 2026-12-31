@@ -30,19 +30,19 @@ function getAuthHeaders() {
 // ─── Skeleton card ──────────────────────────────────────────────
 function CourseCardSkeleton() {
   return (
-    <div className="bg-[#1E293B] border border-white/10 rounded-2xl overflow-hidden animate-pulse">
-      <div className="aspect-video bg-white/5" />
+    <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden animate-pulse">
+      <div className="aspect-video bg-slate-100 dark:bg-white/5" />
       <div className="p-5">
-        <div className="h-4 w-24 bg-white/5 rounded-full mb-3" />
-        <div className="h-5 w-full bg-white/5 rounded-xl mb-2" />
-        <div className="h-5 w-3/4 bg-white/5 rounded-xl mb-3" />
-        <div className="h-3 w-32 bg-white/5 rounded-lg mb-4" />
+        <div className="h-4 w-24 bg-slate-100 dark:bg-white/5 rounded-full mb-3" />
+        <div className="h-5 w-full bg-slate-100 dark:bg-white/5 rounded-xl mb-2" />
+        <div className="h-5 w-3/4 bg-slate-100 dark:bg-white/5 rounded-xl mb-3" />
+        <div className="h-3 w-32 bg-slate-100 dark:bg-white/5 rounded-lg mb-4" />
         <div className="flex items-center gap-3 mb-4">
-          <div className="h-3 w-24 bg-white/5 rounded-lg" />
-          <div className="h-3 w-16 bg-white/5 rounded-lg" />
+          <div className="h-3 w-24 bg-slate-100 dark:bg-white/5 rounded-lg" />
+          <div className="h-3 w-16 bg-slate-100 dark:bg-white/5 rounded-lg" />
         </div>
-        <div className="h-2 w-full bg-white/5 rounded-full mb-2" />
-        <div className="h-3 w-20 bg-white/5 rounded-lg" />
+        <div className="h-2 w-full bg-slate-100 dark:bg-white/5 rounded-full mb-2" />
+        <div className="h-3 w-20 bg-slate-100 dark:bg-white/5 rounded-lg" />
       </div>
     </div>
   );
@@ -76,11 +76,11 @@ function CourseCard({ course, showProgress = false }) {
     : null;
 
   return (
-    <div className="bg-[#1E293B] border border-white/10 rounded-2xl overflow-hidden hover:border-white/20 transition-all flex flex-col">
+    <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden hover:border-white/20 transition-all flex flex-col">
       {/* Thumbnail */}
       <Link
         to={`/student/course/${id}`}
-        className="block aspect-video bg-[#0F172A] relative overflow-hidden flex-shrink-0"
+        className="block aspect-video bg-slate-50 dark:bg-[#0F172A] relative overflow-hidden flex-shrink-0"
       >
         {hasImage ? (
           <img
@@ -90,18 +90,18 @@ function CourseCard({ course, showProgress = false }) {
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#7C3AED]/20 to-[#1E293B]">
-            <BookOpen className="w-10 h-10 text-white/20" />
+            <BookOpen className="w-10 h-10 text-slate-900 dark:text-white/20" />
           </div>
         )}
         {/* Complete badge */}
         {isComplete && (
-          <span className="absolute top-3 left-3 bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
+          <span className="absolute top-3 left-3 bg-emerald-500 text-slate-900 dark:text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
             <CheckCircle2 className="w-3 h-3" />
             COMPLETE
           </span>
         )}
         {/* Lesson count */}
-        <span className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white text-xs font-medium px-2.5 py-1 rounded-full">
+        <span className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-slate-900 dark:text-white text-xs font-medium px-2.5 py-1 rounded-full">
           {lessonsCount || 0} lesson{(lessonsCount || 0) === 1 ? '' : 's'}
         </span>
       </Link>
@@ -110,13 +110,13 @@ function CourseCard({ course, showProgress = false }) {
       <div className="p-5 flex flex-col flex-1">
         {/* Title */}
         <Link to={`/student/course/${id}`}>
-          <h3 className="font-bold text-white text-base leading-snug mb-1 line-clamp-2 hover:text-[#7C3AED] transition-colors">
+          <h3 className="font-bold text-slate-900 dark:text-white text-base leading-snug mb-1 line-clamp-2 hover:text-[#7C3AED] transition-colors">
             {title}
           </h3>
         </Link>
 
         {/* Creator */}
-        <p className="text-white/40 text-sm mb-3">
+        <p className="text-slate-400 dark:text-white/40 text-sm mb-3">
           by {creator?.fullName || 'Unknown Instructor'}
         </p>
 
@@ -125,7 +125,7 @@ function CourseCard({ course, showProgress = false }) {
           <>
             <div className="mt-auto">
               <div className="flex items-center justify-between text-xs mb-1.5">
-                <span className="text-white/40">Progress</span>
+                <span className="text-slate-400 dark:text-white/40">Progress</span>
                 <span
                   className={`font-semibold ${
                     isComplete ? 'text-emerald-400' : 'text-[#7C3AED]'
@@ -134,7 +134,7 @@ function CourseCard({ course, showProgress = false }) {
                   {isComplete ? '100% Complete' : `${progress}%`}
                 </span>
               </div>
-              <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+              <div className="h-2 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
                     isComplete ? 'bg-emerald-500' : 'bg-[#7C3AED]'
@@ -144,7 +144,7 @@ function CourseCard({ course, showProgress = false }) {
               </div>
             </div>
             {lastActivity && (
-              <p className="text-xs text-white/30 mt-2 flex items-center gap-1">
+              <p className="text-xs text-slate-300 dark:text-white/30 mt-2 flex items-center gap-1">
                 <Clock className="w-3 h-3" />
                 Last activity on {lastActivity}
               </p>
@@ -153,7 +153,7 @@ function CourseCard({ course, showProgress = false }) {
         )}
 
         {!showProgress && (
-          <div className="mt-auto pt-3 border-t border-white/10">
+          <div className="mt-auto pt-3 border-t border-slate-200 dark:border-white/10">
             <Link
               to={`/student/course/${id}`}
               className="text-sm font-semibold text-[#7C3AED] hover:text-[#9D5EF0] transition-colors"
@@ -172,13 +172,13 @@ function EmptyState({ tab }) {
   const isMyCourses = tab === 'my';
   return (
     <div className="col-span-full py-16 text-center">
-      <div className="inline-flex items-center justify-center w-16 h-16 bg-[#1E293B] border border-white/10 rounded-full mb-4">
-        <BookOpen className="w-8 h-8 text-white/30" />
+      <div className="inline-flex items-center justify-center w-16 h-16 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-full mb-4">
+        <BookOpen className="w-8 h-8 text-slate-300 dark:text-white/30" />
       </div>
-      <h3 className="text-lg font-bold text-white mb-2">
+      <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
         {isMyCourses ? 'No enrolled courses yet' : 'No courses available'}
       </h3>
-      <p className="text-white/40 text-sm max-w-xs mx-auto">
+      <p className="text-slate-400 dark:text-white/40 text-sm max-w-xs mx-auto">
         {isMyCourses
           ? 'You have not purchased any courses. Browse the catalog to get started.'
           : 'Check back later for new course listings.'}
@@ -202,7 +202,7 @@ function SortDropdown({ value, onChange }) {
     <div className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 bg-[#1E293B] border border-white/10 text-white text-sm px-3 py-2 rounded-xl hover:border-white/20 transition-colors"
+        className="flex items-center gap-2 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2 rounded-xl hover:border-white/20 transition-colors"
       >
         <span>{selected.label}</span>
         <ChevronDown className={`w-4 h-4 transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -210,7 +210,7 @@ function SortDropdown({ value, onChange }) {
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full mt-1 z-20 bg-[#1E293B] border border-white/10 rounded-xl overflow-hidden min-w-[140px]">
+          <div className="absolute right-0 top-full mt-1 z-20 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden min-w-[140px]">
             {options.map(opt => (
               <button
                 key={opt.value}
@@ -218,7 +218,7 @@ function SortDropdown({ value, onChange }) {
                 className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${
                   opt.value === value
                     ? 'bg-[#7C3AED]/20 text-[#7C3AED] font-medium'
-                    : 'text-white/70 hover:bg-white/5 hover:text-white'
+                    : 'text-slate-700 dark:text-white/70 hover:bg-slate-100 dark:bg-white/5 hover:text-slate-900 dark:text-white'
                 }`}
               >
                 {opt.label}
@@ -239,7 +239,7 @@ function InstructorDropdown({ value, onChange, instructors }) {
     <div className="relative">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 bg-[#1E293B] border border-white/10 text-white text-sm px-3 py-2 rounded-xl hover:border-white/20 transition-colors"
+        className="flex items-center gap-2 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2 rounded-xl hover:border-white/20 transition-colors"
       >
         <span>{value === 'all' ? 'All Instructors' : value}</span>
         <ChevronDown className={`w-4 h-4 transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -247,11 +247,11 @@ function InstructorDropdown({ value, onChange, instructors }) {
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-full mt-1 z-20 bg-[#1E293B] border border-white/10 rounded-xl overflow-hidden min-w-[160px]">
+          <div className="absolute right-0 top-full mt-1 z-20 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden min-w-[160px]">
             <button
               onClick={() => { onChange('all'); setOpen(false); }}
               className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${
-                value === 'all' ? 'bg-[#7C3AED]/20 text-[#7C3AED] font-medium' : 'text-white/70 hover:bg-white/5 hover:text-white'
+                value === 'all' ? 'bg-[#7C3AED]/20 text-[#7C3AED] font-medium' : 'text-slate-700 dark:text-white/70 hover:bg-slate-100 dark:bg-white/5 hover:text-slate-900 dark:text-white'
               }`}
             >
               All Instructors
@@ -261,7 +261,7 @@ function InstructorDropdown({ value, onChange, instructors }) {
                 key={inst}
                 onClick={() => { onChange(inst); setOpen(false); }}
                 className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${
-                  value === inst ? 'bg-[#7C3AED]/20 text-[#7C3AED] font-medium' : 'text-white/70 hover:bg-white/5 hover:text-white'
+                  value === inst ? 'bg-[#7C3AED]/20 text-[#7C3AED] font-medium' : 'text-slate-700 dark:text-white/70 hover:bg-slate-100 dark:bg-white/5 hover:text-slate-900 dark:text-white'
                 }`}
               >
                 {inst}
@@ -386,7 +386,7 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
     <div className="max-w-6xl mx-auto">
       {/* Page header */}
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">Courses</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Courses</h1>
         <span className="text-xs font-medium text-[#7C3AED] bg-[#7C3AED]/10 px-3 py-1.5 rounded-full capitalize border border-[#7C3AED]/20">
           {role}
         </span>
@@ -394,13 +394,13 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
 
       {/* Search bar */}
       <div className="relative mb-4">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300 dark:text-white/30 pointer-events-none" />
         <input
           type="text"
           value={search}
           onChange={e => setSearch(e.target.value)}
           placeholder="Search Courses..."
-          className="w-full bg-[#1E293B] border border-white/10 text-white placeholder-white/30 rounded-xl pl-11 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all"
+          className="w-full bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-white/30 rounded-xl pl-11 pr-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all"
         />
       </div>
 
@@ -408,13 +408,13 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         {/* Tabs + count */}
         <div>
-          <div className="flex items-center gap-1 bg-[#1E293B] border border-white/10 p-1 rounded-xl w-fit">
+          <div className="flex items-center gap-1 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 p-1 rounded-xl w-fit">
             <button
               onClick={() => setTab('all')}
               className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-150 ${
                 tab === 'all'
                   ? 'bg-[#7C3AED] text-black shadow-sm'
-                  : 'text-white/50 hover:text-white'
+                  : 'text-slate-500 dark:text-white/50 hover:text-slate-900 dark:text-white'
               }`}
             >
               All Courses
@@ -424,13 +424,13 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
               className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-150 ${
                 tab === 'my'
                   ? 'bg-[#7C3AED] text-black shadow-sm'
-                  : 'text-white/50 hover:text-white'
+                  : 'text-slate-500 dark:text-white/50 hover:text-slate-900 dark:text-white'
               }`}
             >
               My Courses
             </button>
           </div>
-          <p className="text-xs text-white/40 mt-1.5 ml-1">
+          <p className="text-xs text-slate-400 dark:text-white/40 mt-1.5 ml-1">
             {loading ? '—' : `${courseCount} Course${courseCount === 1 ? '' : 's'}`}
           </p>
         </div>
@@ -444,11 +444,11 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
             instructors={instructors}
           />
           {/* View toggle */}
-          <div className="flex items-center bg-[#1E293B] border border-white/10 rounded-xl overflow-hidden">
+          <div className="flex items-center bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden">
             <button
               onClick={() => setViewMode('grid')}
               className={`p-2.5 transition-colors ${
-                viewMode === 'grid' ? 'bg-[#7C3AED] text-white' : 'text-white/40 hover:text-white'
+                viewMode === 'grid' ? 'bg-[#7C3AED] text-slate-900 dark:text-white' : 'text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white'
               }`}
               title="Grid view"
             >
@@ -457,7 +457,7 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
             <button
               onClick={() => setViewMode('list')}
               className={`p-2.5 transition-colors ${
-                viewMode === 'list' ? 'bg-[#7C3AED] text-white' : 'text-white/40 hover:text-white'
+                viewMode === 'list' ? 'bg-[#7C3AED] text-slate-900 dark:text-white' : 'text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white'
               }`}
               title="List view"
             >

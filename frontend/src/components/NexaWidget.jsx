@@ -292,11 +292,11 @@ export default function NexaWidget() {
       <AnimatePresence mode="wait">
         {panelOpen && !minimized ? (
           <motion.div key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={SPRING}>
-            <X className="w-6 h-6 text-white" />
+            <X className="w-6 h-6 text-slate-900 dark:text-white" />
           </motion.div>
         ) : (
           <motion.div key="brain" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={SPRING}>
-            <Brain className="w-6 h-6 text-white" />
+            <Brain className="w-6 h-6 text-slate-900 dark:text-white" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -321,12 +321,12 @@ export default function NexaWidget() {
           className={`
             fixed ${isLeft ? 'left-6 right-auto' : 'right-10'} ${PANEL_BOTTOM}
             z-[9998] w-80 max-w-[calc(100vw-3rem)]
-            bg-[#1E293B]/95 backdrop-blur-xl border border-white/10
+            bg-white dark:bg-[#1E293B]/95 backdrop-blur-xl border border-slate-200 dark:border-white/10
             rounded-2xl shadow-2xl flex flex-col overflow-hidden
           `}
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#1E293B]/80 flex-shrink-0">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-white/10 bg-white dark:bg-[#1E293B]/80 flex-shrink-0">
             <div className="flex items-center gap-3">
               {nexaAvatar ? (
                 <img src={nexaAvatar} alt={nexaName} className="w-8 h-8 rounded-full object-cover" />
@@ -334,7 +334,7 @@ export default function NexaWidget() {
                 <NexaAvatar size="sm" />
               )}
               <div>
-                <p className="text-sm font-semibold text-white">{nexaName}</p>
+                <p className="text-sm font-semibold text-slate-900 dark:text-white">{nexaName}</p>
                 <div className="flex items-center gap-1">
                   <Cpu className="w-3 h-3 text-emerald-400" />
                   <span className="text-[10px] text-emerald-400">Ready</span>
@@ -344,14 +344,14 @@ export default function NexaWidget() {
             <div className="flex items-center gap-1">
               <button
                 onClick={handleMinimize}
-                className="w-7 h-7 rounded-lg flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition-colors"
+                className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:bg-white/10 transition-colors"
                 title="Minimize"
               >
                 <Minus className="w-4 h-4" />
               </button>
               <button
                 onClick={handleClose}
-                className="w-7 h-7 rounded-lg flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 transition-colors"
+                className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:bg-white/10 transition-colors"
                 title="Close"
               >
                 <X className="w-4 h-4" />
@@ -372,8 +372,8 @@ export default function NexaWidget() {
                   </div>
                 </motion.div>
                 <div>
-                  <p className="text-sm font-medium text-white/70">Hello! I'm {nexaName}</p>
-                  <p className="text-xs text-white/40 mt-1">Ask me anything — or tap the mic to speak.</p>
+                  <p className="text-sm font-medium text-slate-700 dark:text-white/70">Hello! I'm {nexaName}</p>
+                  <p className="text-xs text-slate-400 dark:text-white/40 mt-1">Ask me anything — or tap the mic to speak.</p>
                 </div>
                 {/* Quick prompts */}
                 <div className="flex flex-wrap gap-2 justify-center mt-1">
@@ -381,7 +381,7 @@ export default function NexaWidget() {
                     <button
                       key={q}
                       onClick={() => sendMessage(q)}
-                      className="text-[11px] px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+                      className="text-[11px] px-3 py-1.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:bg-white/10 transition-colors"
                     >
                       {q}
                     </button>
@@ -400,13 +400,13 @@ export default function NexaWidget() {
                 <div
                   className={`max-w-[85%] px-3 py-2.5 rounded-2xl text-sm leading-relaxed ${
                     msg.role === 'user'
-                      ? 'bg-[#7C3AED] text-white rounded-tr-md'
-                      : 'bg-white/10 text-white/90 rounded-tl-md'
+                      ? 'bg-[#7C3AED] text-slate-900 dark:text-white rounded-tr-md'
+                      : 'bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white/90 rounded-tl-md'
                   }`}
                 >
                   <p>{msg.text}</p>
                   {msg.role === 'nexa' && msg.usedLLM && (
-                    <p className="text-[9px] text-white/25 mt-1 flex items-center gap-0.5">
+                    <p className="text-[9px] text-slate-900 dark:text-white/25 mt-1 flex items-center gap-0.5">
                       <Sparkles className="w-2.5 h-2.5" /> AI-powered
                     </p>
                   )}
@@ -415,7 +415,7 @@ export default function NexaWidget() {
             ))}
             {sending && (
               <div className="flex justify-start">
-                <div className="bg-white/10 px-3 py-2.5 rounded-2xl rounded-tl-md flex items-center gap-1">
+                <div className="bg-slate-200 dark:bg-white/10 px-3 py-2.5 rounded-2xl rounded-tl-md flex items-center gap-1">
                   {[0, 150, 300].map(d => (
                     <span key={d} className="w-1.5 h-1.5 bg-white/40 rounded-full animate-bounce" style={{ animationDelay: `${d}ms` }} />
                   ))}
@@ -434,7 +434,7 @@ export default function NexaWidget() {
           )}
 
           {/* Footer Input */}
-          <div className="flex items-center gap-2 px-3 py-3 border-t border-white/10 bg-[#1E293B]/80 flex-shrink-0">
+          <div className="flex items-center gap-2 px-3 py-3 border-t border-slate-200 dark:border-white/10 bg-white dark:bg-[#1E293B]/80 flex-shrink-0">
             {/* Mic button */}
             <motion.button
               whileHover={{ scale: 1.1 }}
@@ -443,8 +443,8 @@ export default function NexaWidget() {
               className={`
                 w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors
                 ${isListening
-                  ? 'bg-red-500 hover:bg-red-600 text-white'
-                  : 'bg-white/5 hover:bg-white/10 text-white/60 border border-white/10'}
+                  ? 'bg-red-500 hover:bg-red-600 text-slate-900 dark:text-white'
+                  : 'bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-white/60 border border-slate-200 dark:border-white/10'}
               `}
               title={isListening ? 'Stop listening' : 'Speak to Nexa'}
             >
@@ -458,7 +458,7 @@ export default function NexaWidget() {
               onChange={e => setInputValue(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={`Ask ${nexaName}…`}
-              className="flex-1 bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] transition-shadow"
+              className="flex-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] transition-shadow"
               disabled={sending}
             />
             <motion.button
@@ -466,7 +466,7 @@ export default function NexaWidget() {
               whileTap={{ scale: 0.92 }}
               onClick={handleSend}
               disabled={sending || !inputValue.trim()}
-              className="w-9 h-9 bg-[#7C3AED] hover:bg-[#8b5cf6] disabled:opacity-40 disabled:cursor-not-allowed rounded-xl flex items-center justify-center text-white transition-colors flex-shrink-0"
+              className="w-9 h-9 bg-[#7C3AED] hover:bg-[#8b5cf6] disabled:opacity-40 disabled:cursor-not-allowed rounded-xl flex items-center justify-center text-slate-900 dark:text-white transition-colors flex-shrink-0"
               title="Send message"
             >
               <Send className="w-4 h-4" />

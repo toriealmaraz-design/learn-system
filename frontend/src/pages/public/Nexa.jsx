@@ -43,7 +43,7 @@ function renderMessage(text) {
       <p key={i} className="mb-1 last:mb-0">
         {parts.map((part, j) =>
           part.startsWith('**') && part.endsWith('**') ? (
-            <strong key={j} className="font-semibold text-white">
+            <strong key={j} className="font-semibold text-slate-900 dark:text-white">
               {part.slice(2, -2)}
             </strong>
           ) : (
@@ -60,7 +60,7 @@ function MessageBubble({ role, content }) {
   if (role === 'user') {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[70%] bg-[#7C3AED]/20 border border-[#7C3AED]/40 rounded-2xl rounded-br-sm px-4 py-3 text-sm text-white/90">
+        <div className="max-w-[70%] bg-[#7C3AED]/20 border border-[#7C3AED]/40 rounded-2xl rounded-br-sm px-4 py-3 text-sm text-slate-900 dark:text-white/90">
           {content}
         </div>
       </div>
@@ -69,7 +69,7 @@ function MessageBubble({ role, content }) {
   return (
     <div className="flex gap-3">
       <NexaAvatar size="sm" />
-      <div className="max-w-[75%] bg-[#1E1B4B] border border-white/10 rounded-2xl rounded-bl-sm px-4 py-3 text-sm text-white/80 leading-relaxed">
+      <div className="max-w-[75%] bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl rounded-bl-sm px-4 py-3 text-sm text-slate-800 dark:text-white/80 leading-relaxed">
         {renderMessage(content)}
       </div>
     </div>
@@ -81,8 +81,8 @@ function ThinkingIndicator() {
   return (
     <div className="flex gap-3">
       <NexaAvatar size="sm" />
-      <div className="bg-[#1E1B4B] border border-white/10 rounded-2xl rounded-bl-sm px-4 py-3">
-        <div className="flex items-center gap-2 text-sm text-white/50">
+      <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl rounded-bl-sm px-4 py-3">
+        <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-white/50">
           <span className="w-1.5 h-1.5 bg-[#7C3AED] rounded-full animate-pulse" />
           <span className="w-1.5 h-1.5 bg-[#7C3AED] rounded-full animate-pulse delay-100" />
           <span className="w-1.5 h-1.5 bg-[#7C3AED] rounded-full animate-pulse delay-200" />
@@ -99,7 +99,7 @@ function ChatSkeleton() {
     <div className="flex-1 flex items-center justify-center">
       <div className="flex flex-col items-center gap-3">
         <NexaAvatar size="lg" />
-        <div className="w-32 h-3 bg-white/5 rounded-full animate-pulse" />
+        <div className="w-32 h-3 bg-slate-100 dark:bg-white/5 rounded-full animate-pulse" />
       </div>
     </div>
   );
@@ -207,7 +207,7 @@ export default function Nexa() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0F172A] text-white flex">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white flex">
       {/* ─── Mobile sidebar overlay ─── */}
       {sidebarOpen && (
         <div
@@ -219,23 +219,23 @@ export default function Nexa() {
       {/* ─── Sidebar ─── */}
       <aside
         className={`
-          fixed md:relative z-40 h-full w-[280px] bg-[#0B1120] border-r border-white/5
+          fixed md:relative z-40 h-full w-[280px] bg-slate-100 dark:bg-[#0B1120] border-r border-slate-200 dark:border-white/5
           flex flex-col flex-shrink-0 transition-transform duration-200
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
         `}
       >
         {/* Brand */}
-        <div className="px-4 py-5 border-b border-white/5 flex items-center justify-between">
+        <div className="px-4 py-5 border-b border-slate-200 dark:border-white/5 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5">
             <NexaAvatar size="sm" />
             <div>
-              <span className="font-semibold text-white text-sm">Nexa</span>
-              <p className="text-[10px] text-white/40 leading-none">AI Assistant</p>
+              <span className="font-semibold text-slate-900 dark:text-white text-sm">Nexa</span>
+              <p className="text-[10px] text-slate-400 dark:text-white/40 leading-none">AI Assistant</p>
             </div>
           </Link>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="md:hidden text-white/50 hover:text-white"
+            className="md:hidden text-slate-500 dark:text-white/50 hover:text-slate-900 dark:text-white"
             aria-label="Close sidebar"
           >
             <X className="w-5 h-5" />
@@ -255,7 +255,7 @@ export default function Nexa() {
 
         {/* Conversation list */}
         <nav className="flex-1 overflow-y-auto px-3 pt-2 pb-4 space-y-0.5">
-          <p className="px-3 py-1.5 text-[10px] uppercase tracking-wider text-white/30 font-semibold">
+          <p className="px-3 py-1.5 text-[10px] uppercase tracking-wider text-slate-300 dark:text-white/30 font-semibold">
             History
           </p>
           {MOCK_CONVERSATIONS.map(conv => (
@@ -266,8 +266,8 @@ export default function Nexa() {
                 w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left text-sm transition-all
                 ${
                   activeConvId === conv.id
-                    ? 'bg-white/10 text-white'
-                    : 'text-white/50 hover:bg-white/5 hover:text-white/80'
+                    ? 'bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white'
+                    : 'text-slate-500 dark:text-white/50 hover:bg-slate-100 dark:bg-white/5 hover:text-slate-800 dark:text-white/80'
                 }
               `}
             >
@@ -282,24 +282,24 @@ export default function Nexa() {
       {/* ─── Main chat area ─── */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top bar */}
-        <div className="h-16 border-b border-white/5 px-4 flex items-center justify-between flex-shrink-0">
+        <div className="h-16 border-b border-slate-200 dark:border-white/5 px-4 flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-3">
             {/* Mobile hamburger */}
             <button
               onClick={() => setSidebarOpen(true)}
-              className="md:hidden text-white/50 hover:text-white"
+              className="md:hidden text-slate-500 dark:text-white/50 hover:text-slate-900 dark:text-white"
               aria-label="Open sidebar"
             >
               <Menu className="w-5 h-5" />
             </button>
             <NexaAvatar size="sm" />
             <div>
-              <h1 className="text-sm font-semibold text-white leading-none">
+              <h1 className="text-sm font-semibold text-slate-900 dark:text-white leading-none">
                 {activeConvId
                   ? MOCK_CONVERSATIONS.find(c => c.id === activeConvId)?.title
                   : 'New Conversation'}
               </h1>
-              <p className="text-[10px] text-white/40 mt-0.5">
+              <p className="text-[10px] text-slate-400 dark:text-white/40 mt-0.5">
                 {activeConvId
                   ? MOCK_CONVERSATIONS.find(c => c.id === activeConvId)?.date
                   : ''}
@@ -309,7 +309,7 @@ export default function Nexa() {
           {messages.length > 0 && (
             <button
               onClick={clearChat}
-              className="text-white/40 hover:text-white/70 transition-colors"
+              className="text-slate-400 dark:text-white/40 hover:text-slate-700 dark:text-white/70 transition-colors"
               aria-label="Clear chat"
               title="Clear chat"
             >
@@ -326,10 +326,10 @@ export default function Nexa() {
             /* Empty state */
             <div className="flex flex-col items-center justify-center h-full text-center">
               <NexaAvatar size="lg" />
-              <h2 className="mt-4 text-lg font-semibold text-white">
+              <h2 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">
                 How can Nexa help you?
               </h2>
-              <p className="mt-1 text-sm text-white/40 max-w-sm">
+              <p className="mt-1 text-sm text-slate-400 dark:text-white/40 max-w-sm">
                 Ask about your courses, earnings, platform analytics, or anything
                 related to your role on NexusLearn.
               </p>
@@ -339,7 +339,7 @@ export default function Nexa() {
                   <button
                     key={i}
                     onClick={() => handlePrompt(p.text)}
-                    className="flex items-center gap-2 px-4 py-2.5 bg-[#1E1B4B] border border-white/10 hover:border-[#7C3AED]/40 rounded-xl text-left text-sm text-white/70 hover:text-white transition-all"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 hover:border-[#7C3AED]/40 rounded-xl text-left text-sm text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white transition-all"
                   >
                     <p.icon className="w-4 h-4 text-[#7C3AED] flex-shrink-0" />
                     <span className="flex-1">{p.text}</span>
@@ -360,7 +360,7 @@ export default function Nexa() {
 
         {/* Input area */}
         <div className="px-4 pb-6 pt-2 flex-shrink-0">
-          <div className="relative flex items-end gap-3 bg-[#1E1B4B] border border-white/10 rounded-2xl px-4 py-3 focus-within:border-[#7C3AED]/50 transition-colors">
+          <div className="relative flex items-end gap-3 bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl px-4 py-3 focus-within:border-[#7C3AED]/50 transition-colors">
             <textarea
               ref={textareaRef}
               value={input}
@@ -368,7 +368,7 @@ export default function Nexa() {
               onKeyDown={handleKeyDown}
               placeholder="Ask Nexa something..."
               rows={1}
-              className="flex-1 bg-transparent text-sm text-white placeholder-white/30 resize-none focus:outline-none min-h-[24px] max-h-[120px] leading-relaxed"
+              className="flex-1 bg-transparent text-sm text-slate-900 dark:text-white placeholder-white/30 resize-none focus:outline-none min-h-[24px] max-h-[120px] leading-relaxed"
               style={{ height: 'auto' }}
             />
             <button
@@ -377,10 +377,10 @@ export default function Nexa() {
               className="w-8 h-8 bg-[#7C3AED] hover:bg-[#6D28D9] disabled:opacity-30 disabled:cursor-not-allowed rounded-xl flex items-center justify-center transition-colors flex-shrink-0"
               aria-label="Send message"
             >
-              <Send className="w-3.5 h-3.5 text-white" />
+              <Send className="w-3.5 h-3.5 text-slate-900 dark:text-white" />
             </button>
           </div>
-          <p className="mt-2 text-center text-[10px] text-white/20">
+          <p className="mt-2 text-center text-[10px] text-slate-900 dark:text-white/20">
             Shift + Enter for newline &middot; Enter to send
           </p>
         </div>

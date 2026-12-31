@@ -32,7 +32,7 @@ const TABS = [
 // ─── Skeleton Loader ─────────────────────────────────────────
 function Skeleton({ className }) {
   return (
-    <div className={`bg-white/5 rounded-lg animate-pulse ${className}`} />
+    <div className={`bg-slate-100 dark:bg-white/5 rounded-lg animate-pulse ${className}`} />
   );
 }
 
@@ -43,7 +43,7 @@ function RoleBadge({ role }) {
     CREATOR: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
     STUDENT: 'bg-[#7C3AED]/20 text-purple-400 border-[#7C3AED]/30',
   };
-  const cls = colors[role] || 'bg-white/10 text-white/60 border-white/20';
+  const cls = colors[role] || 'bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-white/60 border-white/20';
   return (
     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${cls}`}>
       {role}
@@ -60,7 +60,7 @@ function Toggle({ checked, onChange, label }) {
       aria-checked={checked}
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-offset-2 focus:ring-offset-[#0F172A] ${
-        checked ? 'bg-[#7C3AED]' : 'bg-white/10'
+        checked ? 'bg-[#7C3AED]' : 'bg-slate-200 dark:bg-white/10'
       }`}
     >
       <span
@@ -123,7 +123,7 @@ function PersonalInfoTab({ user, onSave, saving }) {
             />
           ) : (
             <div className="w-20 h-20 rounded-full bg-[#7C3AED] flex items-center justify-center border-2 border-[#7C3AED]">
-              <span className="text-white font-bold text-xl">{initials}</span>
+              <span className="text-slate-900 dark:text-white font-bold text-xl">{initials}</span>
             </div>
           )}
           {/* Upload overlay */}
@@ -134,17 +134,17 @@ function PersonalInfoTab({ user, onSave, saving }) {
               avatarHovered ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            <Camera className="w-6 h-6 text-white" />
+            <Camera className="w-6 h-6 text-slate-900 dark:text-white" />
           </button>
         </div>
-        <p className="mt-2 text-xs text-white/40">Click to upload avatar</p>
+        <p className="mt-2 text-xs text-slate-400 dark:text-white/40">Click to upload avatar</p>
       </div>
 
       {/* Restart Tour */}
-      <div className="flex items-center justify-between p-4 bg-white/5 border border-white/10 rounded-xl">
+      <div className="flex items-center justify-between p-4 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl">
         <div>
-          <p className="text-sm font-medium text-white">Platform Tour</p>
-          <p className="text-xs text-white/40 mt-0.5">Replay the onboarding walkthrough for your role.</p>
+          <p className="text-sm font-medium text-slate-900 dark:text-white">Platform Tour</p>
+          <p className="text-xs text-slate-400 dark:text-white/40 mt-0.5">Replay the onboarding walkthrough for your role.</p>
         </div>
         <button
           type="button"
@@ -158,7 +158,7 @@ function PersonalInfoTab({ user, onSave, saving }) {
       {/* Full Name */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-medium text-white/60 mb-1.5 uppercase tracking-wider">
+          <label className="block text-xs font-medium text-slate-600 dark:text-white/60 mb-1.5 uppercase tracking-wider">
             Full Name
           </label>
           <input
@@ -166,29 +166,29 @@ function PersonalInfoTab({ user, onSave, saving }) {
             name="fullName"
             value={form.fullName}
             onChange={handleChange}
-            className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#7C3AED] transition-colors"
+            className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:border-[#7C3AED] transition-colors"
             placeholder="Your full name"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-white/60 mb-1.5 uppercase tracking-wider">
+          <label className="block text-xs font-medium text-slate-600 dark:text-white/60 mb-1.5 uppercase tracking-wider">
             Email
           </label>
           <input
             type="email"
             value={user?.email || ''}
             readOnly
-            className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white/40 cursor-not-allowed"
+            className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-4 py-2.5 text-sm text-slate-400 dark:text-white/40 cursor-not-allowed"
           />
           {user?.isSocialLogin && (
-            <p className="mt-1 text-xs text-white/30">Managed via social login</p>
+            <p className="mt-1 text-xs text-slate-300 dark:text-white/30">Managed via social login</p>
           )}
         </div>
       </div>
 
       {/* Phone */}
       <div>
-        <label className="block text-xs font-medium text-white/60 mb-1.5 uppercase tracking-wider">
+        <label className="block text-xs font-medium text-slate-600 dark:text-white/60 mb-1.5 uppercase tracking-wider">
           Phone
         </label>
         <input
@@ -196,16 +196,16 @@ function PersonalInfoTab({ user, onSave, saving }) {
           name="phone"
           value={form.phone}
           onChange={handleChange}
-          className="w-full max-w-sm bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#7C3AED] transition-colors"
+          className="w-full max-w-sm bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:border-[#7C3AED] transition-colors"
           placeholder="+233 XX XXX XXXX"
         />
       </div>
 
       {/* Bio */}
       <div>
-        <label className="block text-xs font-medium text-white/60 mb-1.5 uppercase tracking-wider">
+        <label className="block text-xs font-medium text-slate-600 dark:text-white/60 mb-1.5 uppercase tracking-wider">
           Bio
-          <span className="ml-2 normal-case tracking-normal font-normal text-white/30">
+          <span className="ml-2 normal-case tracking-normal font-normal text-slate-300 dark:text-white/30">
             ({form.bio.length}/200)
           </span>
         </label>
@@ -215,14 +215,14 @@ function PersonalInfoTab({ user, onSave, saving }) {
           onChange={handleChange}
           rows={4}
           maxLength={200}
-          className="w-full max-w-lg bg-white/5 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#7C3AED] transition-colors resize-none"
+          className="w-full max-w-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:border-[#7C3AED] transition-colors resize-none"
           placeholder="A short bio about yourself..."
         />
       </div>
 
       {/* Role (non-editable) */}
       <div className="flex items-center gap-3">
-        <span className="text-xs text-white/60 uppercase tracking-wider">Role:</span>
+        <span className="text-xs text-slate-600 dark:text-white/60 uppercase tracking-wider">Role:</span>
         <RoleBadge role={user?.role} />
       </div>
 
@@ -230,7 +230,7 @@ function PersonalInfoTab({ user, onSave, saving }) {
       <button
         type="submit"
         disabled={saving}
-        className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#7C3AED] hover:bg-[#6D28D9] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium rounded-lg transition-colors"
+        className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#7C3AED] hover:bg-[#6D28D9] disabled:opacity-50 disabled:cursor-not-allowed text-slate-900 dark:text-white text-sm font-medium rounded-lg transition-colors"
       >
         {saving ? (
           <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -304,7 +304,7 @@ function SecurityTab() {
 
   const PwField = ({ name, label, show, onToggle }) => (
     <div>
-      <label className="block text-xs font-medium text-white/60 mb-1.5 uppercase tracking-wider">
+      <label className="block text-xs font-medium text-slate-600 dark:text-white/60 mb-1.5 uppercase tracking-wider">
         {label}
       </label>
       <div className="relative">
@@ -313,13 +313,13 @@ function SecurityTab() {
           name={name}
           value={form[name]}
           onChange={handleChange}
-          className="w-full max-w-sm bg-white/5 border border-white/10 rounded-lg pl-4 pr-10 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#7C3AED] transition-colors"
+          className="w-full max-w-sm bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg pl-4 pr-10 py-2.5 text-sm text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:border-[#7C3AED] transition-colors"
           placeholder="••••••••"
         />
         <button
           type="button"
           onClick={onToggle}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors"
         >
           {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
         </button>
@@ -332,7 +332,7 @@ function SecurityTab() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <p className="text-sm text-white/50">
+      <p className="text-sm text-slate-500 dark:text-white/50">
         Use this form to update your account password.
       </p>
       <PwField name="currentPassword" label="Current Password" show={showCurrent} onToggle={() => setShowCurrent(s => !s)} />
@@ -341,7 +341,7 @@ function SecurityTab() {
       <button
         type="submit"
         disabled={saving}
-        className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#7C3AED] hover:bg-[#6D28D9] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium rounded-lg transition-colors"
+        className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#7C3AED] hover:bg-[#6D28D9] disabled:opacity-50 disabled:cursor-not-allowed text-slate-900 dark:text-white text-sm font-medium rounded-lg transition-colors"
       >
         {saving ? (
           <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -370,11 +370,11 @@ function NotificationsTab() {
 
   return (
     <div className="space-y-6">
-      <p className="text-sm text-white/50">Manage how you receive notifications from NexusLearn.</p>
+      <p className="text-sm text-slate-500 dark:text-white/50">Manage how you receive notifications from NexusLearn.</p>
       <div className="space-y-4">
         {toggles.map(({ key, label }) => (
-          <div key={key} className="flex items-center justify-between py-3 border-b border-white/5">
-            <span className="text-sm text-white/80">{label}</span>
+          <div key={key} className="flex items-center justify-between py-3 border-b border-slate-200 dark:border-white/5">
+            <span className="text-sm text-slate-800 dark:text-white/80">{label}</span>
             <Toggle
               checked={settings[key]}
               onChange={val => setSettings(s => ({ ...s, [key]: val }))}
@@ -382,7 +382,7 @@ function NotificationsTab() {
           </div>
         ))}
       </div>
-      <p className="text-xs text-white/30">Changes are saved automatically.</p>
+      <p className="text-xs text-slate-300 dark:text-white/30">Changes are saved automatically.</p>
     </div>
   );
 }
@@ -391,16 +391,16 @@ function NotificationsTab() {
 function BillingTab() {
   return (
     <div className="space-y-6">
-      <div className="p-6 bg-[#0F172A] border border-white/10 rounded-xl text-center">
-        <div className="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-3">
-          <CreditCard className="w-6 h-6 text-white/40" />
+      <div className="p-6 bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-white/10 rounded-xl text-center">
+        <div className="w-12 h-12 bg-slate-100 dark:bg-white/5 rounded-full flex items-center justify-center mx-auto mb-3">
+          <CreditCard className="w-6 h-6 text-slate-400 dark:text-white/40" />
         </div>
-        <p className="text-sm text-white/50">No payment method on file</p>
-        <p className="text-xs text-white/30 mt-1">Add a mobile money account to receive payouts</p>
+        <p className="text-sm text-slate-500 dark:text-white/50">No payment method on file</p>
+        <p className="text-xs text-slate-300 dark:text-white/30 mt-1">Add a mobile money account to receive payouts</p>
         <button
           type="button"
           onClick={() => alert('Add payment method coming soon')}
-          className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-sm font-medium rounded-lg transition-colors"
+          className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-[#7C3AED] hover:bg-[#6D28D9] text-slate-900 dark:text-white text-sm font-medium rounded-lg transition-colors"
         >
           <CreditCard className="w-4 h-4" />
           Add Mobile Money Account
@@ -467,35 +467,35 @@ export default function Profile() {
     <div className="max-w-5xl mx-auto py-8 px-4">
       {/* Page title */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-white">Settings</h1>
-        <p className="text-sm text-white/40 mt-1">Manage your account settings and preferences</p>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Settings</h1>
+        <p className="text-sm text-slate-400 dark:text-white/40 mt-1">Manage your account settings and preferences</p>
       </div>
 
       <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
         {/* Sidebar — Desktop */}
         <aside className="hidden lg:flex w-64 flex-shrink-0 flex-col gap-6">
           {/* Identity card */}
-          <div className="bg-[#1E1B4B] border border-white/10 rounded-xl p-5 text-center">
+          <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-5 text-center">
             <div className="w-20 h-20 rounded-full bg-[#7C3AED] flex items-center justify-center mx-auto mb-3">
-              <span className="text-white font-bold text-2xl">{initials}</span>
+              <span className="text-slate-900 dark:text-white font-bold text-2xl">{initials}</span>
             </div>
-            <h2 className="text-sm font-semibold text-white">{user?.fullName || 'Unknown'}</h2>
-            <p className="text-xs text-white/40 mt-0.5">{user?.email}</p>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">{user?.fullName || 'Unknown'}</h2>
+            <p className="text-xs text-slate-400 dark:text-white/40 mt-0.5">{user?.email}</p>
             <div className="mt-3 flex justify-center">
               <RoleBadge role={user?.role} />
             </div>
           </div>
 
           {/* Nav */}
-          <nav className="bg-[#1E1B4B] border border-white/10 rounded-xl p-2 space-y-1">
+          <nav className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-2 space-y-1">
             {TABS.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
                 onClick={() => setActiveTab(id)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
                   activeTab === id
-                    ? 'bg-[#7C3AED] text-white'
-                    : 'text-white/60 hover:bg-white/5 hover:text-white'
+                    ? 'bg-[#7C3AED] text-slate-900 dark:text-white'
+                    : 'text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:bg-white/5 hover:text-slate-900 dark:text-white'
                 }`}
               >
                 <Icon className="w-4 h-4 flex-shrink-0" />
@@ -507,7 +507,7 @@ export default function Profile() {
           {/* Logout */}
           <button
             onClick={logout}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-white/50 hover:bg-white/5 hover:text-white transition-all"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-500 dark:text-white/50 hover:bg-slate-100 dark:bg-white/5 hover:text-slate-900 dark:text-white transition-all"
           >
             <LogOut className="w-4 h-4 flex-shrink-0" />
             Logout
@@ -524,8 +524,8 @@ export default function Profile() {
                 onClick={() => setActiveTab(id)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm whitespace-nowrap transition-all ${
                   activeTab === id
-                    ? 'bg-[#7C3AED] text-white'
-                    : 'bg-[#1E1B4B] border border-white/10 text-white/60'
+                    ? 'bg-[#7C3AED] text-slate-900 dark:text-white'
+                    : 'bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -535,13 +535,13 @@ export default function Profile() {
           </div>
 
           {/* Mobile identity strip */}
-          <div className="lg:hidden flex items-center gap-3 bg-[#1E1B4B] border border-white/10 rounded-xl p-4 mb-6">
+          <div className="lg:hidden flex items-center gap-3 bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-4 mb-6">
             <div className="w-12 h-12 rounded-full bg-[#7C3AED] flex items-center justify-center flex-shrink-0">
-              <span className="text-white font-bold text-sm">{initials}</span>
+              <span className="text-slate-900 dark:text-white font-bold text-sm">{initials}</span>
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-medium text-white truncate">{user?.fullName}</p>
-              <p className="text-xs text-white/40 truncate">{user?.email}</p>
+              <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{user?.fullName}</p>
+              <p className="text-xs text-slate-400 dark:text-white/40 truncate">{user?.email}</p>
             </div>
             <div className="ml-auto flex-shrink-0">
               <RoleBadge role={user?.role} />
@@ -549,9 +549,9 @@ export default function Profile() {
           </div>
 
           {/* Tab content card */}
-          <div className="bg-[#1E1B4B] border border-white/10 rounded-xl p-6">
+          <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-6">
             <div className="mb-6">
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
                 {TABS.find(t => t.id === activeTab)?.label}
               </h3>
             </div>

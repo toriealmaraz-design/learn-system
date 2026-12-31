@@ -56,7 +56,7 @@ export default function UserGrid() {
     return (
       <div className="max-w-5xl space-y-4">
         <Skeleton height="36px" width="200px" className="mb-6" />
-        <div className="bg-[#1E293B] border border-white/5 rounded-xl p-6 space-y-3">
+        <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-6 space-y-3">
           {[1, 2, 3].map(i => <Skeleton key={i} height="48px" />)}
         </div>
       </div>
@@ -66,17 +66,17 @@ export default function UserGrid() {
   return (
     <div data-tour="admin-user-grid" className="max-w-5xl">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-white mb-1">User Management</h1>
-        <p className="text-white/40 text-sm">Manage users, roles, and creator trust tiers.</p>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">User Management</h1>
+        <p className="text-slate-400 dark:text-white/40 text-sm">Manage users, roles, and creator trust tiers.</p>
       </div>
 
       {/* Filters */}
       <div className="flex items-center gap-3 mb-6 flex-wrap">
-        <label className="text-sm text-white/40">Filter by role:</label>
+        <label className="text-sm text-slate-400 dark:text-white/40">Filter by role:</label>
         <select
           value={roleFilter}
           onChange={e => { setRoleFilter(e.target.value); setPage(1); }}
-          className="bg-[#1E293B] border border-white/10 text-white text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+          className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
         >
           <option value="all">All Roles</option>
           {VALID_ROLES.map(r => <option key={r} value={r}>{r}</option>)}
@@ -84,28 +84,28 @@ export default function UserGrid() {
       </div>
 
       {users.length === 0 ? (
-        <div className="bg-[#1E293B] border border-white/5 rounded-xl p-10 text-center">
-          <p className="text-white/40">No users found.</p>
+        <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-10 text-center">
+          <p className="text-slate-400 dark:text-white/40">No users found.</p>
         </div>
       ) : (
         <>
-          <div className="bg-[#1E293B] border border-white/5 rounded-xl overflow-hidden">
+          <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl overflow-hidden">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-white/5">
-                  <th className="text-left py-3 px-4 font-medium text-white/40 text-xs uppercase tracking-wider">Name</th>
-                  <th className="text-left py-3 px-4 font-medium text-white/40 text-xs uppercase tracking-wider">Email</th>
-                  <th className="text-left py-3 px-4 font-medium text-white/40 text-xs uppercase tracking-wider">Role</th>
-                  <th className="text-left py-3 px-4 font-medium text-white/40 text-xs uppercase tracking-wider">Phone</th>
-                  <th className="text-left py-3 px-4 font-medium text-white/40 text-xs uppercase tracking-wider">Joined</th>
-                  <th className="text-right py-3 px-4 font-medium text-white/40 text-xs uppercase tracking-wider">Actions</th>
+                <tr className="border-b border-slate-200 dark:border-white/5">
+                  <th className="text-left py-3 px-4 font-medium text-slate-400 dark:text-white/40 text-xs uppercase tracking-wider">Name</th>
+                  <th className="text-left py-3 px-4 font-medium text-slate-400 dark:text-white/40 text-xs uppercase tracking-wider">Email</th>
+                  <th className="text-left py-3 px-4 font-medium text-slate-400 dark:text-white/40 text-xs uppercase tracking-wider">Role</th>
+                  <th className="text-left py-3 px-4 font-medium text-slate-400 dark:text-white/40 text-xs uppercase tracking-wider">Phone</th>
+                  <th className="text-left py-3 px-4 font-medium text-slate-400 dark:text-white/40 text-xs uppercase tracking-wider">Joined</th>
+                  <th className="text-right py-3 px-4 font-medium text-slate-400 dark:text-white/40 text-xs uppercase tracking-wider">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {users.map(user => (
-                  <tr key={user.id} className="border-b border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors">
-                    <td className="py-3 px-4 font-medium text-white">{user.fullName}</td>
-                    <td className="py-3 px-4 text-white/60">{user.email}</td>
+                  <tr key={user.id} className="border-b border-slate-200 dark:border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors">
+                    <td className="py-3 px-4 font-medium text-slate-900 dark:text-white">{user.fullName}</td>
+                    <td className="py-3 px-4 text-slate-600 dark:text-white/60">{user.email}</td>
                     <td className="py-3 px-4">
                       <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
                         user.role === 'ADMIN' ? 'bg-red-500/20 text-red-400'
@@ -114,8 +114,8 @@ export default function UserGrid() {
                         {user.role}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-white/40">{user.phone || '—'}</td>
-                    <td className="py-3 px-4 text-white/40 text-xs">
+                    <td className="py-3 px-4 text-slate-400 dark:text-white/40">{user.phone || '—'}</td>
+                    <td className="py-3 px-4 text-slate-400 dark:text-white/40 text-xs">
                       {new Date(user.createdAt).toLocaleDateString()}
                     </td>
                     <td className="py-3 px-4 text-right">
@@ -123,7 +123,7 @@ export default function UserGrid() {
                         value={user.role}
                         onChange={e => updateRole(user.id, e.target.value)}
                         disabled={actionLoading === user.id}
-                        className="bg-[#1E293B] border border-white/10 text-white text-xs rounded-lg px-2 py-1 capitalize focus:outline-none focus:ring-2 focus:ring-[#7C3AED] disabled:opacity-50"
+                        className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs rounded-lg px-2 py-1 capitalize focus:outline-none focus:ring-2 focus:ring-[#7C3AED] disabled:opacity-50"
                       >
                         {VALID_ROLES.map(r => <option key={r} value={r}>{r}</option>)}
                       </select>
@@ -136,21 +136,21 @@ export default function UserGrid() {
 
           {/* Pagination */}
           <div className="flex items-center justify-between mt-4">
-            <p className="text-xs text-white/40">
+            <p className="text-xs text-slate-400 dark:text-white/40">
               Page {page} of {totalPages} ({total} total)
             </p>
             <div className="flex gap-2">
               <button
                 onClick={() => setPage(p => Math.max(1, p - 1))}
                 disabled={page <= 1}
-                className="px-3 py-1.5 bg-[#1E293B] border border-white/10 text-white text-sm rounded-lg hover:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-3 py-1.5 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm rounded-lg hover:bg-slate-100 dark:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Previous
               </button>
               <button
                 onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                 disabled={page >= totalPages}
-                className="px-3 py-1.5 bg-[#1E293B] border border-white/10 text-white text-sm rounded-lg hover:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-3 py-1.5 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm rounded-lg hover:bg-slate-100 dark:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Next
               </button>

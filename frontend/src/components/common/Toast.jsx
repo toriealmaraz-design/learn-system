@@ -1,6 +1,6 @@
 /**
  * Toast Notification System — NexusLearn
- * Dark theme: bg-[#1E1B4B] card, border-left color by type, auto-dismiss 4s
+ * Dark theme: bg-slate-200 dark:bg-[#1E1B4B] card, border-left color by type, auto-dismiss 4s
  */
 
 import React, { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react';
@@ -47,19 +47,19 @@ function Toast({ id, message, type = 'info', onClose }) {
   };
 
   return (
-    <div className="relative flex items-start gap-3 bg-[#1E1B4B] border border-white/10 border-l-4 rounded-xl shadow-xl overflow-hidden min-w-[280px] max-w-sm">
+    <div className="relative flex items-start gap-3 bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 border-l-4 rounded-xl shadow-xl overflow-hidden min-w-[280px] max-w-sm">
       <div className="flex items-start gap-3 p-4 flex-1">
         <div className="mt-0.5">{icons[type]}</div>
-        <p className="text-white text-sm flex-1 leading-snug">{message}</p>
+        <p className="text-slate-900 dark:text-white text-sm flex-1 leading-snug">{message}</p>
         <button
           onClick={onClose}
-          className="text-white/40 hover:text-white transition-colors flex-shrink-0 mt-0.5"
+          className="text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors flex-shrink-0 mt-0.5"
         >
           <X className="w-4 h-4" />
         </button>
       </div>
       {/* Progress bar */}
-      <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/5">
+      <div className="absolute bottom-0 left-0 right-0 h-1 bg-slate-100 dark:bg-white/5">
         <div
           className={`h-full transition-all duration-[50ms] ${
             type === 'success' ? 'bg-emerald-500' :

@@ -4,8 +4,9 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { CartProvider } from './context/CartContext';
-import { Layout, ClipboardList, BarChart3, Users, FolderOpen, LogOut, Link2, BookOpen, PlusCircle, DollarSign, ShoppingBag, User, Brain, Trophy, ShoppingCart } from 'lucide-react';
+import { Layout, ClipboardList, BarChart3, Users, FolderOpen, LogOut, Link2, BookOpen, PlusCircle, DollarSign, ShoppingBag, User, Brain, Trophy, ShoppingCart, Sun, Moon } from 'lucide-react';
 import { ToastProvider } from './components/common/Toast';
 import NexaWidget from './components/NexaWidget';
 import OnboardingTour from './components/tour/OnboardingTour';
@@ -41,7 +42,7 @@ const StudentNexaHistory = lazy(() => import('./pages/student/NexaChatHistory'))
 // ─── Loading fallback ────────────────────────────────────────
 function PageLoader() {
   return (
-    <div className="min-h-screen bg-[#0F172A] flex items-center justify-center">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] flex items-center justify-center">
       <div className="w-8 h-8 border-2 border-[#7C3AED] border-t-transparent rounded-full animate-spin" />
     </div>
   );
@@ -62,16 +63,16 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#0F172A] flex items-center justify-center">
+        <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] flex items-center justify-center">
           <div className="text-center max-w-md p-6">
             <div className="mb-4 flex justify-center">
               <svg className="w-12 h-12 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
             </div>
-            <h1 className="text-xl font-bold text-white mb-2">Something went wrong</h1>
-            <p className="text-white/50 text-sm mb-4 font-mono">{this.state.error?.message}</p>
+            <h1 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Something went wrong</h1>
+            <p className="text-slate-500 dark:text-white/50 text-sm mb-4 font-mono">{this.state.error?.message}</p>
             <button
               onClick={() => { this.setState({ hasError: false }); window.location.reload(); }}
-              className="px-4 py-2 bg-[#7C3AED] text-white rounded-xl text-sm font-medium"
+              className="px-4 py-2 bg-[#7C3AED] text-slate-900 dark:text-white rounded-xl text-sm font-medium"
             >
               Reload
             </button>
@@ -91,8 +92,8 @@ function PortalLogo({ portal }) {
         <span className="text-black font-bold text-sm">N</span>
       </div>
       <div>
-        <span className="font-bold text-white">NexusLearn</span>
-        <p className="text-xs text-white/40">{portal}</p>
+        <span className="font-bold text-slate-900 dark:text-white">NexusLearn</span>
+        <p className="text-xs text-slate-400 dark:text-white/40">{portal}</p>
       </div>
     </Link>
   );
@@ -101,10 +102,11 @@ function PortalLogo({ portal }) {
 // ─── Student Layout ───────────────────────────────────────────
 function StudentLayout({ children }) {
   const { logout } = useAuth();
+  const { dark, toggle } = useTheme();
   return (
-    <div className="min-h-screen bg-[#0F172A] text-white flex">
-      <aside className="w-60 min-h-screen bg-[#0B1120] border-r border-white/5 flex flex-col flex-shrink-0">
-        <div className="p-4 border-b border-white/5">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white flex">
+      <aside className="w-60 min-h-screen bg-slate-100 dark:bg-[#0B1120] border-r border-slate-200 dark:border-white/5 flex flex-col flex-shrink-0">
+        <div className="p-4 border-b border-slate-200 dark:border-white/5">
           <PortalLogo portal="Student" />
         </div>
         <nav className="flex-1 p-3 space-y-1">
@@ -113,8 +115,12 @@ function StudentLayout({ children }) {
           <NavItem href="/student/profile" icon={User} label="Profile" />
           <NavItem href="/nexa" icon={Brain} label="Nexa AI" />
         </nav>
-        <div className="p-3 border-t border-white/5">
-          <button onClick={logout} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-white/60 hover:bg-white/5 hover:text-white transition-all w-full">
+        <div className="p-3 border-t border-slate-200 dark:border-white/5 space-y-1">
+          <button onClick={toggle} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
+            {dark ? <Sun className="w-4 h-4 flex-shrink-0" /> : <Moon className="w-4 h-4 flex-shrink-0" />}
+            <span>{dark ? 'Light mode' : 'Dark mode'}</span>
+          </button>
+          <button onClick={logout} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
             <LogOut className="w-4 h-4 flex-shrink-0" /><span>Logout</span>
           </button>
         </div>
@@ -134,7 +140,7 @@ function NavItem({ href, icon: Icon, label }) {
     <Link
       to={href}
       className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-150
-        ${isActive ? 'bg-white/10 text-white' : 'text-white/60 hover:bg-white/5 hover:text-white'}`}
+        ${isActive ? 'bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white' : 'text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:bg-white/5 hover:text-slate-900 dark:text-white'}`}
     >
       {Icon && <Icon className="w-4 h-4 flex-shrink-0" />}
       <span>{label}</span>
@@ -145,10 +151,11 @@ function NavItem({ href, icon: Icon, label }) {
 // ─── Admin Layout (updated logout) ────────────────────────────
 function AdminLayout({ children }) {
   const { logout } = useAuth();
+  const { dark, toggle } = useTheme();
   return (
-    <div className="min-h-screen bg-[#0F172A] text-white flex">
-      <aside className="w-60 min-h-screen bg-[#0B1120] border-r border-white/5 flex flex-col flex-shrink-0">
-        <div className="p-4 border-b border-white/5">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white flex">
+      <aside className="w-60 min-h-screen bg-slate-100 dark:bg-[#0B1120] border-r border-slate-200 dark:border-white/5 flex flex-col flex-shrink-0">
+        <div className="p-4 border-b border-slate-200 dark:border-white/5">
           <PortalLogo portal="Admin" />
         </div>
         <nav className="flex-1 p-3 space-y-1">
@@ -162,8 +169,12 @@ function AdminLayout({ children }) {
           <NavItem href="/admin/ads" icon={ShoppingBag} label="Ad Manager" />
           <NavItem href="/profile" icon={User} label="Profile" />
         </nav>
-        <div className="p-3 border-t border-white/5">
-          <button onClick={logout} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-white/60 hover:bg-white/5 hover:text-white transition-all w-full">
+        <div className="p-3 border-t border-slate-200 dark:border-white/5 space-y-1">
+          <button onClick={toggle} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
+            {dark ? <Sun className="w-4 h-4 flex-shrink-0" /> : <Moon className="w-4 h-4 flex-shrink-0" />}
+            <span>{dark ? 'Light mode' : 'Dark mode'}</span>
+          </button>
+          <button onClick={logout} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
             <LogOut className="w-4 h-4 flex-shrink-0" /><span>Logout</span>
           </button>
         </div>
@@ -195,8 +206,9 @@ function PublicRoute({ children }) {
 export default function App() {
   return (
     <ErrorBoundary>
-      <ToastProvider>
-        <AuthProvider>
+      <ThemeProvider>
+        <ToastProvider>
+          <AuthProvider>
           <CartProvider>
             <BrowserRouter>
               <Routes>
@@ -235,6 +247,7 @@ export default function App() {
           </CartProvider>
         </AuthProvider>
       </ToastProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 }

@@ -45,14 +45,14 @@ const DEFAULT_FORM = {
 function AdModal({ form, setForm, saving, error, onSave, onClose, isEditing }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="bg-[#1E293B] border border-white/10 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
-        <div className="flex items-center justify-between p-5 border-b border-white/5">
-          <h2 className="text-lg font-bold text-white">
+      <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div className="flex items-center justify-between p-5 border-b border-slate-200 dark:border-white/5">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
             {isEditing ? 'Edit Ad' : 'Create New Ad'}
           </h2>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-white/10 text-white/50 hover:text-white transition-colors"
+            className="p-1.5 rounded-lg hover:bg-slate-200 dark:bg-white/10 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -67,66 +67,66 @@ function AdModal({ form, setForm, saving, error, onSave, onClose, isEditing }) {
 
           <div className="grid grid-cols-2 gap-5">
             <div className="col-span-2">
-              <label className="block text-xs text-white/50 font-medium mb-1.5 uppercase tracking-wider">Title *</label>
+              <label className="block text-xs text-slate-500 dark:text-white/50 font-medium mb-1.5 uppercase tracking-wider">Title *</label>
               <input
                 type="text"
                 value={form.title}
                 onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
-                className="w-full bg-white/5 border border-white/10 text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+                className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 placeholder="Ad headline"
               />
             </div>
 
             <div className="col-span-2">
-              <label className="block text-xs text-white/50 font-medium mb-1.5 uppercase tracking-wider">Body</label>
+              <label className="block text-xs text-slate-500 dark:text-white/50 font-medium mb-1.5 uppercase tracking-wider">Body</label>
               <textarea
                 value={form.body}
                 onChange={e => setForm(f => ({ ...f, body: e.target.value }))}
                 rows={3}
-                className="w-full bg-white/5 border border-white/10 text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent resize-none"
+                className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent resize-none"
                 placeholder="Short ad copy (optional)"
               />
             </div>
 
             <div className="col-span-2">
-              <label className="block text-xs text-white/50 font-medium mb-1.5 uppercase tracking-wider">Image URL</label>
+              <label className="block text-xs text-slate-500 dark:text-white/50 font-medium mb-1.5 uppercase tracking-wider">Image URL</label>
               <input
                 type="url"
                 value={form.imageUrl}
                 onChange={e => setForm(f => ({ ...f, imageUrl: e.target.value }))}
-                className="w-full bg-white/5 border border-white/10 text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+                className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 placeholder="https://..."
               />
             </div>
 
             <div className="col-span-2">
-              <label className="block text-xs text-white/50 font-medium mb-1.5 uppercase tracking-wider">Link URL</label>
+              <label className="block text-xs text-slate-500 dark:text-white/50 font-medium mb-1.5 uppercase tracking-wider">Link URL</label>
               <input
                 type="url"
                 value={form.linkUrl}
                 onChange={e => setForm(f => ({ ...f, linkUrl: e.target.value }))}
-                className="w-full bg-white/5 border border-white/10 text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+                className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 placeholder="https://..."
               />
             </div>
 
             <div>
-              <label className="block text-xs text-white/50 font-medium mb-1.5 uppercase tracking-wider">CTA Button Text</label>
+              <label className="block text-xs text-slate-500 dark:text-white/50 font-medium mb-1.5 uppercase tracking-wider">CTA Button Text</label>
               <input
                 type="text"
                 value={form.ctaText}
                 onChange={e => setForm(f => ({ ...f, ctaText: e.target.value }))}
-                className="w-full bg-white/5 border border-white/10 text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+                className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 placeholder="Enroll Now"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-white/50 font-medium mb-1.5 uppercase tracking-wider">Placement</label>
+              <label className="block text-xs text-slate-500 dark:text-white/50 font-medium mb-1.5 uppercase tracking-wider">Placement</label>
               <select
                 value={form.placement}
                 onChange={e => setForm(f => ({ ...f, placement: e.target.value }))}
-                className="w-full bg-white/5 border border-white/10 text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+                className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               >
                 {PLACEMENTS.map(p => (
                   <option key={p.value} value={p.value}>{p.label}</option>
@@ -135,55 +135,55 @@ function AdModal({ form, setForm, saving, error, onSave, onClose, isEditing }) {
             </div>
 
             <div>
-              <label className="block text-xs text-white/50 font-medium mb-1.5 uppercase tracking-wider">Priority</label>
+              <label className="block text-xs text-slate-500 dark:text-white/50 font-medium mb-1.5 uppercase tracking-wider">Priority</label>
               <input
                 type="number"
                 min={1}
                 max={100}
                 value={form.priority}
                 onChange={e => setForm(f => ({ ...f, priority: parseInt(e.target.value) || 1 }))}
-                className="w-full bg-white/5 border border-white/10 text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+                className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-white/50 font-medium mb-1.5 uppercase tracking-wider">Target Roles</label>
+              <label className="block text-xs text-slate-500 dark:text-white/50 font-medium mb-1.5 uppercase tracking-wider">Target Roles</label>
               <input
                 type="text"
                 value={form.targetRoles}
                 onChange={e => setForm(f => ({ ...f, targetRoles: e.target.value }))}
-                className="w-full bg-white/5 border border-white/10 text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+                className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 placeholder="STUDENT,ADMIN (comma-sep)"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-white/50 font-medium mb-1.5 uppercase tracking-wider">Start Date</label>
+              <label className="block text-xs text-slate-500 dark:text-white/50 font-medium mb-1.5 uppercase tracking-wider">Start Date</label>
               <input
                 type="date"
                 value={form.startDate}
                 onChange={e => setForm(f => ({ ...f, startDate: e.target.value }))}
-                className="w-full bg-white/5 border border-white/10 text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+                className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               />
             </div>
 
             <div>
-              <label className="block text-xs text-white/50 font-medium mb-1.5 uppercase tracking-wider">End Date</label>
+              <label className="block text-xs text-slate-500 dark:text-white/50 font-medium mb-1.5 uppercase tracking-wider">End Date</label>
               <input
                 type="date"
                 value={form.endDate}
                 onChange={e => setForm(f => ({ ...f, endDate: e.target.value }))}
-                className="w-full bg-white/5 border border-white/10 text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+                className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
               />
             </div>
 
             <div className="col-span-2 flex items-center justify-between">
-              <label className="text-xs text-white/50 font-medium uppercase tracking-wider">Active</label>
+              <label className="text-xs text-slate-500 dark:text-white/50 font-medium uppercase tracking-wider">Active</label>
               <button
                 type="button"
                 onClick={() => setForm(f => ({ ...f, active: !f.active }))}
                 className={`flex items-center gap-2 text-sm font-medium transition-colors ${
-                  form.active ? 'text-emerald-400' : 'text-white/30'
+                  form.active ? 'text-emerald-400' : 'text-slate-300 dark:text-white/30'
                 }`}
               >
                 {form.active ? <ToggleRight className="w-5 h-5" /> : <ToggleLeft className="w-5 h-5" />}
@@ -193,17 +193,17 @@ function AdModal({ form, setForm, saving, error, onSave, onClose, isEditing }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-3 p-5 border-t border-white/5">
+        <div className="flex items-center justify-end gap-3 p-5 border-t border-slate-200 dark:border-white/5">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm text-white/50 hover:text-white transition-colors"
+            className="px-4 py-2 text-sm text-slate-500 dark:text-white/50 hover:text-slate-900 dark:text-white transition-colors"
           >
             Cancel
           </button>
           <button
             onClick={onSave}
             disabled={saving}
-            className="bg-[#7C3AED] text-white text-sm font-semibold px-5 py-2 rounded-xl hover:bg-[#6D28D9] transition-colors disabled:opacity-50"
+            className="bg-[#7C3AED] text-slate-900 dark:text-white text-sm font-semibold px-5 py-2 rounded-xl hover:bg-[#6D28D9] transition-colors disabled:opacity-50"
           >
             {saving ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Ad'}
           </button>
@@ -382,21 +382,21 @@ export default function AdManager() {
       {/* ─── Page Header ─── */}
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-white">Advertisements</h1>
-          <p className="text-white/40 text-sm mt-1">Manage promotional banners and ad placements</p>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Advertisements</h1>
+          <p className="text-slate-400 dark:text-white/40 text-sm mt-1">Manage promotional banners and ad placements</p>
         </div>
         <div className="flex items-center gap-3">
           <button
             onClick={seedAds}
             disabled={saving}
-            className="flex items-center gap-2 bg-white/5 border border-white/10 text-white/70 text-sm px-4 py-2 rounded-xl hover:bg-white/10 hover:text-white transition-all"
+            className="flex items-center gap-2 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 text-sm px-4 py-2 rounded-xl hover:bg-slate-200 dark:bg-white/10 hover:text-slate-900 dark:text-white transition-all"
           >
             <Sparkles className="w-4 h-4" />
             Seed Sample Ads
           </button>
           <button
             onClick={openCreate}
-            className="flex items-center gap-2 bg-[#7C3AED] text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#6D28D9] transition-colors"
+            className="flex items-center gap-2 bg-[#7C3AED] text-slate-900 dark:text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#6D28D9] transition-colors"
           >
             <Plus className="w-4 h-4" />
             New Ad
@@ -419,50 +419,50 @@ export default function AdManager() {
           { label: 'Total Impressions', value: ads.reduce((s, a) => s + (a.impressions || 0), 0), icon: BarChart2 },
           { label: 'Total Clicks', value: ads.reduce((s, a) => s + (a.clicks || 0), 0), icon: MousePointer },
         ].map(({ label, value, icon: Icon }) => (
-          <div key={label} className="bg-[#1E293B] border border-white/5 rounded-2xl p-5">
+          <div key={label} className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-2xl p-5">
             <div className="flex items-center gap-2 mb-2">
               <Icon className="w-4 h-4 text-[#7C3AED]" />
-              <span className="text-white/40 text-xs font-medium uppercase tracking-wider">{label}</span>
+              <span className="text-slate-400 dark:text-white/40 text-xs font-medium uppercase tracking-wider">{label}</span>
             </div>
-            <p className="text-2xl font-bold text-white">{value.toLocaleString()}</p>
+            <p className="text-2xl font-bold text-slate-900 dark:text-white">{value.toLocaleString()}</p>
           </div>
         ))}
       </div>
 
       {/* ─── Ad Table ─── */}
-      <div className="bg-[#1E293B] border border-white/5 rounded-2xl overflow-hidden">
+      <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-2xl overflow-hidden">
         {loading ? (
           <div className="p-12 space-y-3">
             {[1,2,3].map(i => <Skeleton key={i} height="56px" />)}
           </div>
         ) : ads.length === 0 ? (
-          <div className="p-12 text-center text-white/30 text-sm">
+          <div className="p-12 text-center text-slate-300 dark:text-white/30 text-sm">
             No ads yet. Create one or seed sample ads.
           </div>
         ) : (
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-white/5 text-left">
+              <tr className="border-b border-slate-200 dark:border-white/5 text-left">
                 {['Title', 'Placement', 'Status', 'Impressions', 'Clicks', 'Priority', 'Actions'].map(h => (
-                  <th key={h} className="px-5 py-3 text-white/40 text-xs font-medium uppercase tracking-wider">{h}</th>
+                  <th key={h} className="px-5 py-3 text-slate-400 dark:text-white/40 text-xs font-medium uppercase tracking-wider">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {ads.map(ad => (
-                <tr key={ad.id} className="border-b border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors">
+                <tr key={ad.id} className="border-b border-slate-200 dark:border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors">
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-3">
                       {ad.imageUrl ? (
-                        <img src={ad.imageUrl} alt="" className="w-12 h-8 object-cover rounded-lg bg-white/5 flex-shrink-0" />
+                        <img src={ad.imageUrl} alt="" className="w-12 h-8 object-cover rounded-lg bg-slate-100 dark:bg-white/5 flex-shrink-0" />
                       ) : (
-                        <div className="w-12 h-8 bg-white/5 rounded-lg flex items-center justify-center flex-shrink-0">
-                          <Megaphone className="w-3 h-3 text-white/20" />
+                        <div className="w-12 h-8 bg-slate-100 dark:bg-white/5 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <Megaphone className="w-3 h-3 text-slate-900 dark:text-white/20" />
                         </div>
                       )}
                       <div>
-                        <p className="text-white font-medium">{ad.title}</p>
-                        <p className="text-white/30 text-xs truncate max-w-xs">{ad.body}</p>
+                        <p className="text-slate-900 dark:text-white font-medium">{ad.title}</p>
+                        <p className="text-slate-300 dark:text-white/30 text-xs truncate max-w-xs">{ad.body}</p>
                       </div>
                     </div>
                   </td>
@@ -475,7 +475,7 @@ export default function AdManager() {
                     <button
                       onClick={() => handleToggleActive(ad)}
                       className={`flex items-center gap-1.5 text-xs font-medium transition-colors ${
-                        ad.active ? 'text-emerald-400' : 'text-white/30'
+                        ad.active ? 'text-emerald-400' : 'text-slate-300 dark:text-white/30'
                       }`}
                     >
                       {ad.active
@@ -484,14 +484,14 @@ export default function AdManager() {
                       {ad.active ? 'Active' : 'Inactive'}
                     </button>
                   </td>
-                  <td className="px-5 py-4 text-white/60">{(ad.impressions || 0).toLocaleString()}</td>
-                  <td className="px-5 py-4 text-white/60">{(ad.clicks || 0).toLocaleString()}</td>
-                  <td className="px-5 py-4 text-white/60">{ad.priority ?? 1}</td>
+                  <td className="px-5 py-4 text-slate-600 dark:text-white/60">{(ad.impressions || 0).toLocaleString()}</td>
+                  <td className="px-5 py-4 text-slate-600 dark:text-white/60">{(ad.clicks || 0).toLocaleString()}</td>
+                  <td className="px-5 py-4 text-slate-600 dark:text-white/60">{ad.priority ?? 1}</td>
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => openEdit(ad)}
-                        className="p-1.5 rounded-lg hover:bg-white/10 text-white/40 hover:text-white transition-colors"
+                        className="p-1.5 rounded-lg hover:bg-slate-200 dark:bg-white/10 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors"
                         title="Edit"
                       >
                         <Pencil className="w-4 h-4" />
@@ -499,7 +499,7 @@ export default function AdManager() {
                       <button
                         onClick={() => handleDelete(ad.id)}
                         disabled={deletingId === ad.id}
-                        className="p-1.5 rounded-lg hover:bg-red-500/10 text-white/40 hover:text-red-400 transition-colors disabled:opacity-40"
+                        className="p-1.5 rounded-lg hover:bg-red-500/10 text-slate-400 dark:text-white/40 hover:text-red-400 transition-colors disabled:opacity-40"
                         title="Delete"
                       >
                         <Trash2 className="w-4 h-4" />

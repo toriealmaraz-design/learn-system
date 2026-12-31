@@ -41,7 +41,7 @@ function AuthGuard({ children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0F172A] flex items-center justify-center">
+      <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] flex items-center justify-center">
         <Loader2 className="w-8 h-8 text-[#7C3AED] animate-spin" />
       </div>
     );
@@ -49,33 +49,33 @@ function AuthGuard({ children }) {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#0F172A] flex items-center justify-center px-4">
-        <div className="bg-[#1E1B4B] border border-white/10 rounded-2xl p-8 max-w-md w-full text-center">
-          <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-5">
+      <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] flex items-center justify-center px-4">
+        <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl p-8 max-w-md w-full text-center">
+          <div className="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-white/5 flex items-center justify-center mx-auto mb-5">
             <ShieldCheck className="w-8 h-8 text-[#7C3AED]" />
           </div>
-          <h1 className="text-xl font-bold text-white mb-2">Sign in to checkout</h1>
-          <p className="text-white/50 text-sm mb-6 leading-relaxed">
+          <h1 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Sign in to checkout</h1>
+          <p className="text-slate-500 dark:text-white/50 text-sm mb-6 leading-relaxed">
             You need an account to complete your purchase. Signing in only takes a moment.
           </p>
           <div className="flex flex-col gap-3">
             <Link
               to="/login"
-              className="w-full py-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-2"
+              className="w-full py-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-slate-900 dark:text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-2"
             >
               Sign In
             </Link>
             <Link
               to="/register"
-              className="w-full py-3 border border-white/10 text-white/70 hover:text-white hover:border-white/20 font-medium rounded-xl transition-all flex items-center justify-center gap-2"
+              className="w-full py-3 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white hover:border-white/20 font-medium rounded-xl transition-all flex items-center justify-center gap-2"
             >
               Create Account
             </Link>
           </div>
-          <div className="mt-6 pt-6 border-t border-white/5">
+          <div className="mt-6 pt-6 border-t border-slate-200 dark:border-white/5">
             <Link
               to="/cart"
-              className="inline-flex items-center gap-1.5 text-white/40 hover:text-white/70 text-sm transition-colors"
+              className="inline-flex items-center gap-1.5 text-slate-400 dark:text-white/40 hover:text-slate-700 dark:text-white/70 text-sm transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to cart
@@ -169,19 +169,19 @@ function PaymentForm({ onSubmit, submitting }) {
   };
 
   const inputClass = (field) =>
-    `w-full bg-white/5 border rounded-xl px-4 py-3 text-white placeholder-white/25 text-sm
+    `w-full bg-slate-100 dark:bg-white/5 border rounded-xl px-4 py-3 text-slate-900 dark:text-white placeholder-white/25 text-sm
     focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent
-    transition-all ${errors[field] ? 'border-red-500/70' : 'border-white/10'}`;
+    transition-all ${errors[field] ? 'border-red-500/70' : 'border-slate-200 dark:border-white/10'}`;
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
       {/* Cardholder Name */}
       <div>
-        <label className="block text-xs text-white/50 uppercase tracking-wider font-medium mb-2">
+        <label className="block text-xs text-slate-500 dark:text-white/50 uppercase tracking-wider font-medium mb-2">
           Cardholder Name
         </label>
         <div className="relative">
-          <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/25 pointer-events-none" />
+          <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-900 dark:text-white/25 pointer-events-none" />
           <input
             type="text"
             value={values.cardholderName}
@@ -201,11 +201,11 @@ function PaymentForm({ onSubmit, submitting }) {
 
       {/* Card Number */}
       <div>
-        <label className="block text-xs text-white/50 uppercase tracking-wider font-medium mb-2">
+        <label className="block text-xs text-slate-500 dark:text-white/50 uppercase tracking-wider font-medium mb-2">
           Card Number
         </label>
         <div className="relative">
-          <CreditCard className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/25 pointer-events-none" />
+          <CreditCard className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-900 dark:text-white/25 pointer-events-none" />
           <input
             type="text"
             value={values.cardNumber}
@@ -227,7 +227,7 @@ function PaymentForm({ onSubmit, submitting }) {
       {/* Expiry + CVC */}
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs text-white/50 uppercase tracking-wider font-medium mb-2">
+          <label className="block text-xs text-slate-500 dark:text-white/50 uppercase tracking-wider font-medium mb-2">
             Expiry
           </label>
           <input
@@ -247,11 +247,11 @@ function PaymentForm({ onSubmit, submitting }) {
           )}
         </div>
         <div>
-          <label className="block text-xs text-white/50 uppercase tracking-wider font-medium mb-2">
+          <label className="block text-xs text-slate-500 dark:text-white/50 uppercase tracking-wider font-medium mb-2">
             CVC
           </label>
           <div className="relative">
-            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/25 pointer-events-none" />
+            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-900 dark:text-white/25 pointer-events-none" />
             <input
               type="text"
               value={values.cvc}
@@ -272,7 +272,7 @@ function PaymentForm({ onSubmit, submitting }) {
       </div>
 
       {/* Security note */}
-      <div className="flex items-center gap-2 text-white/30 text-xs">
+      <div className="flex items-center gap-2 text-slate-300 dark:text-white/30 text-xs">
         <ShieldCheck className="w-3.5 h-3.5" />
         <span>Payments are encrypted and secure</span>
       </div>
@@ -281,7 +281,7 @@ function PaymentForm({ onSubmit, submitting }) {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full py-4 bg-[#7C3AED] hover:bg-[#6D28D9] active:scale-[0.98] text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C3AED]/20 disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full py-4 bg-[#7C3AED] hover:bg-[#6D28D9] active:scale-[0.98] text-slate-900 dark:text-white font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#7C3AED]/20 disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {submitting ? (
           <>
@@ -303,8 +303,8 @@ function PaymentForm({ onSubmit, submitting }) {
 
 function OrderSummarySidebar({ items, subtotal, platformFee, total, discountAmount, coupon }) {
   return (
-    <div className="bg-[#1E1B4B] border border-white/10 rounded-xl p-6 space-y-5">
-      <h2 className="text-white font-semibold text-lg flex items-center gap-2">
+    <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-6 space-y-5">
+      <h2 className="text-slate-900 dark:text-white font-semibold text-lg flex items-center gap-2">
         <ShoppingBag className="w-5 h-5 text-[#7C3AED]" />
         Order Summary
       </h2>
@@ -317,39 +317,39 @@ function OrderSummarySidebar({ items, subtotal, platformFee, total, discountAmou
               {item.thumbnail ? (
                 <img src={item.thumbnail} alt={item.title} className="w-full h-full object-cover" />
               ) : (
-                <CreditCard className="w-4 h-4 text-white/30" />
+                <CreditCard className="w-4 h-4 text-slate-300 dark:text-white/30" />
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-white/80 text-sm leading-snug line-clamp-2">{item.title}</p>
-              <p className="text-white/40 text-xs mt-0.5">{item.instructorName}</p>
+              <p className="text-slate-800 dark:text-white/80 text-sm leading-snug line-clamp-2">{item.title}</p>
+              <p className="text-slate-400 dark:text-white/40 text-xs mt-0.5">{item.instructorName}</p>
             </div>
-            <p className="text-white font-medium text-sm flex-shrink-0">
+            <p className="text-slate-900 dark:text-white font-medium text-sm flex-shrink-0">
               {formatGhs(item.price)}
             </p>
           </div>
         ))}
       </div>
 
-      <div className="border-t border-white/10 pt-4 space-y-2">
+      <div className="border-t border-slate-200 dark:border-white/10 pt-4 space-y-2">
         {coupon && discountAmount > 0 && (
           <div className="flex justify-between text-sm text-emerald-400">
             <span>Coupon ({coupon.code})</span>
             <span>-{formatGhs(discountAmount)}</span>
           </div>
         )}
-        <div className="flex justify-between text-sm text-white/60">
+        <div className="flex justify-between text-sm text-slate-600 dark:text-white/60">
           <span>Subtotal</span>
           <span>{formatGhs(subtotal)}</span>
         </div>
-        <div className="flex justify-between text-sm text-white/60">
+        <div className="flex justify-between text-sm text-slate-600 dark:text-white/60">
           <span className="flex items-center gap-1">
             <Tag className="w-3 h-3" />
             Platform fee (10%)
           </span>
           <span>{formatGhs(platformFee)}</span>
         </div>
-        <div className="flex justify-between text-white font-bold text-lg pt-2 border-t border-white/10">
+        <div className="flex justify-between text-slate-900 dark:text-white font-bold text-lg pt-2 border-t border-slate-200 dark:border-white/10">
           <span>Total</span>
           <span className="text-[#7C3AED]">{formatGhs(total)}</span>
         </div>
@@ -366,13 +366,13 @@ function SuccessView({ onContinue }) {
       <div className="w-20 h-20 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mb-6">
         <CheckCircle className="w-10 h-10 text-emerald-400" />
       </div>
-      <h1 className="text-2xl font-bold text-white mb-2">Purchase Complete</h1>
-      <p className="text-white/50 text-sm mb-8 max-w-sm leading-relaxed">
+      <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Purchase Complete</h1>
+      <p className="text-slate-500 dark:text-white/50 text-sm mb-8 max-w-sm leading-relaxed">
         Your order has been placed. Access your purchased courses from your student dashboard.
       </p>
       <button
         onClick={onContinue}
-        className="px-6 py-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-semibold rounded-xl transition-all"
+        className="px-6 py-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-slate-900 dark:text-white font-semibold rounded-xl transition-all"
       >
         Go to My Orders
       </button>
@@ -441,16 +441,16 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0F172A]">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A]">
       {/* Header */}
-      <header className="border-b border-white/5 bg-[#0F172A] sticky top-0 z-10">
+      <header className="border-b border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0F172A] sticky top-0 z-10">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center gap-3">
-          <Link to="/cart" className="flex items-center gap-2 text-white/60 hover:text-white transition-colors">
+          <Link to="/cart" className="flex items-center gap-2 text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
             <span className="text-sm">Cart</span>
           </Link>
           <div className="flex-1 text-center">
-            <span className="font-bold text-white text-lg">NexusLearn</span>
+            <span className="font-bold text-slate-900 dark:text-white text-lg">NexusLearn</span>
           </div>
           <div className="w-16" />
         </div>
@@ -461,14 +461,14 @@ export default function CheckoutPage() {
           <SuccessView onContinue={() => navigate('/student')} />
         ) : (
           <AuthGuard>
-            <h1 className="text-2xl font-bold text-white mb-8">Checkout</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-8">Checkout</h1>
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8">
               {/* Payment Form */}
               <div>
-                <div className="bg-[#1E1B4B] border border-white/10 rounded-xl p-6 space-y-6">
+                <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-6 space-y-6">
                   <div className="flex items-center gap-2 mb-2">
                     <CreditCard className="w-5 h-5 text-[#7C3AED]" />
-                    <h2 className="text-white font-semibold">Payment Details</h2>
+                    <h2 className="text-slate-900 dark:text-white font-semibold">Payment Details</h2>
                   </div>
                   <PaymentForm onSubmit={handleSubmit} submitting={submitting} />
                 </div>

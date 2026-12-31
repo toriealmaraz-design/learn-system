@@ -15,18 +15,18 @@ const API = '/api/v1';
 // Reuse the CourseCard pattern from Catalog/MyCourses
 function CourseCard({ course }) {
   return (
-    <div className="bg-[#1E293B] border border-white/10 rounded-xl overflow-hidden hover:border-white/20 transition-all group">
+    <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden hover:border-white/20 transition-all group">
       <Link to={`/course/${course.id}`} className="block">
-        <div className="aspect-video bg-[#0F172A] relative">
+        <div className="aspect-video bg-slate-50 dark:bg-[#0F172A] relative">
           {course.coverImageUrl ? (
             <img src={course.coverImageUrl} alt={course.title} className="w-full h-full object-cover" />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
-              <span className="text-3xl text-white/20">{course.title?.charAt(0)}</span>
+              <span className="text-3xl text-slate-900 dark:text-white/20">{course.title?.charAt(0)}</span>
             </div>
           )}
           {course.type && (
-            <span className="absolute top-2 left-2 bg-white/10 text-white/80 text-xs font-medium px-2 py-0.5 rounded-full capitalize backdrop-blur-sm">
+            <span className="absolute top-2 left-2 bg-slate-200 dark:bg-white/10 text-slate-800 dark:text-white/80 text-xs font-medium px-2 py-0.5 rounded-full capitalize backdrop-blur-sm">
               {course.type === 'IN_PERSON_LAB' ? 'Lab' : 'Digital'}
             </span>
           )}
@@ -34,11 +34,11 @@ function CourseCard({ course }) {
       </Link>
       <div className="p-4">
         <Link to={`/course/${course.id}`}>
-          <h3 className="text-sm font-bold text-white line-clamp-2 mb-1 group-hover:text-[#7C3AED] transition-colors">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white line-clamp-2 mb-1 group-hover:text-[#7C3AED] transition-colors">
             {course.title}
           </h3>
         </Link>
-        <p className="text-xs text-white/30 mb-3 line-clamp-2">{course.description}</p>
+        <p className="text-xs text-slate-300 dark:text-white/30 mb-3 line-clamp-2">{course.description}</p>
 
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1 text-amber-400">
@@ -49,7 +49,7 @@ function CourseCard({ course }) {
               </>
             )}
             {course.totalStudents > 0 && (
-              <span className="text-xs text-white/30 ml-1">({course.totalStudents})</span>
+              <span className="text-xs text-slate-300 dark:text-white/30 ml-1">({course.totalStudents})</span>
             )}
           </div>
           <span className="text-[#7C3AED] font-bold text-base">
@@ -64,24 +64,24 @@ function CourseCard({ course }) {
 function CreatorSkeleton() {
   return (
     <div className="animate-pulse">
-      <div className="h-40 bg-white/5 rounded-2xl mb-6" />
+      <div className="h-40 bg-slate-100 dark:bg-white/5 rounded-2xl mb-6" />
       <div className="flex items-center gap-4 mb-6">
-        <div className="w-20 h-20 rounded-full bg-white/10" />
+        <div className="w-20 h-20 rounded-full bg-slate-200 dark:bg-white/10" />
         <div className="space-y-2 flex-1">
-          <div className="h-6 bg-white/10 rounded w-48" />
-          <div className="h-4 bg-white/10 rounded w-64" />
+          <div className="h-6 bg-slate-200 dark:bg-white/10 rounded w-48" />
+          <div className="h-4 bg-slate-200 dark:bg-white/10 rounded w-64" />
         </div>
       </div>
       <div className="grid grid-cols-3 gap-4 mb-8">
-        {[1, 2, 3].map(i => <div key={i} className="h-20 bg-white/5 rounded-xl" />)}
+        {[1, 2, 3].map(i => <div key={i} className="h-20 bg-slate-100 dark:bg-white/5 rounded-xl" />)}
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {[1, 2, 3, 4, 5, 6].map(i => (
-          <div key={i} className="bg-[#1E293B] border border-white/10 rounded-xl overflow-hidden">
-            <div className="aspect-video bg-white/5" />
+          <div key={i} className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden">
+            <div className="aspect-video bg-slate-100 dark:bg-white/5" />
             <div className="p-4 space-y-2">
-              <div className="h-4 bg-white/10 rounded w-3/4" />
-              <div className="h-3 bg-white/10 rounded w-1/2" />
+              <div className="h-4 bg-slate-200 dark:bg-white/10 rounded w-3/4" />
+              <div className="h-3 bg-slate-200 dark:bg-white/10 rounded w-1/2" />
             </div>
           </div>
         ))}
@@ -131,7 +131,7 @@ export default function CreatorProfile() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0F172A]">
+      <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A]">
         <div className="max-w-6xl mx-auto p-6 pt-8">
           <CreatorSkeleton />
         </div>
@@ -141,9 +141,9 @@ export default function CreatorProfile() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#0F172A] flex items-center justify-center">
+      <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] flex items-center justify-center">
         <div className="text-center">
-          <p className="text-white/60 mb-4">{error}</p>
+          <p className="text-slate-600 dark:text-white/60 mb-4">{error}</p>
           <Link to="/courses" className="text-[#7C3AED] hover:underline text-sm">
             ← Back to Catalog
           </Link>
@@ -153,12 +153,12 @@ export default function CreatorProfile() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0F172A]">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A]">
       <div className="max-w-6xl mx-auto p-6 pt-8">
         {/* Back */}
         <Link
           to="/courses"
-          className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors mb-6 text-sm"
+          className="inline-flex items-center gap-2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors mb-6 text-sm"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Catalog
@@ -167,7 +167,7 @@ export default function CreatorProfile() {
         {/* Cover + Profile */}
         <div className="mb-8">
           {/* Cover gradient */}
-          <div className="h-40 rounded-2xl bg-gradient-to-br from-[#7C3AED]/30 via-[#1E1B4B] to-[#0F172A] border border-white/10 mb-0 relative overflow-hidden">
+          <div className="h-40 rounded-2xl bg-gradient-to-br from-[#7C3AED]/30 via-[#1E1B4B] to-[#0F172A] border border-slate-200 dark:border-white/10 mb-0 relative overflow-hidden">
             <div className="absolute inset-0 opacity-10"
               style={{
                 backgroundImage: 'radial-gradient(circle at 20% 50%, #7C3AED 0%, transparent 50%), radial-gradient(circle at 80% 50%, #06b6d4 0%, transparent 50%)',
@@ -178,7 +178,7 @@ export default function CreatorProfile() {
           {/* Profile info */}
           <div className="flex flex-col sm:flex-row items-start sm:items-end gap-4 -mt-12 px-2">
             {/* Avatar */}
-            <div className="w-24 h-24 rounded-full bg-[#1E293B] border-4 border-[#0F172A] flex items-center justify-center flex-shrink-0 overflow-hidden">
+            <div className="w-24 h-24 rounded-full bg-white dark:bg-[#1E293B] border-4 border-[#0F172A] flex items-center justify-center flex-shrink-0 overflow-hidden">
               {creator.avatarUrl ? (
                 <img src={creator.avatarUrl} alt={creator.fullName} className="w-full h-full object-cover" />
               ) : (
@@ -189,16 +189,16 @@ export default function CreatorProfile() {
             </div>
 
             <div className="flex-1 pt-2 sm:pt-0">
-              <h1 className="text-2xl font-bold text-white">{creator.fullName}</h1>
+              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{creator.fullName}</h1>
               {creator.bio && (
-                <p className="text-sm text-white/50 mt-1 max-w-2xl">{creator.bio}</p>
+                <p className="text-sm text-slate-500 dark:text-white/50 mt-1 max-w-2xl">{creator.bio}</p>
               )}
               {creator.title && (
-                <p className="text-xs text-white/30 mt-0.5 capitalize">{creator.title}</p>
+                <p className="text-xs text-slate-300 dark:text-white/30 mt-0.5 capitalize">{creator.title}</p>
               )}
             </div>
 
-            <div className="text-sm text-white/40 flex-shrink-0">
+            <div className="text-sm text-slate-400 dark:text-white/40 flex-shrink-0">
               {courses.length} course{courses.length !== 1 ? 's' : ''}
             </div>
           </div>
@@ -206,42 +206,42 @@ export default function CreatorProfile() {
 
         {/* Stats row */}
         <div className="grid grid-cols-3 gap-4 mb-8">
-          <div className="bg-[#1E293B] border border-white/10 rounded-xl p-4 text-center">
+          <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl p-4 text-center">
             <div className="w-9 h-9 bg-purple-500/20 rounded-lg flex items-center justify-center mx-auto mb-2">
               <Users className="w-5 h-5 text-purple-400" />
             </div>
-            <p className="text-xl font-bold text-white">{totalStudents.toLocaleString()}</p>
-            <p className="text-xs text-white/40 mt-0.5">Total Students</p>
+            <p className="text-xl font-bold text-slate-900 dark:text-white">{totalStudents.toLocaleString()}</p>
+            <p className="text-xs text-slate-400 dark:text-white/40 mt-0.5">Total Students</p>
           </div>
-          <div className="bg-[#1E293B] border border-white/10 rounded-xl p-4 text-center">
+          <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl p-4 text-center">
             <div className="w-9 h-9 bg-emerald-500/20 rounded-lg flex items-center justify-center mx-auto mb-2">
               <DollarSign className="w-5 h-5 text-emerald-400" />
             </div>
-            <p className="text-xl font-bold text-white">GH₵ {totalRevenue.toFixed(0)}</p>
-            <p className="text-xs text-white/40 mt-0.5">Est. Revenue</p>
+            <p className="text-xl font-bold text-slate-900 dark:text-white">GH₵ {totalRevenue.toFixed(0)}</p>
+            <p className="text-xs text-slate-400 dark:text-white/40 mt-0.5">Est. Revenue</p>
           </div>
-          <div className="bg-[#1E293B] border border-white/10 rounded-xl p-4 text-center">
+          <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl p-4 text-center">
             <div className="w-9 h-9 bg-amber-500/20 rounded-lg flex items-center justify-center mx-auto mb-2">
               <Star className="w-5 h-5 text-amber-400 fill-amber-400" />
             </div>
-            <p className="text-xl font-bold text-white">
+            <p className="text-xl font-bold text-slate-900 dark:text-white">
               {avgRating > 0 ? avgRating.toFixed(1) : '—'}
             </p>
-            <p className="text-xs text-white/40 mt-0.5">Avg. Rating</p>
+            <p className="text-xs text-slate-400 dark:text-white/40 mt-0.5">Avg. Rating</p>
           </div>
         </div>
 
         {/* Courses grid */}
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-white">Published Courses</h2>
-            <span className="text-sm text-white/40">{courses.length} course{courses.length !== 1 ? 's' : ''}</span>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Published Courses</h2>
+            <span className="text-sm text-slate-400 dark:text-white/40">{courses.length} course{courses.length !== 1 ? 's' : ''}</span>
           </div>
 
           {courses.length === 0 ? (
-            <div className="bg-[#1E293B] border border-white/10 rounded-xl p-12 text-center">
-              <BookOpen className="w-12 h-12 text-white/20 mx-auto mb-3" />
-              <p className="text-white/50">No published courses yet</p>
+            <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl p-12 text-center">
+              <BookOpen className="w-12 h-12 text-slate-900 dark:text-white/20 mx-auto mb-3" />
+              <p className="text-slate-500 dark:text-white/50">No published courses yet</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

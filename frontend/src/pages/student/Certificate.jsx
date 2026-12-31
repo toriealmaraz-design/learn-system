@@ -35,12 +35,12 @@ const PLACEHOLDER = {
 
 function SkeletonCertificate() {
   return (
-    <div className="bg-[#1E1B4B] border border-white/10 rounded-2xl p-12 text-center">
-      <div className="h-6 w-48 bg-white/5 rounded animate-pulse mx-auto mb-6" />
-      <div className="h-4 w-64 bg-white/5 rounded animate-pulse mx-auto mb-4" />
-      <div className="h-8 w-96 bg-white/5 rounded animate-pulse mx-auto mb-6" />
-      <div className="h-4 w-48 bg-white/5 rounded animate-pulse mx-auto mb-2" />
-      <div className="h-3 w-56 bg-white/5 rounded animate-pulse mx-auto" />
+    <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl p-12 text-center">
+      <div className="h-6 w-48 bg-slate-100 dark:bg-white/5 rounded animate-pulse mx-auto mb-6" />
+      <div className="h-4 w-64 bg-slate-100 dark:bg-white/5 rounded animate-pulse mx-auto mb-4" />
+      <div className="h-8 w-96 bg-slate-100 dark:bg-white/5 rounded animate-pulse mx-auto mb-6" />
+      <div className="h-4 w-48 bg-slate-100 dark:bg-white/5 rounded animate-pulse mx-auto mb-2" />
+      <div className="h-3 w-56 bg-slate-100 dark:bg-white/5 rounded animate-pulse mx-auto" />
     </div>
   );
 }
@@ -97,7 +97,7 @@ export default function Certificate() {
       <div className="mb-6 flex items-center gap-3">
         <Link
           to={`/student/course/${courseId}`}
-          className="flex items-center gap-2 text-white/40 hover:text-white text-sm transition-colors"
+          className="flex items-center gap-2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white text-sm transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Course
@@ -112,7 +112,7 @@ export default function Certificate() {
           <div className="flex items-center justify-end gap-3 mb-6 no-print">
             <button
               onClick={handleShare}
-              className="flex items-center gap-2 px-4 py-2 bg-[#1E1B4B] border border-white/10 text-white/70 hover:text-white hover:border-white/20 rounded-xl text-sm transition-all"
+              className="flex items-center gap-2 px-4 py-2 bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white hover:border-white/20 rounded-xl text-sm transition-all"
             >
               {copied ? <><Check className="w-4 h-4 text-emerald-400" /> Copied!</> : <><Share2 className="w-4 h-4" /> Share</>}
             </button>
@@ -217,7 +217,7 @@ export default function Certificate() {
           <div className="mt-6 text-center no-print">
             <Link
               to={`/student/course/${courseId}`}
-              className="inline-flex items-center gap-2 text-white/40 hover:text-white text-sm transition-colors"
+              className="inline-flex items-center gap-2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white text-sm transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Course

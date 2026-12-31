@@ -22,12 +22,12 @@ function saveProgress(courseId, completedIds) { localStorage.setItem(getProgress
 
 // ─── Skeleton loaders ───────────────────────────────────────
 function VideoSkeleton() {
-  return <div className="bg-[#1E1B4B] border border-white/10 rounded-xl overflow-hidden"><div className="aspect-video bg-[#0F172A] flex items-center justify-center"><Loader2 className="w-10 h-10 text-white/20 animate-spin" /></div></div>;
+  return <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden"><div className="aspect-video bg-slate-50 dark:bg-[#0F172A] flex items-center justify-center"><Loader2 className="w-10 h-10 text-slate-900 dark:text-white/20 animate-spin" /></div></div>;
 }
 
 function ModuleSkeleton() {
   return (
-    <div className="bg-[#1E1B4B] border border-white/10 rounded-xl p-4 space-y-3">
+    <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-4 space-y-3">
       <div className="flex items-center gap-3"><div className="w-4 h-4 rounded skeleton-shimmer" /><div className="h-4 w-2/3 skeleton-shimmer rounded" /><div className="h-3 w-1/2 skeleton-shimmer rounded ml-auto" /></div>
       <div className="h-3 w-10 skeleton-shimmer rounded ml-auto" />
     </div>
@@ -38,7 +38,7 @@ function ModuleSkeleton() {
 function LessonTypeIcon({ type }) {
   const map = { VIDEO: { Icon: Video, label: 'Video' }, TEXT: { Icon: FileText, label: 'Text' }, QUIZ: { Icon: HelpCircle, label: 'Quiz' } };
   const { Icon } = map[type] || map.VIDEO;
-  return <Icon className="w-3.5 h-3.5 text-white/40 flex-shrink-0" />;
+  return <Icon className="w-3.5 h-3.5 text-slate-400 dark:text-white/40 flex-shrink-0" />;
 }
 
 // ─── Progress bar ───────────────────────────────────────────
@@ -46,8 +46,8 @@ function ProgressBar({ completed, total }) {
   const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
   return (
     <div className="mb-4">
-      <div className="flex items-center justify-between text-xs text-white/40 mb-1.5"><span>Course Progress</span><span>{completed}/{total} lessons · {pct}%</span></div>
-      <div className="h-2 bg-white/10 rounded-full overflow-hidden"><div className="h-full bg-[#7C3AED] rounded-full transition-all duration-500" style={{ width: `${pct}%` }} /></div>
+      <div className="flex items-center justify-between text-xs text-slate-400 dark:text-white/40 mb-1.5"><span>Course Progress</span><span>{completed}/{total} lessons · {pct}%</span></div>
+      <div className="h-2 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden"><div className="h-full bg-[#7C3AED] rounded-full transition-all duration-500" style={{ width: `${pct}%` }} /></div>
     </div>
   );
 }
@@ -59,11 +59,11 @@ function ModuleItem({ module, completedLessons, currentLessonId, onLessonSelect,
   const totalLessons = module.lessons?.length || 0;
 
   return (
-    <div className="border border-white/10 rounded-xl overflow-hidden">
-      <button onClick={() => setOpen(o => !o)} className="w-full flex items-center gap-3 px-4 py-3 bg-[#0F172A] hover:bg-white/5 transition-colors text-left">
-        {open ? <ChevronDown className="w-4 h-4 text-white/40 flex-shrink-0" /> : <ChevronRight className="w-4 h-4 text-white/40 flex-shrink-0" />}
-        <span className="flex-1 text-sm font-semibold text-white truncate">{module.title}</span>
-        <span className="text-xs text-white/30 flex-shrink-0">{moduleCompleted}/{totalLessons}</span>
+    <div className="border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden">
+      <button onClick={() => setOpen(o => !o)} className="w-full flex items-center gap-3 px-4 py-3 bg-slate-50 dark:bg-[#0F172A] hover:bg-slate-100 dark:bg-white/5 transition-colors text-left">
+        {open ? <ChevronDown className="w-4 h-4 text-slate-400 dark:text-white/40 flex-shrink-0" /> : <ChevronRight className="w-4 h-4 text-slate-400 dark:text-white/40 flex-shrink-0" />}
+        <span className="flex-1 text-sm font-semibold text-slate-900 dark:text-white truncate">{module.title}</span>
+        <span className="text-xs text-slate-300 dark:text-white/30 flex-shrink-0">{moduleCompleted}/{totalLessons}</span>
       </button>
       {open && (
         <div className="divide-y divide-white/5">
@@ -71,16 +71,16 @@ function ModuleItem({ module, completedLessons, currentLessonId, onLessonSelect,
             const isCompleted = completedLessons.includes(lesson.id);
             const isCurrent = lesson.id === currentLessonId;
             return (
-              <div key={lesson.id} className={`flex items-center gap-2 px-4 py-2.5 transition-colors group ${isCurrent ? 'bg-[#7C3AED]/10' : 'hover:bg-white/5'}`}>
+              <div key={lesson.id} className={`flex items-center gap-2 px-4 py-2.5 transition-colors group ${isCurrent ? 'bg-[#7C3AED]/10' : 'hover:bg-slate-100 dark:bg-white/5'}`}>
                 <button onClick={() => onLessonSelect(lesson)} className="flex items-center gap-2 flex-1 min-w-0 text-left">
-                  {isCompleted ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /> : <Circle className="w-3.5 h-3.5 text-white/20 flex-shrink-0" />}
+                  {isCompleted ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" /> : <Circle className="w-3.5 h-3.5 text-slate-900 dark:text-white/20 flex-shrink-0" />}
                   <LessonTypeIcon type={lesson.type} />
-                  <span className={`text-xs truncate ${isCurrent ? 'text-[#7C3AED] font-medium' : 'text-white/70'}`}>{lesson.title}</span>
-                  {lesson.duration && <span className="text-xs text-white/30 flex-shrink-0">{lesson.duration}</span>}
+                  <span className={`text-xs truncate ${isCurrent ? 'text-[#7C3AED] font-medium' : 'text-slate-700 dark:text-white/70'}`}>{lesson.title}</span>
+                  {lesson.duration && <span className="text-xs text-slate-300 dark:text-white/30 flex-shrink-0">{lesson.duration}</span>}
                 </button>
                 {!isCompleted && (
                   <button onClick={(e) => { e.stopPropagation(); onMarkComplete(lesson.id); }}
-                    className="opacity-0 group-hover:opacity-100 text-white/20 hover:text-emerald-400 transition-all text-xs px-1.5 py-0.5 rounded bg-white/5">Done</button>
+                    className="opacity-0 group-hover:opacity-100 text-slate-900 dark:text-white/20 hover:text-emerald-400 transition-all text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/5">Done</button>
                 )}
               </div>
             );
@@ -122,7 +122,7 @@ function VideoPlayer({ lesson, onComplete }) {
   const [watched, setWatched] = useState(false);
   useEffect(() => { setWatched(false); }, [lesson?.id]);
 
-  if (!lesson) return <div className="aspect-video bg-[#1E1B4B] border border-white/10 rounded-xl flex items-center justify-center"><p className="text-sm text-white/30">Select a lesson to begin</p></div>;
+  if (!lesson) return <div className="aspect-video bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl flex items-center justify-center"><p className="text-sm text-slate-300 dark:text-white/30">Select a lesson to begin</p></div>;
 
   const isYoutube = lesson.videoUrl?.includes('youtube.com') || lesson.videoUrl?.includes('youtu.be');
   const isVimeo = lesson.videoUrl?.includes('vimeo.com');
@@ -134,7 +134,7 @@ function VideoPlayer({ lesson, onComplete }) {
 
   if (embedSrc) {
     return (
-      <div className="aspect-video bg-black rounded-xl overflow-hidden border border-white/10">
+      <div className="aspect-video bg-black rounded-xl overflow-hidden border border-slate-200 dark:border-white/10">
         <iframe src={embedSrc} title={lesson.title} className="w-full h-full" frameBorder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
         {isYoutube && <YouTubeTracker videoUrl={lesson.videoUrl} onEnded={handleEnded} />}
@@ -144,8 +144,8 @@ function VideoPlayer({ lesson, onComplete }) {
   }
 
   return (
-    <div className="aspect-video bg-[#1E1B4B] rounded-xl flex flex-col items-center justify-center gap-3 border border-white/10">
-      <Video className="w-10 h-10 text-white/20" /><p className="text-sm text-white/30">Video content unavailable</p>
+    <div className="aspect-video bg-slate-200 dark:bg-[#1E1B4B] rounded-xl flex flex-col items-center justify-center gap-3 border border-slate-200 dark:border-white/10">
+      <Video className="w-10 h-10 text-slate-900 dark:text-white/20" /><p className="text-sm text-slate-300 dark:text-white/30">Video content unavailable</p>
     </div>
   );
 }
@@ -157,7 +157,7 @@ function TextLesson({ lesson, onComplete }) {
     if (e.target.scrollHeight - e.target.scrollTop <= e.target.clientHeight + 50 && !read) { setRead(true); onComplete?.(); }
   }, [read, onComplete]);
   return (
-    <div onScroll={handleScroll} className="bg-[#1E1B4B] border border-white/10 rounded-xl p-6 text-sm text-white/70 leading-relaxed max-h-64 overflow-y-auto">
+    <div onScroll={handleScroll} className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-6 text-sm text-slate-700 dark:text-white/70 leading-relaxed max-h-64 overflow-y-auto">
       <div dangerouslySetInnerHTML={{ __html: lesson.content || '' }} />
     </div>
   );
@@ -171,15 +171,15 @@ function QuizLesson({ lesson, onComplete }) {
   const handleSubmit = () => { setSubmitted(true); onComplete?.(); };
 
   return (
-    <div className="bg-[#1E1B4B] border border-white/10 rounded-xl p-5 space-y-5">
-      <h3 className="text-sm font-semibold text-white">Quiz</h3>
+    <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-5 space-y-5">
+      <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Quiz</h3>
       {questions.map((q, qi) => (
         <div key={q.id || qi} className="space-y-2">
-          <p className="text-xs font-medium text-white">{qi + 1}. {q.question}</p>
+          <p className="text-xs font-medium text-slate-900 dark:text-white">{qi + 1}. {q.question}</p>
           <div className="space-y-1.5">
             {q.options?.map((opt, oi) => (
               <button key={oi} onClick={() => !submitted && setAnswers(a => ({ ...a, [q.id || qi]: oi }))}
-                className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors border ${(answers[q.id || qi] === oi) ? 'bg-[#7C3AED]/20 border-[#7C3AED]/40 text-white' : 'bg-white/5 border-white/10 text-white/60 hover:bg-white/10'} ${submitted ? 'pointer-events-none' : ''}`}>
+                className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors border ${(answers[q.id || qi] === oi) ? 'bg-[#7C3AED]/20 border-[#7C3AED]/40 text-slate-900 dark:text-white' : 'bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 hover:bg-slate-200 dark:bg-white/10'} ${submitted ? 'pointer-events-none' : ''}`}>
                 {opt}
               </button>
             ))}
@@ -200,11 +200,11 @@ function LessonNav({ prev, next, onPrev, onNext }) {
   return (
     <div className="flex items-center justify-between mt-4">
       <button onClick={onPrev} disabled={!prev}
-        className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium transition-all ${prev ? 'bg-[#1E1B4B] border border-white/10 text-white hover:bg-white/10' : 'bg-transparent border border-white/5 text-white/20 cursor-not-allowed'}`}>
+        className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium transition-all ${prev ? 'bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white hover:bg-slate-200 dark:bg-white/10' : 'bg-transparent border border-slate-200 dark:border-white/5 text-slate-900 dark:text-white/20 cursor-not-allowed'}`}>
         <ChevronLeft className="w-3.5 h-3.5" />{prev ? 'Previous' : 'First Lesson'}
       </button>
       <button onClick={onNext} disabled={!next}
-        className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium transition-all ${next ? 'bg-[#7C3AED] text-black hover:brightness-110' : 'bg-white/5 border border-white/10 text-white/20 cursor-not-allowed'}`}>
+        className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium transition-all ${next ? 'bg-[#7C3AED] text-black hover:brightness-110' : 'bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white/20 cursor-not-allowed'}`}>
         {next ? 'Next Lesson' : 'Complete!'}<ChevronRightIcon className="w-3.5 h-3.5" />
       </button>
     </div>
@@ -231,31 +231,31 @@ function AnnouncementsPanel({ announcements, courseId, api }) {
   return (
     <div className="space-y-3">
       {isCreator && (
-        <div className="bg-[#1E1B4B] border border-white/10 rounded-xl p-4 space-y-3">
-          <h4 className="text-xs font-semibold text-white">Post Announcement</h4>
+        <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-4 space-y-3">
+          <h4 className="text-xs font-semibold text-slate-900 dark:text-white">Post Announcement</h4>
           <input value={form.title} onChange={e => setForm(f => ({ ...f, title: e.target.value }))}
             placeholder="Announcement title..."
-            className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]" />
+            className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]" />
           <textarea value={form.body} onChange={e => setForm(f => ({ ...f, body: e.target.value }))}
             placeholder="Announcement body..." rows={3}
-            className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] resize-none" />
+            className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] resize-none" />
           <button onClick={handleCreate} disabled={!form.title.trim() || !form.body.trim() || submitting}
-            className="w-full bg-[#7C3AED] hover:bg-[#8b5cf6] disabled:opacity-40 text-white text-xs font-semibold py-2 rounded-xl transition-colors">
+            className="w-full bg-[#7C3AED] hover:bg-[#8b5cf6] disabled:opacity-40 text-slate-900 dark:text-white text-xs font-semibold py-2 rounded-xl transition-colors">
             {submitting ? 'Posting...' : 'Post to Students'}
           </button>
         </div>
       )}
       {announcements.length === 0 ? (
-        <div className="text-center py-12 text-white/30 text-xs">No announcements yet</div>
+        <div className="text-center py-12 text-slate-300 dark:text-white/30 text-xs">No announcements yet</div>
       ) : (
         announcements.map(a => (
-          <div key={a.id} className={`bg-[#1E1B4B] border rounded-xl p-4 space-y-2 ${a.priority >= 5 ? 'border-amber-500/30' : 'border-white/10'}`}>
+          <div key={a.id} className={`bg-slate-200 dark:bg-[#1E1B4B] border rounded-xl p-4 space-y-2 ${a.priority >= 5 ? 'border-amber-500/30' : 'border-slate-200 dark:border-white/10'}`}>
             <div className="flex items-start gap-2">
-              <Bell className={`w-4 h-4 flex-shrink-0 mt-0.5 ${a.priority >= 5 ? 'text-amber-400' : 'text-white/40'}`} />
+              <Bell className={`w-4 h-4 flex-shrink-0 mt-0.5 ${a.priority >= 5 ? 'text-amber-400' : 'text-slate-400 dark:text-white/40'}`} />
               <div className="flex-1 min-w-0">
-                <h4 className="text-sm font-semibold text-white">{a.title}</h4>
-                <p className="text-xs text-white/60 mt-1">{a.body}</p>
-                <p className="text-[10px] text-white/30 mt-2">By {a.user?.fullName || 'Creator'} · {new Date(a.createdAt).toLocaleDateString()}</p>
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-white">{a.title}</h4>
+                <p className="text-xs text-slate-600 dark:text-white/60 mt-1">{a.body}</p>
+                <p className="text-[10px] text-slate-300 dark:text-white/30 mt-2">By {a.user?.fullName || 'Creator'} · {new Date(a.createdAt).toLocaleDateString()}</p>
               </div>
             </div>
           </div>
@@ -326,12 +326,12 @@ export default function CoursePlayer() {
   return (
     <div className="max-w-7xl mx-auto p-4 md:p-6">
       {course && allLessons.length > 0 && (
-        <div className="mb-4 bg-[#1E293B] border border-white/10 rounded-xl p-3">
-          <div className="flex items-center justify-between text-xs text-white/40 mb-1.5">
-            <span className="font-medium text-white">Course Progress</span>
+        <div className="mb-4 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl p-3">
+          <div className="flex items-center justify-between text-xs text-slate-400 dark:text-white/40 mb-1.5">
+            <span className="font-medium text-slate-900 dark:text-white">Course Progress</span>
             <span>{completedLessons.length}/{allLessons.length} lessons · {allLessons.length > 0 ? Math.round((completedLessons.length / allLessons.length) * 100) : 0}%</span>
           </div>
-          <div className="h-2.5 bg-white/10 rounded-full overflow-hidden">
+          <div className="h-2.5 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
             <div className="h-full bg-gradient-to-r from-[#7C3AED] to-purple-400 rounded-full transition-all duration-500"
               style={{ width: `${allLessons.length > 0 ? (completedLessons.length / allLessons.length) * 100 : 0}%` }} />
           </div>
@@ -339,17 +339,17 @@ export default function CoursePlayer() {
       )}
 
       <div className="mb-4 flex items-center gap-3">
-        <button onClick={() => navigate(-1)} className="text-white/40 hover:text-white transition-colors"><ChevronLeft className="w-5 h-5" /></button>
+        <button onClick={() => navigate(-1)} className="text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors"><ChevronLeft className="w-5 h-5" /></button>
         <div className="flex-1 min-w-0">
-          <h1 className="text-base font-bold text-white truncate">
-            {loading ? <span className="text-white/20 skeleton-shimmer inline-block w-48 h-5 rounded" /> : course?.title || 'Course Player'}
+          <h1 className="text-base font-bold text-slate-900 dark:text-white truncate">
+            {loading ? <span className="text-slate-900 dark:text-white/20 skeleton-shimmer inline-block w-48 h-5 rounded" /> : course?.title || 'Course Player'}
           </h1>
         </div>
         {announcements.length > 0 && (
-          <button onClick={() => setActiveTab('announcements')} className="relative p-2 text-white/40 hover:text-white transition-colors">
+          <button onClick={() => setActiveTab('announcements')} className="relative p-2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors">
             <Bell className="w-5 h-5" />
             {unreadAnnouncements > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-[#7C3AED] text-white text-[9px] font-bold rounded-full flex items-center justify-center">{unreadAnnouncements}</span>
+              <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-[#7C3AED] text-slate-900 dark:text-white text-[9px] font-bold rounded-full flex items-center justify-center">{unreadAnnouncements}</span>
             )}
           </button>
         )}
@@ -371,11 +371,11 @@ export default function CoursePlayer() {
               {currentLesson && (
                 <div className="mt-4 flex items-center gap-3">
                   <div className="flex-1">
-                    <h2 className="text-lg font-bold text-white">{currentLesson.title}</h2>
+                    <h2 className="text-lg font-bold text-slate-900 dark:text-white">{currentLesson.title}</h2>
                     <div className="flex items-center gap-2 mt-1">
                       <LessonTypeIcon type={currentLesson.type} />
-                      <span className="text-xs text-white/40 capitalize">{currentLesson.type?.toLowerCase()} Lesson</span>
-                      {currentLesson.duration && <><span className="text-white/20">·</span><span className="text-xs text-white/40">{currentLesson.duration}</span></>}
+                      <span className="text-xs text-slate-400 dark:text-white/40 capitalize">{currentLesson.type?.toLowerCase()} Lesson</span>
+                      {currentLesson.duration && <><span className="text-slate-900 dark:text-white/20">·</span><span className="text-xs text-slate-400 dark:text-white/40">{currentLesson.duration}</span></>}
                     </div>
                   </div>
                   {completedLessons.includes(currentLesson.id) && (
@@ -409,17 +409,17 @@ export default function CoursePlayer() {
 
         {/* Right: tabbed sidebar */}
         <div className="w-full lg:w-[420px] flex-shrink-0 space-y-4">
-          <div className="flex items-center gap-1 bg-[#1E1B4B] border border-white/10 rounded-xl p-1">
+          <div className="flex items-center gap-1 bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-1">
             {[
               { key: 'syllabus', label: 'Syllabus', icon: BookOpen },
               { key: 'qa', label: 'Q&A', icon: MessageCircle },
               { key: 'announcements', label: 'Announcements', icon: Bell, badge: unreadAnnouncements },
             ].map(({ key, label, icon: Icon, badge }) => (
               <button key={key} onClick={() => setActiveTab(key)}
-                className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium transition-all ${activeTab === key ? 'bg-[#7C3AED] text-white' : 'text-white/40 hover:text-white/70'}`}>
+                className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-medium transition-all ${activeTab === key ? 'bg-[#7C3AED] text-slate-900 dark:text-white' : 'text-slate-400 dark:text-white/40 hover:text-slate-700 dark:text-white/70'}`}>
                 <Icon className="w-3.5 h-3.5" />
                 {label}
-                {badge > 0 && <span className="bg-white/20 text-white text-[9px] px-1 rounded-full">{badge}</span>}
+                {badge > 0 && <span className="bg-white/20 text-slate-900 dark:text-white text-[9px] px-1 rounded-full">{badge}</span>}
               </button>
             ))}
           </div>
@@ -430,11 +430,11 @@ export default function CoursePlayer() {
             <>
               {activeTab === 'syllabus' && (
                 <>
-                  <div className="bg-[#1E1B4B] border border-white/10 rounded-xl p-4">
-                    <h2 className="text-base font-bold text-white mb-1 line-clamp-2">{course.title}</h2>
-                    <p className="text-xs text-white/40 mb-4 line-clamp-2">{course.description}</p>
+                  <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-4">
+                    <h2 className="text-base font-bold text-slate-900 dark:text-white mb-1 line-clamp-2">{course.title}</h2>
+                    <p className="text-xs text-slate-400 dark:text-white/40 mb-4 line-clamp-2">{course.description}</p>
                     <ProgressBar completed={completedLessons.length} total={allLessons.length} />
-                    <div className="flex items-center gap-2 text-xs text-white/40"><span>{allLessons.length} lessons</span><span>·</span><span>{course.modules?.length} modules</span></div>
+                    <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-white/40"><span>{allLessons.length} lessons</span><span>·</span><span>{course.modules?.length} modules</span></div>
                   </div>
                   <div className="space-y-3">
                     {course.modules?.map(module => (
@@ -446,7 +446,7 @@ export default function CoursePlayer() {
               )}
 
               {activeTab === 'qa' && currentLesson && (
-                <div className="bg-[#1E1B4B] border border-white/10 rounded-xl overflow-hidden" style={{ height: '600px' }}>
+                <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden" style={{ height: '600px' }}>
                   <QAPanel lessonId={currentLesson.id} courseCreatorId={course?.creatorId} />
                 </div>
               )}

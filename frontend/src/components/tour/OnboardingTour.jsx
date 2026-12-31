@@ -156,21 +156,21 @@ function TooltipCard({ step, stepIndex, totalSteps, onNext, onPrev, onSkip, onJu
       {/* Glow border */}
       <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-purple-500/40 via-purple-500/10 to-purple-500/40" />
 
-      <div className="relative bg-[#1E1B4B] border border-white/10 rounded-2xl overflow-hidden shadow-2xl shadow-purple-900/30">
+      <div className="relative bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-2xl shadow-purple-900/30">
         {/* Header */}
         <div className="flex items-start justify-between p-5 pb-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-purple-800 flex items-center justify-center shadow-lg shadow-purple-500/30 flex-shrink-0">
-              <Icon className="w-5 h-5 text-white" />
+              <Icon className="w-5 h-5 text-slate-900 dark:text-white" />
             </div>
             <div>
               <p className="text-[10px] text-purple-400 uppercase tracking-widest font-semibold">{step.subtitle}</p>
-              <h2 className="text-lg font-black text-white leading-tight">{step.title}</h2>
+              <h2 className="text-lg font-black text-slate-900 dark:text-white leading-tight">{step.title}</h2>
             </div>
           </div>
           <button
             onClick={onSkip}
-            className="text-white/30 hover:text-white/60 transition-colors p-1 rounded-lg hover:bg-white/5 flex-shrink-0"
+            className="text-slate-300 dark:text-white/30 hover:text-slate-600 dark:text-white/60 transition-colors p-1 rounded-lg hover:bg-slate-100 dark:bg-white/5 flex-shrink-0"
             title="Skip tour"
           >
             <X className="w-4 h-4" />
@@ -192,7 +192,7 @@ function TooltipCard({ step, stepIndex, totalSteps, onNext, onPrev, onSkip, onJu
 
         {/* Body */}
         <div className="px-5 pb-2">
-          <p className="text-sm text-white/65 leading-relaxed">{step.body}</p>
+          <p className="text-sm text-slate-900 dark:text-white/65 leading-relaxed">{step.body}</p>
 
           {/* Hint */}
           <div className="mt-3 flex items-start gap-2 bg-purple-500/10 border border-purple-500/20 rounded-xl px-3 py-2.5">
@@ -226,7 +226,7 @@ function TooltipCard({ step, stepIndex, totalSteps, onNext, onPrev, onSkip, onJu
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={onPrev}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-white/50 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-500 dark:text-white/50 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:bg-slate-200 dark:bg-white/10 transition-colors"
             >
               <ChevronLeft className="w-4 h-4" /> Back
             </motion.button>
@@ -237,7 +237,7 @@ function TooltipCard({ step, stepIndex, totalSteps, onNext, onPrev, onSkip, onJu
             whileHover={{ scale: 1.04, boxShadow: '0 0 24px rgba(124,58,237,0.5)' }}
             whileTap={{ scale: 0.96 }}
             onClick={onNext}
-            className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-extrabold text-white bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] shadow-lg shadow-purple-500/25"
+            className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-extrabold text-slate-900 dark:text-white bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] shadow-lg shadow-purple-500/25"
           >
             {isLast ? (
               <>All done! <Sparkles className="w-4 h-4" /></>
@@ -254,16 +254,16 @@ function TooltipCard({ step, stepIndex, totalSteps, onNext, onPrev, onSkip, onJu
 // ─── Checklist Sidebar (Desktop) ───────────────────────────────────────
 function ChecklistSidebar({ steps, currentIndex, onJump }) {
   return (
-    <div className="w-60 flex-shrink-0 bg-[#0F172A] border-r border-white/10 flex flex-col h-full overflow-hidden">
+    <div className="w-60 flex-shrink-0 bg-slate-50 dark:bg-[#0F172A] border-r border-slate-200 dark:border-white/10 flex flex-col h-full overflow-hidden">
       {/* Header */}
-      <div className="p-5 border-b border-white/10">
+      <div className="p-5 border-b border-slate-200 dark:border-white/10">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#6D28D9] flex items-center justify-center flex-shrink-0">
-            <Sparkles className="w-4 h-4 text-white" />
+            <Sparkles className="w-4 h-4 text-slate-900 dark:text-white" />
           </div>
           <div>
-            <p className="text-sm font-bold text-white leading-none">Onboarding Tour</p>
-            <p className="text-[10px] text-white/40 mt-0.5">{steps.length} steps</p>
+            <p className="text-sm font-bold text-slate-900 dark:text-white leading-none">Onboarding Tour</p>
+            <p className="text-[10px] text-slate-400 dark:text-white/40 mt-0.5">{steps.length} steps</p>
           </div>
         </div>
       </div>
@@ -284,29 +284,29 @@ function ChecklistSidebar({ steps, currentIndex, onJump }) {
               whileTap={{ scale: 0.99 }}
               className={`
                 w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all duration-200
-                ${isCurrent ? 'bg-purple-500/15 border border-purple-500/30' : 'hover:bg-white/5 border border-transparent'}
+                ${isCurrent ? 'bg-purple-500/15 border border-purple-500/30' : 'hover:bg-slate-100 dark:bg-white/5 border border-transparent'}
               `}
             >
               {/* Icon circle */}
               <div className={`
                 w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors
-                ${isCompleted ? 'bg-emerald-500/20' : isCurrent ? 'bg-purple-500/20' : 'bg-white/5'}
+                ${isCompleted ? 'bg-emerald-500/20' : isCurrent ? 'bg-purple-500/20' : 'bg-slate-100 dark:bg-white/5'}
               `}>
                 {isCompleted ? (
                   <Check className="w-3.5 h-3.5 text-emerald-400" />
                 ) : (
-                  <Icon className={`w-3.5 h-3.5 ${isCurrent ? 'text-purple-400' : 'text-white/30'}`} />
+                  <Icon className={`w-3.5 h-3.5 ${isCurrent ? 'text-purple-400' : 'text-slate-300 dark:text-white/30'}`} />
                 )}
               </div>
 
               {/* Text */}
               <div className="flex-1 min-w-0">
                 <p className={`text-xs font-medium leading-tight truncate ${
-                  isCurrent ? 'text-white' : isCompleted ? 'text-white/50' : 'text-white/30'
+                  isCurrent ? 'text-slate-900 dark:text-white' : isCompleted ? 'text-slate-500 dark:text-white/50' : 'text-slate-300 dark:text-white/30'
                 }`}>
                   {step.title}
                 </p>
-                <p className="text-[10px] text-white/25 mt-0.5 truncate">{step.subtitle}</p>
+                <p className="text-[10px] text-slate-900 dark:text-white/25 mt-0.5 truncate">{step.subtitle}</p>
               </div>
 
               {/* Current indicator */}
@@ -324,8 +324,8 @@ function ChecklistSidebar({ steps, currentIndex, onJump }) {
       </div>
 
       {/* Footer */}
-      <div className="p-4 border-t border-white/10">
-        <p className="text-[10px] text-white/20 text-center">Press Skip anytime to dismiss</p>
+      <div className="p-4 border-t border-slate-200 dark:border-white/10">
+        <p className="text-[10px] text-slate-900 dark:text-white/20 text-center">Press Skip anytime to dismiss</p>
       </div>
     </div>
   );
@@ -334,9 +334,9 @@ function ChecklistSidebar({ steps, currentIndex, onJump }) {
 // ─── Mobile Top Progress Bar ───────────────────────────────────────────
 function MobileProgressBar({ steps, currentIndex, onJump }) {
   return (
-    <div className="fixed top-0 left-0 right-0 z-[9999] bg-[#0F172A]/95 backdrop-blur border-b border-white/10 px-4 py-3 flex items-center gap-3">
+    <div className="fixed top-0 left-0 right-0 z-[9999] bg-slate-50 dark:bg-[#0F172A]/95 backdrop-blur border-b border-slate-200 dark:border-white/10 px-4 py-3 flex items-center gap-3">
       <Sparkles className="w-4 h-4 text-purple-400 flex-shrink-0" />
-      <p className="text-xs font-semibold text-white flex-shrink-0">{currentIndex + 1}/{steps.length}</p>
+      <p className="text-xs font-semibold text-slate-900 dark:text-white flex-shrink-0">{currentIndex + 1}/{steps.length}</p>
       <div className="flex-1 flex items-center gap-1.5">
         {steps.map((step, i) => {
           const isCompleted = i < currentIndex;
@@ -369,7 +369,7 @@ function BottomSheet({ step, stepIndex, totalSteps, onNext, onPrev, onSkip, onJu
       animate={{ y: 0 }}
       exit={{ y: '100%' }}
       transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-      className="fixed bottom-0 left-0 right-0 z-[9998] bg-[#1E1B4B] border-t border-white/10 rounded-t-3xl shadow-2xl shadow-black/50"
+      className="fixed bottom-0 left-0 right-0 z-[9998] bg-slate-200 dark:bg-[#1E1B4B] border-t border-slate-200 dark:border-white/10 rounded-t-3xl shadow-2xl shadow-black/50"
       style={{ maxHeight: '80vh', overflowY: 'auto' }}
     >
       {/* Handle */}
@@ -381,21 +381,21 @@ function BottomSheet({ step, stepIndex, totalSteps, onNext, onPrev, onSkip, onJu
       <div className="flex items-start justify-between px-5 pb-3">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 to-purple-800 flex items-center justify-center flex-shrink-0">
-            <Icon className="w-4 h-4 text-white" />
+            <Icon className="w-4 h-4 text-slate-900 dark:text-white" />
           </div>
           <div>
             <p className="text-[10px] text-purple-400 uppercase tracking-widest font-semibold">{step.subtitle}</p>
-            <h2 className="text-base font-black text-white leading-tight">{step.title}</h2>
+            <h2 className="text-base font-black text-slate-900 dark:text-white leading-tight">{step.title}</h2>
           </div>
         </div>
-        <button onClick={onSkip} className="text-white/30 hover:text-white/60 transition-colors p-1">
+        <button onClick={onSkip} className="text-slate-300 dark:text-white/30 hover:text-slate-600 dark:text-white/60 transition-colors p-1">
           <X className="w-4 h-4" />
         </button>
       </div>
 
       {/* Body */}
       <div className="px-5 pb-2">
-        <p className="text-sm text-white/65 leading-relaxed">{step.body}</p>
+        <p className="text-sm text-slate-900 dark:text-white/65 leading-relaxed">{step.body}</p>
         <div className="mt-3 flex items-start gap-2 bg-purple-500/10 border border-purple-500/20 rounded-xl px-3 py-2.5">
           <Sparkles className="w-3.5 h-3.5 text-purple-400 flex-shrink-0 mt-0.5" />
           <p className="text-[11px] text-purple-300/80 leading-relaxed">{step.hint}</p>
@@ -423,14 +423,14 @@ function BottomSheet({ step, stepIndex, totalSteps, onNext, onPrev, onSkip, onJu
         {stepIndex > 0 ? (
           <button
             onClick={onPrev}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-white/50 bg-white/5 border border-white/10"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-500 dark:text-white/50 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10"
           >
             <ChevronLeft className="w-4 h-4" /> Back
           </button>
         ) : <div />}
         <button
           onClick={onNext}
-          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-extrabold text-white bg-gradient-to-r from-purple-600 to-purple-500 shadow-lg"
+          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-extrabold text-slate-900 dark:text-white bg-gradient-to-r from-purple-600 to-purple-500 shadow-lg"
         >
           {isLast ? <>All done! <Sparkles className="w-4 h-4" /></> : <>Next <ChevronRight className="w-4 h-4" /></>}
         </button>
@@ -702,13 +702,13 @@ export default function OnboardingTour({ role }) {
             {/* Navigation hint */}
             {navigating && (
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="bg-[#1E1B4B] border border-white/10 rounded-2xl px-6 py-4 flex items-center gap-3 shadow-2xl">
+                <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl px-6 py-4 flex items-center gap-3 shadow-2xl">
                   <motion.div
                     animate={{ rotate: 360 }}
                     transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
                     className="w-5 h-5 border-2 border-purple-400 border-t-transparent rounded-full"
                   />
-                  <p className="text-sm text-white/70">Navigating…</p>
+                  <p className="text-sm text-slate-700 dark:text-white/70">Navigating…</p>
                 </div>
               </div>
             )}

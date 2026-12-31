@@ -68,13 +68,13 @@ export default function NotificationBell() {
       {/* Bell button */}
       <button
         onClick={() => setOpen(o => !o)}
-        className="relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/10 transition-colors text-white/70 hover:text-white"
+        className="relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-200 dark:bg-white/10 transition-colors text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white"
         aria-label="Notifications"
       >
         <Bell className="w-5 h-5" />
         {/* Badge */}
         {showBadge && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center px-1 leading-none">
+          <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-red-500 text-slate-900 dark:text-white text-[10px] font-bold rounded-full flex items-center justify-center px-1 leading-none">
             {readCount > 9 ? '9+' : readCount}
           </span>
         )}
@@ -82,10 +82,10 @@ export default function NotificationBell() {
 
       {/* Dropdown */}
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-80 bg-[#1E1B4B] border border-white/10 rounded-xl shadow-xl overflow-hidden z-50">
+        <div className="absolute right-0 top-full mt-2 w-80 bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl shadow-xl overflow-hidden z-50">
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-            <span className="text-white font-semibold text-sm">Notifications</span>
+          <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-white/10">
+            <span className="text-slate-900 dark:text-white font-semibold text-sm">Notifications</span>
             {isAuthenticated && (
               <button
                 onClick={() => {}}
@@ -100,21 +100,21 @@ export default function NotificationBell() {
           {/* List */}
           <div className="max-h-80 overflow-y-auto">
             {notifications.length === 0 ? (
-              <div className="py-8 text-center text-white/40 text-sm">No notifications</div>
+              <div className="py-8 text-center text-slate-400 dark:text-white/40 text-sm">No notifications</div>
             ) : (
               notifications.map(notif => {
                 const Icon = notif.icon;
                 return (
                   <div
                     key={notif.id}
-                    className="flex items-start gap-3 px-4 py-3 hover:bg-white/5 transition-colors border-b border-white/5 last:border-0"
+                    className="flex items-start gap-3 px-4 py-3 hover:bg-slate-100 dark:bg-white/5 transition-colors border-b border-slate-200 dark:border-white/5 last:border-0"
                   >
                     <div className={`mt-0.5 flex-shrink-0 ${notif.iconColor}`}>
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-white text-sm leading-snug">{notif.message}</p>
-                      <p className="text-white/40 text-xs mt-0.5">{notif.time}</p>
+                      <p className="text-slate-900 dark:text-white text-sm leading-snug">{notif.message}</p>
+                      <p className="text-slate-400 dark:text-white/40 text-xs mt-0.5">{notif.time}</p>
                     </div>
                   </div>
                 );

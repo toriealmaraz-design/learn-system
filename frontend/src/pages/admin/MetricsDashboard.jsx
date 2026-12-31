@@ -40,7 +40,7 @@ export default function MetricsDashboard() {
   if (!metrics) {
     return (
       <div className="max-w-5xl">
-        <div className="bg-[#1E293B] border border-white/5 rounded-xl p-10 text-center">
+        <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-10 text-center">
           <p className="text-red-400">Failed to load metrics.</p>
         </div>
       </div>
@@ -52,8 +52,8 @@ export default function MetricsDashboard() {
   return (
     <div className="max-w-5xl">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-white mb-1">Global Metrics</h1>
-        <p className="text-white/40 text-sm">Platform-wide financial analytics and user breakdown.</p>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">Global Metrics</h1>
+        <p className="text-slate-400 dark:text-white/40 text-sm">Platform-wide financial analytics and user breakdown.</p>
       </div>
 
       {/* Financial summary cards */}
@@ -65,10 +65,10 @@ export default function MetricsDashboard() {
         ].map(stat => {
           const Icon = stat.icon;
           return (
-          <div key={stat.label} className="bg-[#1E293B] border border-white/5 rounded-xl p-4">
+          <div key={stat.label} className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-4">
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-white/40"><Icon className="w-5 h-5" /></span>
-              <span className="text-xs font-medium text-white/40 uppercase tracking-wider">{stat.label}</span>
+              <span className="text-slate-400 dark:text-white/40"><Icon className="w-5 h-5" /></span>
+              <span className="text-xs font-medium text-slate-400 dark:text-white/40 uppercase tracking-wider">{stat.label}</span>
             </div>
             <p className={`text-lg font-bold ${stat.color}`}>{stat.value}</p>
           </div>
@@ -78,8 +78,8 @@ export default function MetricsDashboard() {
 
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Course stats */}
-        <section className="bg-[#1E293B] border border-white/5 rounded-xl p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Course Stats</h2>
+        <section className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-6">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Course Stats</h2>
           <div className="grid grid-cols-2 gap-4">
             {[
               { label: 'Total', value: courses.total },
@@ -87,64 +87,64 @@ export default function MetricsDashboard() {
               { label: 'Pending', value: courses.pendingApproval, color: 'text-amber-400' },
               { label: 'Rejected', value: courses.rejected, color: 'text-red-400' },
             ].map(stat => (
-              <div key={stat.label} className="p-3 bg-[#0F172A] rounded-lg">
-                <p className="text-xs text-white/40 uppercase">{stat.label}</p>
-                <p className={`text-xl font-bold ${stat.color || 'text-white'}`}>{stat.value ?? 0}</p>
+              <div key={stat.label} className="p-3 bg-slate-50 dark:bg-[#0F172A] rounded-lg">
+                <p className="text-xs text-slate-400 dark:text-white/40 uppercase">{stat.label}</p>
+                <p className={`text-xl font-bold ${stat.color || 'text-slate-900 dark:text-white'}`}>{stat.value ?? 0}</p>
               </div>
             ))}
           </div>
           <div className="mt-4">
-            <span className="text-xs text-white/40">Platform Margin: </span>
+            <span className="text-xs text-slate-400 dark:text-white/40">Platform Margin: </span>
             <span className="font-bold text-[#7C3AED]">{financials.platformMarginPercent?.toFixed(1) || 0}%</span>
           </div>
         </section>
 
         {/* User stats */}
-        <section className="bg-[#1E293B] border border-white/5 rounded-xl p-6">
-          <h2 className="text-lg font-bold text-white mb-4">Users by Role</h2>
+        <section className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-6">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Users by Role</h2>
           <div className="space-y-3">
             {users.byRole?.map(group => (
-              <div key={group.role} className="flex items-center justify-between p-3 bg-[#0F172A] rounded-lg">
-                <span className="capitalize font-medium text-white">{group.role?.toLowerCase()}</span>
-                <span className="text-lg font-bold text-white">{group._count?.id ?? 0}</span>
+              <div key={group.role} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-[#0F172A] rounded-lg">
+                <span className="capitalize font-medium text-slate-900 dark:text-white">{group.role?.toLowerCase()}</span>
+                <span className="text-lg font-bold text-slate-900 dark:text-white">{group._count?.id ?? 0}</span>
               </div>
-            )) || <p className="text-white/40">No users yet.</p>}
+            )) || <p className="text-slate-400 dark:text-white/40">No users yet.</p>}
           </div>
-          <div className="mt-4 pt-4 border-t border-white/5">
-            <p className="text-xs text-white/40 uppercase">Total Users</p>
-            <p className="text-2xl font-bold text-white">{users.total ?? 0}</p>
+          <div className="mt-4 pt-4 border-t border-slate-200 dark:border-white/5">
+            <p className="text-xs text-slate-400 dark:text-white/40 uppercase">Total Users</p>
+            <p className="text-2xl font-bold text-slate-900 dark:text-white">{users.total ?? 0}</p>
           </div>
         </section>
       </div>
 
       {/* Recent orders */}
-      <section className="mt-6 bg-[#1E293B] border border-white/5 rounded-xl p-6">
-        <h2 className="text-lg font-bold text-white mb-4">Recent Orders</h2>
+      <section className="mt-6 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-6">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Recent Orders</h2>
         {recentOrders?.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-white/5">
-                  <th className="text-left py-2 font-medium text-white/40 text-xs uppercase tracking-wider">Course</th>
-                  <th className="text-left py-2 font-medium text-white/40 text-xs uppercase tracking-wider">Student</th>
-                  <th className="text-right py-2 font-medium text-white/40 text-xs uppercase tracking-wider">Amount</th>
+                <tr className="border-b border-slate-200 dark:border-white/5">
+                  <th className="text-left py-2 font-medium text-slate-400 dark:text-white/40 text-xs uppercase tracking-wider">Course</th>
+                  <th className="text-left py-2 font-medium text-slate-400 dark:text-white/40 text-xs uppercase tracking-wider">Student</th>
+                  <th className="text-right py-2 font-medium text-slate-400 dark:text-white/40 text-xs uppercase tracking-wider">Amount</th>
                 </tr>
               </thead>
               <tbody>
                 {recentOrders.map(order => (
-                  <tr key={order.id} className="border-b border-white/5 last:border-0">
+                  <tr key={order.id} className="border-b border-slate-200 dark:border-white/5 last:border-0">
                     <td className="py-3">
-                      <span className="font-medium text-white">{order.course?.title}</span>
+                      <span className="font-medium text-slate-900 dark:text-white">{order.course?.title}</span>
                     </td>
-                    <td className="py-3 text-white/60">{order.student?.fullName}</td>
-                    <td className="py-3 text-right font-medium text-white">GH\u8373 {((order.totalAmountGhs || 0)).toFixed(2)}</td>
+                    <td className="py-3 text-slate-600 dark:text-white/60">{order.student?.fullName}</td>
+                    <td className="py-3 text-right font-medium text-slate-900 dark:text-white">GH\u8373 {((order.totalAmountGhs || 0)).toFixed(2)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         ) : (
-          <p className="text-white/40 text-center py-4">No orders yet.</p>
+          <p className="text-slate-400 dark:text-white/40 text-center py-4">No orders yet.</p>
         )}
       </section>
     </div>

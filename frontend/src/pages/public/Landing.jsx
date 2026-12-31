@@ -20,6 +20,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 import { Link } from 'react-router-dom';
 import { SkeletonGrid } from '../../components/Skeleton';
 import axios from 'axios';
@@ -142,18 +143,7 @@ export default function Landing() {
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false); // mobile nav toggle
-  const [dark, setDark] = useState(() => {
-    if (typeof window === 'undefined') return true;
-    const stored = localStorage.getItem('nx-theme');
-    if (stored) return stored === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (dark) root.classList.add('dark'); else root.classList.remove('dark');
-    localStorage.setItem('nx-theme', dark ? 'dark' : 'light');
-  }, [dark]);
+  const { dark, toggle: toggleTheme } = useTheme();
 
   useEffect(() => {
     axios.get('/api/v1/courses')
@@ -194,7 +184,7 @@ export default function Landing() {
             {/* Right actions */}
             <div className="flex items-center gap-2">
               <button
-                onClick={() => setDark(v => !v)}
+                onClick={toggleTheme}
                 className="w-9 h-9 flex items-center justify-center rounded-lg text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
                 aria-label="Toggle theme"
               >

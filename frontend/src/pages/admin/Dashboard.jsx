@@ -26,7 +26,7 @@ import {
 function SectionHeader({ title, badge, badgeColor }) {
   return (
     <div className="flex items-center gap-2 mb-4">
-      <h2 className="text-base font-semibold text-white">{title}</h2>
+      <h2 className="text-base font-semibold text-slate-900 dark:text-white">{title}</h2>
       {badge && (
         <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${badgeColor}`}>
           {badge}
@@ -41,18 +41,18 @@ function GMVChart({ data }) {
   const CustomTooltip = ({ active, payload }) => {
     if (!active || !payload?.length) return null;
     return (
-      <div className="bg-[#0F172A] border border-white/10 rounded-lg px-3 py-2 text-xs">
-        <p className="text-white/60">{payload[0]?.payload?.label}</p>
+      <div className="bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-white/10 rounded-lg px-3 py-2 text-xs">
+        <p className="text-slate-600 dark:text-white/60">{payload[0]?.payload?.label}</p>
         <p className="text-emerald-400 font-medium">GH&#8373; {payload[0]?.value?.toFixed(2)}</p>
       </div>
     );
   };
 
   return (
-    <div className="bg-[#1E293B] border border-white/5 rounded-xl p-5 h-[260px]">
+    <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-5 h-[260px]">
       <div className="flex items-center justify-between mb-4">
         <SectionHeader title="Platform GMV" badge="LIVE" badgeColor="bg-emerald-500/20 text-emerald-400" />
-        <BarChart3 className="w-4 h-4 text-white/20" />
+        <BarChart3 className="w-4 h-4 text-slate-900 dark:text-white/20" />
       </div>
       <ResponsiveContainer width="100%" height="75%">
         <AreaChart data={data} margin={{ top: 5, right: 5, left: 0, bottom: 0 }}>
@@ -84,13 +84,13 @@ function AIInsightsCard({ stats }) {
   const healthColor = healthScore >= 85 ? 'text-emerald-400' : healthScore >= 70 ? 'text-amber-400' : 'text-red-400';
 
   return (
-    <div className="bg-[#1E293B] border border-white/5 rounded-xl p-5">
+    <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-5">
       <div className="flex items-center gap-2 mb-3">
         <div className="w-7 h-7 bg-amber-500/20 rounded-lg flex items-center justify-center">
           <Zap className="w-3.5 h-3.5 text-amber-400" />
         </div>
         <div>
-          <h3 className="text-sm font-semibold text-white">AI Platform Insights</h3>
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-white">AI Platform Insights</h3>
           <p className="text-[10px] text-emerald-400 flex items-center gap-1">
             <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse inline-block" />
             AI ENABLED
@@ -99,39 +99,39 @@ function AIInsightsCard({ stats }) {
       </div>
 
       {/* Platform health score */}
-      <div className="border border-white/5 rounded-xl p-3 mb-3 bg-[#0F172A]/50">
+      <div className="border border-slate-200 dark:border-white/5 rounded-xl p-3 mb-3 bg-slate-50 dark:bg-[#0F172A]/50">
         <div className="flex items-center justify-between mb-2">
-          <p className="text-xs text-white/50">Platform Health</p>
+          <p className="text-xs text-slate-500 dark:text-white/50">Platform Health</p>
           <p className={`text-xs font-bold ${healthColor}`}>{healthLabel} ({healthScore}/100)</p>
         </div>
-        <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
+        <div className="h-1.5 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
           <div className="h-full bg-gradient-to-r from-emerald-500 to-amber-500 rounded-full transition-all" style={{ width: `${healthScore}%` }} />
         </div>
       </div>
 
       {/* Key metrics summary */}
-      <div className="border border-white/5 rounded-xl p-3 mb-3 space-y-1.5">
+      <div className="border border-slate-200 dark:border-white/5 rounded-xl p-3 mb-3 space-y-1.5">
         <div className="flex justify-between text-xs">
-          <span className="text-white/40">Total GMV</span>
+          <span className="text-slate-400 dark:text-white/40">Total GMV</span>
           <span className="text-emerald-400 font-medium">GH&#8373; {gmv.toFixed(2)}</span>
         </div>
         <div className="flex justify-between text-xs">
-          <span className="text-white/40">Active Users</span>
-          <span className="text-white font-medium">{users}</span>
+          <span className="text-slate-400 dark:text-white/40">Active Users</span>
+          <span className="text-slate-900 dark:text-white font-medium">{users}</span>
         </div>
         <div className="flex justify-between text-xs">
-          <span className="text-white/40">Pending Reviews</span>
+          <span className="text-slate-400 dark:text-white/40">Pending Reviews</span>
           <span className="text-amber-400 font-medium">{pending}</span>
         </div>
       </div>
 
       {/* AI recommendation */}
-      <div className="border border-white/5 rounded-xl p-3 bg-[#0F172A]/50">
+      <div className="border border-slate-200 dark:border-white/5 rounded-xl p-3 bg-slate-50 dark:bg-[#0F172A]/50">
         <div className="flex items-center gap-2 mb-2">
           <Lightbulb className="w-3.5 h-3.5 text-purple-400" />
-          <p className="text-xs font-medium text-white">AI Recommendation</p>
+          <p className="text-xs font-medium text-slate-900 dark:text-white">AI Recommendation</p>
         </div>
-        <p className="text-[11px] text-white/50">
+        <p className="text-[11px] text-slate-500 dark:text-white/50">
           {pending > 5
             ? `${pending} courses are awaiting review. Prioritize creator approval to keep the marketplace active.`
             : `Platform is running smoothly. Monitor conversion rates for early signals.`}
@@ -154,17 +154,17 @@ function PlatformHealthCard({ stats }) {
   ];
 
   return (
-    <div className="bg-[#1E293B] border border-white/5 rounded-xl p-5">
+    <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-5">
       <div className="flex items-center gap-2 mb-4">
-        <Activity className="w-4 h-4 text-white/50" />
+        <Activity className="w-4 h-4 text-slate-500 dark:text-white/50" />
         <SectionHeader title="System Health" badge={null} />
       </div>
       <div className="space-y-2">
         {checks.map(c => (
           <div key={c.label} className="flex items-center justify-between py-1.5">
             <div>
-              <p className="text-xs text-white">{c.label}</p>
-              <p className="text-[11px] text-white/30">{c.detail}</p>
+              <p className="text-xs text-slate-900 dark:text-white">{c.label}</p>
+              <p className="text-[11px] text-slate-300 dark:text-white/30">{c.detail}</p>
             </div>
             <div className={`w-5 h-5 rounded-full flex items-center justify-center ${c.ok ? 'bg-emerald-500/20' : 'bg-red-500/20'}`}>
               {c.ok
@@ -187,18 +187,18 @@ function RecentActivityCard() {
   ];
 
   return (
-    <div className="bg-[#1E293B] border border-white/5 rounded-xl p-5">
+    <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-5">
       <SectionHeader title="Recent Activity" badge="LIVE" badgeColor="bg-emerald-500/20 text-emerald-400" />
       <div className="space-y-2">
         {activities.map((a, i) => (
-          <div key={i} className="flex items-center gap-3 py-2 border-b border-white/5 last:border-0">
-            <div className={`w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0`}>
+          <div key={i} className="flex items-center gap-3 py-2 border-b border-slate-200 dark:border-white/5 last:border-0">
+            <div className={`w-7 h-7 rounded-lg bg-slate-100 dark:bg-white/5 flex items-center justify-center flex-shrink-0`}>
               <a.icon className={`w-3.5 h-3.5 ${a.color}`} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs text-white">{a.user}</p>
+              <p className="text-xs text-slate-900 dark:text-white">{a.user}</p>
             </div>
-            <span className="text-[11px] text-white/30 flex-shrink-0">{a.time}</span>
+            <span className="text-[11px] text-slate-300 dark:text-white/30 flex-shrink-0">{a.time}</span>
           </div>
         ))}
       </div>
@@ -216,22 +216,22 @@ function OnboardingTracker({ stats }) {
   const progress = (steps.filter(s => s.done).length / steps.length) * 100;
 
   return (
-    <div className="bg-[#1E293B] border border-white/5 rounded-xl p-5">
+    <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-5">
       <SectionHeader title="Platform Onboarding" badge={null} />
       <div className="flex items-center justify-between mb-3">
-        <p className="text-xs text-white/40">{steps.filter(s => s.done).length}/{steps.length} steps complete</p>
+        <p className="text-xs text-slate-400 dark:text-white/40">{steps.filter(s => s.done).length}/{steps.length} steps complete</p>
         <span className="text-[11px] text-purple-400 font-medium">{Math.round(progress)}%</span>
       </div>
-      <div className="h-1.5 bg-white/10 rounded-full overflow-hidden mb-4">
+      <div className="h-1.5 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden mb-4">
         <div className="h-full bg-purple-500 rounded-full transition-all duration-500" style={{ width: `${progress}%` }} />
       </div>
       <div className="space-y-2">
         {steps.map((step, i) => (
           <div key={i} className="flex items-center gap-2">
-            <div className={`w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 ${step.done ? 'bg-emerald-500' : 'bg-white/10'}`}>
+            <div className={`w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 ${step.done ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-white/10'}`}>
               {step.done && <Check className="w-2.5 h-2.5 text-black" />}
             </div>
-            <span className={`text-xs ${step.done ? 'text-white/60' : 'text-white/30'}`}>{step.label}</span>
+            <span className={`text-xs ${step.done ? 'text-slate-600 dark:text-white/60' : 'text-slate-300 dark:text-white/30'}`}>{step.label}</span>
           </div>
         ))}
       </div>
@@ -249,20 +249,20 @@ function QuickActionsCard() {
   ];
 
   return (
-    <div className="bg-[#1E293B] border border-white/5 rounded-xl p-5">
+    <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-5">
       <SectionHeader title="Quick Actions" badge={null} />
       <div className="grid grid-cols-2 gap-2">
         {actions.map(action => (
           <Link
             key={action.label}
             to={action.to}
-            className="flex items-center gap-2.5 p-3 rounded-xl border border-white/5 hover:bg-white/5 transition-colors cursor-pointer"
+            className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-white/5 hover:bg-slate-100 dark:bg-white/5 transition-colors cursor-pointer"
           >
             <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${action.color}`}>
               <action.icon className="w-4 h-4" />
             </div>
-            <span className="text-xs text-white font-medium">{action.label}</span>
-            <ChevronRight className="w-3 h-3 text-white/20 ml-auto" />
+            <span className="text-xs text-slate-900 dark:text-white font-medium">{action.label}</span>
+            <ChevronRight className="w-3 h-3 text-slate-900 dark:text-white/20 ml-auto" />
           </Link>
         ))}
       </div>
@@ -273,14 +273,14 @@ function QuickActionsCard() {
 // ─── Metric Card ──────────────────────────────────────────────────
 function MetricCard({ label, value, icon: Icon, color }) {
   return (
-    <div className="bg-[#1E293B] border border-white/5 rounded-xl p-4">
+    <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-4">
       <div className="flex items-center gap-2 mb-2">
         <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${color}`}>
           <Icon className="w-4 h-4" />
         </div>
-        <span className="text-[11px] text-white/40 uppercase tracking-wider font-medium">{label}</span>
+        <span className="text-[11px] text-slate-400 dark:text-white/40 uppercase tracking-wider font-medium">{label}</span>
       </div>
-      <p className="text-xl font-bold text-white">{value}</p>
+      <p className="text-xl font-bold text-slate-900 dark:text-white">{value}</p>
     </div>
   );
 }
@@ -319,9 +319,9 @@ export default function AdminDashboard() {
             <div className="w-8 h-8 bg-[#7C3AED] rounded-lg flex items-center justify-center">
               <span className="text-black font-bold text-sm">N</span>
             </div>
-            <h1 className="text-2xl font-bold text-white">Admin Dashboard</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Admin Dashboard</h1>
           </div>
-          <p className="text-white/40 text-sm ml-[44px]">Platform-wide oversight & command center</p>
+          <p className="text-slate-400 dark:text-white/40 text-sm ml-[44px]">Platform-wide oversight & command center</p>
         </div>
         <span className="text-xs bg-[#7C3AED]/20 text-[#7C3AED] font-medium px-2.5 py-1 rounded-full border border-[#7C3AED]/30">
           {user?.role}
@@ -342,8 +342,8 @@ export default function AdminDashboard() {
 
       {/* GMV Chart — full width */}
       {loading ? (
-        <div className="bg-[#1E293B] border border-white/5 rounded-xl p-5 h-[280px] mb-6 flex items-center justify-center">
-          <div className="w-full h-full bg-white/5 rounded-lg animate-pulse" />
+        <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-5 h-[280px] mb-6 flex items-center justify-center">
+          <div className="w-full h-full bg-slate-100 dark:bg-white/5 rounded-lg animate-pulse" />
         </div>
       ) : (
         <GMVChart data-tour="admin-gmv-chart" data={gmvData} />
@@ -378,13 +378,13 @@ export default function AdminDashboard() {
           { title: 'Asset Manager', badge: 'UPLOADS', badgeColor: 'bg-[#7C3AED]/20 text-[#7C3AED]', icon: Palette, desc: 'Upload and manage platform branding assets.', to: '/admin/assets' },
         ].map(section => (
           <Link key={section.title} to={section.to}
-            className="bg-[#1E293B] border border-white/5 rounded-xl p-5 hover:border-white/10 transition-colors cursor-pointer">
+            className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-5 hover:border-slate-200 dark:border-white/10 transition-colors cursor-pointer">
             <div className="flex items-center gap-2 mb-2">
-              <section.icon className="w-4 h-4 text-white/50" />
-              <h3 className="text-sm font-semibold text-white">{section.title}</h3>
+              <section.icon className="w-4 h-4 text-slate-500 dark:text-white/50" />
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{section.title}</h3>
               <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ml-auto ${section.badgeColor}`}>{section.badge}</span>
             </div>
-            <p className="text-xs text-white/40">{section.desc}</p>
+            <p className="text-xs text-slate-400 dark:text-white/40">{section.desc}</p>
             <div className="flex items-center gap-1 mt-3 text-[11px] text-[#7C3AED]">
               Open <ChevronRight className="w-3 h-3" />
             </div>
@@ -393,15 +393,15 @@ export default function AdminDashboard() {
       </div>
 
       {/* Footer bar */}
-      <div className="mt-8 pt-4 border-t border-white/5 flex items-center justify-between">
+      <div className="mt-8 pt-4 border-t border-slate-200 dark:border-white/5 flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-white">{user?.fullName}</p>
-          <p className="text-xs text-white/40">{user?.email}</p>
+          <p className="text-sm font-medium text-slate-900 dark:text-white">{user?.fullName}</p>
+          <p className="text-xs text-slate-400 dark:text-white/40">{user?.email}</p>
           <span className="inline-block mt-1 px-2 py-0.5 bg-[#7C3AED] text-black text-xs font-medium rounded-full">
             {user?.role}
           </span>
         </div>
-        <button onClick={logout} className="text-sm text-white/40 hover:text-white transition-colors">
+        <button onClick={logout} className="text-sm text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors">
           Sign Out
         </button>
       </div>

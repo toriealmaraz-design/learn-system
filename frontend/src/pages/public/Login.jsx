@@ -133,7 +133,7 @@ export default function Login() {
   // Pre-mount: show a clean centered logo
   if (!mounted) {
     return (
-      <div className="min-h-screen bg-[#0F172A] text-white flex items-center justify-center">
+      <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white flex items-center justify-center">
         <div className="w-14 h-14 bg-[#7C3AED] rounded-2xl flex items-center justify-center mx-auto animate-pulse-glow">
           <span className="text-black font-bold text-2xl">N</span>
         </div>
@@ -142,7 +142,7 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0F172A] text-white overflow-hidden relative">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white overflow-hidden relative">
       {/* Top accent bar */}
       <div className="h-1 bg-[#7C3AED] relative z-10" />
 
@@ -160,15 +160,15 @@ export default function Login() {
               <div className="w-10 h-10 bg-[#7C3AED] rounded-lg flex items-center justify-center animate-pulse-glow">
                 <span className="text-black font-bold text-xl">N</span>
               </div>
-              <span className="text-xl font-bold text-white">NexusLearn</span>
+              <span className="text-xl font-bold text-slate-900 dark:text-white">NexusLearn</span>
             </div>
-            <h1 className="text-2xl font-bold text-white">Welcome Back</h1>
-            <p className="text-white/40 mt-0.5 text-sm">Sign in to your account</p>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Welcome Back</h1>
+            <p className="text-slate-400 dark:text-white/40 mt-0.5 text-sm">Sign in to your account</p>
           </Link>
 
           {/* Form card — with purple glow shadow */}
           <div
-            className="bg-[#1E1B4B] border border-white/15 rounded-2xl p-6 animate-fade-slide-up delay-200"
+            className="bg-slate-200 dark:bg-[#1E1B4B] border border-white/15 rounded-2xl p-6 animate-fade-slide-up delay-200"
             style={{ boxShadow: '0 0 0 1px rgba(124,58,237,0.1), 0 0 30px rgba(124,58,237,0.12), 0 10px 15px -3px rgba(15,23,42,0.4), 0 4px 6px -2px rgba(15,23,42,0.2)' }}
           >
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -182,26 +182,26 @@ export default function Login() {
               )}
 
               <div>
-                <label className="block text-sm font-medium text-white/80 mb-1.5">Email Address</label>
+                <label className="block text-sm font-medium text-slate-800 dark:text-white/80 mb-1.5">Email Address</label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   autoComplete="email"
-                  className="w-full px-4 py-2.5 bg-[#1E1B4B] border border-white/20 rounded-xl text-white text-sm placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-opacity-50 focus:border-transparent transition-all duration-200 hover:border-white/30 focus:bg-[#252050] animate-fade-slide-up delay-300"
+                  className="w-full px-4 py-2.5 bg-slate-200 dark:bg-[#1E1B4B] border border-white/20 rounded-xl text-slate-900 dark:text-white text-sm placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-opacity-50 focus:border-transparent transition-all duration-200 hover:border-white/30 focus:bg-[#252050] animate-fade-slide-up delay-300"
                   placeholder="you@example.com"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-white/80 mb-1.5">Password</label>
+                <label className="block text-sm font-medium text-slate-800 dark:text-white/80 mb-1.5">Password</label>
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete="current-password"
-                  className="w-full px-4 py-2.5 bg-[#1E1B4B] border border-white/20 rounded-xl text-white text-sm placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-opacity-50 focus:border-transparent transition-all duration-200 hover:border-white/30 focus:bg-[#252050] animate-fade-slide-up delay-300"
+                  className="w-full px-4 py-2.5 bg-slate-200 dark:bg-[#1E1B4B] border border-white/20 rounded-xl text-slate-900 dark:text-white text-sm placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:ring-opacity-50 focus:border-transparent transition-all duration-200 hover:border-white/30 focus:bg-[#252050] animate-fade-slide-up delay-300"
                   placeholder="Your password"
                   required
                 />
@@ -210,7 +210,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#7C3AED] text-white py-2.5 rounded-xl font-semibold hover:brightness-110 active:scale-[0.97] active:brightness-95 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed animate-fade-slide-up delay-400 relative overflow-hidden group"
+                className="w-full bg-[#7C3AED] text-slate-900 dark:text-white py-2.5 rounded-xl font-semibold hover:brightness-110 active:scale-[0.97] active:brightness-95 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed animate-fade-slide-up delay-400 relative overflow-hidden group"
                 style={{ transition: 'transform 200ms ease-out, filter 150ms ease' }}
               >
                 {loading ? (
@@ -234,7 +234,7 @@ export default function Login() {
 
             {/* Social login buttons */}
             <div className="mt-4 space-y-2.5">
-              <p className="text-xs text-white/30 text-center uppercase tracking-wider">Or continue with</p>
+              <p className="text-xs text-slate-300 dark:text-white/30 text-center uppercase tracking-wider">Or continue with</p>
               <button
                 type="button"
                 onClick={() => { window.location.href = '/api/v1/auth/google'; }}
@@ -289,7 +289,7 @@ export default function Login() {
                     setError(err.message || 'Apple sign-in was cancelled or failed.');
                   }
                 }}
-                className="w-full bg-black text-white py-2.5 rounded-xl font-medium hover:opacity-90 active:scale-[0.98] transition-all duration-150 flex items-center justify-center gap-2.5 text-sm"
+                className="w-full bg-black text-slate-900 dark:text-white py-2.5 rounded-xl font-medium hover:opacity-90 active:scale-[0.98] transition-all duration-150 flex items-center justify-center gap-2.5 text-sm"
               >
                 <svg viewBox="0 0 24 24" className="w-4 h-4 flex-shrink-0" aria-hidden="true">
                   <path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
@@ -300,13 +300,13 @@ export default function Login() {
 
             {/* Forgot password */}
             <div className="mt-3 text-right animate-fade-in delay-400">
-              <Link to="/forgot-password" className="text-white/40 text-sm hover:text-[#7C3AED] transition-colors">
+              <Link to="/forgot-password" className="text-slate-400 dark:text-white/40 text-sm hover:text-[#7C3AED] transition-colors">
                 Forgot password?
               </Link>
             </div>
 
             <div className="mt-4 text-center animate-fade-in delay-500">
-              <span className="text-white/40">Don't have an account? </span>
+              <span className="text-slate-400 dark:text-white/40">Don't have an account? </span>
               <Link to="/register" className="text-[#7C3AED] font-medium hover:underline hover:text-[#c4b5fd] transition-colors inline-flex items-center gap-1 group">
                 Create one
                 <svg className="w-3.5 h-3.5 opacity-60 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -316,8 +316,8 @@ export default function Login() {
             </div>
 
             {/* Demo accounts */}
-            <div className="mt-4 pt-4 border-t border-white/10 animate-fade-in delay-500">
-              <p className="text-xs text-white/30 mb-2.5 text-center">Demo Accounts</p>
+            <div className="mt-4 pt-4 border-t border-slate-200 dark:border-white/10 animate-fade-in delay-500">
+              <p className="text-xs text-slate-300 dark:text-white/30 mb-2.5 text-center">Demo Accounts</p>
               <div className="grid grid-cols-4 gap-1.5">
                 {[
                   { email: 'admin@nexuslearn.app', role: 'Admin' },
@@ -327,7 +327,7 @@ export default function Login() {
                     key={demo.email}
                     type="button"
                     onClick={() => { setEmail(demo.email); setPassword(demo.email.split('@')[0].split('.')[0] + '123'); }}
-                    className={`flex items-center justify-center bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg py-1.5 text-xs font-medium transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] group animate-fade-in`}
+                    className={`flex items-center justify-center bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:bg-white/10 border border-slate-200 dark:border-white/10 rounded-lg py-1.5 text-xs font-medium transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] group animate-fade-in`}
                     style={{ animationDelay: `${500 + i * 60}ms` }}
                   >
                     <span className="text-[#7C3AED] group-hover:text-[#c4b5fd] transition-colors">{demo.role}</span>

@@ -37,8 +37,8 @@ function FilterPill({ label, onRemove }) {
 // ─── Skeleton card matching the course card shape ──────────────
 function CatalogSkeletonCard() {
   return (
-    <div className="bg-[#1E1B4B] border border-white/10 rounded-2xl overflow-hidden">
-      <div className="aspect-video bg-white/5 skeleton-shimmer" />
+    <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden">
+      <div className="aspect-video bg-slate-100 dark:bg-white/5 skeleton-shimmer" />
       <div className="p-5">
         <div className="skeleton-shimmer h-4 w-20 rounded-full mb-3" />
         <div className="skeleton-shimmer h-5 w-full rounded-xl mb-2" />
@@ -61,9 +61,9 @@ function CourseCard({ course }) {
   const reviewCount = course._count?.reviews || 0;
 
   return (
-    <div className="bg-[#1E1B4B] border border-white/10 rounded-2xl overflow-hidden hover:border-white/20 transition-all duration-200 flex flex-col">
+    <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden hover:border-white/20 transition-all duration-200 flex flex-col">
       {/* Cover image */}
-      <Link to={`/course/${course.id}`} className="block aspect-video bg-white/5 relative overflow-hidden">
+      <Link to={`/course/${course.id}`} className="block aspect-video bg-slate-100 dark:bg-white/5 relative overflow-hidden">
         {course.coverImageUrl ? (
           <img
             src={course.coverImageUrl}
@@ -72,11 +72,11 @@ function CourseCard({ course }) {
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#7C3AED]/20 to-[#1E1B4B]">
-            <BookOpen className="w-10 h-10 text-white/20" />
+            <BookOpen className="w-10 h-10 text-slate-900 dark:text-white/20" />
           </div>
         )}
         {/* Category badge */}
-        <span className="absolute top-3 left-3 bg-[#7C3AED] text-white text-xs font-semibold px-2.5 py-1 rounded-full capitalize">
+        <span className="absolute top-3 left-3 bg-[#7C3AED] text-slate-900 dark:text-white text-xs font-semibold px-2.5 py-1 rounded-full capitalize">
           {course.category || 'Other'}
         </span>
       </Link>
@@ -85,13 +85,13 @@ function CourseCard({ course }) {
       <div className="p-5 flex flex-col flex-1">
         {/* Title */}
         <Link to={`/course/${course.id}`}>
-          <h3 className="font-bold text-white text-base leading-snug mb-1 line-clamp-2 hover:text-[#7C3AED] transition-colors">
+          <h3 className="font-bold text-slate-900 dark:text-white text-base leading-snug mb-1 line-clamp-2 hover:text-[#7C3AED] transition-colors">
             {course.title}
           </h3>
         </Link>
 
         {/* Instructor */}
-        <p className="text-white/40 text-sm mb-3">
+        <p className="text-slate-400 dark:text-white/40 text-sm mb-3">
           {course.creator?.fullName || 'Unknown Instructor'}
         </p>
 
@@ -101,19 +101,19 @@ function CourseCard({ course }) {
             {[1, 2, 3, 4, 5].map(n => (
               <Star
                 key={n}
-                className={`w-3.5 h-3.5 ${n <= Math.round(parseFloat(displayRating)) ? 'text-amber-400 fill-amber-400' : 'text-white/20'}`}
+                className={`w-3.5 h-3.5 ${n <= Math.round(parseFloat(displayRating)) ? 'text-amber-400 fill-amber-400' : 'text-slate-900 dark:text-white/20'}`}
               />
             ))}
           </div>
-          <span className="text-white/50 text-xs">{displayRating}</span>
+          <span className="text-slate-500 dark:text-white/50 text-xs">{displayRating}</span>
           {reviewCount > 0 && (
-            <span className="text-white/30 text-xs">({reviewCount})</span>
+            <span className="text-slate-300 dark:text-white/30 text-xs">({reviewCount})</span>
           )}
         </div>
 
         {/* Level tag */}
         {course.level && (
-          <span className="text-white/30 text-xs mb-3 uppercase tracking-wider">
+          <span className="text-slate-300 dark:text-white/30 text-xs mb-3 uppercase tracking-wider">
             {course.level}
           </span>
         )}
@@ -123,12 +123,12 @@ function CourseCard({ course }) {
 
         {/* Price + CTA */}
         <div className="flex items-center justify-between mt-2">
-          <span className={`font-bold text-lg ${isFree ? 'text-emerald-400' : 'text-white'}`}>
+          <span className={`font-bold text-lg ${isFree ? 'text-emerald-400' : 'text-slate-900 dark:text-white'}`}>
             {isFree ? 'Free' : `GH₵ ${course.priceGhs.toFixed(2)}`}
           </span>
           <Link
             to={`/course/${course.id}`}
-            className="bg-[#7C3AED] text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#6D28D9] active:scale-[0.98] transition-all duration-150"
+            className="bg-[#7C3AED] text-slate-900 dark:text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#6D28D9] active:scale-[0.98] transition-all duration-150"
           >
             View Course
           </Link>
@@ -148,20 +148,20 @@ function SelectField({ value, onChange, options, className = '' }) {
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
-        className="flex items-center gap-2 bg-white/5 border border-white/10 text-white text-sm px-3 py-2 rounded-xl hover:bg-white/10 transition-colors w-full justify-between"
+        className="flex items-center gap-2 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2 rounded-xl hover:bg-slate-200 dark:bg-white/10 transition-colors w-full justify-between"
       >
-        <span className={selected ? 'text-white' : 'text-white/40'}>{selected?.label || 'Select...'}</span>
-        <ChevronDown className={`w-4 h-4 text-white/40 transition-transform ${open ? 'rotate-180' : ''}`} />
+        <span className={selected ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-white/40'}>{selected?.label || 'Select...'}</span>
+        <ChevronDown className={`w-4 h-4 text-slate-400 dark:text-white/40 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute top-full left-0 mt-1 w-full bg-[#1E1B4B] border border-white/10 rounded-xl shadow-xl z-20 overflow-hidden">
+          <div className="absolute top-full left-0 mt-1 w-full bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl shadow-xl z-20 overflow-hidden">
             {options.map(opt => (
               <button
                 key={opt.value}
                 onClick={() => { onChange(opt.value); setOpen(false); }}
-                className={`w-full text-left px-3 py-2 text-sm hover:bg-white/10 transition-colors ${value === opt.value ? 'text-[#7C3AED]' : 'text-white/70'}`}
+                className={`w-full text-left px-3 py-2 text-sm hover:bg-slate-200 dark:bg-white/10 transition-colors ${value === opt.value ? 'text-[#7C3AED]' : 'text-slate-700 dark:text-white/70'}`}
               >
                 {opt.label}
               </button>
@@ -271,14 +271,14 @@ export default function Catalog() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0F172A] text-white">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white">
       {/* ─── Page Header ─── */}
-      <div className="bg-[#0F172A] border-b border-white/5">
+      <div className="bg-slate-50 dark:bg-[#0F172A] border-b border-slate-200 dark:border-white/5">
         <div className="max-w-7xl mx-auto px-6 pt-12 pb-8">
           {/* Back nav */}
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-white/40 hover:text-white text-sm mb-8 transition-colors"
+            className="inline-flex items-center gap-2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white text-sm mb-8 transition-colors"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
@@ -286,25 +286,25 @@ export default function Catalog() {
             Back to home
           </Link>
 
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">Explore Courses</h1>
-          <p className="text-white/50 text-base mb-8">
+          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-2">Explore Courses</h1>
+          <p className="text-slate-500 dark:text-white/50 text-base mb-8">
             Discover expert-led courses from Ghana's top creators
           </p>
 
           {/* Search bar */}
           <div className="relative max-w-2xl">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40 pointer-events-none" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 dark:text-white/40 pointer-events-none" />
             <input
               type="text"
               placeholder="Search courses by title, topic, or instructor..."
               value={search}
               onChange={e => setSearch(e.target.value)}
-              className="w-full pl-12 pr-4 py-3 bg-white/5 border border-white/10 rounded-2xl text-white text-sm placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all"
+              className="w-full pl-12 pr-4 py-3 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl text-slate-900 dark:text-white text-sm placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent transition-all"
             />
             {search && (
               <button
                 onClick={() => setSearch('')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -315,10 +315,10 @@ export default function Catalog() {
       </div>
 
       {/* ─── Filters + Sort Bar ─── */}
-      <div className="bg-[#0F172A] border-b border-white/5 sticky top-0 z-30">
+      <div className="bg-slate-50 dark:bg-[#0F172A] border-b border-slate-200 dark:border-white/5 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 text-white/50">
+            <div className="flex items-center gap-2 text-slate-500 dark:text-white/50">
               <SlidersHorizontal className="w-4 h-4" />
               <span className="text-sm font-medium">Filters</span>
             </div>
@@ -356,7 +356,7 @@ export default function Catalog() {
             {activeFilters.length > 0 && (
               <button
                 onClick={clearAll}
-                className="text-white/40 hover:text-white text-xs underline transition-colors ml-1"
+                className="text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white text-xs underline transition-colors ml-1"
               >
                 Clear all
               </button>
@@ -364,7 +364,7 @@ export default function Catalog() {
 
             {/* Sort — right aligned */}
             <div className="ml-auto flex items-center gap-2">
-              <ArrowUpDown className="w-4 h-4 text-white/40" />
+              <ArrowUpDown className="w-4 h-4 text-slate-400 dark:text-white/40" />
               <SelectField
                 value={sort}
                 onChange={setSort}
@@ -380,8 +380,8 @@ export default function Catalog() {
       <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Results count */}
         {!loading && (
-          <p className="text-white/40 text-sm mb-6">
-            Showing <span className="text-white font-medium">{courses.length}</span> course{courses.length !== 1 ? 's' : ''}
+          <p className="text-slate-400 dark:text-white/40 text-sm mb-6">
+            Showing <span className="text-slate-900 dark:text-white font-medium">{courses.length}</span> course{courses.length !== 1 ? 's' : ''}
           </p>
         )}
 
@@ -391,7 +391,7 @@ export default function Catalog() {
         {/* Error state */}
         {error && (
           <div className="text-center py-16">
-            <p className="text-white/50 mb-4">{error}</p>
+            <p className="text-slate-500 dark:text-white/50 mb-4">{error}</p>
             <button
               onClick={fetchCourses}
               className="text-[#7C3AED] hover:underline text-sm font-medium"
@@ -413,16 +413,16 @@ export default function Catalog() {
         {/* Empty state */}
         {!loading && !error && courses.length === 0 && (
           <div className="text-center py-24">
-            <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <BookOpen className="w-8 h-8 text-white/20" />
+            <div className="w-16 h-16 bg-slate-100 dark:bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <BookOpen className="w-8 h-8 text-slate-900 dark:text-white/20" />
             </div>
-            <h3 className="text-white font-semibold text-lg mb-2">No courses found</h3>
-            <p className="text-white/40 text-sm mb-6">
+            <h3 className="text-slate-900 dark:text-white font-semibold text-lg mb-2">No courses found</h3>
+            <p className="text-slate-400 dark:text-white/40 text-sm mb-6">
               Try adjusting your filters or search term
             </p>
             <Link
               to="/"
-              className="inline-flex items-center gap-2 bg-[#7C3AED] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#6D28D9] transition-colors"
+              className="inline-flex items-center gap-2 bg-[#7C3AED] text-slate-900 dark:text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#6D28D9] transition-colors"
             >
               Browse Courses
             </Link>
@@ -440,8 +440,8 @@ export default function Catalog() {
       </div>
 
       {/* ─── Footer ─── */}
-      <footer className="bg-[#0F172A] border-t border-white/5 mt-16">
-        <div className="max-w-7xl mx-auto px-6 py-8 text-center text-white/30 text-sm">
+      <footer className="bg-slate-50 dark:bg-[#0F172A] border-t border-slate-200 dark:border-white/5 mt-16">
+        <div className="max-w-7xl mx-auto px-6 py-8 text-center text-slate-300 dark:text-white/30 text-sm">
           <p>2026 NexusLearn. Built for the West African digital economy.</p>
         </div>
       </footer>

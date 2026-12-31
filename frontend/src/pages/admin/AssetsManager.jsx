@@ -40,12 +40,12 @@ function AssetCard({ asset, existing, isEditing, onStartEdit, onSave, onCancel }
   }
 
   return (
-    <div className="bg-[#1E293B] border border-white/5 rounded-xl p-5">
+    <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-5">
       <div className="flex items-start justify-between mb-3">
         <div>
-          <h3 className="font-bold text-white">{asset.label}</h3>
-          <p className="text-xs text-white/40 mt-0.5">{asset.description}</p>
-          <p className="text-xs text-white/20 mt-0.5 font-mono">{asset.key}</p>
+          <h3 className="font-bold text-slate-900 dark:text-white">{asset.label}</h3>
+          <p className="text-xs text-slate-400 dark:text-white/40 mt-0.5">{asset.description}</p>
+          <p className="text-xs text-slate-900 dark:text-white/20 mt-0.5 font-mono">{asset.key}</p>
         </div>
         {!isEditing && (
           <button
@@ -64,32 +64,32 @@ function AssetCard({ asset, existing, isEditing, onStartEdit, onSave, onCancel }
             value={fileUrl}
             onChange={e => setFileUrl(e.target.value)}
             placeholder="https://..."
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+            className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
           />
           <input
             type="text"
             value={mimeType}
             onChange={e => setMimeType(e.target.value)}
             placeholder="image/png"
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+            className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
           />
           <div className="flex gap-2">
             <button
               onClick={handleSave}
-              className="flex-1 px-3 py-2 bg-[#7C3AED] text-white rounded-xl text-sm hover:bg-[#8b5cf6] transition-colors"
+              className="flex-1 px-3 py-2 bg-[#7C3AED] text-slate-900 dark:text-white rounded-xl text-sm hover:bg-[#8b5cf6] transition-colors"
             >
               Save
             </button>
             <button
               onClick={onCancel}
-              className="px-3 py-2 border border-white/10 text-white/60 rounded-xl text-sm hover:bg-white/5 transition-colors"
+              className="px-3 py-2 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 rounded-xl text-sm hover:bg-slate-100 dark:bg-white/5 transition-colors"
             >
               Cancel
             </button>
           </div>
         </div>
       ) : (
-        <div className="min-h-[80px] bg-[#0F172A] rounded-xl flex items-center justify-center border border-dashed border-white/10">
+        <div className="min-h-[80px] bg-slate-50 dark:bg-[#0F172A] rounded-xl flex items-center justify-center border border-dashed border-slate-200 dark:border-white/10">
           {existing?.fileUrl ? (
             <img
               src={existing.fileUrl}
@@ -98,7 +98,7 @@ function AssetCard({ asset, existing, isEditing, onStartEdit, onSave, onCancel }
               onError={e => { e.target.style.display = 'none'; }}
             />
           ) : (
-            <p className="text-xs text-white/30">No asset set</p>
+            <p className="text-xs text-slate-300 dark:text-white/30">No asset set</p>
           )}
         </div>
       )}
@@ -132,7 +132,7 @@ export default function AssetsManager() {
         <Skeleton height="36px" width="200px" className="mb-6" />
         <div className="grid md:grid-cols-2 gap-4">
           {[1, 2, 3, 4].map(i => (
-            <div key={i} className="bg-[#1E293B] border border-white/5 rounded-xl p-5 h-[160px]">
+            <div key={i} className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-5 h-[160px]">
               <Skeleton height="14px" width="50%" className="mb-3" />
               <Skeleton height="80px" />
             </div>
@@ -147,8 +147,8 @@ export default function AssetsManager() {
   return (
     <div data-tour="admin-asset-manager" className="max-w-4xl">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-white mb-1">System Assets</h1>
-        <p className="text-white/40 text-sm">Upload and manage platform branding assets.</p>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">System Assets</h1>
+        <p className="text-slate-400 dark:text-white/40 text-sm">Upload and manage platform branding assets.</p>
       </div>
 
       <div className="grid md:grid-cols-2 gap-4">

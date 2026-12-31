@@ -73,7 +73,7 @@ function NotificationItem({ notification, onMarkRead }) {
   return (
     <div
       onClick={handleClick}
-      className={`flex items-start gap-3 p-3 hover:bg-white/5 transition-colors cursor-pointer ${
+      className={`flex items-start gap-3 p-3 hover:bg-slate-100 dark:bg-white/5 transition-colors cursor-pointer ${
         !notification.isRead ? 'bg-[#7C3AED]/5 border-l-2 border-[#7C3AED]' : 'border-l-2 border-transparent'
       }`}
     >
@@ -85,7 +85,7 @@ function NotificationItem({ notification, onMarkRead }) {
       {/* Content */}
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between gap-2">
-          <p className={`text-xs font-semibold truncate ${notification.isRead ? 'text-white/50' : 'text-white'}`}>
+          <p className={`text-xs font-semibold truncate ${notification.isRead ? 'text-slate-500 dark:text-white/50' : 'text-slate-900 dark:text-white'}`}>
             {notification.title || config.label}
           </p>
           {!notification.isRead && (
@@ -93,9 +93,9 @@ function NotificationItem({ notification, onMarkRead }) {
           )}
         </div>
         {notification.message && (
-          <p className="text-[11px] text-white/40 mt-0.5 line-clamp-2">{notification.message}</p>
+          <p className="text-[11px] text-slate-400 dark:text-white/40 mt-0.5 line-clamp-2">{notification.message}</p>
         )}
-        <p className="text-[10px] text-white/30 mt-1">{timeAgo(notification.createdAt)}</p>
+        <p className="text-[10px] text-slate-300 dark:text-white/30 mt-1">{timeAgo(notification.createdAt)}</p>
       </div>
 
       {/* Arrow */}
@@ -103,7 +103,7 @@ function NotificationItem({ notification, onMarkRead }) {
         <Link
           to={notification.linkUrl}
           onClick={(e) => e.stopPropagation()}
-          className="flex-shrink-0 text-white/20 hover:text-white/60 transition-colors"
+          className="flex-shrink-0 text-slate-900 dark:text-white/20 hover:text-slate-600 dark:text-white/60 transition-colors"
         >
           <ChevronRight className="w-4 h-4" />
         </Link>
@@ -115,9 +115,9 @@ function NotificationItem({ notification, onMarkRead }) {
 function EmptyNotifications() {
   return (
     <div className="flex flex-col items-center justify-center py-10 px-4 text-center">
-      <Bell className="w-10 h-10 text-white/20 mb-3" />
-      <p className="text-sm text-white/50 font-medium">No notifications yet</p>
-      <p className="text-xs text-white/30 mt-1">We'll notify you when something important happens</p>
+      <Bell className="w-10 h-10 text-slate-900 dark:text-white/20 mb-3" />
+      <p className="text-sm text-slate-500 dark:text-white/50 font-medium">No notifications yet</p>
+      <p className="text-xs text-slate-300 dark:text-white/30 mt-1">We'll notify you when something important happens</p>
     </div>
   );
 }
@@ -180,28 +180,28 @@ export default function Notifications({ isHeader = false }) {
   // Fixed header positioning — dropdown opens at top-right
   const dropdownContent = open && (
     <div className={isHeader ? 'fixed top-16 right-4 w-80' : 'absolute right-0 top-full mt-2 w-80'}>
-      <div className="bg-[#1E293B] border border-white/10 rounded-xl shadow-2xl z-[100] overflow-hidden">
-        <div className="flex items-center justify-between p-3 border-b border-white/5">
+      <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl shadow-2xl z-[100] overflow-hidden">
+        <div className="flex items-center justify-between p-3 border-b border-slate-200 dark:border-white/5">
           <div className="flex items-center gap-2">
-            <h3 className="text-sm font-semibold text-white">Notifications</h3>
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Notifications</h3>
             {unreadCount > 0 && (
               <span className="text-[10px] bg-red-500/20 text-red-400 px-1.5 py-0.5 rounded-full font-medium">{unreadCount} new</span>
             )}
           </div>
           <div className="flex items-center gap-1">
             {unreadCount > 0 && (
-              <button onClick={markAllRead} className="flex items-center gap-1 text-[11px] text-[#7C3AED] hover:text-[#9D5EF0] transition-colors px-2 py-1 rounded-lg hover:bg-white/5">
+              <button onClick={markAllRead} className="flex items-center gap-1 text-[11px] text-[#7C3AED] hover:text-[#9D5EF0] transition-colors px-2 py-1 rounded-lg hover:bg-slate-100 dark:bg-white/5">
                 <CheckCheck className="w-3.5 h-3.5" /> Mark all read
               </button>
             )}
-            <button onClick={() => setOpen(false)} className="w-6 h-6 rounded flex items-center justify-center text-white/30 hover:text-white hover:bg-white/10 transition-colors">
+            <button onClick={() => setOpen(false)} className="w-6 h-6 rounded flex items-center justify-center text-slate-300 dark:text-white/30 hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:bg-white/10 transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>
         </div>
         <div className="max-h-96 overflow-y-auto divide-y divide-white/5">
           {loading ? (
-            <div className="flex items-center justify-center py-10"><Loader2 className="w-6 h-6 text-white/20 animate-spin" /></div>
+            <div className="flex items-center justify-center py-10"><Loader2 className="w-6 h-6 text-slate-900 dark:text-white/20 animate-spin" /></div>
           ) : notifications.length === 0 ? (
             <EmptyNotifications />
           ) : (
@@ -209,8 +209,8 @@ export default function Notifications({ isHeader = false }) {
           )}
         </div>
         {notifications.length > 0 && (
-          <div className="p-2 border-t border-white/5">
-            <button onClick={() => setOpen(false)} className="w-full text-center text-[11px] text-white/30 hover:text-white/60 transition-colors py-1.5 rounded-lg hover:bg-white/5">Close</button>
+          <div className="p-2 border-t border-slate-200 dark:border-white/5">
+            <button onClick={() => setOpen(false)} className="w-full text-center text-[11px] text-slate-300 dark:text-white/30 hover:text-slate-600 dark:text-white/60 transition-colors py-1.5 rounded-lg hover:bg-slate-100 dark:bg-white/5">Close</button>
           </div>
         )}
       </div>
@@ -221,12 +221,12 @@ export default function Notifications({ isHeader = false }) {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setOpen(o => !o)}
-        className="relative p-2 rounded-lg text-white/60 hover:text-white hover:bg-white/5 transition-all"
+        className="relative p-2 rounded-lg text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 transition-all"
         aria-label="Notifications"
       >
         <Bell className="w-5 h-5" />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center animate-pulse">
+          <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 text-slate-900 dark:text-white text-[9px] font-bold rounded-full flex items-center justify-center animate-pulse">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
