@@ -26,13 +26,13 @@ const constants = require('../config/constants');
 
 const ROLE_PERMISSIONS = {
   // Course CRUD
-  'course:create':    ['CREATOR', 'ADMIN'],
+  'course:create':    ['ADMIN'],
   'course:publish':   ['ADMIN'],
-  'course:read_all':  ['ADMIN', 'CREATOR', 'STUDENT'],
-  'course:read_own':  ['ADMIN', 'CREATOR'],
+  'course:read_all':  ['ADMIN', 'STUDENT'],
+  'course:read_own':  ['ADMIN'],
 
   // Order / Checkout
-  'order:create':     ['ADMIN', 'CREATOR', 'STUDENT'],
+  'order:create':     ['ADMIN', 'STUDENT'],
   'order:read_own':   ['ADMIN', 'STUDENT'],
   'order:read_all':   ['ADMIN'],
 
@@ -43,7 +43,7 @@ const ROLE_PERMISSIONS = {
   'admin:users':      ['ADMIN'],
 
   // Nexa
-  'nexa:chat':        ['ADMIN', 'CREATOR', 'STUDENT'],
+  'nexa:chat':        ['ADMIN', 'STUDENT'],
 };
 
 /**

@@ -8,6 +8,6 @@ router.get('/', authenticate, q.listByLesson);
 router.post('/', authenticate, q.create);
 router.post('/:id/answers', authenticate, q.createAnswer);
 router.put('/:id/upvote', authenticate, q.toggleUpvote);
-router.put('/:id/resolve', authenticate, requireRole('CREATOR'), q.resolve);
+router.put('/:id/resolve', authenticate, requireRole('ADMIN'), q.resolve);
 
 module.exports = router;

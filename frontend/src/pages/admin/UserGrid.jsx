@@ -10,7 +10,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { Skeleton } from '../../components/Skeleton';
 
-const VALID_ROLES = ['ADMIN', 'CREATOR', 'STUDENT'];
+const VALID_ROLES = ['ADMIN', 'STUDENT'];
 
 export default function UserGrid() {
   const { api } = useAuth();
@@ -109,7 +109,6 @@ export default function UserGrid() {
                     <td className="py-3 px-4">
                       <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
                         user.role === 'ADMIN' ? 'bg-red-500/20 text-red-400'
-                        : user.role === 'CREATOR' ? 'bg-sky-500/20 text-sky-400'
                         : 'bg-emerald-500/20 text-emerald-400'
                       }`}>
                         {user.role}

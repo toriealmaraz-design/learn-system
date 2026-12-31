@@ -19,6 +19,6 @@ router.get('/users', authenticate, requireRole('ADMIN'), adminController.getUser
 router.put('/users/:userId/role', authenticate, requireRole('ADMIN'), adminController.updateUserRole);
 router.get('/assets', authenticate, requireRole('ADMIN'), adminController.getSystemAssets);
 router.post('/assets', authenticate, requireRole('ADMIN'), adminController.updateSystemAsset);
-router.post('/courses/:courseId/swipes', authenticate, requireRole('ADMIN', 'CREATOR'), adminController.createSwipeAsset);
+router.post('/courses/:courseId/swipes', authenticate, requireRole('ADMIN'), adminController.createSwipeAsset);
 
 module.exports = router;

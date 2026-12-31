@@ -40,7 +40,7 @@ async function main() {
       email: 'creator@nexuslearn.app',
       passwordHash: creatorPasswordHash,
       fullName: 'Kofi Mensah',
-      role: 'CREATOR',
+      role: 'ADMIN',
       phone: '+233201234567',
     },
   });

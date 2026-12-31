@@ -5,7 +5,7 @@ const { requireRole } = require('../middleware/rbac');
 const a = require('../controllers/announcementController');
 
 router.get('/', authenticate, a.list);
-router.post('/', authenticate, requireRole('CREATOR', 'ADMIN'), a.create);
-router.delete('/:id', authenticate, requireRole('CREATOR', 'ADMIN'), a.remove);
+router.post('/', authenticate, requireRole('ADMIN'), a.create);
+router.delete('/:id', authenticate, requireRole('ADMIN'), a.remove);
 
 module.exports = router;

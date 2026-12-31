@@ -216,7 +216,7 @@ function AnnouncementsPanel({ announcements, courseId, api }) {
   const [form, setForm] = useState({ title: '', body: '', priority: 0 });
   const [submitting, setSubmitting] = useState(false);
   const { user } = useAuth();
-  const isCreator = user?.role === 'CREATOR';
+  const isCreator = user?.role === 'ADMIN';
 
   const handleCreate = async () => {
     if (!form.title.trim() || !form.body.trim()) return;

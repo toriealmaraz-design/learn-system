@@ -241,7 +241,7 @@ async function updateUserRole(req, res) {
     const { userId } = req.params;
     const { role } = req.body;
 
-    const validRoles = ['ADMIN', 'CREATOR', 'STUDENT'];
+    const validRoles = ['ADMIN', 'STUDENT']; // CREATOR role removed; admin creates courses
     if (!validRoles.includes(role)) {
       return res.status(400).json({
         success: false,

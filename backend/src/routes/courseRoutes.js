@@ -24,14 +24,14 @@ router.post('/:courseId/modules', authenticate, requirePermission('course:create
 router.post('/modules/:moduleId/lessons', authenticate, requirePermission('course:create'), courseController.createLesson);
 
 // Creator stats
-router.get('/stats/creator', authenticate, requireRole('CREATOR', 'ADMIN'), courseController.getCreatorCourseStats);
+router.get('/stats/creator', authenticate, requireRole('ADMIN'), courseController.getCreatorCourseStats);
 
 // Reviews (nested under courses)
 router.get('/:courseId/reviews', reviewController.getCourseReviews);
 router.post('/:courseId/reviews', authenticate, reviewController.createOrUpdateReview);
 
 // Payout request stub
-router.post('/payout-request', authenticate, requireRole('CREATOR', 'ADMIN'), (req, res) => {
+router.post('/payout-request', authenticate, requireRole('ADMIN'), (req, res) => {
   res.status(201).json({ success: true, message: 'Payout request submitted' });
 });
 
