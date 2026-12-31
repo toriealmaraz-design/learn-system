@@ -176,12 +176,7 @@ export default function Landing() {
             <nav className="hidden md:flex items-center gap-1">
               <Link to="/catalog" className="px-3 py-2 text-sm text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Browse</Link>
               <Link to="/courses" className="px-3 py-2 text-sm text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Courses</Link>
-              <Link to="/creators" className="px-3 py-2 text-sm text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Creators</Link>
               <Link to="/about" className="px-3 py-2 text-sm text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors">About</Link>
-              <Link to="/nexa" className="flex items-center gap-1.5 px-3 py-2 text-sm text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors">
-                <Sparkles className="w-4 h-4 text-[#7C3AED]" />
-                Nexa
-              </Link>
             </nav>
 
             {/* Right actions */}
@@ -214,12 +209,7 @@ export default function Landing() {
           <div className="md:hidden bg-[#0F172A] border-t border-white/5 px-4 py-4 space-y-1 max-w-7xl mx-auto">
             <Link to="/catalog" className="flex items-center gap-3 px-3 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-colors">Browse</Link>
             <Link to="/courses" className="flex items-center gap-3 px-3 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-colors">Courses</Link>
-            <Link to="/creators" className="flex items-center gap-3 px-3 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-colors">Creators</Link>
             <Link to="/about" className="flex items-center gap-3 px-3 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-colors">About</Link>
-            <Link to="/nexa" className="flex items-center gap-3 px-3 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-colors">
-              <Sparkles className="w-4 h-4 text-[#7C3AED]" />
-              Nexa
-            </Link>
             <div className="pt-3 border-t border-white/5 flex gap-2">
               <Link to="/login" className="flex-1 text-center text-sm text-white/60 hover:text-white py-2 rounded-lg transition-colors">Sign In</Link>
               <Link to="/register" className="flex-1 text-center text-sm bg-[#7C3AED] text-white py-2 rounded-lg hover:bg-[#6D28D9] transition-colors">Get Started</Link>
@@ -244,14 +234,13 @@ export default function Landing() {
                 Ghana's #1 E-Learning Platform
               </span>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-5">
-                Learn. Create. Earn.
+                Learn. Explore. Succeed.
                 <br />
                 <span className="text-[#7C3AED]">The West African Digital Economy Platform.</span>
               </h1>
               <p className="text-sm sm:text-base text-white/60 mb-6 max-w-xl leading-relaxed">
-                Discover expert-led courses, join physical workshops across Ghana, and earn
-                commissions by sharing what you love. Powered by Nexa, your intelligent
-                learning assistant.
+                Discover expert-led courses and join physical workshops across Ghana.
+                Powered by Nexa, your intelligent learning assistant.
               </p>
 
               {/* Stats row — mobile stacked, desktop inline */}
@@ -289,8 +278,8 @@ export default function Landing() {
               {/* CTAs */}
               <div className="flex flex-wrap gap-2.5">
                 <Link to="/login" className="bg-[#7C3AED] text-white px-5 py-3 rounded-xl font-semibold hover:bg-[#6D28D9] transition-colors flex items-center gap-2 inline-flex shadow-lg shadow-[#7C3AED]/20">
-                  <RotateCcw className="w-4 h-4" />
-                  Create a Course
+                  <ArrowRight className="w-4 h-4" />
+                  Sign In
                 </Link>
                 <Link to="/register?role=STUDENT" className="border border-white/30 text-white px-5 py-3 rounded-xl font-semibold hover:bg-white/10 transition-colors flex items-center gap-2">
                   <BookOpen className="w-4 h-4" />
@@ -299,52 +288,13 @@ export default function Landing() {
               </div>
             </div>
 
-            {/* Right: visual panel — galaxy-style hero card */}
+            {/* Right: visual panel — Ghanaian classroom */}
             <div className="relative flex items-center justify-center lg:min-h-[280px] xl:min-h-[360px]">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#7C3AED]/10 via-[#0F172A] to-[#0F172A] rounded-2xl p-6 sm:p-8 border border-white/5" />
-              {/* Glow orbs */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full bg-[#7C3AED]/10 blur-3xl pointer-events-none" />
-              <div className="absolute bottom-0 right-0 w-32 h-32 rounded-full bg-[#22D3EE]/10 blur-2xl pointer-events-none" />
-
-              {/* Course preview card (glass) */}
-              <div className="relative bg-white/[0.06] backdrop-blur-sm rounded-xl p-5 sm:p-6 border border-white/10 w-full max-w-xs shadow-2xl">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-[#7C3AED] rounded-lg flex items-center justify-center shadow-lg shadow-[#7C3AED]/20">
-                    <BookOpen className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <p className="text-white font-semibold text-sm">Pro Course</p>
-                    <p className="text-white/50 text-xs">High-Ticket Sales</p>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between text-sm mb-3">
-                  <span className="text-white/70">by Kofi Mensah</span>
-                  <span className="text-[#7C3AED] font-bold">GH₵ 800</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs text-white/50 mb-3">
-                  <span className="flex items-center gap-1">
-                    <Star className="w-3 h-3 fill-[#7C3AED] text-[#7C3AED]" />
-                    4.9
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Users className="w-3 h-3" />
-                    22 seats left
-                  </span>
-                </div>
-                <button className="w-full bg-[#7C3AED] text-white py-2.5 rounded-xl font-semibold hover:bg-[#6D28D9] transition-colors text-sm">
-                  View Course
-                </button>
-              </div>
-
-              {/* Social proof badge */}
-              <div className="absolute -top-2 -right-2 sm:-right-8 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-3 py-2 flex items-center gap-2 shadow-lg">
-                <div className="flex -space-x-1.5">
-                  {[1,2,3,4].map(i => (
-                    <div key={i} className="w-5 h-5 rounded-full bg-white/10 border border-white/10" />
-                  ))}
-                </div>
-                <span className="text-xs text-white/40">32,400+ learners</span>
-              </div>
+              <img
+                src="/images/ghana-classroom.jpg"
+                alt="Students learning in a Ghanaian classroom"
+                className="relative w-full h-full object-cover rounded-2xl border border-white/10 shadow-2xl min-h-[280px]"
+              />
             </div>
           </div>
         </div>
@@ -359,7 +309,7 @@ export default function Landing() {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6">
             <div>
               <h2 className="text-xl sm:text-2xl font-bold">Browse Courses</h2>
-              <p className="text-white/50 text-sm mt-0.5">Expert-led courses from Ghana's top creators</p>
+              <p className="text-white/50 text-sm mt-0.5">Expert-led courses on NexusLearn</p>
             </div>
             <div className="flex items-center gap-2 w-full sm:w-auto">
               <div className="relative flex-1 sm:w-64">
