@@ -23,6 +23,7 @@ export default function StudentDashboard() {
   const [enrollments, setEnrollments] = useState([]);
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState('my');
 
   useEffect(() => {
     axios.get('/courses')
@@ -64,6 +65,22 @@ export default function StudentDashboard() {
         </span>
       </div>
 
+      {/* Tabs */}
+      <div className="flex gap-2 mb-6 border-b border-slate-200 dark:border-white/10">
+        <button
+          onClick={() => setActiveTab('my')}
+          className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${activeTab === 'my' ? 'border-[#7C3AED] text-[#7C3AED]' : 'border-transparent text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white'}`}
+        >
+          My Courses
+        </button>
+        <button
+          onClick={() => setActiveTab('browse')}
+          className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${activeTab === 'browse' ? 'border-[#7C3AED] text-[#7C3AED]' : 'border-transparent text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white'}`}
+        >
+          Browse Courses
+        </button>
+      </div>
+
       {/* Stats */}
       {loading ? (
         <SkeletonStats />
@@ -97,7 +114,8 @@ export default function StudentDashboard() {
         </div>
       )}
 
-      {/* My Basic Courses */}
+      {activeTab === 'my' && (
+        <>
       <div className="mb-8">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">My basic courses</h2>
         {basicCourses.length === 0 ? (
@@ -117,7 +135,10 @@ export default function StudentDashboard() {
         )}
       </div>
 
-      {/* Course Marketplace Browse */}
+        </>
+      )}
+
+      {activeTab === 'browse' && (
       <section className="mb-8">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">Browse Marketplace</h2>
@@ -219,8 +240,10 @@ export default function StudentDashboard() {
           </div>
         )}
       </section>
+      )}
 
-      {/* My Learning */}
+      {activeTab === 'my' && (
+        <>
       <section className="mb-8">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">My Learning</h2>
@@ -252,7 +275,6 @@ export default function StudentDashboard() {
         </Link>
       </section>
 
-      {/* Enrolled Courses / Learning Portal */}
       <section className="mb-8">
         <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white">Recent Activity</h2>
@@ -310,6 +332,8 @@ export default function StudentDashboard() {
                 </div>
               )}
             </section>
+        </>
+      )}
 
 
       {/* Nexa Assistant */}
