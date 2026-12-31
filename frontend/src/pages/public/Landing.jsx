@@ -20,6 +20,7 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { useTheme } from '../../context/ThemeContext';
 import { Link } from 'react-router-dom';
 import { SkeletonGrid } from '../../components/Skeleton';
@@ -139,22 +140,8 @@ function NexaChatBubble() {
 
 // ─── Landing Page ──────────────────────────────────────────────────────────
 export default function Landing() {
-  const [courses, setCourses] = useState([]);
-  const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false); // mobile nav toggle
   const { dark, toggle: toggleTheme } = useTheme();
-
-  useEffect(() => {
-    axios.get('/api/v1/courses')
-      .then(res => setCourses(res.data.data))
-      .catch(() => {})
-      .finally(() => setLoading(false));
-  }, []);
-
-  const filtered = courses.filter(c =>
-    !search || c.title.toLowerCase().includes(search.toLowerCase())
-  );
 
   // Mobile nav toggle: close the drawer when a link is clicked
   const closeMenu = () => setMenuOpen(false);
@@ -242,15 +229,25 @@ export default function Landing() {
                 <Award className="w-3.5 h-3.5" />
                 Ghana's #1 E-Learning Platform
               </span>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-5">
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-5"
+              >
                 Learn. Explore. Succeed.
                 <br />
                 <span className="text-[#7C3AED]">The West African Digital Economy Platform.</span>
-              </h1>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-white/60 mb-6 max-w-xl leading-relaxed">
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.15 }}
+                className="text-sm sm:text-base text-slate-600 dark:text-white/60 mb-6 max-w-xl leading-relaxed"
+              >
                 Discover expert-led courses and join physical workshops across Ghana.
                 Powered by Nexa, your intelligent learning assistant.
-              </p>
+              </motion.p>
 
               {/* Stats row — mobile stacked, desktop inline */}
               <div className="flex flex-wrap items-center gap-3 sm:gap-6 mb-6">
@@ -299,7 +296,10 @@ export default function Landing() {
 
             {/* Right: visual panel — Ghanaian classroom */}
             <div className="relative flex items-center justify-center lg:min-h-[280px] xl:min-h-[360px]">
-              <img
+              <motion.img
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.7, delay: 0.2 }}
                 src="/images/ghana-classroom.jpg"
                 alt="Students learning in a Ghanaian classroom"
                 className="relative w-full h-full object-cover rounded-2xl border border-slate-200 dark:border-white/10 shadow-2xl min-h-[280px]"
@@ -311,50 +311,6 @@ export default function Landing() {
 
       {/* ─── Hero Ad Banner ─── */}
       <AdBanner placement="LANDING_HERO" />
-
-      {/* ─── Course Marketplace ─── */}
-      <section className="bg-slate-50 dark:bg-[#0F172A] py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-bold">Browse Courses</h2>
-              <p className="text-slate-500 dark:text-white/50 text-sm mt-0.5">Expert-led courses on NexusLearn</p>
-            </div>
-            <div className="flex items-center gap-2 w-full sm:w-auto">
-              <div className="relative flex-1 sm:w-64">
-                <input
-                  type="text"
-                  placeholder="Search courses..."
-                  value={search}
-                  onChange={e => setSearch(e.target.value)}
-                  className="w-full px-9 py-2.5 border border-slate-200 dark:border-white/10 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-900 dark:text-white text-sm placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-                />
-                <svg className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" strokeWidth="2"/><path d="m21 21-4.35-4.35" strokeWidth="2" strokeLinecap="round"/></svg>
-              </div>
-              <Link
-                to="/courses"
-                className="bg-[#7C3AED] text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-[#6D28D9] transition-colors whitespace-nowrap"
-              >
-                Browse Catalog
-              </Link>
-            </div>
-          </div>
-
-          {loading ? (
-            <SkeletonGrid cols={3} count={3} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" />
-          ) : filtered.length === 0 ? (
-            <div className="text-center py-12 text-slate-400 dark:text-white/40">
-              <p className="text-sm">No courses found matching "{search}".</p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filtered.map(course => (
-                <CourseCard key={course.id} course={course} />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
 
       {/* ─── Practice question ─── */}
       <section className="bg-slate-50 dark:bg-[#0F172A] py-12 sm:py-16">
