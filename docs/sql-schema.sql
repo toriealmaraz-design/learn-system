@@ -26,6 +26,7 @@ CREATE TABLE "courses" (
     "type" TEXT NOT NULL DEFAULT 'DIGITAL',
     "status" TEXT NOT NULL DEFAULT 'DRAFT',
     "priceGhs" DOUBLE PRECISION NOT NULL,
+    "isBasic" BOOLEAN NOT NULL DEFAULT false,
     "teaserUrl" TEXT NOT NULL,
     "coverImageUrl" TEXT,
     "hasOrderBump" BOOLEAN NOT NULL DEFAULT false,

@@ -315,11 +315,7 @@ function YouTubeSearchPanel({ defaultQuery = '', onSelect }) {
         setError('No videos found. Try a different search.');
       }
     } catch (err) {
-      if (err.response?.status === 503) {
-        setError('YouTube search is not configured on the server. Set YOUTUBE_API_KEY, or paste a YouTube URL manually.');
-      } else {
-        setError(err.response?.data?.message || 'Search failed. You can still paste a YouTube URL manually.');
-      }
+      setError(err.response?.data?.message || 'Search failed. You can still paste a YouTube URL manually or open YouTube search.');
     } finally {
       setLoading(false);
     }

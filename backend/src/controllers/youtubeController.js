@@ -2,11 +2,15 @@
  * YouTube Controller
  * Searches YouTube for videos to attach to course lessons.
  *
- * Uses YOUTUBE_API_KEY env var. If missing, returns 503 with guidance.
+ * No API key required: fetches the public YouTube search results page and
+ * parses the embedded ytInitialData JSON. Degrades gracefully on failure.
  */
 
 const axios = require('axios');
-const config = require('../config/env');
+
+const USER_AGENT =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
+  '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 
 async function searchVideos(req, res) {
   try {
@@ -21,38 +25,75 @@ async function searchVideos(req, res) {
       });
     }
 
-    const apiKey = process.env.YOUTUBE_API_KEY || (config.youtube && config.youtube.apiKey) || '';
-    if (!apiKey) {
-      return res.status(503).json({
+    const limit = Math.min(25, Math.max(1, parseInt(maxResults, 10) || 8));
+    const query = String(q).trim();
+
+    const response = await axios.get('https://www.youtube.com/results', {
+      params: { search_query: query, hl: 'en' },
+      headers: {
+        'User-Agent': USER_AGENT,
+        'Accept-Language': 'en-US,en;q=0.9',
+        Cookie: 'CONSENT=YES+cb.20210328-17-p0.en+FX+119; SOCS=CAI',
+      },
+      timeout: 15000,
+    });
+
+    const html = response.data || '';
+    const match = html.match(/var ytInitialData = ({.*?});<\/script>/s);
+    if (!match) {
+      return res.status(502).json({
         success: false,
-        statusCode: 503,
-        error: 'NOT_CONFIGURED',
-        message: 'YouTube search is not configured. Set YOUTUBE_API_KEY in the environment to enable it. You can still paste a YouTube URL directly.',
+        statusCode: 502,
+        error: 'PARSE_FAILED',
+        message: 'Could not parse YouTube results. You can still paste a YouTube URL manually.',
       });
     }
 
-    const limit = Math.min(25, Math.max(1, parseInt(maxResults, 10) || 8));
+    let data;
+    try {
+      data = JSON.parse(match[1]);
+    } catch {
+      return res.status(502).json({
+        success: false,
+        statusCode: 502,
+        error: 'PARSE_FAILED',
+        message: 'Could not parse YouTube results. You can still paste a YouTube URL manually.',
+      });
+    }
 
-    const response = await axios.get('https://www.googleapis.com/youtube/v3/search', {
-      params: {
-        part: 'snippet',
-        q: String(q).trim(),
-        type: 'video',
-        maxResults: limit,
-        key: apiKey,
-      },
-      timeout: 10000,
-    });
+    const sections =
+      data?.contents?.twoColumnSearchResultsRenderer?.primaryContents?.sectionListRenderer?.contents || [];
 
-    const items = (response.data.items || []).map(item => ({
-      videoId: item.id.videoId,
-      title: item.snippet.title,
-      description: item.snippet.description,
-      thumbnail: item.snippet.thumbnails?.medium?.url || item.snippet.thumbnails?.default?.url || '',
-      channelTitle: item.snippet.channelTitle,
-      publishedAt: item.snippet.publishedAt,
-      url: `https://www.youtube.com/watch?v=${item.id.videoId}`,
-    }));
+    const items = [];
+    for (const sec of sections) {
+      const list = sec?.itemSectionRenderer?.contents || [];
+      for (const it of list) {
+        const v = it?.videoRenderer;
+        if (!v || !v.videoId) continue;
+        const title =
+          v.title?.runs?.map(r => r.text).join('') || v.title?.simpleText || '';
+        const description =
+          v.descriptionSnippet?.runs?.map(r => r.text).join('') ||
+          v.descriptionSnippet?.simpleText ||
+          '';
+        const thumbnail =
+          v.thumbnail?.thumbnails?.slice(-1)?.[0]?.url ||
+          v.thumbnail?.thumbnails?.[0]?.url ||
+          '';
+        const channelTitle = v.ownerText?.runs?.[0]?.text || v.shortBylineText?.runs?.[0]?.text || '';
+        items.push({
+          videoId: v.videoId,
+          title,
+          description,
+          thumbnail,
+          channelTitle,
+          publishedAt: v.publishedTimeText?.simpleText || '',
+          url: `https://www.youtube.com/watch?v=${v.videoId}`,
+        });
+        if (items.length >= limit) break;
+      }
+      if (items.length >= limit) break;
+    }
 
     return res.status(200).json({
       success: true,
@@ -62,12 +103,11 @@ async function searchVideos(req, res) {
     });
   } catch (error) {
     console.error('[YOUTUBE SEARCH ERROR]', error.message);
-    const status = error.response?.status || 500;
-    return res.status(status >= 400 && status < 600 ? status : 500).json({
+    return res.status(500).json({
       success: false,
-      statusCode: status,
+      statusCode: 500,
       error: 'YOUTUBE_SEARCH_FAILED',
-      message: error.response?.data?.error?.message || 'Failed to search YouTube.',
+      message: 'Failed to search YouTube. You can still paste a YouTube URL manually.',
     });
   }
 }

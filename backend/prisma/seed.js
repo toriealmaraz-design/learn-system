@@ -191,6 +191,26 @@ async function main() {
     console.log(`[SEED] Basic course: ${course.title}`);
   }
 
+  // ── Enroll all existing students in basic courses ──
+  const allStudents = await prisma.user.findMany({ where: { role: 'STUDENT' }, select: { id: true } });
+  const allBasicCourses = await prisma.course.findMany({ where: { isBasic: true, status: 'PUBLISHED' }, select: { id: true } });
+  for (const s of allStudents) {
+    for (const bc of allBasicCourses) {
+      await prisma.enrollment.upsert({
+        where: { studentId_courseId: { studentId: s.id, courseId: bc.id } },
+        update: {},
+        create: {
+          id: crypto.randomUUID(),
+          studentId: s.id,
+          courseId: bc.id,
+          accessGranted: true,
+          progress: 0,
+        },
+      });
+    }
+  }
+  console.log(`[SEED] Enrolled ${allStudents.length} students in ${allBasicCourses.length} basic courses`);
+
   // ── Create system assets ──
   const systemAssets = [
     { key: 'LOGO_MAIN', fileUrl: '/assets/branding/logo-main.svg', mimeType: 'image/svg+xml' },

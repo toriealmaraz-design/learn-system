@@ -392,6 +392,18 @@ async function googleCallback(req, res) {
       });
     }
 
+    // Auto-enroll students in basic courses
+    if (user.role === 'STUDENT') {
+      const basicCourses = await prisma.course.findMany({ where: { isBasic: true, status: 'PUBLISHED' }, select: { id: true } });
+      for (const bc of basicCourses) {
+        await prisma.enrollment.upsert({
+          where: { studentId_courseId: { studentId: user.id, courseId: bc.id } },
+          update: {},
+          create: { id: crypto.randomUUID(), studentId: user.id, courseId: bc.id, accessGranted: true, progress: 0 },
+        });
+      }
+    }
+
     const token = generateToken(user.id, user.email, user.role);
 
     // Redirect to frontend with token
@@ -460,6 +472,18 @@ async function appleCallback(req, res) {
           role: 'STUDENT',
         },
       });
+    }
+
+    // Auto-enroll students in basic courses
+    if (user.role === 'STUDENT') {
+      const basicCourses = await prisma.course.findMany({ where: { isBasic: true, status: 'PUBLISHED' }, select: { id: true } });
+      for (const bc of basicCourses) {
+        await prisma.enrollment.upsert({
+          where: { studentId_courseId: { studentId: user.id, courseId: bc.id } },
+          update: {},
+          create: { id: crypto.randomUUID(), studentId: user.id, courseId: bc.id, accessGranted: true, progress: 0 },
+        });
+      }
     }
 
     const token = generateToken(user.id, user.email, user.role);

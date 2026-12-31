@@ -19,6 +19,7 @@ export default function StudentDashboard() {
   const { checkoutCourse, openCheckout, closeCheckout, includeOrderBump, toggleOrderBump, calculateTotal } = useCart();
 
   const [courses, setCourses] = useState([]);
+  const [basicCourses, setBasicCourses] = useState([]);
   const [enrollments, setEnrollments] = useState([]);
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -26,6 +27,9 @@ export default function StudentDashboard() {
   useEffect(() => {
     axios.get('/courses')
       .then(res => setCourses(res.data.data))
+      .catch(() => {});
+    axios.get('/courses', { params: { basic: 'true', limit: 20 } })
+      .then(res => setBasicCourses(res.data.data || []))
       .catch(() => {});
     const token = localStorage.getItem('nexuslearn_token');
     if (token) {
@@ -96,16 +100,19 @@ export default function StudentDashboard() {
       {/* My Basic Courses */}
       <div className="mb-8">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">My basic courses</h2>
-        {enrollments.filter(e => e.course?.isBasic).length === 0 ? (
+        {basicCourses.length === 0 ? (
           <p className="text-sm text-slate-400 dark:text-white/40">No basic courses yet.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {enrollments.filter(e => e.course?.isBasic).map(e => (
-              <Link key={e.id} to={`/student/course/${e.courseId}`} className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-3 sm:p-4 hover:border-white/20 transition-colors">
-                <h3 className="font-semibold text-slate-900 dark:text-white text-sm line-clamp-2">{e.course.title}</h3>
-                <p className="text-xs text-slate-400 dark:text-white/40 mt-1">{e.progress || 0}% complete</p>
-              </Link>
-            ))}
+            {basicCourses.map(c => {
+              const enr = enrollments.find(e => e.courseId === c.id);
+              return (
+                <Link key={c.id} to={`/student/course/${c.id}`} className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-3 sm:p-4 hover:border-white/20 transition-colors">
+                  <h3 className="font-semibold text-slate-900 dark:text-white text-sm line-clamp-2">{c.title}</h3>
+                  <p className="text-xs text-slate-400 dark:text-white/40 mt-1">{enr?.progress || 0}% complete</p>
+                </Link>
+              );
+            })}
           </div>
         )}
       </div>
