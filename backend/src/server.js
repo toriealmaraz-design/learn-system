@@ -23,7 +23,7 @@ const app = express();
 
 // ─── Middleware Stack ──────────────────────────────────────
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:3000'],
+  origin: true,
   credentials: true,
 }));
 app.use(express.json({ limit: '10mb' }));
@@ -89,7 +89,9 @@ app.use((err, req, res, next) => {
 });
 
 // ─── Server Startup ───────────────────────────────────────
-const server = app.listen(config.port, '127.0.0.1', () => {
+let server = null;
+if (require.main === module) {
+  server = app.listen(config.port, '127.0.0.1', () => {
   console.log(`
 ╔══════════════════════════════════════════════╗
 ║                                            ║
@@ -101,10 +103,12 @@ const server = app.listen(config.port, '127.0.0.1', () => {
 ╚══════════════════════════════════════════════╝
   `);
 });
+}
 
 // ─── Graceful Shutdown ────────────────────────────────────
 const shutdown = async (signal) => {
   console.log(`\n[SHUTDOWN] Received ${signal}. Closing...`);
+  if (!server) { process.exit(0); return; }
   server.close(() => {
     prisma.$disconnect().then(() => {
       console.log('[SHUTDOWN] Prisma disconnected. Goodbye.');
