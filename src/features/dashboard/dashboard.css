@@ -531,3 +531,122 @@
   font-weight: 700;
   color: var(--text);
 }
+
+/* Duolingo-style winding subject path */
+.duo-stage {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+.duo-pathwrap {
+  flex: 1;
+  min-width: 0;
+}
+.duo-path {
+  position: relative;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 8px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-height: 200px;
+}
+.duo-path__line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.duo-row {
+  display: flex;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+.duo-row--left { justify-content: flex-start; }
+.duo-row--right { justify-content: flex-end; }
+.duo-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  text-decoration: none;
+  color: var(--surface);
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+  border: 4px solid var(--surface);
+  transition: transform var(--transition), box-shadow var(--transition);
+  touch-action: manipulation;
+}
+.duo-node:hover { transform: translateY(-3px) scale(1.03); }
+.duo-node:active { transform: scale(0.97); }
+.duo-node--brand { background: var(--brand); }
+.duo-node--accent { background: var(--accent); color: var(--on-accent); }
+.duo-node--success { background: var(--success); }
+.duo-node__icon { display: inline-flex; }
+.duo-node__name {
+  font-size: 11px;
+  line-height: 1.1;
+  text-align: center;
+  max-width: 92px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.duo-node__progress {
+  font-size: 12px;
+  opacity: 0.95;
+}
+.duo-node__bar {
+  width: 64px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.35);
+  overflow: hidden;
+}
+.duo-node__barfill {
+  height: 100%;
+  background: #fff;
+  border-radius: 999px;
+  transition: width var(--transition);
+}
+.duo-mascot {
+  position: sticky;
+  top: 80px;
+  flex: 0 0 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.duo-mascot img {
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+.duo-mascot__bubble {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+@media (max-width: 640px) {
+  .duo-stage { flex-direction: column; }
+  .duo-mascot { position: static; flex: none; align-self: center; }
+  .duo-path { max-width: 300px; }
+}

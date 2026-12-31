@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { Icon } from '../../components/icon'
 import { ButtonLink } from '../../components/button'
 import { Avatar } from '../../components/avatar'
-import { ProgressBar } from '../../components/progress-bar'
 import { useActiveProfile, useProfile } from '../../lib/profile-context'
 import { useReviewCards, useActivity, useProgressMap, useCatalog } from '../../lib/storage/hooks'
 import { todayKey } from '../../lib/dates'
@@ -32,7 +31,6 @@ export function Dashboard() {
 
   const totalXp = useMemo(() => activity.reduce((sum, a) => sum + (a.xp || 0), 0), [activity])
 
-  // Subject progress for the vertical path
   const subjectProgress = useMemo(() => {
     return SUBJECTS.map((subject) => {
       const units = ready
@@ -131,7 +129,7 @@ export function Dashboard() {
         </div>
       </header>
 
-      <main className="page stack" style={{ maxWidth: 720, margin: '0 auto', width: '100%' }}>
+      <main className="page stack" style={{ maxWidth: 760, margin: '0 auto', width: '100%' }}>
         <section className="flaevo-greetcard" aria-labelledby="dashboard-greeting">
           <img className="flaevo-mascot flaevo-mascot--animated" src="/cat-mascot.jpg" alt="" />
           <div className="flaevo-greetcard__body">
@@ -159,33 +157,49 @@ export function Dashboard() {
           </section>
         ) : null}
 
-        <section aria-labelledby="subjects-heading">
-          <h2 id="subjects-heading" className="flaevo-block__title" style={{ margin: '8px 0' }}>Your subjects</h2>
-          <ol className="path-list" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-            {subjectProgress.map(({ subject, summary, hasLessons }) => (
-              <li key={subject.id} className="path-list__item" style={{ marginBottom: 12 }}>
-                <Link
-                  to={`/subject/${subject.id}`}
-                  className="flaevo-subjectcard"
-                  style={{ display: 'flex', alignItems: 'center', gap: 12, padding: 12, borderRadius: 12, background: 'var(--surface-2, #f1f5f9)', textDecoration: 'none', color: 'inherit' }}
-                >
-                  <span className={`subject-tile subject-tile--${subject.accent}`} aria-hidden="true">
-                    <Icon name={subject.icon} size={24} />
-                  </span>
-                  <span style={{ flex: 1, minWidth: 0 }}>
-                    <strong style={{ display: 'block' }}>{subject.name}</strong>
-                    <span className="muted" style={{ fontSize: 12 }}>
-                      {hasLessons ? `${summary.completed} of ${summary.total} lessons done · ${summary.mastered} mastered` : 'Lessons coming soon'}
-                    </span>
-                    {hasLessons ? (
-                      <ProgressBar value={summary.completed} max={summary.total} label={`${subject.name} progress`} />
-                    ) : null}
-                  </span>
-                  <span aria-hidden="true">›</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+        <section className="duo-stage" aria-labelledby="subjects-heading">
+          <div className="duo-pathwrap">
+            <h2 id="subjects-heading" className="flaevo-block__title" style={{ margin: '8px 0 16px', textAlign: 'center' }}>Your subjects</h2>
+            <div className="duo-path" role="list">
+              <svg className="duo-path__line" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M50,0 C20,125 80,125 50,250 C20,375 80,375 50,500 C20,625 80,625 50,750 C20,875 80,875 50,1000" fill="none" stroke="var(--border-strong)" strokeWidth="6" strokeLinecap="round" strokeDasharray="10 14" />
+              </svg>
+              {subjectProgress.map(({ subject, summary, hasLessons }, index) => {
+                const side = index % 2 === 0 ? 'left' : 'right'
+                return (
+                  <div key={subject.id} className={`duo-row duo-row--${side}`} role="listitem">
+                    <Link
+                      to={`/subject/${subject.id}`}
+                      className={`duo-node duo-node--${subject.accent}`}
+                      aria-label={`${subject.name}. ${hasLessons ? `${summary.completed} of ${summary.total} lessons done` : 'Lessons coming soon'}.`}
+                    >
+                      <span className="duo-node__icon" aria-hidden="true">
+                        <Icon name={subject.icon} size={32} />
+                      </span>
+                      <span className="duo-node__name">{subject.name}</span>
+                      {hasLessons ? (
+                        <span className="duo-node__progress">{summary.completed}/{summary.total}</span>
+                      ) : (
+                        <span className="duo-node__progress">Soon</span>
+                      )}
+                      {hasLessons ? (
+                        <span className="duo-node__bar" aria-hidden="true">
+                          <span
+                            className="duo-node__barfill"
+                            style={{ width: `${summary.total > 0 ? Math.round((summary.completed / summary.total) * 100) : 0}%` }}
+                          />
+                        </span>
+                      ) : null}
+                    </Link>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+          <aside className="duo-mascot" aria-hidden="true">
+            <img className="flaevo-mascot flaevo-mascot--animated" src="/cat-mascot.jpg" alt="" />
+            <p className="duo-mascot__bubble">Keep going!</p>
+          </aside>
         </section>
 
         <div className="flaevo-pills" style={{ justifyContent: 'center' }}>
