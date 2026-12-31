@@ -1,0 +1,642 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ─── Core Entities ───────────────────────────────────────
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  fullName     String
+  // Role stored as string (SQLite doesn't support enums)
+  // Values: ADMIN, CREATOR, AFFILIATE, STUDENT
+  role         String   @default("STUDENT")
+  phone        String?
+  provider     String?  // 'google' | 'apple' | null
+  providerId   String?  // OAuth subject ID
+  avatarUrl    String?
+  emailVerified Boolean @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  createdCourses  Course[]        @relation("CreatorCourses")
+  studentOrders   Order[]         @relation("StudentOrders")
+  affiliateLinks  AffiliateLink[] @relation("AffiliateUserLinks")
+  commissions     Commission[]    @relation("AffiliateCommissions")
+  enrollments     Enrollment[]
+  reviews         Review[]
+  subscriptions   Subscription[]
+  subAffiliates   SubAffiliate[]  @relation("RecruiterSubAffiliates")
+  recruitedBy     SubAffiliate[]  @relation("SubAffiliateRecruitedBy")
+  wishlists       Wishlist[]
+  notifications   Notification[]
+  payouts         Payout[]
+  certificates    Certificate[]
+  questions       Question[]
+  answers         Answer[]
+  announcements   Announcement[]
+  nexaConversations NexaConversation[]
+
+  waitlists Waitlist[] @relation("WaitlistUser")
+
+  @@map("users")
+}
+
+model Course {
+  id                 String   @id @default(uuid())
+  creatorId          String
+  title              String
+  slug               String   @unique
+  description        String
+  // Type stored as string: DIGITAL, IN_PERSON_LAB
+  type               String   @default("DIGITAL")
+  // Status stored as string: DRAFT, PENDING_APPROVAL, PUBLISHED, REJECTED
+  status             String   @default("DRAFT")
+  priceGhs           Float
+  affiliateRate      Float    @default(0.30)
+
+  teaserUrl          String  // Required 30-90s trailer
+  coverImageUrl      String?
+
+  // Checkout & Funnels — Order Bump
+  hasOrderBump       Boolean  @default(false)
+  orderBumpTitle     String?
+  orderBumpPriceGhs  Float?   @default(0.0)
+
+  // Physical Lab fields
+  maxSeats           Int?     @default(0)
+  bookedSeats        Int?     @default(0)
+  venueLocation      String?  // Deprecated — use Venue relation
+  labDates           String?
+
+  // September 2026 additions
+  depositGhs         Float?
+  balanceDueDays     Int?
+  platformFeeOverride Float?   // Per-course fee override
+  rejectionReason    String?
+
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  // Relations
+  creator        User          @relation("CreatorCourses", fields: [creatorId], references: [id], onDelete: Cascade)
+  modules        Module[]
+  orders         Order[]
+  affiliateLinks AffiliateLink[]
+  swipeAssets    SwipeAsset[]
+  venue          Venue?       @relation(fields: [venueId], references: [id])
+  instructor     Instructor?  @relation(fields: [instructorId], references: [id])
+  venueId        String?
+  instructorId   String?
+  // Reverse relations for September 2026 additions
+  enrollments    Enrollment[]
+  reviews        Review[]
+  certificates   Certificate[]
+  wishlists      Wishlist[]
+  announcements  Announcement[]
+  waitlists      Waitlist[] @relation("WaitlistCourse")
+
+  @@map("courses")
+}
+
+model Module {
+  id         String   @id @default(uuid())
+  courseId   String
+  title      String
+  orderIndex Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  course  Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons Lesson[]
+
+  @@map("modules")
+}
+
+model Lesson {
+  id          String   @id @default(uuid())
+  moduleId    String
+  title       String
+  videoUrl    String?
+  content     String?  // Markdown formatted
+  orderIndex  Int      @default(0)
+  isFreePreview Boolean @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  module     Module     @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  questions  Question[]
+
+  @@map("lessons")
+}
+
+// ─── Course Q&A ───────────────────────────────────────────────
+
+model Question {
+  id        String   @id @default(uuid())
+  lessonId  String
+  userId    String
+  body      String   // The question text
+  upvotes   Int      @default(0)
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  lesson  Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers Answer[]
+
+  @@map("questions")
+}
+
+model Answer {
+  id         String   @id @default(uuid())
+  questionId String
+  userId     String
+  body       String   // The answer text
+  isOfficial Boolean  @default(false)  // Creator's official answer
+  upvotes    Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("answers")
+}
+
+// ─── Course Announcements ──────────────────────────────────────
+
+model Announcement {
+  id        String   @id @default(uuid())
+  courseId  String
+  userId    String   // Creator who posted
+  title     String
+  body      String
+  priority  Int      @default(0)  // 0=normal, 1=important, 2=urgent
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("announcements")
+}
+
+// ─── Nexa Chat History ─────────────────────────────────────────
+
+model NexaConversation {
+  id        String   @id @default(uuid())
+  userId    String
+  courseId  String?  // Optional: if asked within a course context
+  title     String   @default("New conversation")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages NexaMessage[]
+
+  @@map("nexa_conversations")
+}
+
+model NexaMessage {
+  id             String   @id @default(uuid())
+  conversationId String
+  role           String   // "user" | "nexa"
+  content        String
+  provider       String?  // LLM provider used: OPENAI, GEMINI, CLAUDE, etc.
+  model          String?  // model name used
+  usedLLM        Boolean  @default(false)  // true = LLM response, false = keyword match
+  tokensUsed     Int?     // approximate token count
+  createdAt      DateTime @default(now())
+
+  conversation NexaConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@map("nexa_messages")
+}
+
+model AffiliateLink {
+  id            String   @id @default(uuid())
+  affiliateId   String
+  courseId      String
+  affiliateCode String   @unique
+  clickCount    Int      @default(0)
+  sourceTag     String?  // September 2026: channel attribution
+  createdAt     DateTime @default(now())
+
+  affiliate User     @relation("AffiliateUserLinks", fields: [affiliateId], references: [id], onDelete: Cascade)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  orders    Order[]
+  subAffiliates SubAffiliate[] @relation("RecruitedLink")
+
+  @@map("affiliate_links")
+}
+
+model Order {
+  id               String   @id @default(uuid())
+  studentId        String
+  courseId         String
+  affiliateLinkId  String?
+
+  // Financials (GH₵)
+  basePriceGhs     Float
+  includedBump     Boolean  @default(false)
+  bumpPriceGhs     Float    @default(0.0)
+  totalAmountGhs   Float
+  platformFeeGhs   Float
+  creatorShareGhs  Float
+  affiliateShareGhs Float   @default(0.0)
+
+  // Payment channel stored as string: MOMO_MTN, MOMO_TELECEL, MOMO_AT, CARD_SIMULATED
+  paymentChannel   String   @default("MOMO_MTN")
+  // Payment status stored as string: PENDING, SUCCESSFUL, FAILED, REFUNDED
+  paymentStatus    String   @default("PENDING")
+
+  // September 2026 additions
+  // Seat status stored as string: LOCKED, WAITLISTED, CONFIRMED, RELEASED
+  seatStatus       String?  @default("CONFIRMED")
+  idempotencyKey   String?  @unique // MoMo idempotency
+  couponId         String?
+  coupon           Coupon?  @relation(fields: [couponId], references: [id])
+  discountGhs      Float    @default(0)
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  // Relations
+  student       User        @relation("StudentOrders", fields: [studentId], references: [id], onDelete: Cascade)
+  course        Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  affiliateLink AffiliateLink? @relation(fields: [affiliateLinkId], references: [id], onDelete: SetNull)
+  commission    Commission?
+  paymentLog    PaymentLog?
+  enrollment    Enrollment?
+
+  @@map("orders")
+}
+
+model Commission {
+  id          String   @id @default(uuid())
+  orderId     String   @unique
+  affiliateId String
+  amountGhs   Float
+  // Status stored as string: PENDING, CLEARED, FLAGGED
+  status      String   @default("PENDING")
+  createdAt   DateTime @default(now())
+
+  order     Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  affiliate User   @relation("AffiliateCommissions", fields: [affiliateId], references: [id], onDelete: Cascade)
+
+  @@map("commissions")
+}
+
+model PaymentLog {
+  id             String   @id @default(uuid())
+  orderId        String   @unique
+  transactionRef String   @unique
+  channel        String   // MOMO_MTN, MOMO_TELECEL, MOMO_AT, CARD_SIMULATED
+  amountGhs      Float
+  status         String   @default("PENDING") // PENDING, SUCCESSFUL, FAILED, REFUNDED
+  rawPayload     String?  // JSON log
+  createdAt      DateTime @default(now())
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@map("payment_logs")
+}
+
+model SwipeAsset {
+  id          String   @id @default(uuid())
+  courseId    String
+  title       String
+  // Type stored as string: WHATSAPP_SCRIPT, TIKTOK_SCRIPT, EMAIL_COPY, BANNER_IMAGE, DOCUMENT
+  assetType   String   @default("WHATSAPP_SCRIPT")
+  contentText String?
+  fileUrl     String?
+  createdAt   DateTime @default(now())
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@map("swipe_assets")
+}
+
+model SystemAsset {
+  id        String   @id @default(uuid())
+  key       String   @unique // e.g. "LOGO_MAIN", "PLACEHOLDER_COURSE"
+  fileUrl   String
+  mimeType  String?
+  updatedAt DateTime @updatedAt
+
+  @@map("system_assets")
+}
+
+// ─── September 2026 Additions ────────────────────────────
+
+model Venue {
+  id          String   @id @default(uuid())
+  name        String
+  city        String
+  address     String
+  capacity    Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  courses Course[]
+
+  @@map("venues")
+}
+
+model Instructor {
+  id          String   @id @default(uuid())
+  fullName    String
+  bio         String?
+  phone       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  courses Course[]
+
+  @@map("instructors")
+}
+
+model Enrollment {
+  id          String    @id @default(uuid())
+  studentId   String
+  courseId    String
+  accessGranted Boolean @default(false)
+  progress    Int       @default(0) // Percentage
+  streakCount Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  student  User   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  order    Order? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  orderId  String? @unique
+  lessonProgress LessonProgress[]
+
+  @@unique([studentId, courseId])
+  @@map("enrollments")
+}
+
+model Waitlist {
+  id        String   @id @default(uuid())
+  userId    String
+  courseId  String
+  joinedAt  DateTime @default(now())
+  notified  Boolean  @default(false)
+
+  user   User   @relation("WaitlistUser", fields: [userId], references: [id], onDelete: Cascade)
+  course Course @relation("WaitlistCourse", fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@map("waitlist")
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  courseId  String
+  userId    String
+  rating    Int      // 1-5
+  comment   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  course    Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([courseId, userId])
+  @@map("reviews")
+}
+
+model Wishlist {
+  id        String   @id @default(uuid())
+  userId    String
+  courseId  String
+  createdAt DateTime @default(now())
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@map("wishlists")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  type      String   // ORDER_COMPLETE | COURSE_APPROVED | COURSE_REJECTED | PAYOUT_PROCESSED | AFFILIATE_SALE | NEW_REVIEW
+  title     String
+  message   String
+  read      Boolean  @default(false)
+  metadata  String?  // JSON string for extra data
+  createdAt DateTime @default(now())
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}
+
+model LessonProgress {
+  id            String   @id @default(uuid())
+  enrollmentId  String
+  lessonId      String
+  completed     Boolean  @default(false)
+  completedAt   DateTime?
+  enrollment    Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  @@unique([enrollmentId, lessonId])
+  @@map("lesson_progress")
+}
+
+model Subscription {
+  id         String   @id @default(uuid())
+  userId     String
+  planId     String
+  name       String
+  status      String   @default("ACTIVE") // ACTIVE, CANCELLED, EXPIRED
+  amountGhs  Float
+  renewsAt   DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}
+
+model SubAffiliate {
+  id            String   @id @default(uuid())
+  recruiterId   String   // The affiliate who recruited
+  recruitId     String   // The recruited affiliate
+  overrideRate  Float    @default(0.05) // Smaller override commission
+  createdAt     DateTime @default(now())
+
+  recruiter   User @relation("RecruiterSubAffiliates", fields: [recruiterId], references: [id], onDelete: Cascade)
+  recruitedBy User @relation("SubAffiliateRecruitedBy", fields: [recruitId], references: [id], onDelete: Cascade)
+  link        AffiliateLink? @relation("RecruitedLink", fields: [linkId], references: [id], onDelete: SetNull)
+  linkId      String?
+
+  @@map("sub_affiliates")
+}
+
+model SystemAuditLog {
+  id         String   @id @default(uuid())
+  action     String
+  details    String?
+  performedBy String?
+  createdAt  DateTime @default(now())
+
+  @@map("system_audit_log")
+}
+
+// ─── Nexa AI Configuration ───────────────────────────────────
+
+model NexaAIConfig {
+  id          String   @id @default(uuid())
+  key         String   @unique  // e.g. "DEFAULT", "ADMIN_SCOPE"
+  provider    String   @default("OPENAI")  // OPENAI | OLLAMA | GROQ | LMSTUDIO | AZURE | GEMINI | CLAUDE
+  baseUrl     String            // auto-filled from provider defaults; customisable
+  model       String            // e.g. "gpt-4o-mini", "llama3", "gemini-1.5-flash"
+  apiKey      String?           // optional - can be empty for local Ollama
+  systemPrompt String           // Role-aware system prompt
+  enabled     Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("nexa_ai_config")
+}
+
+// ─── Chatbot Predefined Replies ────────────────────────────────
+
+model ChatbotReply {
+  id        String   @id @default(uuid())
+  key       String   @unique  // e.g. "GREETING", "AFFILIATE_HOW_TO"
+  role      String   @default("ALL")  // ADMIN, CREATOR, AFFILIATE, STUDENT, ALL
+  trigger   String            // keywords or pattern (comma-separated)
+  question  String?            // example question (for admin reference)
+  answer    String            // the reply text
+  priority  Int     @default(0)  // higher = matched first
+  enabled   Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("chatbot_replies")
+}
+
+// ─── Nexa Global Config ───────────────────────────────────────
+
+model NexaGlobalConfig {
+  id        String   @id @default(uuid())
+  key       String   @unique  // singleton: "SYSTEM"
+  name      String   @default("Nexa")
+  avatarUrl String?
+  tagline   String   @default("Your AI assistant on NexusLearn")
+  defaultOfflineMessage String @default("I'm currently offline. Please leave a message and I'll get back to you!")
+  welcomeMessage String @default("Hello! I'm Nexa. How can I help you today?")
+  primaryColor String @default("#7C3AED")
+  widgetPosition String @default("bottom-right")  // "bottom-right" | "bottom-left"
+  enabled   Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@map("nexa_global_config")
+}
+
+// ─── Coupons & Discounts ─────────────────────────────────────
+
+model Coupon {
+  id            String   @id @default(uuid())
+  code          String   @unique
+  discountType  String   // "PERCENTAGE" | "FIXED"
+  discountValue Float
+  minOrderGhs   Float    @default(0)
+  maxUses       Int      @default(0)   // 0 = unlimited
+  usedCount     Int      @default(0)
+  startsAt      DateTime @default(now())
+  expiresAt     DateTime
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  orders Order[]
+
+  @@map("coupons")
+}
+
+// ─── Payouts ─────────────────────────────────────────────────
+
+model Payout {
+  id          String    @id @default(uuid())
+  userId      String
+  amountGhs   Float
+  status      String    @default("PROCESSING") // PROCESSING | COMPLETED | FAILED
+  method      String    @default("MOBILE_MONEY") // MOBILE_MONEY | BANK_TRANSFER
+  reference   String?
+  notes       String?
+  requestedAt DateTime  @default(now())
+  processedAt DateTime?
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("payouts")
+}
+
+// ─── Referrals / Leaderboard ──────────────────────────────────
+
+model Referral {
+  id          String   @id @default(uuid())
+  affiliateId String
+  refereeId   String?
+  courseId    String?
+  conversions Int      @default(0)
+  earningsGhs Float    @default(0)
+  createdAt   DateTime @default(now())
+
+  @@map("referrals")
+}
+
+// ─── Certificates ─────────────────────────────────────────────
+
+model Certificate {
+  id             String    @id @default(uuid())
+  userId         String
+  courseId       String
+  enrolledAt     DateTime
+  completedAt    DateTime?
+  certificateId  String    @unique @default(uuid())
+  createdAt      DateTime  @default(now())
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course         Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+  @@map("certificates")
+}
+
+// ─── Advertisements ───────────────────────────────────────────
+
+model Advertisement {
+  id          String   @id @default(uuid())
+  title       String
+  body        String?   // optional body copy
+  imageUrl    String?
+  linkUrl     String?
+  ctaText     String   @default("Learn More")
+  // Placement: LANDING_HERO, LANDING_BANNER, SIDEBAR, COURSE_CARD, FOOTER, INTERSTITIAL
+  placement   String   @default("LANDING_BANNER")
+  // Targeting: blank = all roles
+  targetRoles String   @default("")  // comma-separated: "STUDENT,CREATOR" or "" for all
+  priority    Int      @default(0)   // higher = shown first
+  active      Boolean  @default(true)
+  startDate   DateTime?
+  endDate     DateTime?
+  impressions Int      @default(0)
+  clicks      Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@map("advertisements")
+}
