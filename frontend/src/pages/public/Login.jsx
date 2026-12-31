@@ -67,7 +67,7 @@ export default function Login() {
         const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
         const padded = base64 + '='.repeat((4 - base64.length % 4) % 4);
         const payload = JSON.parse(atob(padded));
-        const routes = { ADMIN: '/admin', CREATOR: '/creator', STUDENT: '/student' };
+        const routes = { ADMIN: '/admin', STUDENT: '/student' };
         navigate(routes[payload.role] || '/student');
       } catch {
         navigate('/student');
@@ -121,7 +121,7 @@ export default function Login() {
     setLoading(true);
     try {
       const user = await login(email, password);
-      const routes = { ADMIN: '/admin', CREATOR: '/creator', STUDENT: '/student' };
+      const routes = { ADMIN: '/admin', STUDENT: '/student' };
       navigate(routes[user.role] || '/student');
     } catch (err) {
       setError(err.message || 'Login failed. Check your credentials.');
@@ -277,7 +277,7 @@ export default function Login() {
                         const base64 = data.data.token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
                         const padded = base64 + '='.repeat((4 - base64.length % 4) % 4);
                         const payload = JSON.parse(atob(padded));
-                        const routes = { ADMIN: '/admin', CREATOR: '/creator', STUDENT: '/student' };
+                        const routes = { ADMIN: '/admin', STUDENT: '/student' };
                         navigate(routes[payload.role] || '/student');
                       } catch {
                         navigate('/student');
@@ -321,7 +321,6 @@ export default function Login() {
               <div className="grid grid-cols-4 gap-1.5">
                 {[
                   { email: 'admin@nexuslearn.app', role: 'Admin' },
-                  { email: 'creator@nexuslearn.app', role: 'Creator' },
                   { email: 'student@nexuslearn.app', role: 'Student' },
                 ].map((demo, i) => (
                   <button

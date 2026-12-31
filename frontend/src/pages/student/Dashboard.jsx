@@ -287,38 +287,6 @@ export default function StudentDashboard() {
               )}
             </section>
 
-      {/* Receipts / Order History */}
-      <section className="bg-[#1E1B4B] border border-white/10 rounded-xl p-6 mb-6">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold text-white">Order Receipts</h2>
-          <Link to="/student/receipts" className="text-sm text-[#7C3AED] font-medium hover:underline">View All →</Link>
-        </div>
-        {orders.length === 0 ? (
-          <div className="text-center py-4 text-white/30 text-sm">No orders yet.</div>
-        ) : (
-          <div className="space-y-2">
-            {orders.slice(0, 5).map(order => (
-              <div key={order.id} className="flex items-center justify-between py-3 border-b border-white/5 last:border-0">
-                <div>
-                  <p className="text-sm font-medium text-white">{order.course?.title}</p>
-                  <p className="text-xs text-white/30 mt-0.5">
-                    {order.paymentChannel.replace('_', ' ')} · {new Date(order.createdAt).toLocaleDateString()}
-                  </p>
-                </div>
-                <div className="text-right">
-                  <p className="text-sm font-bold text-white">GH₵ {order.totalAmountGhs.toFixed(2)}</p>
-                  <span className={`inline-block mt-1 px-2 py-0.5 text-xs font-medium rounded-full
-                    ${order.paymentStatus === 'SUCCESSFUL' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
-                      : order.paymentStatus === 'PENDING' ? 'bg-amber-500/20 text-amber-400 border-amber-500/30'
-                      : 'bg-red-500/20 text-red-400 border-red-500/30'}`}>
-                    {order.paymentStatus.replace('_', ' ')}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
 
       {/* Nexa Assistant */}
       <section className="bg-[#1E1B4B] border border-white/10 text-white rounded-2xl p-6">

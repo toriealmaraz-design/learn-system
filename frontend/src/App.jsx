@@ -20,16 +20,11 @@ const Catalog = lazy(() => import('./pages/public/Catalog'));
 const CourseDetail = lazy(() => import('./pages/public/CourseDetail'));
 const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
 const StudentDashboard = lazy(() => import('./pages/student/Dashboard'));
-const OrderHistory = lazy(() => import('./pages/student/OrderHistory'));
-const Receipt = lazy(() => import('./pages/student/Receipt'));
-const CreatorDashboard = lazy(() => import('./pages/creator/Dashboard'));
-const CreatorEarnings = lazy(() => import('./pages/creator/Earnings'));
 const CourseBuilder = lazy(() => import('./pages/creator/CourseBuilder'));
 const CoursePlayer = lazy(() => import('./pages/student/CoursePlayer'));
 const Nexa = lazy(() => import('./pages/public/Nexa'));
 const Profile = lazy(() => import('./pages/public/Profile'));
 const StudentProfile = lazy(() => import('./pages/student/Profile'));
-const CreatorProfile = lazy(() => import('./pages/creator/Profile'));
 const AdminStaging = lazy(() => import('./pages/admin/StagingQueue'));
 const AdminCourseApprovalDetail = lazy(() => import('./pages/admin/CourseApprovalDetail'));
 const AdminMetrics = lazy(() => import('./pages/admin/MetricsDashboard'));
@@ -39,11 +34,9 @@ const AdminNexaSettings = lazy(() => import('./pages/admin/NexaSettings'));
 const AdminAds = lazy(() => import('./pages/admin/AdManager'));
 const CartPage = lazy(() => import('./pages/public/Cart'));
 const CheckoutPage = lazy(() => import('./pages/public/Checkout'));
-const StudentWishlist = lazy(() => import('./pages/student/Wishlist'));
 const StudentCertificate = lazy(() => import('./pages/student/Certificate'));
 const StudentReviews = lazy(() => import('./pages/student/CourseReviews'));
 const StudentNexaHistory = lazy(() => import('./pages/student/NexaChatHistory'));
-const CreatorPayout = lazy(() => import('./pages/creator/Payout'));
 
 // ─── Loading fallback ────────────────────────────────────────
 function PageLoader() {
@@ -105,35 +98,6 @@ function PortalLogo({ portal }) {
   );
 }
 
-// ─── Creator Layout ────────────────────────────────────────────
-function CreatorLayout({ children }) {
-  const { logout } = useAuth();
-  return (
-    <div className="min-h-screen bg-[#0F172A] text-white flex">
-      <aside className="w-60 min-h-screen bg-[#0B1120] border-r border-white/5 flex flex-col flex-shrink-0">
-        <div className="p-4 border-b border-white/5">
-          <PortalLogo portal="Creator" />
-        </div>
-        <nav className="flex-1 p-3 space-y-1">
-          <NavItem href="/creator" icon={Layout} label="Dashboard" />
-          <NavItem href="/creator/course/new" icon={PlusCircle} label="Create Course" />
-          <NavItem href="/creator/earnings" icon={DollarSign} label="Earnings" />
-          <NavItem href="/creator/payout" icon={DollarSign} label="Payouts" />
-          <NavItem href="/creator/profile" icon={User} label="Profile" />
-        </nav>
-        <div className="p-3 border-t border-white/5">
-          <button onClick={logout} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-white/60 hover:bg-white/5 hover:text-white transition-all w-full">
-            <LogOut className="w-4 h-4 flex-shrink-0" /><span>Logout</span>
-          </button>
-        </div>
-      </aside>
-      <main className="flex-1 p-6 overflow-auto">
-        <Suspense fallback={<PageLoader />}>{children}</Suspense>
-      </main>
-    </div>
-  );
-}
-
 // ─── Student Layout ───────────────────────────────────────────
 function StudentLayout({ children }) {
   const { logout } = useAuth();
@@ -146,7 +110,6 @@ function StudentLayout({ children }) {
         <nav className="flex-1 p-3 space-y-1">
           <NavItem href="/student" icon={Layout} label="Dashboard" />
           <NavItem href="/student/orders" icon={ShoppingBag} label="Orders" />
-          <NavItem href="/student/wishlist" icon={BookOpen} label="Wishlist" />
           <NavItem href="/student/profile" icon={User} label="Profile" />
           <NavItem href="/nexa" icon={Brain} label="Nexa AI" />
         </nav>
@@ -191,6 +154,7 @@ function AdminLayout({ children }) {
         <nav className="flex-1 p-3 space-y-1">
           <NavItem href="/admin" icon={Layout} label="Dashboard" />
           <NavItem href="/admin/staging" icon={ClipboardList} label="Staging Queue" />
+          <NavItem href="/admin/course/new" icon={PlusCircle} label="Create Course" />
           <NavItem href="/admin/metrics" icon={BarChart3} label="Metrics" />
           <NavItem href="/admin/users" icon={Users} label="Users" />
           <NavItem href="/admin/assets" icon={FolderOpen} label="Assets" />
@@ -217,7 +181,7 @@ function ProtectedRoute({ children, allowedRoles }) {
   if (loading) return <PageLoader />;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
   if (allowedRoles && !allowedRoles.includes(user?.role)) {
-    const roleRoutes = { ADMIN: '/admin', CREATOR: '/creator', STUDENT: '/student' };
+    const roleRoutes = { ADMIN: '/admin', STUDENT: '/student' };
     return <Navigate to={roleRoutes[user.role] || '/'} replace />;
   }
   return children;
@@ -248,7 +212,6 @@ export default function App() {
                 <Route path="/nexa" element={<Suspense fallback={<PageLoader />}><PublicRoute><Nexa /></PublicRoute></Suspense>} />
                 <Route path="/profile" element={<Suspense fallback={<PageLoader />}><ProtectedRoute><Profile /></ProtectedRoute></Suspense>} />
                 <Route path="/student/profile" element={<Suspense fallback={<PageLoader />}><ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentProfile /></StudentLayout></ProtectedRoute></Suspense>} />
-                <Route path="/creator/profile" element={<Suspense fallback={<PageLoader />}><ProtectedRoute allowedRoles={['CREATOR']}><CreatorLayout><CreatorProfile /></CreatorLayout></ProtectedRoute></Suspense>} />
                 <Route path="/admin" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminDashboard /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/staging" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminStaging /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/course/:courseId/review" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminCourseApprovalDetail /></AdminLayout></ProtectedRoute>} />
@@ -257,18 +220,12 @@ export default function App() {
                 <Route path="/admin/assets" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminAssets /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/nexa-settings" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminNexaSettings /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/ads" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminAds /></AdminLayout></ProtectedRoute>} />
-                <Route path="/creator" element={<ProtectedRoute allowedRoles={['CREATOR']}><CreatorLayout><CreatorDashboard /></CreatorLayout></ProtectedRoute>} />
-                <Route path="/creator/earnings" element={<ProtectedRoute allowedRoles={['CREATOR']}><CreatorLayout><CreatorEarnings /></CreatorLayout></ProtectedRoute>} />
-                <Route path="/creator/course/new" element={<ProtectedRoute allowedRoles={['CREATOR']}><CreatorLayout><CourseBuilder /></CreatorLayout></ProtectedRoute>} />
-                <Route path="/creator/course/:courseId/edit" element={<ProtectedRoute allowedRoles={['CREATOR']}><CreatorLayout><CourseBuilder /></CreatorLayout></ProtectedRoute>} />
-                <Route path="/creator/payout" element={<ProtectedRoute allowedRoles={['CREATOR']}><CreatorLayout><CreatorPayout /></CreatorLayout></ProtectedRoute>} />
+                <Route path="/admin/course/new" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><CourseBuilder /></AdminLayout></ProtectedRoute>} />
+                <Route path="/admin/course/:courseId/edit" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><CourseBuilder /></AdminLayout></ProtectedRoute>} />
                 <Route path="/student" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentDashboard /></StudentLayout></ProtectedRoute>} />
-                <Route path="/student/orders" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><OrderHistory /></StudentLayout></ProtectedRoute>} />
-                <Route path="/student/receipts/:orderId" element={<Suspense fallback={<PageLoader />}><ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><Receipt /></StudentLayout></ProtectedRoute></Suspense>} />
                 <Route path="/student/course/:courseId" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><CoursePlayer /></StudentLayout></ProtectedRoute>} />
                 <Route path="/student/course/:courseId/certificate" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentCertificate /></StudentLayout></ProtectedRoute>} />
                 <Route path="/student/course/:courseId/review" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentReviews /></StudentLayout></ProtectedRoute>} />
-                <Route path="/student/wishlist" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentWishlist /></StudentLayout></ProtectedRoute>} />
                 <Route path="/student/nexa-history" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentNexaHistory /></StudentLayout></ProtectedRoute>} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
