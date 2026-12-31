@@ -14,6 +14,7 @@ router.get('/', courseController.listCourses);
 
 // Optional auth: Get single course (enriches if logged in)
 router.get('/:id', optionalAuth, courseController.getCourse);
+router.post('/:id/enroll', authenticate, courseController.enrollInCourse);
 
 // Authenticated: Course CRUD
 router.post('/', authenticate, requirePermission('course:create'), courseController.createCourse);

@@ -520,6 +520,29 @@ async function getCreatorCourseStats(req, res) {
   }
 }
 
+async function enrollInCourse(req, res) {
+  try {
+    const studentId = req.user.id;
+    const { id: courseId } = req.params;
+    const course = await prisma.course.findUnique({ where: { id: courseId } });
+    if (!course) {
+      return res.status(404).json({ success: false, statusCode: 404, message: 'Course not found.' });
+    }
+    let enrollment = await prisma.enrollment.findFirst({ where: { studentId, courseId } });
+    if (!enrollment) {
+      enrollment = await prisma.enrollment.create({
+        data: { id: require('crypto').randomUUID(), studentId, courseId, accessGranted: true, progress: 0 },
+      });
+    } else {
+      enrollment = await prisma.enrollment.update({ where: { id: enrollment.id }, data: { accessGranted: true } });
+    }
+    return res.status(200).json({ success: true, statusCode: 200, message: 'Enrolled successfully.', data: { enrollmentId: enrollment.id, courseId } });
+  } catch (err) {
+    console.error('enrollInCourse error:', err);
+    return res.status(500).json({ success: false, statusCode: 500, message: 'Failed to enroll.' });
+  }
+}
+
 module.exports = {
   listCourses,
   getCourse,
@@ -528,4 +551,5 @@ module.exports = {
   createModule,
   createLesson,
   getCreatorCourseStats,
+  enrollInCourse,
 };

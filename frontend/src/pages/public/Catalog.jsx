@@ -133,9 +133,7 @@ function CourseCard({ course }) {
 
         {/* Price + CTA */}
         <div className="flex items-center justify-between mt-2">
-          <span className={`font-bold text-lg ${isFree ? 'text-emerald-400' : 'text-slate-900 dark:text-white'}`}>
-            {isFree ? 'Free' : `GH₵ ${course.priceGhs.toFixed(2)}`}
-          </span>
+          <span className="font-bold text-lg text-emerald-400">Free</span>
           <Link
             to={`/course/${course.id}`}
             className="bg-[#7C3AED] text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#6D28D9] active:scale-[0.98] transition-all duration-150"
@@ -237,7 +235,6 @@ export default function Catalog() {
   const activeFilters = [
     category !== 'ALL' && { key: 'category', label: category, value: category },
     level !== 'ALL' && { key: 'level', label: level, value: level },
-    priceFilter !== 'ALL' && { key: 'priceFilter', label: priceFilter === 'FREE' ? 'Free' : 'Paid', value: priceFilter },
     basicFilter !== 'ALL' && { key: 'basicFilter', label: basicFilter === 'BASIC' ? 'Basic' : 'Extra', value: basicFilter },
   ].filter(Boolean);
 
@@ -287,8 +284,6 @@ export default function Catalog() {
   const sortOptions = [
     { value: 'NEWEST', label: 'Newest' },
     { value: 'POPULAR', label: 'Most Popular' },
-    { value: 'PRICE_ASC', label: 'Price: Low to High' },
-    { value: 'PRICE_DESC', label: 'Price: High to Low' },
   ];
 
   return (
@@ -358,12 +353,6 @@ export default function Catalog() {
               className="w-40"
             />
 
-            <SelectField
-              value={priceFilter}
-              onChange={setPriceFilter}
-              options={priceOptions}
-              className="w-40"
-            />
 
             <SelectField
               value={basicFilter}

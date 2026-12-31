@@ -4,22 +4,40 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { useCart } from '../../context/CartContext';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 import axios from 'axios';
-import { Loader2, Play } from 'lucide-react';
+import { Loader2, Play, BookOpen } from 'lucide-react';
 
 export default function CourseDetail() {
   const { courseId } = useParams();
-  const { openCheckout } = useCart();
+  const navigate = useNavigate();
+  const { isAuthenticated, user } = useAuth();
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [enrolling, setEnrolling] = useState(false);
 
   useEffect(() => {
     axios.get(`/courses/${courseId}`)
       .then(res => setCourse(res.data.data))
       .catch(() => setLoading(false));
   }, [courseId]);
+
+  async function handleEnroll() {
+    if (!isAuthenticated) {
+      navigate('/login', { state: { from: `/course/${courseId}` } });
+      return;
+    }
+    setEnrolling(true);
+    try {
+      await axios.post(`/courses/${courseId}/enroll`);
+      navigate(`/student/course/${courseId}`);
+    } catch (err) {
+      alert(err.response?.data?.message || 'Failed to enroll.');
+    } finally {
+      setEnrolling(false);
+    }
+  }
 
   if (loading) {
     return (
@@ -101,22 +119,16 @@ export default function CourseDetail() {
             <p className="text-sm text-slate-500 dark:text-white/50">by <span className="font-medium text-slate-900 dark:text-white">{course.creator?.fullName}</span></p>
           </div>
 
-          {/* Price & CTA */}
+          {/* Enroll CTA (courses are free) */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-            <div className="text-4xl font-bold text-[#7C3AED] currency-ghs">
-              GH₵ {(course.priceGhs || 0).toFixed(2)}
-            </div>
-            {course.hasOrderBump && course.orderBumpTitle && (
-              <div className="flex items-center gap-2 text-sm text-amber-300 bg-slate-200 dark:bg-white/10 px-3 py-1.5 rounded-nexuslearn">
-                <span className="text-base">+</span>
-                <span>Add: {course.orderBumpTitle} (GH₵ {course.orderBumpPriceGhs?.toFixed(2)})</span>
-              </div>
-            )}
+            <div className="text-2xl font-bold text-emerald-400">Free</div>
             <button
-              onClick={() => openCheckout(course)}
-              className="bg-[#7C3AED] text-white px-8 py-3 rounded-nexuslearn font-bold text-lg hover:bg-[#6D28D9] active:scale-[0.98] transition-all duration-150 shadow-lg shadow-[#7C3AED]/20"
+              onClick={handleEnroll}
+              disabled={enrolling}
+              className="bg-[#7C3AED] text-white px-8 py-3 rounded-nexuslearn font-bold text-lg hover:bg-[#6D28D9] active:scale-[0.98] transition-all duration-150 shadow-lg shadow-[#7C3AED]/20 disabled:opacity-60 flex items-center gap-2"
             >
-              Buy Now
+              {enrolling ? <Loader2 className="w-5 h-5 animate-spin" /> : <BookOpen className="w-5 h-5" />}
+              {enrolling ? 'Enrolling...' : 'Enroll Now'}
             </button>
           </div>
 
@@ -125,7 +137,6 @@ export default function CourseDetail() {
             {[
               { label: 'Course Type', value: course.type === 'IN_PERSON_LAB' ? 'In-Person Lab' : 'Digital' },
               { label: 'Duration', value: course.labDates || 'Self-paced' },
-              { label: 'Platform Fee', value: '10%' },
             ].map(item => (
               <div key={item.label} className="bg-slate-100 dark:bg-white/5 rounded-nexuslearn p-3">
                 <p className="text-xs text-slate-500 dark:text-white/50 uppercase tracking-wider mb-1">{item.label}</p>
