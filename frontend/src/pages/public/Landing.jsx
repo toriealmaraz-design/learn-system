@@ -25,7 +25,7 @@ import { SkeletonGrid } from '../../components/Skeleton';
 import axios from 'axios';
 import {
   Sparkles, X, BookOpen, Star, Users, RotateCcw,
-  Menu, XCircle, Globe, Video, Award, ArrowRight
+  Menu, XCircle, Globe, Video, Award, ArrowRight, Sun, Moon
 } from 'lucide-react';
 import AdBanner from '../../components/AdBanner';
 
@@ -56,7 +56,7 @@ function NexaChatBubble() {
       {/* Chat toggle — sticky, reachable, ≥44x44px on touch */}
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-40 w-14 h-14 sm:w-12 sm:h-12 bg-[#7C3AED] text-white rounded-full shadow-nexa-fab hover:bg-[#6D28D9] transition-colors flex items-center justify-center"
+        className="fixed bottom-6 right-6 z-40 w-14 h-14 sm:w-12 sm:h-12 bg-[#7C3AED] text-slate-900 dark:text-white rounded-full shadow-nexa-fab hover:bg-[#6D28D9] transition-colors flex items-center justify-center"
         aria-label="Open Nexa chat"
       >
         <Sparkles className="w-5 h-5" />
@@ -64,18 +64,18 @@ function NexaChatBubble() {
 
       {/* Chat window — mobile-safe, stacks vertically on small screens */}
       {open && (
-        <div className="fixed bottom-24 right-4 z-50 w-[calc(100vw-2rem)] sm:w-96 max-h-[75vh] bg-[#0F172A] rounded-2xl shadow-card-lg border border-white/10 flex flex-col">
+        <div className="fixed bottom-24 right-4 z-50 w-[calc(100vw-2rem)] sm:w-96 max-h-[75vh] bg-slate-50 dark:bg-[#0F172A] rounded-2xl shadow-card-lg border border-slate-200 dark:border-white/10 flex flex-col">
           {/* Header */}
-          <div className="bg-[#1E1B4B] text-white px-4 py-3 rounded-t-2xl shrink-0 border-b border-white/10">
+          <div className="bg-slate-200 dark:bg-[#1E1B4B] text-slate-900 dark:text-white px-4 py-3 rounded-t-2xl shrink-0 border-b border-slate-200 dark:border-white/10">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#7C3AED]" />
                 <span className="font-semibold text-sm">Nexa</span>
-                <span className="text-xs bg-white/10 px-2 py-0.5 rounded-full">AI Assistant</span>
+                <span className="text-xs bg-slate-200 dark:bg-white/10 px-2 py-0.5 rounded-full">AI Assistant</span>
               </div>
               <button
                 onClick={() => setOpen(false)}
-                className="w-7 h-7 flex items-center justify-center rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+                className="w-7 h-7 flex items-center justify-center rounded-full text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:bg-white/10 transition-colors"
                 aria-label="Close chat"
               >
                 <XCircle className="w-4 h-4" />
@@ -84,16 +84,16 @@ function NexaChatBubble() {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#1A1430]">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-100 dark:bg-[#1A1430]">
             {messages.length === 0 && (
-              <p className="text-xs text-white/40 text-center py-4">Ask Nexa anything about courses, earnings, or the platform.</p>
+              <p className="text-xs text-slate-400 dark:text-white/40 text-center py-4">Ask Nexa anything about courses, earnings, or the platform.</p>
             )}
             {messages.map((msg, i) => (
               <div key={i} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[85%] px-3 py-2 rounded-2xl text-xs sm:text-sm ${
                   msg.role === 'user'
-                    ? 'bg-[#7C3AED]/20 text-white rounded-br-sm'
-                    : 'bg-white/5 text-white/80 rounded-bl-sm border border-white/5'
+                    ? 'bg-[#7C3AED]/20 text-slate-900 dark:text-white rounded-br-sm'
+                    : 'bg-slate-100 dark:bg-white/5 text-slate-800 dark:text-white/80 rounded-bl-sm border border-slate-200 dark:border-white/5'
                 }`}>
                   {msg.text}
                 </div>
@@ -101,7 +101,7 @@ function NexaChatBubble() {
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="bg-white/5 border border-white/5 rounded-bl-sm px-3 py-2">
+                <div className="bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/5 rounded-bl-sm px-3 py-2">
                   <div className="flex gap-1.5">
                     <span className="w-2 h-2 bg-[#7C3AED] rounded-full animate-ping" style={{ animationDelay: '0ms' }} />
                     <span className="w-2 h-2 bg-[#7C3AED] rounded-full animate-ping" style={{ animationDelay: '150ms' }} />
@@ -113,18 +113,18 @@ function NexaChatBubble() {
           </div>
 
           {/* Input */}
-          <div className="p-3 border-t border-white/10 flex gap-2 shrink-0">
+          <div className="p-3 border-t border-slate-200 dark:border-white/10 flex gap-2 shrink-0">
             <input
               value={message}
               onChange={e => setMessage(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && sendMessage()}
               placeholder="Ask Nexa..."
-              className="flex-1 min-w-0 px-3 py-2.5 border border-white/10 rounded-xl text-xs sm:text-sm bg-white/5 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
+              className="flex-1 min-w-0 px-3 py-2.5 border border-slate-200 dark:border-white/10 rounded-xl text-xs sm:text-sm bg-slate-100 dark:bg-white/5 text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
             />
             <button
               onClick={sendMessage}
               disabled={!message.trim() || loading}
-              className="w-10 h-10 sm:w-8 sm:h-8 bg-[#7C3AED] text-white rounded-xl hover:bg-[#6D28D9] transition-colors disabled:opacity-40 flex items-center justify-center shrink-0"
+              className="w-10 h-10 sm:w-8 sm:h-8 bg-[#7C3AED] text-slate-900 dark:text-white rounded-xl hover:bg-[#6D28D9] transition-colors disabled:opacity-40 flex items-center justify-center shrink-0"
               aria-label="Send message"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M12 19V5m-7 7l7-7 7 7"/></svg>
@@ -142,6 +142,18 @@ export default function Landing() {
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false); // mobile nav toggle
+  const [dark, setDark] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    const stored = localStorage.getItem('nx-theme');
+    if (stored) return stored === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (dark) root.classList.add('dark'); else root.classList.remove('dark');
+    localStorage.setItem('nx-theme', dark ? 'dark' : 'light');
+  }, [dark]);
 
   useEffect(() => {
     axios.get('/api/v1/courses')
@@ -158,15 +170,15 @@ export default function Landing() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <div className="min-h-screen bg-[#0F172A] text-white antialiased">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white antialiased">
 
       {/* ─── Header ─── */}
-      <header className="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-b border-white/5">
+      <header className="sticky top-0 z-40 bg-slate-50 dark:bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-200 dark:border-white/5">
         <div className="max-w-7xl mx-auto px-5 sm:px-6">
           <div className="flex items-center justify-between py-3 gap-3">
             {/* Brand */}
             <Link to="/" className="flex items-center gap-2.5 group hover:opacity-90 transition-opacity">
-              <div className="w-10 h-10 bg-[#7C3AED] rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-[#7C3AED]/20">
+              <div className="w-10 h-10 bg-[#7C3AED] rounded-xl flex items-center justify-center text-slate-900 dark:text-white font-bold text-lg shadow-lg shadow-[#7C3AED]/20">
                 N
               </div>
               <span className="text-lg font-bold tracking-tight">NexusLearn</span>
@@ -174,19 +186,26 @@ export default function Landing() {
 
             {/* Desktop nav */}
             <nav className="hidden md:flex items-center gap-1">
-              <Link to="/catalog" className="px-3 py-2 text-sm text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Browse</Link>
-              <Link to="/courses" className="px-3 py-2 text-sm text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors">Courses</Link>
-              <Link to="/about" className="px-3 py-2 text-sm text-white/60 hover:text-white hover:bg-white/5 rounded-lg transition-colors">About</Link>
+              <Link to="/catalog" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 rounded-lg transition-colors">Browse</Link>
+              <Link to="/courses" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 rounded-lg transition-colors">Courses</Link>
+              <Link to="/about" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 rounded-lg transition-colors">About</Link>
             </nav>
 
             {/* Right actions */}
             <div className="flex items-center gap-2">
-              <Link to="/login" className="text-sm text-white/60 hover:text-white transition-colors hidden sm:inline-flex">
+              <button
+                onClick={() => setDark(v => !v)}
+                className="w-9 h-9 flex items-center justify-center rounded-lg text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
+                aria-label="Toggle theme"
+              >
+                {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              </button>
+              <Link to="/login" className="text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white transition-colors hidden sm:inline-flex">
                 Sign In
               </Link>
               <Link
                 to="/register"
-                className="bg-[#7C3AED] text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-[#6D28D9] transition-colors whitespace-nowrap flex items-center gap-1.5"
+                className="bg-[#7C3AED] text-slate-900 dark:text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-[#6D28D9] transition-colors whitespace-nowrap flex items-center gap-1.5"
               >
                 <ArrowRight className="w-4 h-4" />
                 Get Started
@@ -194,7 +213,7 @@ export default function Landing() {
 
               {/* Mobile hamburger */}
               <button
-                className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg text-white/70 hover:text-white hover:bg-white/5 transition-colors"
+                className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 transition-colors"
                 onClick={() => setMenuOpen(v => !v)}
                 aria-label="Toggle menu"
               >
@@ -206,20 +225,20 @@ export default function Landing() {
 
         {/* Mobile drawer — stacks below header, full width, scrollable */}
         {menuOpen && (
-          <div className="md:hidden bg-[#0F172A] border-t border-white/5 px-4 py-4 space-y-1 max-w-7xl mx-auto">
-            <Link to="/catalog" className="flex items-center gap-3 px-3 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-colors">Browse</Link>
-            <Link to="/courses" className="flex items-center gap-3 px-3 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-colors">Courses</Link>
-            <Link to="/about" className="flex items-center gap-3 px-3 py-3 rounded-xl text-white/70 hover:text-white hover:bg-white/5 transition-colors">About</Link>
-            <div className="pt-3 border-t border-white/5 flex gap-2">
-              <Link to="/login" className="flex-1 text-center text-sm text-white/60 hover:text-white py-2 rounded-lg transition-colors">Sign In</Link>
-              <Link to="/register" className="flex-1 text-center text-sm bg-[#7C3AED] text-white py-2 rounded-lg hover:bg-[#6D28D9] transition-colors">Get Started</Link>
+          <div className="md:hidden bg-slate-50 dark:bg-[#0F172A] border-t border-slate-200 dark:border-white/5 px-4 py-4 space-y-1 max-w-7xl mx-auto">
+            <Link to="/catalog" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 transition-colors">Browse</Link>
+            <Link to="/courses" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 transition-colors">Courses</Link>
+            <Link to="/about" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 transition-colors">About</Link>
+            <div className="pt-3 border-t border-slate-200 dark:border-white/5 flex gap-2">
+              <Link to="/login" className="flex-1 text-center text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white py-2 rounded-lg transition-colors">Sign In</Link>
+              <Link to="/register" className="flex-1 text-center text-sm bg-[#7C3AED] text-slate-900 dark:text-white py-2 rounded-lg hover:bg-[#6D28D9] transition-colors">Get Started</Link>
             </div>
           </div>
         )}
       </header>
 
       {/* ─── Hero ─── */}
-      <section className="relative overflow-hidden bg-[#0F172A]">
+      <section className="relative overflow-hidden bg-slate-50 dark:bg-[#0F172A]">
         {/* Decorative galaxy gradient orb (mobile-safe) */}
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[200%] h-[200%] bg-[radial-gradient(circle_at_center,transparent_55%,rgba(124,58,237,0.10)_80%,rgba(124,58,237,0.02)_100%)]" />
@@ -238,38 +257,38 @@ export default function Landing() {
                 <br />
                 <span className="text-[#7C3AED]">The West African Digital Economy Platform.</span>
               </h1>
-              <p className="text-sm sm:text-base text-white/60 mb-6 max-w-xl leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 dark:text-white/60 mb-6 max-w-xl leading-relaxed">
                 Discover expert-led courses and join physical workshops across Ghana.
                 Powered by Nexa, your intelligent learning assistant.
               </p>
 
               {/* Stats row — mobile stacked, desktop inline */}
               <div className="flex flex-wrap items-center gap-3 sm:gap-6 mb-6">
-                <div className="flex items-center gap-2 text-xs sm:text-sm text-white/50">
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-white/50">
                   <Users className="w-4 h-4 text-[#7C3AED]" />
-                  <span className="font-medium text-white/70">32,400+ learners</span>
+                  <span className="font-medium text-slate-700 dark:text-white/70">32,400+ learners</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs sm:text-sm text-white/50">
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-white/50">
                   <Star className="w-4 h-4 text-[#7C3AED] fill-[#7C3AED]" />
-                  <span className="font-medium text-white/70">4.9/5 rating</span>
+                  <span className="font-medium text-slate-700 dark:text-white/70">4.9/5 rating</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs sm:text-sm text-white/50">
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-white/50">
                   <Globe className="w-4 h-4 text-[#7C3AED]" />
-                  <span className="font-medium text-white/70">200+ countries</span>
+                  <span className="font-medium text-slate-700 dark:text-white/70">200+ countries</span>
                 </div>
               </div>
 
               {/* Feature badges */}
               <div className="flex flex-wrap gap-2 mb-6">
-                <span className="inline-flex items-center gap-1.5 bg-white/5 text-white/70 text-xs font-medium px-3 py-1.5 rounded-full">
+                <span className="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-white/70 text-xs font-medium px-3 py-1.5 rounded-full">
                   <BookOpen className="w-3 h-3 text-[#7C3AED]" />
                   Certified Courses
                 </span>
-                <span className="inline-flex items-center gap-1.5 bg-white/5 text-white/70 text-xs font-medium px-3 py-1.5 rounded-full">
+                <span className="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-white/70 text-xs font-medium px-3 py-1.5 rounded-full">
                   <Video className="w-3 h-3 text-[#7C3AED]" />
                   Video & Lab Learning
                 </span>
-                <span className="inline-flex items-center gap-1.5 bg-white/5 text-white/70 text-xs font-medium px-3 py-1.5 rounded-full">
+                <span className="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-white/70 text-xs font-medium px-3 py-1.5 rounded-full">
                   <Globe className="w-3 h-3 text-[#7C3AED]" />
                   Mobile Money Payments
                 </span>
@@ -277,11 +296,11 @@ export default function Landing() {
 
               {/* CTAs */}
               <div className="flex flex-wrap gap-2.5">
-                <Link to="/login" className="bg-[#7C3AED] text-white px-5 py-3 rounded-xl font-semibold hover:bg-[#6D28D9] transition-colors flex items-center gap-2 inline-flex shadow-lg shadow-[#7C3AED]/20">
+                <Link to="/login" className="bg-[#7C3AED] text-slate-900 dark:text-white px-5 py-3 rounded-xl font-semibold hover:bg-[#6D28D9] transition-colors flex items-center gap-2 inline-flex shadow-lg shadow-[#7C3AED]/20">
                   <ArrowRight className="w-4 h-4" />
                   Sign In
                 </Link>
-                <Link to="/register?role=STUDENT" className="border border-white/30 text-white px-5 py-3 rounded-xl font-semibold hover:bg-white/10 transition-colors flex items-center gap-2">
+                <Link to="/register?role=STUDENT" className="border border-white/30 text-slate-900 dark:text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-200 dark:bg-white/10 transition-colors flex items-center gap-2">
                   <BookOpen className="w-4 h-4" />
                   Start Learning
                 </Link>
@@ -293,7 +312,7 @@ export default function Landing() {
               <img
                 src="/images/ghana-classroom.jpg"
                 alt="Students learning in a Ghanaian classroom"
-                className="relative w-full h-full object-cover rounded-2xl border border-white/10 shadow-2xl min-h-[280px]"
+                className="relative w-full h-full object-cover rounded-2xl border border-slate-200 dark:border-white/10 shadow-2xl min-h-[280px]"
               />
             </div>
           </div>
@@ -304,12 +323,12 @@ export default function Landing() {
       <AdBanner placement="LANDING_HERO" />
 
       {/* ─── Course Marketplace ─── */}
-      <section className="bg-[#0F172A] py-12 sm:py-16">
+      <section className="bg-slate-50 dark:bg-[#0F172A] py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-5 sm:px-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6">
             <div>
               <h2 className="text-xl sm:text-2xl font-bold">Browse Courses</h2>
-              <p className="text-white/50 text-sm mt-0.5">Expert-led courses on NexusLearn</p>
+              <p className="text-slate-500 dark:text-white/50 text-sm mt-0.5">Expert-led courses on NexusLearn</p>
             </div>
             <div className="flex items-center gap-2 w-full sm:w-auto">
               <div className="relative flex-1 sm:w-64">
@@ -318,13 +337,13 @@ export default function Landing() {
                   placeholder="Search courses..."
                   value={search}
                   onChange={e => setSearch(e.target.value)}
-                  className="w-full px-9 py-2.5 border border-white/10 rounded-xl bg-white/5 text-white text-sm placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+                  className="w-full px-9 py-2.5 border border-slate-200 dark:border-white/10 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-900 dark:text-white text-sm placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 />
                 <svg className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" strokeWidth="2"/><path d="m21 21-4.35-4.35" strokeWidth="2" strokeLinecap="round"/></svg>
               </div>
               <Link
                 to="/courses"
-                className="bg-[#7C3AED] text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-[#6D28D9] transition-colors whitespace-nowrap"
+                className="bg-[#7C3AED] text-slate-900 dark:text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-[#6D28D9] transition-colors whitespace-nowrap"
               >
                 Browse Catalog
               </Link>
@@ -334,7 +353,7 @@ export default function Landing() {
           {loading ? (
             <SkeletonGrid cols={3} count={3} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" />
           ) : filtered.length === 0 ? (
-            <div className="text-center py-12 text-white/40">
+            <div className="text-center py-12 text-slate-400 dark:text-white/40">
               <p className="text-sm">No courses found matching "{search}".</p>
             </div>
           ) : (
@@ -347,15 +366,36 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* ─── Practice question ─── */}
+      <section className="bg-slate-50 dark:bg-[#0F172A] py-12 sm:py-16">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <div className="max-w-xl mx-auto bg-white dark:bg-[#1E293B] rounded-2xl shadow-card-lg border border-slate-200 dark:border-white/10 p-5 sm:p-6">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-semibold text-[#7C3AED] bg-[#7C3AED]/10 px-2 py-1 rounded-full">Try a question</span>
+              <span className="text-xs text-slate-500 dark:text-white/50">Maths • Basic 4</span>
+            </div>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Practice with feedback</h2>
+            <p className="text-slate-700 dark:text-white/70 mt-2">A farmer has 12 mangoes. She puts them into 3 equal baskets. How many mangoes are in each basket?</p>
+            <div className="grid grid-cols-2 gap-2 mt-4">
+              <button className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/10 hover:border-[#7C3AED] text-sm text-slate-700 dark:text-white/70">3 mangoes</button>
+              <button className="px-3 py-2 rounded-lg border border-[#7C3AED] bg-[#7C3AED]/10 text-[#7C3AED] font-semibold text-sm">4 mangoes</button>
+              <button className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/10 hover:border-[#7C3AED] text-sm text-slate-700 dark:text-white/70">6 mangoes</button>
+              <button className="px-3 py-2 rounded-lg border border-slate-200 dark:border-white/10 hover:border-[#7C3AED] text-sm text-slate-700 dark:text-white/70">9 mangoes</button>
+            </div>
+            <div className="mt-4 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 text-sm">Correct. 12 divided by 3 is 4. Each basket gets 4 mangoes.</div>
+          </div>
+        </div>
+      </section>
+
       {/* ─── Footer ─── */}
-      <footer className="bg-[#0F172A] border-t border-white/5 py-8 mt-10">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/40">
+      <footer className="bg-slate-50 dark:bg-[#0F172A] border-t border-slate-200 dark:border-white/5 py-8 mt-10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 dark:text-white/40">
           <p>&copy; 2026 NexusLearn. Built for the West African digital economy.</p>
           <div className="flex items-center gap-4">
-            <a href="#" className="hover:text-white/70 transition-colors">Privacy</a>
-            <a href="#" className="hover:text-white/70 transition-colors">Terms</a>
-            <a href="#" className="hover:text-white/70 transition-colors">Support</a>
-            <a href="#" className="hover:text-white/70 transition-colors">GitHub</a>
+            <a href="#" className="hover:text-slate-700 dark:text-white/70 transition-colors">Privacy</a>
+            <a href="#" className="hover:text-slate-700 dark:text-white/70 transition-colors">Terms</a>
+            <a href="#" className="hover:text-slate-700 dark:text-white/70 transition-colors">Support</a>
+            <a href="#" className="hover:text-slate-700 dark:text-white/70 transition-colors">GitHub</a>
           </div>
         </div>
       </footer>
@@ -371,19 +411,19 @@ function CourseCard({ course }) {
   const [showCheckout, setShowCheckout] = useState(false);
 
   return (
-    <div className="bg-[#1E293B] rounded-2xl shadow-card-sm border border-white/10 overflow-hidden hover:shadow-card-lg transition-shadow duration-200 group">
+    <div className="bg-white dark:bg-[#1E293B] rounded-2xl shadow-card-sm border border-slate-200 dark:border-white/10 overflow-hidden hover:shadow-card-lg transition-shadow duration-200 group">
       {/* Cover / Thumbnail */}
-      <div className="aspect-video bg-[#0F172A] relative overflow-hidden">
+      <div className="aspect-video bg-slate-50 dark:bg-[#0F172A] relative overflow-hidden">
         {course.coverImageUrl ? (
           <img src={course.coverImageUrl} alt={course.title} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <div className="w-16 h-16 bg-[#7C3AED] rounded-xl flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-[#7C3AED]/20">
+            <div className="w-16 h-16 bg-[#7C3AED] rounded-xl flex items-center justify-center text-slate-900 dark:text-white text-2xl font-bold shadow-lg shadow-[#7C3AED]/20">
               {course.title.charAt(0)}
             </div>
           </div>
         )}
-        <span className="absolute top-3 left-3 bg-white/10 text-white/80 text-xs font-semibold px-2.5 py-1 rounded-full capitalize backdrop-blur-sm flex items-center gap-1">
+        <span className="absolute top-3 left-3 bg-slate-200 dark:bg-white/10 text-slate-800 dark:text-white/80 text-xs font-semibold px-2.5 py-1 rounded-full capitalize backdrop-blur-sm flex items-center gap-1">
           {course.type === 'IN_PERSON_LAB' ? (
             <>
               <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
@@ -405,17 +445,17 @@ function CourseCard({ course }) {
 
       {/* Content */}
       <div className="p-5">
-        <h3 className="text-base font-bold text-white mb-1.5 line-clamp-2 group-hover:text-[#7C3AED] transition-colors">{course.title}</h3>
-        <p className="text-sm text-white/50 mb-3 line-clamp-2">{course.description}</p>
+        <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1.5 line-clamp-2 group-hover:text-[#7C3AED] transition-colors">{course.title}</h3>
+        <p className="text-sm text-slate-500 dark:text-white/50 mb-3 line-clamp-2">{course.description}</p>
 
         <div className="flex items-center justify-between mb-3">
-          <span className="text-sm text-white/50">by {course.creator?.fullName || 'Unknown'}</span>
+          <span className="text-sm text-slate-500 dark:text-white/50">by {course.creator?.fullName || 'Unknown'}</span>
           <span className="text-[#7C3AED] font-bold text-lg currency-ghs">
             GH₵ {(course.priceGhs || 0).toFixed(2)}
           </span>
         </div>
 
-        <div className="flex items-center gap-3 mb-3 text-xs text-white/40">
+        <div className="flex items-center gap-3 mb-3 text-xs text-slate-400 dark:text-white/40">
           <span className="flex items-center gap-1">
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
             {(course._count?.orders || 0) + (course.type === 'IN_PERSON_LAB' ? (course.bookedSeats || 0) : 0)} enrolled
@@ -442,7 +482,7 @@ function CourseCard({ course }) {
 
         <button
           onClick={() => setShowCheckout(true)}
-          className="w-full bg-[#7C3AED] text-white py-2.5 rounded-xl font-semibold hover:bg-[#6D28D9] active:scale-[0.98] transition-all duration-150 text-sm"
+          className="w-full bg-[#7C3AED] text-slate-900 dark:text-white py-2.5 rounded-xl font-semibold hover:bg-[#6D28D9] active:scale-[0.98] transition-all duration-150 text-sm"
         >
           {course.status === 'PUBLISHED' ? 'View Course & Buy' : `Course (${course.status.replace('_', ' ')})`}
         </button>
@@ -486,7 +526,7 @@ function CheckoutModal({ course, onClose }) {
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
         <div className="bg-white rounded-2xl shadow-card-lg p-6 sm:p-8 max-w-md w-full text-center">
           <div className="w-16 h-16 bg-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <svg className="w-8 h-8 text-slate-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
           </div>
           <h2 className="text-xl font-bold text-slate-900 mb-2">Payment Successful!</h2>
           <p className="text-slate-600 mb-1">You now have access to:</p>
@@ -495,7 +535,7 @@ function CheckoutModal({ course, onClose }) {
             {course.type === 'IN_PERSON_LAB' ? 'Check your email for venue details and lab dates.' : 'Start learning in your Student Dashboard.'}
           </p>
           <div className="flex flex-col gap-2">
-            <Link to="/student" className="bg-[#7C3AED] text-white text-center py-2.5 rounded-xl font-semibold hover:bg-[#6D28D9] transition-colors">
+            <Link to="/student" className="bg-[#7C3AED] text-slate-900 dark:text-white text-center py-2.5 rounded-xl font-semibold hover:bg-[#6D28D9] transition-colors">
               Go to Student Dashboard
             </Link>
             <button onClick={onClose} className="text-sm text-slate-500 hover:text-slate-700 transition-colors">Close</button>
@@ -582,7 +622,7 @@ function CheckoutModal({ course, onClose }) {
                     ${form.channel === ch.value ? 'border-[#7C3AED] bg-[#7C3AED]/5 shadow-bump-glow' : 'border-slate-200 bg-white hover:border-slate-300'}`}
                 >
                   <input type="radio" name="channel" value={ch.value} checked={form.channel === ch.value} onChange={e => setForm(f => ({ ...f, channel: e.target.value }))} className="sr-only" />
-                  <span className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold mb-2" style={{ backgroundColor: ch.color }}>
+                  <span className="w-8 h-8 rounded-full flex items-center justify-center text-slate-900 dark:text-white text-xs font-bold mb-2" style={{ backgroundColor: ch.color }}>
                     {ch.label.charAt(0)}
                   </span>
                   <span className="text-xs font-medium text-slate-700 text-center">{ch.label}</span>
@@ -593,11 +633,11 @@ function CheckoutModal({ course, onClose }) {
 
           <button
             onClick={handleSubmit} disabled={processing}
-            className="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold text-base hover:bg-emerald-500 active:scale-[0.98] transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full bg-emerald-600 text-slate-900 dark:text-white py-3 rounded-xl font-bold text-base hover:bg-emerald-500 active:scale-[0.98] transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {processing ? (
               <>
-                <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
+                <svg className="animate-spin h-5 w-5 text-slate-900 dark:text-white" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
                 Processing...
               </>
             ) : (
