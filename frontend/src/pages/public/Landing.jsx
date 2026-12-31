@@ -163,8 +163,6 @@ export default function Landing() {
 
             {/* Desktop nav */}
             <nav className="hidden md:flex items-center gap-1">
-              <Link to="/courses" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors">Course Marketplace</Link>
-              <Link to="/courses" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors">Courses</Link>
               <Link to="/about" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors">About</Link>
             </nav>
 
@@ -203,8 +201,6 @@ export default function Landing() {
         {/* Mobile drawer — stacks below header, full width, scrollable */}
         {menuOpen && (
           <div className="md:hidden bg-slate-50 dark:bg-[#0F172A] border-t border-slate-200 dark:border-white/5 px-4 py-4 space-y-1 max-w-7xl mx-auto">
-            <Link to="/courses" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Course Marketplace</Link>
-            <Link to="/courses" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Courses</Link>
             <Link to="/about" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">About</Link>
             <div className="pt-3 border-t border-slate-200 dark:border-white/5 flex gap-2">
               <Link to="/login" className="flex-1 text-center text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white py-2 rounded-lg transition-colors">Sign In</Link>

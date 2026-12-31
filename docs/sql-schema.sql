@@ -637,24 +637,59 @@ ON CONFLICT ("slug") DO NOTHING;
 
 -- Modules
 INSERT INTO "modules" ("id","courseId","title","orderIndex","createdAt","updatedAt") VALUES
-('77777777-7777-7777-7777-777777777772','66666666-6666-6666-6666-666666666661','Module 1: Getting Started',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('77777777-7777-7777-7777-777777777773','66666666-6666-6666-6666-666666666662','Module 1: Getting Started',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('77777777-7777-7777-7777-777777777774','66666666-6666-6666-6666-666666666663','Module 1: Getting Started',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('77777777-7777-7777-7777-777777777775','66666666-6666-6666-6666-666666666664','Module 1: Getting Started',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('77777777-7777-7777-7777-777777777776','66666666-6666-6666-6666-666666666665','Module 1: Getting Started',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('77777777-7777-7777-7777-777777777777','66666666-6666-6666-6666-666666666666','Module 1: Getting Started',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('77777777-7777-7777-7777-777777777778','66666666-6666-6666-6666-666666666667','Module 1: Getting Started',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)
+('77777777-7777-7777-7777-777777777772','66666666-6666-6666-6666-666666666661','Module 1: Core Lessons',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('77777777-7777-7777-7777-777777777773','66666666-6666-6666-6666-666666666662','Module 1: Core Lessons',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('77777777-7777-7777-7777-777777777774','66666666-6666-6666-6666-666666666663','Module 1: Core Lessons',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('77777777-7777-7777-7777-777777777775','66666666-6666-6666-6666-666666666664','Module 1: Core Lessons',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('77777777-7777-7777-7777-777777777776','66666666-6666-6666-6666-666666666665','Module 1: Core Lessons',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('77777777-7777-7777-7777-777777777777','66666666-6666-6666-6666-666666666666','Module 1: Core Lessons',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('77777777-7777-7777-7777-777777777778','66666666-6666-6666-6666-666666666667','Module 1: Core Lessons',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)
 ON CONFLICT ("id") DO NOTHING;
 
 -- Lessons
 INSERT INTO "lessons" ("id","moduleId","title","videoUrl","content","orderIndex","isFreePreview","createdAt","updatedAt") VALUES
-('88888888-8888-8888-8888-888888888891','77777777-7777-7777-7777-777777777772','Lesson 1: Introduction','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Welcome to Basic English.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('88888888-8888-8888-8888-888888888892','77777777-7777-7777-7777-777777777773','Lesson 1: Introduction','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Welcome to Basic Math.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('88888888-8888-8888-8888-888888888893','77777777-7777-7777-7777-777777777774','Lesson 1: Introduction','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Welcome to Basic Science.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('88888888-8888-8888-8888-888888888894','77777777-7777-7777-7777-777777777775','Lesson 1: Introduction','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Welcome to Basic Computer Skills.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('88888888-8888-8888-8888-888888888895','77777777-7777-7777-7777-777777777776','Lesson 1: Introduction','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Welcome to Digital Literacy.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('88888888-8888-8888-8888-888888888896','77777777-7777-7777-7777-777777777777','Lesson 1: Introduction','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Welcome to Introduction to Artificial Intelligence.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('88888888-8888-8888-8888-888888888897','77777777-7777-7777-7777-777777777778','Lesson 1: Introduction','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Welcome to Coding Fundamentals for Kids.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)
+('88888888-8888-8888-8888-000000000001','77777777-7777-7777-7777-777777777772','Lesson 1: Greetings and Introductions','https://www.youtube.com/watch?v=Fxj0qydni_E','Learn subject pronouns, basic greetings, and how to introduce yourself in English.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000002','77777777-7777-7777-7777-777777777772','Lesson 2: Basic Pronouns and the Verb To Be','https://www.youtube.com/watch?v=l0Xtt9WpHVY','Practice I, you, he, she and simple sentences with am, is, and are.',2,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000003','77777777-7777-7777-7777-777777777772','Lesson 3: Introducing Yourself','https://www.youtube.com/watch?v=zcsIUvGGiLE','Say your name, where you are from, and your age.',3,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000004','77777777-7777-7777-7777-777777777772','Lesson 4: English Basics in 30 Minutes','https://www.youtube.com/watch?v=juKd26qkNAw','Review greetings, questions, and everyday phrases.',4,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000005','77777777-7777-7777-7777-777777777772','Lesson 5: How to Learn English','https://www.youtube.com/watch?v=FWI9GEwJNzc','Tips and habits for building English skills.',5,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000006','77777777-7777-7777-7777-777777777772','Lesson 6: Basic English Course Overview','https://www.youtube.com/watch?v=J3Y__NhsMlo','Step-by-step overview of beginner English.',6,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000007','77777777-7777-7777-7777-777777777773','Lesson 1: Addition and Subtraction','https://www.youtube.com/watch?v=4pB_ki1EmNc','Basic operations with whole numbers.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000008','77777777-7777-7777-7777-777777777773','Lesson 2: Basic Addition (Khan Academy)','https://www.youtube.com/watch?v=AuX7nPBqDts','Visual ways to add numbers.',2,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000009','77777777-7777-7777-7777-777777777773','Lesson 3: Numbers and Number Sets','https://www.youtube.com/watch?v=yT3jh2aZN68','Natural numbers, integers, and rational numbers.',3,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000010','77777777-7777-7777-7777-777777777773','Lesson 4: Addition and Subtraction with Decimals','https://www.youtube.com/watch?v=e78_5WIssSU','Add and subtract whole and decimal numbers.',4,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000011','77777777-7777-7777-7777-777777777773','Lesson 5: Basic Math Full Course','https://www.youtube.com/watch?v=ouSBMI82cmk','28 must-know topics for beginners.',5,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000012','77777777-7777-7777-7777-777777777773','Lesson 6: Natural Numbers','https://www.youtube.com/watch?v=pkFvTh8T44U','Properties of natural numbers and integers.',6,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000013','77777777-7777-7777-7777-777777777774','Lesson 1: Introduction to Science','https://www.youtube.com/watch?v=QjFP7ywz3A0','What science is and how we study the world.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000014','77777777-7777-7777-7777-777777777774','Lesson 2: Basic Chemistry Concepts','https://www.youtube.com/watch?v=bka20Q9TN6M','Periodic table, elements, and metric system.',2,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000015','77777777-7777-7777-7777-777777777774','Lesson 3: Physics Basics','https://www.youtube.com/watch?v=b1t41Q3xRM8','Distance, speed, force, and motion.',3,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000016','77777777-7777-7777-7777-777777777774','Lesson 4: Chemistry from Scratch','https://www.youtube.com/watch?v=mOt8jQZA4ok','Atoms, molecules, and the mole.',4,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000017','77777777-7777-7777-7777-777777777774','Lesson 5: Simple Science Introduction','https://www.youtube.com/watch?v=NAONjwUTLEg','Science for educators, students, and parents.',5,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000018','77777777-7777-7777-7777-777777777774','Lesson 6: Introduction to Chemistry','https://www.youtube.com/watch?v=ZuWa827qAao','Start chemistry from scratch.',6,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000019','77777777-7777-7777-7777-777777777775','Lesson 1: Computer Basics for Beginners','https://www.youtube.com/watch?v=WGR0AFFaxwE','Keyboard, mouse, desktop, and files.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000020','77777777-7777-7777-7777-777777777775','Lesson 2: Computer and Technology Basics','https://www.youtube.com/watch?v=y2kg3MOk1sY','Hardware, software, and operating systems.',2,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000021','77777777-7777-7777-7777-777777777775','Lesson 3: Computer Basics Tutorial','https://www.youtube.com/watch?v=rtnPIb6Dszk','Internet, hardware, and security basics.',3,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000022','77777777-7777-7777-7777-777777777775','Lesson 4: How to Use a Computer','https://www.youtube.com/watch?v=4qWKKjkr_wE','Six steps to feel confident with a PC.',4,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000023','77777777-7777-7777-7777-777777777775','Lesson 5: Introduction to Personal Computers','https://www.youtube.com/watch?v=LNI4WtLvkRk','Hardware, keyboard, and mouse.',5,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000024','77777777-7777-7777-7777-777777777775','Lesson 6: Basic Computer Skills for Adults','https://www.youtube.com/watch?v=qa6yUlkc6wA','From turning on the PC to shutting down.',6,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000025','77777777-7777-7777-7777-777777777776','Lesson 1: What is Digital Literacy?','https://www.youtube.com/watch?v=_LElWqXi7Ag','Digital skills, platforms, and online learning.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000026','77777777-7777-7777-7777-777777777776','Lesson 2: Digital Literacy Course','https://www.youtube.com/watch?v=ZNltc2suY3k','Using computers and the internet safely.',2,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000027','77777777-7777-7777-7777-777777777776','Lesson 3: Digital and Computer Literacy','https://www.youtube.com/watch?v=8fCQ_ZuL2TY','Search, Office, and cloud storage basics.',3,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000028','77777777-7777-7777-7777-777777777776','Lesson 4: Digital Citizenship','https://www.youtube.com/watch?v=f4B0q2oOLbs','Respect, passwords, and digital footprint.',4,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000029','77777777-7777-7777-7777-777777777776','Lesson 5: What is Digital Literacy? (Deakin)','https://www.youtube.com/watch?v=V4wU7uU-s3w','Digital skills in work and society.',5,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000030','77777777-7777-7777-7777-777777777776','Lesson 6: Computer Basics (Digi Skills)','https://www.youtube.com/watch?v=uPdYt5YABnU','Hardware, input devices, and operating systems.',6,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000031','77777777-7777-7777-7777-777777777777','Lesson 1: A Brief Introduction to AI','https://www.youtube.com/watch?v=V5SlozGUnLA','What AI is and how it helps daily life.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000032','77777777-7777-7777-7777-777777777777','Lesson 2: AI Foundations for Beginners','https://www.youtube.com/watch?v=tchN4xa4pfg','Core concepts for absolute beginners.',2,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000033','77777777-7777-7777-7777-777777777777','Lesson 3: AI Basics','https://www.youtube.com/watch?v=VGFpV3Qj4as','Machine learning, deep learning, and LLMs.',3,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000034','77777777-7777-7777-7777-777777777777','Lesson 4: Google’s AI Course in 10 Minutes','https://www.youtube.com/watch?v=Yq0QkCxoTHM','AI, ML, deep learning, and generative AI.',4,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000035','77777777-7777-7777-7777-777777777777','Lesson 5: What is Artificial Intelligence?','https://www.youtube.com/watch?v=QkT3pJoz-IQ','Definition, examples, and branches of AI.',5,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000036','77777777-7777-7777-7777-777777777777','Lesson 6: Introduction to AI','https://www.youtube.com/watch?v=Al-o4eQyFYc','Beginner-friendly AI concepts.',6,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000037','77777777-7777-7777-7777-777777777778','Lesson 1: What is Coding?','https://www.youtube.com/watch?v=g1J4181W8ss','What coding is and why it matters.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000038','77777777-7777-7777-7777-777777777778','Lesson 2: Programming for Kids','https://www.youtube.com/watch?v=_j4Lj-BT00g','Basic programming concepts for children.',2,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000039','77777777-7777-7777-7777-777777777778','Lesson 3: Scratch Coding Lesson 1','https://www.youtube.com/watch?v=4XYiESFU3Jo','Intro to Scratch and block coding.',3,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000040','77777777-7777-7777-7777-777777777778','Lesson 4: Block-Based Coding','https://www.youtube.com/watch?v=hxeLsf5arBg','Visual programming with blocks.',4,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000041','77777777-7777-7777-7777-777777777778','Lesson 5: What is Computer Coding?','https://www.youtube.com/watch?v=THOEQ5soVpY','Programs, software, and instructions.',5,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-000000000042','77777777-7777-7777-7777-777777777778','Lesson 6: Python for Kids','https://www.youtube.com/watch?v=m8DXAsyaMK0','Beginner Python projects for kids.',6,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)
 ON CONFLICT ("id") DO NOTHING;
 
 -- Enrollments (student in the four basic courses)
