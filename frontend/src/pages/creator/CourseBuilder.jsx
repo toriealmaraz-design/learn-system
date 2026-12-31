@@ -239,8 +239,8 @@ function ModuleAccordion({ module, index, onUpdate, onDeleteLesson, onAddLesson,
                 </div>
                 <input
                   type="text"
-                  value={lesson.contentUrl || ''}
-                  onChange={e => updateLesson(li, 'contentUrl', e.target.value)}
+                  value={lesson.videoUrl || ''}
+                  onChange={e => updateLesson(li, 'videoUrl', e.target.value)}
                   placeholder={lesson.type === 'VIDEO' ? 'Video URL (YouTube, Vimeo...)' : lesson.type === 'QUIZ' ? 'Quiz ID or URL' : 'Text content URL'}
                   className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#7C3AED]"
                 />
@@ -385,7 +385,7 @@ export default function CourseBuilder() {
   function addLesson(moduleIdx) {
     setModules(prev => prev.map((m, i) =>
       i === moduleIdx
-        ? { ...m, lessons: [...(m.lessons || []), { title: '', type: 'VIDEO', contentUrl: '', duration: '', isFreePreview: false }] }
+        ? { ...m, lessons: [...(m.lessons || []), { title: '', type: 'VIDEO', videoUrl: '', duration: '', isFreePreview: false }] }
         : m
     ));
   }
@@ -441,7 +441,7 @@ export default function CourseBuilder() {
           await api().post(`/modules/${modId}/lessons`, {
             title: lesson.title,
             type: lesson.type,
-            contentUrl: lesson.contentUrl,
+            videoUrl: lesson.videoUrl,
             duration: lesson.duration,
             isFreePreview: lesson.isFreePreview || false,
           });
