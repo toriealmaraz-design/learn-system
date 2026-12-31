@@ -16,7 +16,7 @@ export default function CourseDetail() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get(`/api/v1/courses/${courseId}`)
+    axios.get(`/courses/${courseId}`)
       .then(res => setCourse(res.data.data))
       .catch(() => setLoading(false));
   }, [courseId]);

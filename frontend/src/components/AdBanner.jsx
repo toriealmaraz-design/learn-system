@@ -28,7 +28,7 @@ export default function AdBanner({ placement, limit = 1 }) {
     if (!ad?.linkUrl) return;
     window.open(ad.linkUrl, '_blank', 'noopener,noreferrer');
     try {
-      await axios.post(`/api/v1/advertisements/${ad.id}/click`);
+      await axios.post(`/advertisements/${ad.id}/click`);
     } catch {
       // Silently ignore click tracking failures
     }

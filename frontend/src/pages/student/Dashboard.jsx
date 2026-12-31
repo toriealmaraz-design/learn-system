@@ -24,16 +24,16 @@ export default function StudentDashboard() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get('/api/v1/courses')
+    axios.get('/courses')
       .then(res => setCourses(res.data.data))
       .catch(() => {});
     const token = localStorage.getItem('nexuslearn_token');
     if (token) {
-      axios.get('/api/v1/orders/my-orders', {
+      axios.get('/orders/my-orders', {
         headers: { Authorization: `Bearer ${token}` },
       }).then(res => setOrders(res.data.data || [])).catch(() => {});
       // Fetch enrollments with progress data
-      axios.get('/api/v1/enrollments', {
+      axios.get('/enrollments', {
         headers: { Authorization: `Bearer ${token}` },
       }).then(res => setEnrollments(res.data.data || [])).catch(() => {});
     } else {

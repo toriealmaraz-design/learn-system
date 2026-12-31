@@ -43,7 +43,7 @@ function NexaChatBubble() {
     setMessages(prev => [...prev, { role: 'user', text: message.trim() }]);
     setLoading(true);
     try {
-      const res = await axios.post('/api/v1/nexa/chat', { prompt: message.trim() });
+      const res = await axios.post('/nexa/chat', { prompt: message.trim() });
       setMessages(prev => [...prev, { role: 'nexa', text: res.data.data.response || 'No response.' }]);
     } catch {
       setMessages(prev => [...prev, { role: 'nexa', text: 'Nexa is unavailable right now.' }]);
@@ -454,7 +454,7 @@ function CheckoutModal({ course, onClose }) {
     if (!form.email || !form.name || !form.phone) { setError('All fields are required.'); return; }
     setProcessing(true); setError(null);
     try {
-      await axios.post('/api/v1/orders/checkout', {
+      await axios.post('/orders/checkout', {
         courseId: course.id, studentEmail: form.email, studentName: form.name,
         studentPhone: form.phone, includeOrderBump: form.bump && course.hasOrderBump,
         paymentChannel: form.channel,

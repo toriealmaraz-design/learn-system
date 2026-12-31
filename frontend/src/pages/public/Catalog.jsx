@@ -207,7 +207,7 @@ export default function Catalog() {
       if (sort === 'PRICE_ASC') params.set('sort', 'PRICE_ASC');
       if (sort === 'PRICE_DESC') params.set('sort', 'PRICE_DESC');
 
-      const res = await axios.get(`/api/v1/courses?${params.toString()}`);
+      const res = await axios.get(`/courses?${params.toString()}`);
       setCourses(res.data.data || []);
     } catch (err) {
       setError('Failed to load courses. Please try again.');

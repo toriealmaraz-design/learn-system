@@ -72,7 +72,7 @@ export function AuthProvider({ children }) {
   const login = useCallback(async (email, password) => {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
-      xhr.open('POST', '/api/v1/auth/login');
+      xhr.open('POST', API_BASE + '/auth/login');
       xhr.setRequestHeader('Content-Type', 'application/json');
       xhr.onload = () => {
         if (xhr.status >= 200 && xhr.status < 300) {

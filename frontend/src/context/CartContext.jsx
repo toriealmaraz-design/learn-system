@@ -152,7 +152,7 @@ export function CartProvider({ children }) {
         paymentChannel: formData.paymentChannel,
         includeOrderBump: includeOrderBump && checkoutCourse.hasOrderBump,
       };
-      const res = await axios.post('/api/v1/orders/checkout', payload, {
+      const res = await axios.post('/orders/checkout', payload, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
       // On success, close modal and clear cart

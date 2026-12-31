@@ -168,7 +168,7 @@ export default function CourseApprovalDetail() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    axios.get(`/api/v1/admin/courses/${courseId}`)
+    axios.get(`/admin/courses/${courseId}`)
       .then(r => {
         setCourse(r.data.data);
         setLoading(false);
@@ -183,7 +183,7 @@ export default function CourseApprovalDetail() {
     setSubmitting(true);
     try {
       const { data: d } = await axios.put(
-        `/api/v1/admin/courses/${courseId}/approve`,
+        `/admin/courses/${courseId}/approve`,
         approveNote.trim() ? { note: approveNote } : {}
       );
       if (!d.success) throw new Error(d.message || 'Approval failed.');
@@ -204,7 +204,7 @@ export default function CourseApprovalDetail() {
     setSubmitting(true);
     try {
       const { data: d } = await axios.put(
-        `/api/v1/admin/courses/${courseId}/reject`,
+        `/admin/courses/${courseId}/reject`,
         { reason: rejectReason }
       );
       if (!d.success) throw new Error(d.message || 'Rejection failed.');
