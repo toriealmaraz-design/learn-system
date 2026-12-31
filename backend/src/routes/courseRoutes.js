@@ -30,9 +30,4 @@ router.get('/stats/creator', authenticate, requireRole('ADMIN'), courseControlle
 router.get('/:courseId/reviews', reviewController.getCourseReviews);
 router.post('/:courseId/reviews', authenticate, reviewController.createOrUpdateReview);
 
-// Payout request stub
-router.post('/payout-request', authenticate, requireRole('ADMIN'), (req, res) => {
-  res.status(201).json({ success: true, message: 'Payout request submitted' });
-});
-
 module.exports = router;

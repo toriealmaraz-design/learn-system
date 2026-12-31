@@ -107,6 +107,27 @@ async function register(req, res) {
       },
     });
 
+    // Auto-enroll students in basic courses
+    if (userRole === 'STUDENT') {
+      const basicCourses = await prisma.course.findMany({
+        where: { isBasic: true, status: 'PUBLISHED' },
+        select: { id: true },
+      });
+      for (const bc of basicCourses) {
+        await prisma.enrollment.upsert({
+          where: { studentId_courseId: { studentId: user.id, courseId: bc.id } },
+          update: {},
+          create: {
+            id: crypto.randomUUID(),
+            studentId: user.id,
+            courseId: bc.id,
+            accessGranted: true,
+            progress: 0,
+          },
+        });
+      }
+    }
+
     // Generate JWT
     const token = generateToken(user.id, user.email, user.role);
 

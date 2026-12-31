@@ -59,6 +59,7 @@ model Course {
   // Status stored as string: DRAFT, PENDING_APPROVAL, PUBLISHED, REJECTED
   status             String   @default("DRAFT")
   priceGhs           Float
+  isBasic            Boolean @default(false) // Included for all students by default
 
   teaserUrl          String  // Required 30-90s trailer
   coverImageUrl      String?

@@ -31,7 +31,6 @@ module.exports = {
   // Seat statuses (September 2026)
   SEAT_STATUSES: {
     LOCKED: 'LOCKED',
-    WAITLISTED: 'WAITLISTED',
     CONFIRMED: 'CONFIRMED',
     RELEASED: 'RELEASED',
   },
@@ -39,9 +38,6 @@ module.exports = {
   // Revenue split defaults
   PLATFORM_FEE_RATE: platform.feeRate,        // 10% digital default
   LAB_PLATFORM_FEE_RATE: platform.labFeeRate, // 15% in-person lab default
-
-  // Min payout threshold
-  MIN_PAYOUT_THRESHOLD_GHS: 50.00,
 
   // Idempotency window (seconds)
   IDEMPOTENCY_WINDOW_SECONDS: 300, // 5 minutes

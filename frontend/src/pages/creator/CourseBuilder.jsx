@@ -331,6 +331,7 @@ export default function CourseBuilder() {
     discountPriceGhs: '',
     language: 'English',
     hasCertificate: false,
+    isBasic: false,
   });
 
   const [modules, setModules] = useState([]);
@@ -354,6 +355,7 @@ export default function CourseBuilder() {
           discountPriceGhs: c.discountPriceGhs != null ? String(c.discountPriceGhs) : '',
           language: c.language || 'English',
           hasCertificate: Boolean(c.hasCertificate),
+          isBasic: Boolean(c.isBasic),
         });
         setModules(c.modules || []);
       })
@@ -394,7 +396,7 @@ export default function CourseBuilder() {
     const e = {};
     if (!form.title.trim()) e.title = 'Title is required';
     if (!form.description.trim()) e.description = 'Description is required';
-    if (!form.priceGhs || isNaN(Number(form.priceGhs)) || Number(form.priceGhs) < 0) e.priceGhs = 'Valid price is required';
+    if (!form.isBasic && (!form.priceGhs || isNaN(Number(form.priceGhs)) || Number(form.priceGhs) < 10)) e.priceGhs = 'Price must be at least 10';
     return e;
   }
 
@@ -417,7 +419,8 @@ export default function CourseBuilder() {
     try {
       const payload = {
         ...form,
-        priceGhs: Number(form.priceGhs),
+        priceGhs: form.isBasic ? 0 : Number(form.priceGhs),
+        isBasic: form.isBasic,
         discountPriceGhs: form.discountPriceGhs ? Number(form.discountPriceGhs) : null,
         status,
       };
@@ -605,6 +608,13 @@ export default function CourseBuilder() {
               checked={form.hasCertificate}
               onChange={v => setField('hasCertificate', v)}
               label="Completion Certificate"
+            />
+          </div>
+          <div>
+            <ToggleSwitch
+              checked={form.isBasic}
+              onChange={v => setField('isBasic', v)}
+              label="Basic course (included for all students)"
             />
           </div>
         </div>

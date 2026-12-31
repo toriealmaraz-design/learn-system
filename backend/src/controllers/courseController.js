@@ -36,13 +36,14 @@ function validateTeaserUrl(url) {
 // ─── LIST PUBLISHED COURSES (Public) ───────────────────────
 async function listCourses(req, res) {
   try {
-    const { type, search, page = 1, limit = 10 } = req.query;
+    const { type, search, page = 1, limit = 10, basic } = req.query;
     const pageNum = Math.max(1, parseInt(page, 10));
     const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10)));
     const skip = (pageNum - 1) * limitNum;
 
     const where = {
       status: 'PUBLISHED',
+      ...(basic !== undefined ? { isBasic: basic === 'true' } : {}),
       ...(type && type !== 'all' ? { type } : {}),
       ...(search ? {
         OR: [
@@ -149,6 +150,7 @@ async function createCourse(req, res) {
       description,
       type = 'DIGITAL',
       priceGhs,
+      isBasic,
       teaserUrl,
       hasOrderBump,
       orderBumpTitle,
@@ -175,8 +177,8 @@ async function createCourse(req, res) {
       });
     }
 
-    // Validate price
-    if (!priceGhs || priceGhs < 10.00) {
+    // Validate price (basic courses can be free)
+    if (!isBasic && (!priceGhs || priceGhs < 10.00)) {
       return res.status(400).json({
         success: false,
         statusCode: 400,
@@ -207,7 +209,8 @@ async function createCourse(req, res) {
         slug,
         description,
         type,
-        priceGhs,
+        priceGhs: isBasic ? 0 : priceGhs,
+        isBasic: Boolean(isBasic),
         teaserUrl: teaserUrl.trim(),
         hasOrderBump: hasOrderBump || false,
         orderBumpTitle: orderBumpTitle || null,
@@ -277,6 +280,7 @@ async function updateCourse(req, res) {
       description,
       type,
       priceGhs,
+      isBasic,
       teaserUrl,
       hasOrderBump,
       orderBumpTitle,
@@ -310,7 +314,8 @@ async function updateCourse(req, res) {
         ...(title && { title, slug: generateSlug(title) }),
         ...(description && { description }),
         ...(type && { type }),
-        ...(priceGhs && { priceGhs }),
+        ...(priceGhs !== undefined && { priceGhs }),
+        ...(isBasic !== undefined && { isBasic: Boolean(isBasic) }),
         ...(teaserUrl && { teaserUrl: teaserUrl.trim() }),
         ...(hasOrderBump !== undefined && { hasOrderBump }),
         ...(orderBumpTitle !== undefined && { orderBumpTitle }),
