@@ -310,7 +310,7 @@ export default function Catalog() {
 
           <h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-2">Explore Courses</h1>
           <p className="text-slate-500 dark:text-white/50 text-base mb-8">
-            Discover expert-led courses from Ghana's top creators
+            Discover expert-led courses from top creators
           </p>
 
           {/* Search bar */}
@@ -471,7 +471,7 @@ export default function Catalog() {
       {/* ─── Footer ─── */}
       <footer className="bg-slate-50 dark:bg-[#0F172A] border-t border-slate-200 dark:border-white/5 mt-16">
         <div className="max-w-7xl mx-auto px-6 py-8 text-center text-slate-300 dark:text-white/30 text-sm">
-          <p>2026 NexusLearn. Built for the West African digital economy.</p>
+          <p>2026 NexusLearn. Built for learners.</p>
         </div>
       </footer>
     </div>

@@ -148,7 +148,7 @@ async function seedReplies(req, res) {
         role: 'ALL',
         trigger: 'what is nexuslearn,about,about nexuslearn,platform',
         question: 'What is NexusLearn?',
-        answer: "NexusLearn is West Africa's digital economy learning platform — connecting course creators with students across Ghana and the broader continent. Creators earn from their knowledge, and students access practical, immediately applicable skills.",
+        answer: "NexusLearn is an online learning platform that connects course creators with students. Students access practical courses and learn at their own pace.",
         priority: 90,
         enabled: true,
       },

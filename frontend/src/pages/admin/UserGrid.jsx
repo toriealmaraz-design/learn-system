@@ -52,6 +52,17 @@ export default function UserGrid() {
     setActionLoading(null);
   }
 
+  async function deleteUser(userId) {
+    if (!window.confirm('Delete this user? This cannot be undone.')) return;
+    setActionLoading(userId);
+    try {
+      await api.delete(`/admin/users/${userId}`);
+      setUsers(users.filter(u => u.id !== userId));
+      setTotal(t => Math.max(0, t - 1));
+    } catch {}
+    setActionLoading(null);
+  }
+
   if (loading && users.length === 0) {
     return (
       <div className="max-w-5xl space-y-4">
@@ -119,14 +130,23 @@ export default function UserGrid() {
                       {new Date(user.createdAt).toLocaleDateString()}
                     </td>
                     <td className="py-3 px-4 text-right">
-                      <select
-                        value={user.role}
-                        onChange={e => updateRole(user.id, e.target.value)}
-                        disabled={actionLoading === user.id}
-                        className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs rounded-lg px-2 py-1 capitalize focus:outline-none focus:ring-2 focus:ring-[#7C3AED] disabled:opacity-50"
-                      >
-                        {VALID_ROLES.map(r => <option key={r} value={r}>{r}</option>)}
-                      </select>
+                      <div className="flex items-center justify-end gap-2">
+                        <select
+                          value={user.role}
+                          onChange={e => updateRole(user.id, e.target.value)}
+                          disabled={actionLoading === user.id}
+                          className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-xs rounded-lg px-2 py-1 capitalize focus:outline-none focus:ring-2 focus:ring-[#7C3AED] disabled:opacity-50"
+                        >
+                          {VALID_ROLES.map(r => <option key={r} value={r}>{r}</option>)}
+                        </select>
+                        <button
+                          onClick={() => deleteUser(user.id)}
+                          disabled={actionLoading === user.id}
+                          className="px-2 py-1 text-xs rounded-lg border border-red-500/30 text-red-400 hover:bg-red-500/10 disabled:opacity-50"
+                        >
+                          Delete
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

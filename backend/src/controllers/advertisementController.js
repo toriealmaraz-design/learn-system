@@ -140,7 +140,7 @@ async function seedAds(req, res) {
       },
       {
         title: 'Create & Sell Your First Course',
-        body: 'Share your expertise with thousands of learners across Ghana and West Africa. Approval in 24 hours.',
+        body: 'Share your expertise with learners on the platform. Approval in 24 hours.',
         imageUrl: null,
         linkUrl: '/admin/course/new',
         ctaText: 'Start Creating',

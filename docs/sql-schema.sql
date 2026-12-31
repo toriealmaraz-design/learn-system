@@ -626,8 +626,6 @@ ON CONFLICT ("email") DO NOTHING;
 -- Courses (sample + basic)
 INSERT INTO "courses" ("id","creatorId","title","slug","description","type","status","priceGhs","isBasic","teaserUrl","hasOrderBump","orderBumpTitle","orderBumpPriceGhs","maxSeats","bookedSeats","venueLocation","labDates","depositGhs","balanceDueDays","createdAt","updatedAt")
 VALUES
-('44444444-4444-4444-4444-444444444444','22222222-2222-2222-2222-222222222222','Mastering Digital Marketing in Ghana','mastering-digital-marketing-ghana','Comprehensive course on social media ads, SEO, and local marketing strategies for the Ghanaian market.','DIGITAL','PUBLISHED',250,false,'https://cdn.nexuslearn.app/trailers/digital-marketing.mp4',true,'Include VIP Copywriting Swipe Files',35,0,0,NULL,NULL,NULL,NULL,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('55555555-5555-5555-5555-555555555555','22222222-2222-2222-2222-222222222222','High-Ticket Physical Sales Intensive','high-ticket-physical-sales-intensive','3-Day physical workshop in Accra covering direct sales strategy, closing techniques, and MoMo payment integration.','IN_PERSON_LAB','PUBLISHED',800,false,'https://cdn.nexuslearn.app/trailers/sales-intensive.mp4',true,'Add 1-on-1 Direct Consulting Call',150,30,22,'Accra Digital Center, Ring Road West, Accra','October 15 - October 17, 2026',200,7,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 ('66666666-6666-6666-6666-666666666661','22222222-2222-2222-2222-222222222222','Basic English','basic-english','Core English reading, writing, and communication skills.','DIGITAL','PUBLISHED',0,true,'https://www.youtube.com/watch?v=dQw4w9WgXcQ',false,NULL,0,0,0,NULL,NULL,NULL,NULL,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 ('66666666-6666-6666-6666-666666666662','22222222-2222-2222-2222-222222222222','Basic Math','basic-math','Fundamental arithmetic, algebra, and problem solving.','DIGITAL','PUBLISHED',0,true,'https://www.youtube.com/watch?v=dQw4w9WgXcQ',false,NULL,0,0,0,NULL,NULL,NULL,NULL,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 ('66666666-6666-6666-6666-666666666663','22222222-2222-2222-2222-222222222222','Basic Science','basic-science','Introduction to science concepts and experiments.','DIGITAL','PUBLISHED',0,true,'https://www.youtube.com/watch?v=dQw4w9WgXcQ',false,NULL,0,0,0,NULL,NULL,NULL,NULL,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
@@ -636,7 +634,6 @@ ON CONFLICT ("slug") DO NOTHING;
 
 -- Modules
 INSERT INTO "modules" ("id","courseId","title","orderIndex","createdAt","updatedAt") VALUES
-('77777777-7777-7777-7777-777777777771','44444444-4444-4444-4444-444444444444','Module 1: Foundations of West African E-Commerce',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 ('77777777-7777-7777-7777-777777777772','66666666-6666-6666-6666-666666666661','Module 1: Getting Started',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 ('77777777-7777-7777-7777-777777777773','66666666-6666-6666-6666-666666666662','Module 1: Getting Started',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 ('77777777-7777-7777-7777-777777777774','66666666-6666-6666-6666-666666666663','Module 1: Getting Started',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
@@ -645,8 +642,6 @@ ON CONFLICT ("id") DO NOTHING;
 
 -- Lessons
 INSERT INTO "lessons" ("id","moduleId","title","videoUrl","content","orderIndex","isFreePreview","createdAt","updatedAt") VALUES
-('88888888-8888-8888-8888-888888888881','77777777-7777-7777-7777-777777777771','Lesson 1.1: Understanding Mobile Money Consumer Behavior','https://cdn.nexuslearn.app/lessons/momo-behavior.mp4','### Key Lecture Notes\n\nMobile Money accounts for over **80%** of online payments in Ghana. Understanding consumer behavior around MoMo is critical for any digital marketer.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('88888888-8888-8888-8888-888888888882','77777777-7777-7777-7777-777777777771','Lesson 1.2: The Ghanaian Digital Consumer Profile','https://cdn.nexuslearn.app/lessons/consumer-profile.mp4','### Lecture Notes\n\nGhana''s digital consumer is mobile-first, social-media-engaged, and increasingly comfortable with online payments. This lesson explores demographics, spending patterns, and trust factors.',2,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 ('88888888-8888-8888-8888-888888888891','77777777-7777-7777-7777-777777777772','Lesson 1: Introduction','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Welcome to Basic English.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 ('88888888-8888-8888-8888-888888888892','77777777-7777-7777-7777-777777777773','Lesson 1: Introduction','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Welcome to Basic Math.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
 ('88888888-8888-8888-8888-888888888893','77777777-7777-7777-7777-777777777774','Lesson 1: Introduction','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Welcome to Basic Science.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),

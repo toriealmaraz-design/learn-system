@@ -163,7 +163,7 @@ export default function Landing() {
 
             {/* Desktop nav */}
             <nav className="hidden md:flex items-center gap-1">
-              <Link to="/catalog" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors">Browse</Link>
+              <Link to="/courses" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors">Course Marketplace</Link>
               <Link to="/courses" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors">Courses</Link>
               <Link to="/about" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors">About</Link>
             </nav>
@@ -203,7 +203,7 @@ export default function Landing() {
         {/* Mobile drawer — stacks below header, full width, scrollable */}
         {menuOpen && (
           <div className="md:hidden bg-slate-50 dark:bg-[#0F172A] border-t border-slate-200 dark:border-white/5 px-4 py-4 space-y-1 max-w-7xl mx-auto">
-            <Link to="/catalog" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Browse</Link>
+            <Link to="/courses" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Course Marketplace</Link>
             <Link to="/courses" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Courses</Link>
             <Link to="/about" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">About</Link>
             <div className="pt-3 border-t border-slate-200 dark:border-white/5 flex gap-2">
@@ -227,7 +227,7 @@ export default function Landing() {
             <div>
               <span className="inline-flex items-center gap-1.5 bg-[#7C3AED]/10 text-[#7C3AED] text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full mb-4 border border-[#7C3AED]/20">
                 <Award className="w-3.5 h-3.5" />
-                Ghana's #1 E-Learning Platform
+                Online Learning Platform
               </span>
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
@@ -237,7 +237,7 @@ export default function Landing() {
               >
                 Learn. Explore. Succeed.
                 <br />
-                <span className="text-[#7C3AED]">The West African Digital Economy Platform.</span>
+                <span className="text-[#7C3AED]">Your Learning Platform.</span>
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -245,7 +245,7 @@ export default function Landing() {
                 transition={{ duration: 0.6, delay: 0.15 }}
                 className="text-sm sm:text-base text-slate-600 dark:text-white/60 mb-6 max-w-xl leading-relaxed"
               >
-                Discover expert-led courses and join physical workshops across Ghana.
+                Discover expert-led courses and learn at your own pace.
                 Powered by Nexa, your intelligent learning assistant.
               </motion.p>
 
@@ -277,7 +277,7 @@ export default function Landing() {
                 </span>
                 <span className="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-white/70 text-xs font-medium px-3 py-1.5 rounded-full">
                   <Globe className="w-3 h-3 text-[#7C3AED]" />
-                  Mobile Money Payments
+                  Flexible Learning
                 </span>
               </div>
 
@@ -336,7 +336,7 @@ export default function Landing() {
       {/* ─── Footer ─── */}
       <footer className="bg-slate-50 dark:bg-[#0F172A] border-t border-slate-200 dark:border-white/5 py-8 mt-10">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 dark:text-white/40">
-          <p>&copy; 2026 NexusLearn. Built for the West African digital economy.</p>
+          <p>&copy; 2026 NexusLearn. Built for learners.</p>
           <div className="flex items-center gap-4">
             <a href="#" className="hover:text-slate-700 dark:text-white/70 transition-colors">Privacy</a>
             <a href="#" className="hover:text-slate-700 dark:text-white/70 transition-colors">Terms</a>

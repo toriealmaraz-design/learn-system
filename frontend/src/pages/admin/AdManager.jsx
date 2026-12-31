@@ -324,8 +324,8 @@ export default function AdManager() {
   const seedAds = async () => {
     const seeds = [
       {
-        title: 'Master High-Ticket Sales in Ghana',
-        body: 'Join the definitive 6-week program. Limited seats available for Accra cohort.',
+        title: 'Master New Skills Online',
+        body: 'Join expert-led courses and learn at your own pace.',
         imageUrl: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&q=80',
         linkUrl: 'https://nexuslearn.io/courses/high-ticket-sales',
         ctaText: 'Enroll Now',

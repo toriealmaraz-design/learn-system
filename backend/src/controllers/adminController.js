@@ -235,6 +235,38 @@ async function getUserGrid(req, res) {
   }
 }
 
+// ─── DELETE USER ───────────────────────────────────────────
+async function deleteUser(req, res) {
+  try {
+    const { userId } = req.params;
+
+    if (req.user.userId === userId) {
+      return res.status(400).json({
+        success: false,
+        statusCode: 400,
+        error: 'BAD_REQUEST',
+        message: 'You cannot delete your own account.',
+      });
+    }
+
+    await prisma.user.delete({ where: { id: userId } });
+
+    return res.status(200).json({
+      success: true,
+      statusCode: 200,
+      message: 'User deleted.',
+    });
+  } catch (error) {
+    console.error('[DELETE USER ERROR]', error.message);
+    return res.status(500).json({
+      success: false,
+      statusCode: 500,
+      error: 'INTERNAL_SERVER_ERROR',
+      message: 'Failed to delete user.',
+    });
+  }
+}
+
 // ─── UPDATE USER ROLE ──────────────────────────────────────
 async function updateUserRole(req, res) {
   try {
@@ -543,6 +575,7 @@ module.exports = {
   getGlobalMetrics,
   getUserGrid,
   updateUserRole,
+  deleteUser,
   getSystemAssets,
   updateSystemAsset,
   createSwipeAsset,

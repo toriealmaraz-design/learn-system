@@ -17,6 +17,7 @@ router.put('/courses/:courseId/status', authenticate, requireRole('ADMIN'), admi
 router.get('/metrics', authenticate, requireRole('ADMIN'), adminController.getGlobalMetrics);
 router.get('/users', authenticate, requireRole('ADMIN'), adminController.getUserGrid);
 router.put('/users/:userId/role', authenticate, requireRole('ADMIN'), adminController.updateUserRole);
+router.delete('/users/:userId', authenticate, requireRole('ADMIN'), adminController.deleteUser);
 router.get('/assets', authenticate, requireRole('ADMIN'), adminController.getSystemAssets);
 router.post('/assets', authenticate, requireRole('ADMIN'), adminController.updateSystemAsset);
 router.post('/courses/:courseId/swipes', authenticate, requireRole('ADMIN'), adminController.createSwipeAsset);
