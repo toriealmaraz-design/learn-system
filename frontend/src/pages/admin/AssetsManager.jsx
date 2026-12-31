@@ -76,13 +76,13 @@ function AssetCard({ asset, existing, isEditing, onStartEdit, onSave, onCancel }
           <div className="flex gap-2">
             <button
               onClick={handleSave}
-              className="flex-1 px-3 py-2 bg-[#7C3AED] text-slate-900 dark:text-white rounded-xl text-sm hover:bg-[#8b5cf6] transition-colors"
+              className="flex-1 px-3 py-2 bg-[#7C3AED] text-white rounded-xl text-sm hover:bg-[#8b5cf6] transition-colors"
             >
               Save
             </button>
             <button
               onClick={onCancel}
-              className="px-3 py-2 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 rounded-xl text-sm hover:bg-slate-100 dark:bg-white/5 transition-colors"
+              className="px-3 py-2 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 rounded-xl text-sm hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
             >
               Cancel
             </button>

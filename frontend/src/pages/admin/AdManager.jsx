@@ -52,7 +52,7 @@ function AdModal({ form, setForm, saving, error, onSave, onClose, isEditing }) {
           </h2>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-slate-200 dark:bg-white/10 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:text-white transition-colors"
+            className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -196,14 +196,14 @@ function AdModal({ form, setForm, saving, error, onSave, onClose, isEditing }) {
         <div className="flex items-center justify-end gap-3 p-5 border-t border-slate-200 dark:border-white/5">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm text-slate-500 dark:text-white/50 hover:text-slate-900 dark:text-white transition-colors"
+            className="px-4 py-2 text-sm text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white transition-colors"
           >
             Cancel
           </button>
           <button
             onClick={onSave}
             disabled={saving}
-            className="bg-[#7C3AED] text-slate-900 dark:text-white text-sm font-semibold px-5 py-2 rounded-xl hover:bg-[#6D28D9] transition-colors disabled:opacity-50"
+            className="bg-[#7C3AED] text-white text-sm font-semibold px-5 py-2 rounded-xl hover:bg-[#6D28D9] transition-colors disabled:opacity-50"
           >
             {saving ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Ad'}
           </button>
@@ -389,14 +389,14 @@ export default function AdManager() {
           <button
             onClick={seedAds}
             disabled={saving}
-            className="flex items-center gap-2 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 text-sm px-4 py-2 rounded-xl hover:bg-slate-200 dark:bg-white/10 hover:text-slate-900 dark:text-white transition-all"
+            className="flex items-center gap-2 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 text-sm px-4 py-2 rounded-xl hover:bg-slate-200 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white transition-all"
           >
             <Sparkles className="w-4 h-4" />
             Seed Sample Ads
           </button>
           <button
             onClick={openCreate}
-            className="flex items-center gap-2 bg-[#7C3AED] text-slate-900 dark:text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#6D28D9] transition-colors"
+            className="flex items-center gap-2 bg-[#7C3AED] text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#6D28D9] transition-colors"
           >
             <Plus className="w-4 h-4" />
             New Ad
@@ -491,7 +491,7 @@ export default function AdManager() {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => openEdit(ad)}
-                        className="p-1.5 rounded-lg hover:bg-slate-200 dark:bg-white/10 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors"
+                        className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors"
                         title="Edit"
                       >
                         <Pencil className="w-4 h-4" />

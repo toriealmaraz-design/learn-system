@@ -53,7 +53,7 @@ function Toast({ id, message, type = 'info', onClose }) {
         <p className="text-slate-900 dark:text-white text-sm flex-1 leading-snug">{message}</p>
         <button
           onClick={onClose}
-          className="text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors flex-shrink-0 mt-0.5"
+          className="text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors flex-shrink-0 mt-0.5"
         >
           <X className="w-4 h-4" />
         </button>

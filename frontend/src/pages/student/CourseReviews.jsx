@@ -240,7 +240,7 @@ export default function CourseReviews() {
       <div className="mb-6 flex items-center gap-3">
         <button
           onClick={() => navigate(-1)}
-          className="text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors"
+          className="text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>

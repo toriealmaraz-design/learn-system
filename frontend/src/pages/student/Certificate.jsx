@@ -97,7 +97,7 @@ export default function Certificate() {
       <div className="mb-6 flex items-center gap-3">
         <Link
           to={`/student/course/${courseId}`}
-          className="flex items-center gap-2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white text-sm transition-colors"
+          className="flex items-center gap-2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white text-sm transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Course
@@ -112,7 +112,7 @@ export default function Certificate() {
           <div className="flex items-center justify-end gap-3 mb-6 no-print">
             <button
               onClick={handleShare}
-              className="flex items-center gap-2 px-4 py-2 bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white hover:border-white/20 rounded-xl text-sm transition-all"
+              className="flex items-center gap-2 px-4 py-2 bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:border-white/20 rounded-xl text-sm transition-all"
             >
               {copied ? <><Check className="w-4 h-4 text-emerald-400" /> Copied!</> : <><Share2 className="w-4 h-4" /> Share</>}
             </button>
@@ -217,7 +217,7 @@ export default function Certificate() {
           <div className="mt-6 text-center no-print">
             <Link
               to={`/student/course/${courseId}`}
-              className="inline-flex items-center gap-2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white text-sm transition-colors"
+              className="inline-flex items-center gap-2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white text-sm transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Course

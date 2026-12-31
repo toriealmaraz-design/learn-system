@@ -68,7 +68,7 @@ export default function NotificationBell() {
       {/* Bell button */}
       <button
         onClick={() => setOpen(o => !o)}
-        className="relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-200 dark:bg-white/10 transition-colors text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white"
+        className="relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-slate-200 dark:hover:bg-white/10 transition-colors text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white"
         aria-label="Notifications"
       >
         <Bell className="w-5 h-5" />
@@ -107,7 +107,7 @@ export default function NotificationBell() {
                 return (
                   <div
                     key={notif.id}
-                    className="flex items-start gap-3 px-4 py-3 hover:bg-slate-100 dark:bg-white/5 transition-colors border-b border-slate-200 dark:border-white/5 last:border-0"
+                    className="flex items-start gap-3 px-4 py-3 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors border-b border-slate-200 dark:border-white/5 last:border-0"
                   >
                     <div className={`mt-0.5 flex-shrink-0 ${notif.iconColor}`}>
                       <Icon className="w-4 h-4" />

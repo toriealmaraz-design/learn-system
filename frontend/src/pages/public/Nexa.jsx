@@ -235,7 +235,7 @@ export default function Nexa() {
           </Link>
           <button
             onClick={() => setSidebarOpen(false)}
-            className="md:hidden text-slate-500 dark:text-white/50 hover:text-slate-900 dark:text-white"
+            className="md:hidden text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white"
             aria-label="Close sidebar"
           >
             <X className="w-5 h-5" />
@@ -267,7 +267,7 @@ export default function Nexa() {
                 ${
                   activeConvId === conv.id
                     ? 'bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white'
-                    : 'text-slate-500 dark:text-white/50 hover:bg-slate-100 dark:bg-white/5 hover:text-slate-800 dark:text-white/80'
+                    : 'text-slate-500 dark:text-white/50 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-800 dark:text-white/80'
                 }
               `}
             >
@@ -287,7 +287,7 @@ export default function Nexa() {
             {/* Mobile hamburger */}
             <button
               onClick={() => setSidebarOpen(true)}
-              className="md:hidden text-slate-500 dark:text-white/50 hover:text-slate-900 dark:text-white"
+              className="md:hidden text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white"
               aria-label="Open sidebar"
             >
               <Menu className="w-5 h-5" />
@@ -339,7 +339,7 @@ export default function Nexa() {
                   <button
                     key={i}
                     onClick={() => handlePrompt(p.text)}
-                    className="flex items-center gap-2 px-4 py-2.5 bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 hover:border-[#7C3AED]/40 rounded-xl text-left text-sm text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white transition-all"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 hover:border-[#7C3AED]/40 rounded-xl text-left text-sm text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white transition-all"
                   >
                     <p.icon className="w-4 h-4 text-[#7C3AED] flex-shrink-0" />
                     <span className="flex-1">{p.text}</span>

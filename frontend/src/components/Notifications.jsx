@@ -73,7 +73,7 @@ function NotificationItem({ notification, onMarkRead }) {
   return (
     <div
       onClick={handleClick}
-      className={`flex items-start gap-3 p-3 hover:bg-slate-100 dark:bg-white/5 transition-colors cursor-pointer ${
+      className={`flex items-start gap-3 p-3 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors cursor-pointer ${
         !notification.isRead ? 'bg-[#7C3AED]/5 border-l-2 border-[#7C3AED]' : 'border-l-2 border-transparent'
       }`}
     >
@@ -103,7 +103,7 @@ function NotificationItem({ notification, onMarkRead }) {
         <Link
           to={notification.linkUrl}
           onClick={(e) => e.stopPropagation()}
-          className="flex-shrink-0 text-slate-900 dark:text-white/20 hover:text-slate-600 dark:text-white/60 transition-colors"
+          className="flex-shrink-0 text-slate-900 dark:text-white/20 hover:text-slate-600 dark:hover:text-white/60 transition-colors"
         >
           <ChevronRight className="w-4 h-4" />
         </Link>
@@ -190,11 +190,11 @@ export default function Notifications({ isHeader = false }) {
           </div>
           <div className="flex items-center gap-1">
             {unreadCount > 0 && (
-              <button onClick={markAllRead} className="flex items-center gap-1 text-[11px] text-[#7C3AED] hover:text-[#9D5EF0] transition-colors px-2 py-1 rounded-lg hover:bg-slate-100 dark:bg-white/5">
+              <button onClick={markAllRead} className="flex items-center gap-1 text-[11px] text-[#7C3AED] hover:text-[#9D5EF0] transition-colors px-2 py-1 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5">
                 <CheckCheck className="w-3.5 h-3.5" /> Mark all read
               </button>
             )}
-            <button onClick={() => setOpen(false)} className="w-6 h-6 rounded flex items-center justify-center text-slate-300 dark:text-white/30 hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:bg-white/10 transition-colors">
+            <button onClick={() => setOpen(false)} className="w-6 h-6 rounded flex items-center justify-center text-slate-300 dark:text-white/30 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors">
               <X className="w-4 h-4" />
             </button>
           </div>
@@ -210,7 +210,7 @@ export default function Notifications({ isHeader = false }) {
         </div>
         {notifications.length > 0 && (
           <div className="p-2 border-t border-slate-200 dark:border-white/5">
-            <button onClick={() => setOpen(false)} className="w-full text-center text-[11px] text-slate-300 dark:text-white/30 hover:text-slate-600 dark:text-white/60 transition-colors py-1.5 rounded-lg hover:bg-slate-100 dark:bg-white/5">Close</button>
+            <button onClick={() => setOpen(false)} className="w-full text-center text-[11px] text-slate-300 dark:text-white/30 hover:text-slate-600 dark:hover:text-white/60 transition-colors py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5">Close</button>
           </div>
         )}
       </div>
@@ -221,7 +221,7 @@ export default function Notifications({ isHeader = false }) {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setOpen(o => !o)}
-        className="relative p-2 rounded-lg text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 transition-all"
+        className="relative p-2 rounded-lg text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-all"
         aria-label="Notifications"
       >
         <Bell className="w-5 h-5" />

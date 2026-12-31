@@ -276,7 +276,7 @@ export default function StudentDashboard() {
                         </Link>
                         <Link
                           to={`/student/course/${e.courseId}/review`}
-                          className="border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 px-3 py-2 rounded-xl text-sm hover:bg-slate-100 dark:bg-white/5 transition-colors"
+                          className="border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 px-3 py-2 rounded-xl text-sm hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
                         >
                           Review
                         </Link>
@@ -324,7 +324,7 @@ export default function StudentDashboard() {
         </div>
         <button
           onClick={logout}
-          className="text-sm text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors"
+          className="text-sm text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors"
         >
           Sign Out
         </button>

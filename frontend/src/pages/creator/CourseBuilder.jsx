@@ -111,7 +111,7 @@ function PillToggle({ options, value, onChange }) {
           className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150
             ${value === opt
               ? 'bg-[#7C3AED] border-[#7C3AED] text-slate-900 dark:text-white'
-              : 'bg-transparent border-white/20 text-slate-500 dark:text-white/50 hover:border-white/40 hover:text-slate-900 dark:text-white'}`}
+              : 'bg-transparent border-white/20 text-slate-500 dark:text-white/50 hover:border-white/40 hover:text-slate-900 dark:hover:text-white'}`}
         >
           {opt.replace(/_/g, ' ')}
         </button>
@@ -130,7 +130,7 @@ function ToggleSwitch({ checked, onChange, label }) {
       <div className={`w-10 h-5 rounded-full transition-colors duration-200 relative ${checked ? 'bg-[#7C3AED]' : 'bg-white/20'}`}>
         <div className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-transform duration-200 ${checked ? 'translate-x-5' : 'translate-x-0.5'}`} />
       </div>
-      <span className="text-sm text-slate-700 dark:text-white/70 group-hover:text-slate-900 dark:text-white transition-colors">{label}</span>
+      <span className="text-sm text-slate-700 dark:text-white/70 group-hover:text-slate-900 dark:hover:text-white transition-colors">{label}</span>
     </button>
   );
 }
@@ -170,7 +170,7 @@ function ModuleAccordion({ module, index, onUpdate, onDeleteLesson, onAddLesson,
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center gap-3 px-4 py-3 hover:bg-slate-100 dark:bg-white/5 transition-colors"
+        className="w-full flex items-center gap-3 px-4 py-3 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
       >
         <GripVertical className="w-4 h-4 text-slate-900 dark:text-white/20 flex-shrink-0" />
         <span className="text-xs font-mono text-slate-300 dark:text-white/30 w-6">{String(index + 1).padStart(2, '0')}</span>
@@ -481,7 +481,7 @@ export default function CourseBuilder() {
       <div className="mb-8 flex items-center gap-4">
         <Link
           to="/creator"
-          className="text-sm text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors"
+          className="text-sm text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
@@ -636,7 +636,7 @@ export default function CourseBuilder() {
           <button
             type="button"
             onClick={addModule}
-            className="w-full flex items-center justify-center gap-2 py-3 border border-dashed border-white/20 rounded-xl text-sm text-slate-500 dark:text-white/50 hover:border-white/40 hover:text-slate-900 dark:text-white transition-all"
+            className="w-full flex items-center justify-center gap-2 py-3 border border-dashed border-white/20 rounded-xl text-sm text-slate-500 dark:text-white/50 hover:border-white/40 hover:text-slate-900 dark:hover:text-white transition-all"
           >
             <Plus className="w-4 h-4" />
             Add Module
@@ -648,7 +648,7 @@ export default function CourseBuilder() {
       <div className="flex items-center justify-between gap-4 pt-2">
         <Link
           to="/creator"
-          className="px-5 py-2.5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 rounded-xl text-sm font-medium hover:bg-slate-100 dark:bg-white/5 transition-all"
+          className="px-5 py-2.5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5 transition-all"
         >
           Cancel
         </Link>
@@ -664,7 +664,7 @@ export default function CourseBuilder() {
                 type="button"
                 onClick={saveAsDraft}
                 disabled={saving}
-                className="flex items-center gap-2 px-5 py-2.5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 rounded-xl text-sm font-medium hover:bg-slate-100 dark:bg-white/5 transition-all disabled:opacity-50"
+                className="flex items-center gap-2 px-5 py-2.5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5 transition-all disabled:opacity-50"
               >
                 <Save className="w-4 h-4" />
                 Save as Draft
@@ -673,7 +673,7 @@ export default function CourseBuilder() {
                 type="button"
                 onClick={submitForReview}
                 disabled={saving}
-                className="flex items-center gap-2 bg-[#7C3AED] text-slate-900 dark:text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50"
+                className="flex items-center gap-2 bg-[#7C3AED] text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
                 Submit for Review

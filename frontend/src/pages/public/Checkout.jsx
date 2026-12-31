@@ -67,7 +67,7 @@ function AuthGuard({ children }) {
             </Link>
             <Link
               to="/register"
-              className="w-full py-3 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white hover:border-white/20 font-medium rounded-xl transition-all flex items-center justify-center gap-2"
+              className="w-full py-3 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:border-white/20 font-medium rounded-xl transition-all flex items-center justify-center gap-2"
             >
               Create Account
             </Link>
@@ -445,7 +445,7 @@ export default function CheckoutPage() {
       {/* Header */}
       <header className="border-b border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-[#0F172A] sticky top-0 z-10">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center gap-3">
-          <Link to="/cart" className="flex items-center gap-2 text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white transition-colors">
+          <Link to="/cart" className="flex items-center gap-2 text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white transition-colors">
             <ArrowLeft className="w-4 h-4" />
             <span className="text-sm">Cart</span>
           </Link>

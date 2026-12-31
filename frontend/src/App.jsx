@@ -72,7 +72,7 @@ class ErrorBoundary extends React.Component {
             <p className="text-slate-500 dark:text-white/50 text-sm mb-4 font-mono">{this.state.error?.message}</p>
             <button
               onClick={() => { this.setState({ hasError: false }); window.location.reload(); }}
-              className="px-4 py-2 bg-[#7C3AED] text-slate-900 dark:text-white rounded-xl text-sm font-medium"
+              className="px-4 py-2 bg-[#7C3AED] text-white rounded-xl text-sm font-medium"
             >
               Reload
             </button>
@@ -140,7 +140,7 @@ function NavItem({ href, icon: Icon, label }) {
     <Link
       to={href}
       className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-all duration-150
-        ${isActive ? 'bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white' : 'text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:bg-white/5 hover:text-slate-900 dark:text-white'}`}
+        ${isActive ? 'bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white' : 'text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white'}`}
     >
       {Icon && <Icon className="w-4 h-4 flex-shrink-0" />}
       <span>{label}</span>

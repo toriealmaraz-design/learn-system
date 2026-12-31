@@ -62,7 +62,7 @@ export default function AdBanner({ placement, limit = 1 }) {
         {/* Text content */}
         <div className="absolute bottom-0 left-0 right-0 p-5">
           {ad.ctaText && (
-            <span className="inline-block bg-[#7C3AED] text-slate-900 dark:text-white text-xs font-bold px-3 py-1 rounded-full mb-2">
+            <span className="inline-block bg-[#7C3AED] text-white text-xs font-bold px-3 py-1 rounded-full mb-2">
               {ad.ctaText}
             </span>
           )}

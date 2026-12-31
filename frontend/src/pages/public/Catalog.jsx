@@ -76,7 +76,7 @@ function CourseCard({ course }) {
           </div>
         )}
         {/* Category badge */}
-        <span className="absolute top-3 left-3 bg-[#7C3AED] text-slate-900 dark:text-white text-xs font-semibold px-2.5 py-1 rounded-full capitalize">
+        <span className="absolute top-3 left-3 bg-[#7C3AED] text-white text-xs font-semibold px-2.5 py-1 rounded-full capitalize">
           {course.category || 'Other'}
         </span>
       </Link>
@@ -128,7 +128,7 @@ function CourseCard({ course }) {
           </span>
           <Link
             to={`/course/${course.id}`}
-            className="bg-[#7C3AED] text-slate-900 dark:text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#6D28D9] active:scale-[0.98] transition-all duration-150"
+            className="bg-[#7C3AED] text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-[#6D28D9] active:scale-[0.98] transition-all duration-150"
           >
             View Course
           </Link>
@@ -148,7 +148,7 @@ function SelectField({ value, onChange, options, className = '' }) {
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
-        className="flex items-center gap-2 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2 rounded-xl hover:bg-slate-200 dark:bg-white/10 transition-colors w-full justify-between"
+        className="flex items-center gap-2 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm px-3 py-2 rounded-xl hover:bg-slate-200 dark:hover:bg-white/10 transition-colors w-full justify-between"
       >
         <span className={selected ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-white/40'}>{selected?.label || 'Select...'}</span>
         <ChevronDown className={`w-4 h-4 text-slate-400 dark:text-white/40 transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -161,7 +161,7 @@ function SelectField({ value, onChange, options, className = '' }) {
               <button
                 key={opt.value}
                 onClick={() => { onChange(opt.value); setOpen(false); }}
-                className={`w-full text-left px-3 py-2 text-sm hover:bg-slate-200 dark:bg-white/10 transition-colors ${value === opt.value ? 'text-[#7C3AED]' : 'text-slate-700 dark:text-white/70'}`}
+                className={`w-full text-left px-3 py-2 text-sm hover:bg-slate-200 dark:hover:bg-white/10 transition-colors ${value === opt.value ? 'text-[#7C3AED]' : 'text-slate-700 dark:text-white/70'}`}
               >
                 {opt.label}
               </button>
@@ -278,7 +278,7 @@ export default function Catalog() {
           {/* Back nav */}
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white text-sm mb-8 transition-colors"
+            className="inline-flex items-center gap-2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white text-sm mb-8 transition-colors"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
@@ -304,7 +304,7 @@ export default function Catalog() {
             {search && (
               <button
                 onClick={() => setSearch('')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white"
                 aria-label="Clear search"
               >
                 <X className="w-4 h-4" />
@@ -356,7 +356,7 @@ export default function Catalog() {
             {activeFilters.length > 0 && (
               <button
                 onClick={clearAll}
-                className="text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white text-xs underline transition-colors ml-1"
+                className="text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white text-xs underline transition-colors ml-1"
               >
                 Clear all
               </button>
@@ -422,7 +422,7 @@ export default function Catalog() {
             </p>
             <Link
               to="/"
-              className="inline-flex items-center gap-2 bg-[#7C3AED] text-slate-900 dark:text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#6D28D9] transition-colors"
+              className="inline-flex items-center gap-2 bg-[#7C3AED] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-[#6D28D9] transition-colors"
             >
               Browse Courses
             </Link>

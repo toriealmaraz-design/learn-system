@@ -210,7 +210,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#7C3AED] text-slate-900 dark:text-white py-2.5 rounded-xl font-semibold hover:brightness-110 active:scale-[0.97] active:brightness-95 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed animate-fade-slide-up delay-400 relative overflow-hidden group"
+                className="w-full bg-[#7C3AED] text-white py-2.5 rounded-xl font-semibold hover:brightness-110 active:scale-[0.97] active:brightness-95 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed animate-fade-slide-up delay-400 relative overflow-hidden group"
                 style={{ transition: 'transform 200ms ease-out, filter 150ms ease' }}
               >
                 {loading ? (
@@ -327,7 +327,7 @@ export default function Login() {
                     key={demo.email}
                     type="button"
                     onClick={() => { setEmail(demo.email); setPassword(demo.email.split('@')[0].split('.')[0] + '123'); }}
-                    className={`flex items-center justify-center bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:bg-white/10 border border-slate-200 dark:border-white/10 rounded-lg py-1.5 text-xs font-medium transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] group animate-fade-in`}
+                    className={`flex items-center justify-center bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 rounded-lg py-1.5 text-xs font-medium transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] group animate-fade-in`}
                     style={{ animationDelay: `${500 + i * 60}ms` }}
                   >
                     <span className="text-[#7C3AED] group-hover:text-[#c4b5fd] transition-colors">{demo.role}</span>

@@ -95,7 +95,7 @@ function CourseCard({ course, showProgress = false }) {
         )}
         {/* Complete badge */}
         {isComplete && (
-          <span className="absolute top-3 left-3 bg-emerald-500 text-slate-900 dark:text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
+          <span className="absolute top-3 left-3 bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
             <CheckCircle2 className="w-3 h-3" />
             COMPLETE
           </span>
@@ -218,7 +218,7 @@ function SortDropdown({ value, onChange }) {
                 className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${
                   opt.value === value
                     ? 'bg-[#7C3AED]/20 text-[#7C3AED] font-medium'
-                    : 'text-slate-700 dark:text-white/70 hover:bg-slate-100 dark:bg-white/5 hover:text-slate-900 dark:text-white'
+                    : 'text-slate-700 dark:text-white/70 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {opt.label}
@@ -251,7 +251,7 @@ function InstructorDropdown({ value, onChange, instructors }) {
             <button
               onClick={() => { onChange('all'); setOpen(false); }}
               className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${
-                value === 'all' ? 'bg-[#7C3AED]/20 text-[#7C3AED] font-medium' : 'text-slate-700 dark:text-white/70 hover:bg-slate-100 dark:bg-white/5 hover:text-slate-900 dark:text-white'
+                value === 'all' ? 'bg-[#7C3AED]/20 text-[#7C3AED] font-medium' : 'text-slate-700 dark:text-white/70 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               All Instructors
@@ -261,7 +261,7 @@ function InstructorDropdown({ value, onChange, instructors }) {
                 key={inst}
                 onClick={() => { onChange(inst); setOpen(false); }}
                 className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${
-                  value === inst ? 'bg-[#7C3AED]/20 text-[#7C3AED] font-medium' : 'text-slate-700 dark:text-white/70 hover:bg-slate-100 dark:bg-white/5 hover:text-slate-900 dark:text-white'
+                  value === inst ? 'bg-[#7C3AED]/20 text-[#7C3AED] font-medium' : 'text-slate-700 dark:text-white/70 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {inst}
@@ -414,7 +414,7 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
               className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-150 ${
                 tab === 'all'
                   ? 'bg-[#7C3AED] text-black shadow-sm'
-                  : 'text-slate-500 dark:text-white/50 hover:text-slate-900 dark:text-white'
+                  : 'text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               All Courses
@@ -424,7 +424,7 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
               className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-150 ${
                 tab === 'my'
                   ? 'bg-[#7C3AED] text-black shadow-sm'
-                  : 'text-slate-500 dark:text-white/50 hover:text-slate-900 dark:text-white'
+                  : 'text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               My Courses
@@ -448,7 +448,7 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
             <button
               onClick={() => setViewMode('grid')}
               className={`p-2.5 transition-colors ${
-                viewMode === 'grid' ? 'bg-[#7C3AED] text-slate-900 dark:text-white' : 'text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white'
+                viewMode === 'grid' ? 'bg-[#7C3AED] text-white' : 'text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white'
               }`}
               title="Grid view"
             >
@@ -457,7 +457,7 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
             <button
               onClick={() => setViewMode('list')}
               className={`p-2.5 transition-colors ${
-                viewMode === 'list' ? 'bg-[#7C3AED] text-slate-900 dark:text-white' : 'text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white'
+                viewMode === 'list' ? 'bg-[#7C3AED] text-white' : 'text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white'
               }`}
               title="List view"
             >

@@ -256,7 +256,7 @@ function QuickActionsCard() {
           <Link
             key={action.label}
             to={action.to}
-            className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-white/5 hover:bg-slate-100 dark:bg-white/5 transition-colors cursor-pointer"
+            className="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-white/5 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
           >
             <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${action.color}`}>
               <action.icon className="w-4 h-4" />
@@ -401,7 +401,7 @@ export default function AdminDashboard() {
             {user?.role}
           </span>
         </div>
-        <button onClick={logout} className="text-sm text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors">
+        <button onClick={logout} className="text-sm text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors">
           Sign Out
         </button>
       </div>

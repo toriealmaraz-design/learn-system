@@ -319,7 +319,7 @@ function SecurityTab() {
         <button
           type="button"
           onClick={onToggle}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors"
         >
           {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
         </button>
@@ -494,8 +494,8 @@ export default function Profile() {
                 onClick={() => setActiveTab(id)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all ${
                   activeTab === id
-                    ? 'bg-[#7C3AED] text-slate-900 dark:text-white'
-                    : 'text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:bg-white/5 hover:text-slate-900 dark:text-white'
+                    ? 'bg-[#7C3AED] text-white'
+                    : 'text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <Icon className="w-4 h-4 flex-shrink-0" />
@@ -507,7 +507,7 @@ export default function Profile() {
           {/* Logout */}
           <button
             onClick={logout}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-500 dark:text-white/50 hover:bg-slate-100 dark:bg-white/5 hover:text-slate-900 dark:text-white transition-all"
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-500 dark:text-white/50 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all"
           >
             <LogOut className="w-4 h-4 flex-shrink-0" />
             Logout
@@ -524,7 +524,7 @@ export default function Profile() {
                 onClick={() => setActiveTab(id)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm whitespace-nowrap transition-all ${
                   activeTab === id
-                    ? 'bg-[#7C3AED] text-slate-900 dark:text-white'
+                    ? 'bg-[#7C3AED] text-white'
                     : 'bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60'
                 }`}
               >

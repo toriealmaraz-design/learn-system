@@ -344,14 +344,14 @@ export default function NexaWidget() {
             <div className="flex items-center gap-1">
               <button
                 onClick={handleMinimize}
-                className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:bg-white/10 transition-colors"
+                className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
                 title="Minimize"
               >
                 <Minus className="w-4 h-4" />
               </button>
               <button
                 onClick={handleClose}
-                className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:bg-white/10 transition-colors"
+                className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
                 title="Close"
               >
                 <X className="w-4 h-4" />
@@ -381,7 +381,7 @@ export default function NexaWidget() {
                     <button
                       key={q}
                       onClick={() => sendMessage(q)}
-                      className="text-[11px] px-3 py-1.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:bg-white/10 transition-colors"
+                      className="text-[11px] px-3 py-1.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
                     >
                       {q}
                     </button>
@@ -400,7 +400,7 @@ export default function NexaWidget() {
                 <div
                   className={`max-w-[85%] px-3 py-2.5 rounded-2xl text-sm leading-relaxed ${
                     msg.role === 'user'
-                      ? 'bg-[#7C3AED] text-slate-900 dark:text-white rounded-tr-md'
+                      ? 'bg-[#7C3AED] text-white rounded-tr-md'
                       : 'bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white/90 rounded-tl-md'
                   }`}
                 >
@@ -443,8 +443,8 @@ export default function NexaWidget() {
               className={`
                 w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors
                 ${isListening
-                  ? 'bg-red-500 hover:bg-red-600 text-slate-900 dark:text-white'
-                  : 'bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-white/60 border border-slate-200 dark:border-white/10'}
+                  ? 'bg-red-500 hover:bg-red-600 text-white'
+                  : 'bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-600 dark:text-white/60 border border-slate-200 dark:border-white/10'}
               `}
               title={isListening ? 'Stop listening' : 'Speak to Nexa'}
             >

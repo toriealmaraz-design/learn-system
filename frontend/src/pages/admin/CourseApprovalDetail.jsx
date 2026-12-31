@@ -114,7 +114,7 @@ function ActionModal({ title, children, onClose }) {
       <div className="relative bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-2xl p-6 w-full max-w-md shadow-2xl">
         <div className="flex items-center justify-between mb-5">
           <h3 className="text-lg font-bold text-slate-900 dark:text-white">{title}</h3>
-          <button onClick={onClose} className="text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors">
+          <button onClick={onClose} className="text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -271,7 +271,7 @@ export default function CourseApprovalDetail() {
       <div className="mb-6">
         <Link
           to="/admin/staging"
-          className="inline-flex items-center gap-2 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:text-white transition-colors text-sm mb-4"
+          className="inline-flex items-center gap-2 text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white transition-colors text-sm mb-4"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Staging Queue
@@ -446,7 +446,7 @@ export default function CourseApprovalDetail() {
           <button
             onClick={handleReject}
             disabled={submitting}
-            className="w-full py-3 bg-red-600 text-slate-900 dark:text-white text-sm font-semibold rounded-xl hover:bg-red-700 disabled:opacity-50 transition-colors"
+            className="w-full py-3 bg-red-600 text-white text-sm font-semibold rounded-xl hover:bg-red-700 disabled:opacity-50 transition-colors"
           >
             {submitting ? 'Rejecting...' : 'Confirm Rejection'}
           </button>

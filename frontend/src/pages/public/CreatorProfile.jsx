@@ -158,7 +158,7 @@ export default function CreatorProfile() {
         {/* Back */}
         <Link
           to="/courses"
-          className="inline-flex items-center gap-2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors mb-6 text-sm"
+          className="inline-flex items-center gap-2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors mb-6 text-sm"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Catalog

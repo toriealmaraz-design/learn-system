@@ -143,14 +143,14 @@ export default function UserGrid() {
               <button
                 onClick={() => setPage(p => Math.max(1, p - 1))}
                 disabled={page <= 1}
-                className="px-3 py-1.5 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm rounded-lg hover:bg-slate-100 dark:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-3 py-1.5 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Previous
               </button>
               <button
                 onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                 disabled={page >= totalPages}
-                className="px-3 py-1.5 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm rounded-lg hover:bg-slate-100 dark:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-3 py-1.5 bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white text-sm rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 Next
               </button>

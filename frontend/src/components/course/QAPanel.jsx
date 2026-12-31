@@ -150,7 +150,7 @@ export default function QAPanel({ lessonId, courseCreatorId, onClose }) {
     <div className="flex flex-col h-full">
       <div className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-white/5">
         <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2"><MessageCircle className="w-4 h-4" />Questions & Answers</h3>
-        {onClose && <button onClick={onClose} className="text-slate-300 dark:text-white/30 hover:text-slate-900 dark:text-white text-xl leading-none">&times;</button>}
+        {onClose && <button onClick={onClose} className="text-slate-300 dark:text-white/30 hover:text-slate-900 dark:hover:text-white text-xl leading-none">&times;</button>}
       </div>
 
       <div className="flex-1 overflow-y-auto p-4 space-y-3">

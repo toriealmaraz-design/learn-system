@@ -53,8 +53,8 @@ export default function CourseDetail() {
             <span className="text-lg font-bold">NexusLearn</span>
           </Link>
           <nav className="flex items-center gap-4 ml-auto">
-            <Link to="/login" className="text-sm text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white">Sign In</Link>
-            <Link to="/register" className="text-sm bg-[#7C3AED] text-slate-900 dark:text-white px-3 py-1.5 rounded-nexuslearn hover:bg-[#6D28D9]">Get Started</Link>
+            <Link to="/login" className="text-sm text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white">Sign In</Link>
+            <Link to="/register" className="text-sm bg-[#7C3AED] text-white px-3 py-1.5 rounded-nexuslearn hover:bg-[#6D28D9]">Get Started</Link>
           </nav>
         </div>
       </header>
@@ -63,7 +63,7 @@ export default function CourseDetail() {
       <div className="bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white">
         <div className="max-w-4xl mx-auto px-6 py-12">
           {/* Back */}
-          <Link to="/courses" className="text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white mb-6 inline-block">← Back to Catalog</Link>
+          <Link to="/courses" className="text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white mb-6 inline-block">← Back to Catalog</Link>
 
           {/* Trailer video */}
           <div className="aspect-video bg-white dark:bg-[#1E293B] rounded-2xl overflow-hidden mb-8 shadow-card-lg">
@@ -114,7 +114,7 @@ export default function CourseDetail() {
             )}
             <button
               onClick={() => openCheckout(course)}
-              className="bg-[#7C3AED] text-slate-900 dark:text-white px-8 py-3 rounded-nexuslearn font-bold text-lg hover:bg-[#6D28D9] active:scale-[0.98] transition-all duration-150 shadow-lg shadow-[#7C3AED]/20"
+              className="bg-[#7C3AED] text-white px-8 py-3 rounded-nexuslearn font-bold text-lg hover:bg-[#6D28D9] active:scale-[0.98] transition-all duration-150 shadow-lg shadow-[#7C3AED]/20"
             >
               Buy Now
             </button>

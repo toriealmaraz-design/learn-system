@@ -100,7 +100,7 @@ export default function NexaChatHistory() {
     <div className="max-w-4xl mx-auto p-4 md:p-6">
       <div className="flex items-center gap-3 mb-6">
         {activeConv && (
-          <button onClick={() => setActiveConv(null)} className="text-slate-400 dark:text-white/40 hover:text-slate-900 dark:text-white transition-colors">
+          <button onClick={() => setActiveConv(null)} className="text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors">
             <ChevronLeft className="w-5 h-5" />
           </button>
         )}
@@ -128,7 +128,7 @@ export default function NexaChatHistory() {
               conversations.map(conv => (
                 <div key={conv.id}
                   onClick={() => openConversation(conv)}
-                  className="flex items-center gap-3 px-4 py-3 bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:bg-white/10 rounded-xl cursor-pointer transition-colors group">
+                  className="flex items-center gap-3 px-4 py-3 bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 rounded-xl cursor-pointer transition-colors group">
                   <MessageSquare className="w-4 h-4 text-slate-300 dark:text-white/30 flex-shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-slate-900 dark:text-white font-medium truncate">{conv.title || 'Untitled'}</p>
@@ -168,7 +168,7 @@ export default function NexaChatHistory() {
                     <div className={`max-w-[75%] ${msg.role === 'user' ? 'items-end' : 'items-start'} flex flex-col gap-1`}>
                       <div className={`px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
                         msg.role === 'user'
-                          ? 'bg-[#7C3AED] text-slate-900 dark:text-white rounded-tr-sm'
+                          ? 'bg-[#7C3AED] text-white rounded-tr-sm'
                           : 'bg-slate-200 dark:bg-white/10 text-slate-800 dark:text-white/80 rounded-tl-sm'
                       }`}>
                         {msg.content}

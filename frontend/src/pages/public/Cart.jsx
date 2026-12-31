@@ -152,7 +152,7 @@ function OrderSummary({ subtotal, platformFee, total, coupon, onCouponChange, on
           <button
             onClick={handleApply}
             disabled={applying || applied || !coupon.trim()}
-            className="px-4 py-2.5 bg-slate-200 dark:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 text-sm rounded-xl hover:bg-white/15 hover:text-slate-900 dark:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+            className="px-4 py-2.5 bg-slate-200 dark:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 text-sm rounded-xl hover:bg-white/15 hover:text-slate-900 dark:hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
           >
             {applying ? <Loader2 className="w-4 h-4 animate-spin" /> : applied ? 'Applied' : 'Apply'}
           </button>
@@ -274,7 +274,7 @@ export default function CartPage() {
               <div className="mt-6">
                 <Link
                   to="/courses"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white hover:border-white/20 rounded-xl text-sm transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:border-white/20 rounded-xl text-sm transition-all"
                 >
                   Continue Shopping
                 </Link>

@@ -57,7 +57,7 @@ function NexaChatBubble() {
       {/* Chat toggle — sticky, reachable, ≥44x44px on touch */}
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-40 w-14 h-14 sm:w-12 sm:h-12 bg-[#7C3AED] text-slate-900 dark:text-white rounded-full shadow-nexa-fab hover:bg-[#6D28D9] transition-colors flex items-center justify-center"
+        className="fixed bottom-6 right-6 z-40 w-14 h-14 sm:w-12 sm:h-12 bg-[#7C3AED] text-white rounded-full shadow-nexa-fab hover:bg-[#6D28D9] transition-colors flex items-center justify-center"
         aria-label="Open Nexa chat"
       >
         <Sparkles className="w-5 h-5" />
@@ -76,7 +76,7 @@ function NexaChatBubble() {
               </div>
               <button
                 onClick={() => setOpen(false)}
-                className="w-7 h-7 flex items-center justify-center rounded-full text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:bg-white/10 transition-colors"
+                className="w-7 h-7 flex items-center justify-center rounded-full text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
                 aria-label="Close chat"
               >
                 <XCircle className="w-4 h-4" />
@@ -125,7 +125,7 @@ function NexaChatBubble() {
             <button
               onClick={sendMessage}
               disabled={!message.trim() || loading}
-              className="w-10 h-10 sm:w-8 sm:h-8 bg-[#7C3AED] text-slate-900 dark:text-white rounded-xl hover:bg-[#6D28D9] transition-colors disabled:opacity-40 flex items-center justify-center shrink-0"
+              className="w-10 h-10 sm:w-8 sm:h-8 bg-[#7C3AED] text-white rounded-xl hover:bg-[#6D28D9] transition-colors disabled:opacity-40 flex items-center justify-center shrink-0"
               aria-label="Send message"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M12 19V5m-7 7l7-7 7 7"/></svg>
@@ -176,9 +176,9 @@ export default function Landing() {
 
             {/* Desktop nav */}
             <nav className="hidden md:flex items-center gap-1">
-              <Link to="/catalog" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 rounded-lg transition-colors">Browse</Link>
-              <Link to="/courses" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 rounded-lg transition-colors">Courses</Link>
-              <Link to="/about" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 rounded-lg transition-colors">About</Link>
+              <Link to="/catalog" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors">Browse</Link>
+              <Link to="/courses" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors">Courses</Link>
+              <Link to="/about" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors">About</Link>
             </nav>
 
             {/* Right actions */}
@@ -190,12 +190,12 @@ export default function Landing() {
               >
                 {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               </button>
-              <Link to="/login" className="text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white transition-colors hidden sm:inline-flex">
+              <Link to="/login" className="text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white transition-colors hidden sm:inline-flex">
                 Sign In
               </Link>
               <Link
                 to="/register"
-                className="bg-[#7C3AED] text-slate-900 dark:text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-[#6D28D9] transition-colors whitespace-nowrap flex items-center gap-1.5"
+                className="bg-[#7C3AED] text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-[#6D28D9] transition-colors whitespace-nowrap flex items-center gap-1.5"
               >
                 <ArrowRight className="w-4 h-4" />
                 Get Started
@@ -203,7 +203,7 @@ export default function Landing() {
 
               {/* Mobile hamburger */}
               <button
-                className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 transition-colors"
+                className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
                 onClick={() => setMenuOpen(v => !v)}
                 aria-label="Toggle menu"
               >
@@ -216,12 +216,12 @@ export default function Landing() {
         {/* Mobile drawer — stacks below header, full width, scrollable */}
         {menuOpen && (
           <div className="md:hidden bg-slate-50 dark:bg-[#0F172A] border-t border-slate-200 dark:border-white/5 px-4 py-4 space-y-1 max-w-7xl mx-auto">
-            <Link to="/catalog" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 transition-colors">Browse</Link>
-            <Link to="/courses" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 transition-colors">Courses</Link>
-            <Link to="/about" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-white/5 transition-colors">About</Link>
+            <Link to="/catalog" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Browse</Link>
+            <Link to="/courses" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Courses</Link>
+            <Link to="/about" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">About</Link>
             <div className="pt-3 border-t border-slate-200 dark:border-white/5 flex gap-2">
-              <Link to="/login" className="flex-1 text-center text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:text-white py-2 rounded-lg transition-colors">Sign In</Link>
-              <Link to="/register" className="flex-1 text-center text-sm bg-[#7C3AED] text-slate-900 dark:text-white py-2 rounded-lg hover:bg-[#6D28D9] transition-colors">Get Started</Link>
+              <Link to="/login" className="flex-1 text-center text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white py-2 rounded-lg transition-colors">Sign In</Link>
+              <Link to="/register" className="flex-1 text-center text-sm bg-[#7C3AED] text-white py-2 rounded-lg hover:bg-[#6D28D9] transition-colors">Get Started</Link>
             </div>
           </div>
         )}
@@ -286,11 +286,11 @@ export default function Landing() {
 
               {/* CTAs */}
               <div className="flex flex-wrap gap-2.5">
-                <Link to="/login" className="bg-[#7C3AED] text-slate-900 dark:text-white px-5 py-3 rounded-xl font-semibold hover:bg-[#6D28D9] transition-colors flex items-center gap-2 inline-flex shadow-lg shadow-[#7C3AED]/20">
+                <Link to="/login" className="bg-[#7C3AED] text-white px-5 py-3 rounded-xl font-semibold hover:bg-[#6D28D9] transition-colors flex items-center gap-2 inline-flex shadow-lg shadow-[#7C3AED]/20">
                   <ArrowRight className="w-4 h-4" />
                   Sign In
                 </Link>
-                <Link to="/register?role=STUDENT" className="border border-white/30 text-slate-900 dark:text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-200 dark:bg-white/10 transition-colors flex items-center gap-2">
+                <Link to="/register?role=STUDENT" className="border border-white/30 text-slate-900 dark:text-white px-5 py-3 rounded-xl font-semibold hover:bg-slate-200 dark:hover:bg-white/10 transition-colors flex items-center gap-2">
                   <BookOpen className="w-4 h-4" />
                   Start Learning
                 </Link>
@@ -333,7 +333,7 @@ export default function Landing() {
               </div>
               <Link
                 to="/courses"
-                className="bg-[#7C3AED] text-slate-900 dark:text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-[#6D28D9] transition-colors whitespace-nowrap"
+                className="bg-[#7C3AED] text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-[#6D28D9] transition-colors whitespace-nowrap"
               >
                 Browse Catalog
               </Link>
@@ -472,7 +472,7 @@ function CourseCard({ course }) {
 
         <button
           onClick={() => setShowCheckout(true)}
-          className="w-full bg-[#7C3AED] text-slate-900 dark:text-white py-2.5 rounded-xl font-semibold hover:bg-[#6D28D9] active:scale-[0.98] transition-all duration-150 text-sm"
+          className="w-full bg-[#7C3AED] text-white py-2.5 rounded-xl font-semibold hover:bg-[#6D28D9] active:scale-[0.98] transition-all duration-150 text-sm"
         >
           {course.status === 'PUBLISHED' ? 'View Course & Buy' : `Course (${course.status.replace('_', ' ')})`}
         </button>
@@ -525,7 +525,7 @@ function CheckoutModal({ course, onClose }) {
             {course.type === 'IN_PERSON_LAB' ? 'Check your email for venue details and lab dates.' : 'Start learning in your Student Dashboard.'}
           </p>
           <div className="flex flex-col gap-2">
-            <Link to="/student" className="bg-[#7C3AED] text-slate-900 dark:text-white text-center py-2.5 rounded-xl font-semibold hover:bg-[#6D28D9] transition-colors">
+            <Link to="/student" className="bg-[#7C3AED] text-white text-center py-2.5 rounded-xl font-semibold hover:bg-[#6D28D9] transition-colors">
               Go to Student Dashboard
             </Link>
             <button onClick={onClose} className="text-sm text-slate-500 hover:text-slate-700 transition-colors">Close</button>
@@ -623,7 +623,7 @@ function CheckoutModal({ course, onClose }) {
 
           <button
             onClick={handleSubmit} disabled={processing}
-            className="w-full bg-emerald-600 text-slate-900 dark:text-white py-3 rounded-xl font-bold text-base hover:bg-emerald-500 active:scale-[0.98] transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold text-base hover:bg-emerald-500 active:scale-[0.98] transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {processing ? (
               <>
