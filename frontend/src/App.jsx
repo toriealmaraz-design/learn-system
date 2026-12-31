@@ -111,7 +111,7 @@ function StudentLayout({ children }) {
     { href: '/nexa', icon: Brain, label: 'Nexa AI' },
   ];
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white flex flex-col md:flex-row">
       {/* Desktop sidebar */}
       <div className="hidden md:flex">
         <aside className="w-60 min-h-screen bg-slate-100 dark:bg-[#0B1120] border-r border-slate-200 dark:border-white/5 flex flex-col flex-shrink-0">
@@ -144,7 +144,7 @@ function StudentLayout({ children }) {
           </button>
         </div>
       </header>
-      <main className="md:ml-0 p-4 md:p-6 pb-24 md:pb-6 overflow-auto">
+      <main className="flex-1 p-4 md:p-6 pb-24 md:pb-6 overflow-auto">
         <Suspense fallback={<PageLoader />}>{children}</Suspense>
       </main>
       {/* Mobile bottom nav */}
@@ -197,7 +197,7 @@ function AdminLayout({ children }) {
     { href: '/profile', icon: User, label: 'Profile' },
   ];
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white flex flex-col md:flex-row">
       {/* Desktop sidebar */}
       <div className="hidden md:flex">
         <aside className="w-60 min-h-screen bg-slate-100 dark:bg-[#0B1120] border-r border-slate-200 dark:border-white/5 flex flex-col flex-shrink-0">
@@ -230,7 +230,7 @@ function AdminLayout({ children }) {
           </button>
         </div>
       </header>
-      <main className="p-4 md:p-6 pb-24 md:pb-6 overflow-auto">
+      <main className="flex-1 p-4 md:p-6 pb-24 md:pb-6 overflow-auto">
         <Suspense fallback={<PageLoader />}>{children}</Suspense>
       </main>
       {/* Mobile bottom nav (scrollable) */}
