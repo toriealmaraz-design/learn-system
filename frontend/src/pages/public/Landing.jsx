@@ -288,7 +288,7 @@ export default function Landing() {
 
               {/* CTAs */}
               <div className="flex flex-wrap gap-2.5">
-                <Link to="/register?role=CREATOR" className="bg-[#7C3AED] text-white px-5 py-3 rounded-xl font-semibold hover:bg-[#6D28D9] transition-colors flex items-center gap-2 inline-flex shadow-lg shadow-[#7C3AED]/20">
+                <Link to="/login" className="bg-[#7C3AED] text-white px-5 py-3 rounded-xl font-semibold hover:bg-[#6D28D9] transition-colors flex items-center gap-2 inline-flex shadow-lg shadow-[#7C3AED]/20">
                   <RotateCcw className="w-4 h-4" />
                   Create a Course
                 </Link>

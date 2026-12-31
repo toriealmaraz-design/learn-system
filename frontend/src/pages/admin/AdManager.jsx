@@ -153,7 +153,7 @@ function AdModal({ form, setForm, saving, error, onSave, onClose, isEditing }) {
                 value={form.targetRoles}
                 onChange={e => setForm(f => ({ ...f, targetRoles: e.target.value }))}
                 className="w-full bg-white/5 border border-white/10 text-white text-sm px-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
-                placeholder="STUDENT,CREATOR (comma-sep)"
+                placeholder="STUDENT,ADMIN (comma-sep)"
               />
             </div>
 

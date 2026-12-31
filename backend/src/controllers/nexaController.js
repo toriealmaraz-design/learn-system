@@ -108,7 +108,7 @@ async function buildCreatorContext(userId) {
   const totalLessons = courses.reduce((sum, c) => sum + c.modules.reduce((s, m) => s + m.lessons.length, 0), 0);
 
   return {
-    role: 'CREATOR',
+    role: 'ADMIN',
     userId,
     summary: { totalCourses: courses.length, totalRevenue, totalSales, totalEnrollments, avgRating: avgRatingVal, totalLessons },
     courses: courses.map(c => ({
@@ -359,7 +359,6 @@ async function chat(req, res) {
       let systemContext;
       switch (userRole) {
         case 'ADMIN':     systemContext = await buildAdminContext(); break;
-        case 'CREATOR':   systemContext = await buildCreatorContext(userId); break;
         case 'STUDENT':   systemContext = await buildStudentContext(userId); break;
         default:
           return res.status(403).json({ success: false, statusCode: 403, error: 'FORBIDDEN', message: 'Invalid role for Nexa.' });

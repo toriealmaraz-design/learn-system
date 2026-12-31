@@ -60,17 +60,6 @@ async function nexaScopeMiddleware(req, res, next) {
         });
         break;
 
-      case 'CREATOR':
-        scopedContextData = await prisma.course.findMany({
-          where: { creatorId: decoded.userId },
-          include: {
-            orders: { where: { paymentStatus: 'SUCCESSFUL' } },
-            modules: { include: { lessons: true } },
-            swipeAssets: true,
-            reviews: true,
-          },
-        });
-        break;
 
       case 'ADMIN':
         // Full read access — global data

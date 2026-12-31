@@ -21,11 +21,6 @@ async function buildSystemContext(userId, role) {
         prisma.order.count({ where: { paymentStatus: 'SUCCESSFUL' } }),
       ]);
       lines.push(`[PLATFORM] Total users: ${userCount}, Total courses: ${courseCount}, Successful orders: ${orderCount}.`);
-    } else if (role === 'CREATOR') {
-      const courses = await prisma.course.findMany({ where: { creatorId: userId }, select: { id: true, title: true, status: true, priceGhs: true, enrolledCount: { select: { _count: { select: { id: true } } } } } });
-      const earnings = await prisma.order.aggregate({ where: { course: { creatorId: userId }, paymentStatus: 'SUCCESSFUL' }, _sum: { creatorShareGhs: true } });
-      lines.push(`[COURSES] You have ${courses.length} course(s). Total earnings: GH₵${(earnings._sum.creatorShareGhs || 0).toFixed(2)}.`);
-      for (const c of courses.slice(0, 5)) lines.push(` - "${c.title}" (${c.status}, GHS${c.priceGhs}, ${c._count?.id || 0} enrolled)`);
     } else if (role === 'STUDENT') {
       const enrollments = await prisma.enrollment.findMany({ where: { studentId: userId }, include: { course: { select: { title: true } } } });
       const completed = enrollments.filter(e => e.progress >= 100).length;

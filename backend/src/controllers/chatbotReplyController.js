@@ -108,8 +108,8 @@ async function seedReplies(req, res) {
         enabled: true,
       },
       {
-        key: 'CREATOR_HOW_TO',
-        role: 'CREATOR',
+        key: 'ADMIN_HOW_TO',
+        role: 'ADMIN',
         trigger: 'create course,make course,upload,publish,teach,start creating',
         question: 'How do I create a course?',
         answer: "To create a course on NexusLearn: 1) Go to 'Create Course' from your dashboard. 2) Add your course title, description, and price in GH₵. 3) Upload a 30-90 second teaser video. 4) Add modules and lessons. 5) Submit for review. Your course goes live after NexusLearn admin approval. Need help with a specific step?",
