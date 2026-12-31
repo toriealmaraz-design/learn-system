@@ -294,12 +294,12 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
 
     setLoading(true);
 
-    const fetchAll = axios.get(`${API}/courses`, {
+    const fetchAll = axios.get(`/courses`, {
       cancelToken: cancel.token,
     });
 
     const fetchMine = isStudent
-      ? axios.get(`${API}/orders/my-orders`, {
+      ? axios.get(`/orders/my-orders`, {
           headers,
           cancelToken: cancel.token,
         })

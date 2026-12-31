@@ -283,7 +283,7 @@ export default function CoursePlayer() {
   useEffect(() => {
     if (!courseId) return;
     setLoading(true);
-    axios.get(`${API_BASE}/courses/${courseId}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
+    axios.get(`/courses/${courseId}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
       .then(res => {
         setCourse(res.data.data);
         setCurrentLesson(res.data.data.modules?.[0]?.lessons?.[0] || null);

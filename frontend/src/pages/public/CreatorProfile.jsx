@@ -106,8 +106,8 @@ export default function CreatorProfile() {
 
     // Try to fetch creator info and their courses in parallel
     axios.all([
-      axios.get(`${API}/creators/${creatorId}`).catch(() => ({ data: { data: null } })),
-      axios.get(`${API}/creators/${creatorId}/courses`).catch(() => ({ data: { data: [] } })),
+      axios.get(`/creators/${creatorId}`).catch(() => ({ data: { data: null } })),
+      axios.get(`/creators/${creatorId}/courses`).catch(() => ({ data: { data: [] } })),
     ]).then(axios.spread((creatorRes, coursesRes) => {
       const creatorData = creatorRes.data?.data;
       if (!creatorData) {

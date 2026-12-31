@@ -109,7 +109,7 @@ function ReviewForm({ courseId, onSuccess }) {
     setSubmitting(true);
     try {
       await axios.post(
-        `${API}/courses/${courseId}/reviews`,
+        `/courses/${courseId}/reviews`,
         { rating, comment: comment.trim() },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -219,8 +219,8 @@ export default function CourseReviews() {
     if (!courseId) return;
 
     axios.all([
-      axios.get(`${API}/courses/${courseId}`),
-      axios.get(`${API}/courses/${courseId}/reviews`, { headers: token ? { Authorization: `Bearer ${token}` } : {} }).catch(() => ({ data: { data: [] } })),
+      axios.get(`/courses/${courseId}`),
+      axios.get(`/courses/${courseId}/reviews`, { headers: token ? { Authorization: `Bearer ${token}` } : {} }).catch(() => ({ data: { data: [] } })),
     ]).then(axios.spread((courseRes, reviewsRes) => {
       setCourse(courseRes.data.data);
       setReviews(reviewsRes.data.data || []);
@@ -229,7 +229,7 @@ export default function CourseReviews() {
 
   const handleReviewSuccess = () => {
     // Refresh reviews
-    axios.get(`${API}/courses/${courseId}/reviews`, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
+    axios.get(`/courses/${courseId}/reviews`, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
       .then(res => setReviews(res.data.data || []))
       .catch(() => {});
   };

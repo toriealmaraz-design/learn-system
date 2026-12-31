@@ -61,7 +61,7 @@ export default function Certificate() {
 
     const fetchCertificate = async () => {
       try {
-        const res = await axios.get(`${API}/certificates/${courseId}`, {
+        const res = await axios.get(`/certificates/${courseId}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         setCertificate(res.data?.data || null);
