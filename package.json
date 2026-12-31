@@ -5,9 +5,9 @@
   "scripts": {
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:backend": "cd backend && node --watch src/server.js",
-    "dev:frontend": "cd frontend && npm run dev",
-    "build": "cd frontend && npm run build",
-    "preview": "cd frontend && npm run preview"
+    "dev:frontend": "cd frontend && (test -x node_modules/.bin/vite || npm install) && npm run dev",
+    "build": "cd frontend && (test -x node_modules/.bin/vite || npm install) && npm run build",
+    "preview": "cd frontend && (test -x node_modules/.bin/vite || npm install) && npm run preview"
   },
   "dependencies": {
     "concurrently": "^10.0.5"
