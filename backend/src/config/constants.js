@@ -6,11 +6,8 @@
 const { platform } = require('./env');
 
 module.exports = {
-  // Payment channels
+  // Payment channels (mobile money removed for now)
   PAYMENT_CHANNELS: {
-    MOMO_MTN: 'MOMO_MTN',
-    MOMO_TELECEL: 'MOMO_TELECEL',
-    MOMO_AT: 'MOMO_AT',
     CARD_SIMULATED: 'CARD_SIMULATED',
   },
 

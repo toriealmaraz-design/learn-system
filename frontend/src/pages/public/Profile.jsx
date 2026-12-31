@@ -396,14 +396,14 @@ function BillingTab() {
           <CreditCard className="w-6 h-6 text-slate-400 dark:text-white/40" />
         </div>
         <p className="text-sm text-slate-500 dark:text-white/50">No payment method on file</p>
-        <p className="text-xs text-slate-300 dark:text-white/30 mt-1">Add a mobile money account to receive payouts</p>
+        <p className="text-xs text-slate-300 dark:text-white/30 mt-1">Add a payment account to receive payouts</p>
         <button
           type="button"
           onClick={() => alert('Add payment method coming soon')}
           className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 bg-[#7C3AED] hover:bg-[#6D28D9] text-slate-900 dark:text-white text-sm font-medium rounded-lg transition-colors"
         >
           <CreditCard className="w-4 h-4" />
-          Add Mobile Money Account
+          Add Payment Account
         </button>
       </div>
     </div>

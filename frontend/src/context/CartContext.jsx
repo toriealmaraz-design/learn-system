@@ -32,7 +32,7 @@ export function CartProvider({ children }) {
     studentEmail: '',
     studentName: '',
     studentPhone: '',
-    paymentChannel: 'MOMO_MTN',
+    paymentChannel: 'CARD_SIMULATED',
   });
   const [checkingOut, setCheckingOut] = useState(false);
   const [checkoutError, setCheckoutError] = useState(null);
@@ -108,7 +108,7 @@ export function CartProvider({ children }) {
       studentEmail: '',
       studentName: '',
       studentPhone: '',
-      paymentChannel: 'MOMO_MTN',
+      paymentChannel: 'CARD_SIMULATED',
     });
     setCheckoutError(null);
   }, []);

@@ -41,7 +41,7 @@ async function checkout(req, res) {
       studentName,
       studentPhone,
       includeOrderBump = false,
-      paymentChannel = 'MOMO_MTN',
+      paymentChannel = 'CARD_SIMULATED',
     } = req.body;
 
     // ── Validate inputs ──

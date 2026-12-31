@@ -69,7 +69,10 @@ async function main() {
     { title: 'Basic English', slug: 'basic-english', desc: 'Core English reading, writing, and communication skills.' },
     { title: 'Basic Math', slug: 'basic-math', desc: 'Fundamental arithmetic, algebra, and problem solving.' },
     { title: 'Basic Science', slug: 'basic-science', desc: 'Introduction to science concepts and experiments.' },
-    { title: 'Basic Mathematics', slug: 'basic-mathematics', desc: 'Deeper mathematics foundations and applications.' },
+    { title: 'Basic Computer Skills', slug: 'basic-computer-skills', desc: 'Computer basics: hardware, software, typing, and safe internet use.' },
+    { title: 'Digital Literacy', slug: 'digital-literacy', desc: 'Using digital tools, search, and online safety for everyday learning.' },
+    { title: 'Introduction to Artificial Intelligence', slug: 'intro-to-ai', desc: 'What AI is, how it helps learning, and using AI tools responsibly.' },
+    { title: 'Coding Fundamentals for Kids', slug: 'coding-fundamentals-kids', desc: 'Logic, sequences, and simple programming concepts for children.' },
   ];
 
   for (const subj of basicSubjects) {

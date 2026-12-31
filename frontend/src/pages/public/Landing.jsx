@@ -441,7 +441,7 @@ function CourseCard({ course }) {
 
 // ─── Checkout Modal (Inline) ───────────────────────────────────────────────
 function CheckoutModal({ course, onClose }) {
-  const [form, setForm] = useState({ email: '', name: '', phone: '', channel: 'MOMO_MTN', bump: false });
+  const [form, setForm] = useState({ email: '', name: '', phone: '', channel: 'CARD_SIMULATED', bump: false });
   const [processing, setProcessing] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState(null);
@@ -546,7 +546,7 @@ function CheckoutModal({ course, onClose }) {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Phone (for MoMo)</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Phone</label>
               <input
                 type="tel" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))}
                 className="w-full px-4 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
@@ -557,11 +557,9 @@ function CheckoutModal({ course, onClose }) {
 
           <div className="mb-6">
             <label className="block text-sm font-medium text-slate-700 mb-3">Payment Method</label>
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2">
               {[
-                { value: 'MOMO_MTN', label: 'MTN MoMi', color: '#ffcc00' },
-                { value: 'MOMO_TELECEL', label: 'Telecel', color: '#e60000' },
-                { value: 'CARD_SIMULATED', label: 'Card', color: '#1e293b' },
+                { value: 'CARD_SIMULATED', label: 'Card (simulated)', color: '#1e293b' },
               ].map(ch => (
                 <label
                   key={ch.value} className={`relative flex flex-col items-center p-3 rounded-xl border-2 cursor-pointer transition-all
@@ -593,7 +591,7 @@ function CheckoutModal({ course, onClose }) {
               </>
             )}
           </button>
-          <p className="text-xs text-slate-400 text-center mt-3">Secured with simulated MoMo processing. No real payment required.</p>
+          <p className="text-xs text-slate-400 text-center mt-3">Secured with simulated card processing. No real payment required.</p>
         </div>
       </div>
     </div>
