@@ -65,9 +65,15 @@ async function requestPayout(req, res) {
       });
     }
 
-    // Compute cleared balance
-    const commissions = [];
-    const totalEarned = 0;
+    // Compute cleared balance from creator earnings on successful orders
+    const agg = await prisma.order.aggregate({
+      where: {
+        paymentStatus: 'SUCCESSFUL',
+        course: { creatorId: req.user.userId },
+      },
+      _sum: { creatorShareGhs: true },
+    });
+    const totalEarned = agg._sum.creatorShareGhs || 0;
 
     // Subtract already-paid-out amounts (COMPLETED payouts)
     const paidOut = await prisma.payout.findMany({
@@ -139,8 +145,14 @@ async function requestPayout(req, res) {
 // GET /api/v1/payouts/balance
 async function getBalance(req, res) {
   try {
-    const commissions = [];
-    const totalEarned = 0;
+    const agg = await prisma.order.aggregate({
+      where: {
+        paymentStatus: 'SUCCESSFUL',
+        course: { creatorId: req.user.userId },
+      },
+      _sum: { creatorShareGhs: true },
+    });
+    const totalEarned = agg._sum.creatorShareGhs || 0;
 
     const paidOut = await prisma.payout.findMany({
       where: {

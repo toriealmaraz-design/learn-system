@@ -161,7 +161,7 @@ async function matchReply(prompt, userRole, pageContext = null) {
     '/creator/course/new': ['upload', 'new course', 'create course', 'add lesson', 'add section'],
     '/creator/assets':     ['asset', 'media', 'upload', 'video', 'image', 'file'],
     '/creator/analytics':  ['analytics', 'stats', 'performance', 'revenue', 'students'],
-    '/creator/earnings':   ['earning', 'payout', 'withdraw', 'commission', 'payment'],
+    '/creator/earnings':   ['earning', 'payout', 'withdraw', 'payment'],
     '/creator/staging':    ['staging', 'pending', 'review', 'approve', 'submit'],
     '/admin/staging':      ['staging', 'pending', 'review', 'approve', 'reject', 'course'],
     '/admin/users':        ['user', 'creator', 'student', 'role'],

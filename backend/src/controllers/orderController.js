@@ -170,7 +170,6 @@ async function checkout(req, res) {
             totalPaidGhs: totalAmount,
             breakdown: {
               platformFeeGhs: platformFee,
-              commissionGhs: 0,
               creatorNetGhs: creatorShare,
             },
           },
@@ -260,7 +259,6 @@ async function checkout(req, res) {
           totalPaidGhs: totalAmount,
           breakdown: {
             platformFeeGhs: platformFee,
-            commissionGhs: 0,
             creatorNetGhs: creatorShare,
           },
         },

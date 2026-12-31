@@ -140,7 +140,6 @@ export default function NexaWidget() {
         '/':              { page: 'Public Landing', note: 'Explore and enroll in courses' },
         '/student':       { page: 'Student Dashboard', note: 'Overview: enrolled courses, progress, recommendations' },
         '/student/courses':{ page: 'My Courses', note: 'All enrolled courses with progress tracking' },
-        '/student/earnings':{ page: 'Earnings', note: 'Rewards and earnings from course referrals' },
         '/cart':          { page: 'Shopping Cart', note: 'Courses ready for checkout' },
         '/checkout':      { page: 'Checkout', note: 'Payment and enrollment' },
         '/course/:id':    { page: 'Course Detail', note: 'Course info, curriculum, enrollment' },

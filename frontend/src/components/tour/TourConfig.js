@@ -44,17 +44,6 @@ export const TOUR_STEPS = {
       icon: 'Play',
     },
     {
-      id: 'student-earnings',
-      route: '/student/profile',
-      selector: '[data-tour="student-profile-stats"]',
-      title: 'Referral Rewards — Earn While You Learn',
-      subtitle: 'Rewards',
-      body: 'Share your unique referral link with friends. When they enroll in a course, you earn a commission credited to your balance. Check your referral link and earnings stats in your Profile page. Request a payout once you reach the minimum threshold.',
-      hint: 'Your referral link is on your Profile page — share it on WhatsApp to start earning!',
-      position: 'right',
-      icon: 'DollarSign',
-    },
-    {
       id: 'student-profile',
       route: '/student/profile',
       selector: '[data-tour="student-profile-stats"]',

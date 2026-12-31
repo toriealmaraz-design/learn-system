@@ -36,19 +36,9 @@ module.exports = {
     RELEASED: 'RELEASED',
   },
 
-  // Commission statuses (September 2026)
-  COMMISSION_STATUSES: {
-    PENDING: 'PENDING',
-    CLEARED: 'CLEARED',
-    FLAGGED: 'FLAGGED',
-  },
-
   // Revenue split defaults
   PLATFORM_FEE_RATE: platform.feeRate,        // 10% digital default
   LAB_PLATFORM_FEE_RATE: platform.labFeeRate, // 15% in-person lab default
-
-  // Commission clearing
-  REFUND_WINDOW_HOURS: 7 * 24, // 7 days
 
   // Min payout threshold
   MIN_PAYOUT_THRESHOLD_GHS: 50.00,
