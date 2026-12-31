@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "(test -x node_modules/.bin/vite || npm install) && vite --port 5173 --host 127.0.0.1",
-    "build": "(test -x node_modules/.bin/vite || npm install) && vite build",
-    "preview": "(test -x node_modules/.bin/vite || npm install) && vite preview",
+    "dev": "(test -x node_modules/.bin/vite || npm install) && npx vite --port 5173 --host 127.0.0.1",
+    "build": "(test -x node_modules/.bin/vite || npm install) && npx vite build",
+    "preview": "(test -x node_modules/.bin/vite || npm install) && npx vite preview",
     "lint": "eslint src --ext .jsx,.js"
   },
   "dependencies": {
