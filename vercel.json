@@ -4,6 +4,10 @@
   "outputDirectory": "frontend/dist",
   "installCommand": "npm install && cd backend && npm install",
   "framework": "vite",
+  "headers": [
+    { "source": "/index.html", "headers": [ { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" } ] },
+    { "source": "/assets/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" } ] }
+  ],
   "routes": [
     { "src": "/api/(.*)", "dest": "/api/index.js" },
     { "handle": "filesystem" },
