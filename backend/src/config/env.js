@@ -42,6 +42,10 @@ module.exports = {
     apiKey: process.env.NEXA_API_KEY || '',
   },
 
+  youtube: {
+    apiKey: process.env.YOUTUBE_API_KEY || '',
+  },
+
   payment: {
     gatewaySecret: process.env.PAYMENT_GATEWAY_SECRET || 'dev-gateway-secret',
   },

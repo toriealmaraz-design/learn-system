@@ -56,7 +56,7 @@ app.use('/api/v1/wishlist', require('./routes/wishlistRoutes'));
 app.use('/api/v1/notifications', require('./routes/notificationRoutes'));
 app.use('/api/v1/creators', require('./routes/creatorRoutes'));
 app.use('/api/v1/enrollments', require('./routes/progressRoutes'));
-app.use('/api/v1/certificates', require('./routes/certificateRoutes'));
+app.use('/api/v1/youtube', require('./routes/youtubeRoutes'));
 app.use('/api/v1/questions', require('./routes/questionRoutes'));
 app.use('/api/v1/nexa-chat', require('./routes/nexaChatRoutes'));
 

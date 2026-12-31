@@ -23,6 +23,9 @@ import {
   DollarSign,
   BookOpen,
   Layers,
+  Search,
+  ExternalLink,
+  Youtube,
 } from 'lucide-react';
 import { Skeleton } from '../../components/Skeleton';
 
@@ -244,6 +247,12 @@ function ModuleAccordion({ module, index, onUpdate, onDeleteLesson, onAddLesson,
                   placeholder={lesson.type === 'VIDEO' ? 'Video URL (YouTube, Vimeo...)' : lesson.type === 'QUIZ' ? 'Quiz ID or URL' : 'Text content URL'}
                   className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#7C3AED]"
                 />
+                {lesson.type === 'VIDEO' && (
+                  <YouTubeSearchPanel
+                    defaultQuery={lesson.title || form.title}
+                    onSelect={url => updateLesson(li, 'videoUrl', url)}
+                  />
+                )}
                 <div className="flex gap-3">
                   <input
                     type="text"
@@ -276,6 +285,116 @@ function ModuleAccordion({ module, index, onUpdate, onDeleteLesson, onAddLesson,
               <Trash2 className="w-3.5 h-3.5" />
               Delete Module
             </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─── YouTube Search Panel ─────────────────────────────────────
+function YouTubeSearchPanel({ defaultQuery = '', onSelect }) {
+  const [query, setQuery] = useState(defaultQuery);
+  const [results, setResults] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => { setQuery(defaultQuery); }, [defaultQuery]);
+
+  async function runSearch(e) {
+    if (e) e.preventDefault();
+    if (!query.trim()) return;
+    setLoading(true);
+    setError('');
+    setResults([]);
+    try {
+      const res = await api().get('/youtube/search', { params: { q: query.trim(), maxResults: 8 } });
+      setResults(res.data.data || []);
+      if (!res.data.data || res.data.data.length === 0) {
+        setError('No videos found. Try a different search.');
+      }
+    } catch (err) {
+      if (err.response?.status === 503) {
+        setError('YouTube search is not configured on the server. Set YOUTUBE_API_KEY, or paste a YouTube URL manually.');
+      } else {
+        setError(err.response?.data?.message || 'Search failed. You can still paste a YouTube URL manually.');
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="mt-2">
+      {!open ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="flex items-center gap-1.5 text-xs text-[#7C3AED] hover:text-[#8B5CF6] transition-colors"
+        >
+          <Search className="w-3.5 h-3.5" />
+          Search YouTube
+        </button>
+      ) : (
+        <div className="bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl p-3 space-y-3">
+          <form onSubmit={runSearch} className="flex gap-2">
+            <input
+              type="text"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              placeholder="Search YouTube for videos..."
+              className="flex-1 bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-white/10 rounded-lg px-3 py-1.5 text-xs text-slate-900 dark:text-white placeholder-white/30 focus:outline-none focus:ring-1 focus:ring-[#7C3AED]"
+            />
+            <button
+              type="submit"
+              disabled={loading}
+              className="px-3 py-1.5 bg-[#7C3AED] text-white rounded-lg text-xs font-medium hover:brightness-110 disabled:opacity-50"
+            >
+              {loading ? '...' : 'Search'}
+            </button>
+            <button
+              type="button"
+              onClick={() => { setOpen(false); setResults([]); setError(''); }}
+              className="px-2 py-1.5 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white text-xs"
+            >
+              Close
+            </button>
+          </form>
+          {error && (
+            <p className="text-xs text-amber-500 dark:text-amber-400">{error}</p>
+          )}
+          {results.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-64 overflow-y-auto">
+              {results.map(r => (
+                <button
+                  key={r.videoId}
+                  type="button"
+                  onClick={() => { onSelect(r.url); setOpen(false); setResults([]); }}
+                  className="flex gap-2 items-start p-2 rounded-lg bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-white/10 hover:border-[#7C3AED] transition-colors text-left"
+                >
+                  {r.thumbnail && (
+                    <img src={r.thumbnail} alt="" className="w-20 h-12 object-cover rounded flex-shrink-0" />
+                  )}
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-slate-900 dark:text-white line-clamp-2">{r.title}</p>
+                    <p className="text-[10px] text-slate-400 dark:text-white/40 mt-0.5 truncate">{r.channelTitle}</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="flex items-center justify-between text-[10px] text-slate-400 dark:text-white/40">
+            <a
+              href={`https://www.youtube.com/results?search_query=${encodeURIComponent(query || defaultQuery)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1 hover:text-[#7C3AED]"
+            >
+              <ExternalLink className="w-3 h-3" />
+              Open YouTube search
+            </a>
+            <span>Video uploads to your own storage coming soon.</span>
           </div>
         </div>
       )}
