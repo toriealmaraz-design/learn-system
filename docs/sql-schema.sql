@@ -1,5 +1,12 @@
+-- ============================================================
+-- NexusLearn - Full PostgreSQL Schema (Neon) + Seed Data
+-- Run this entire file in the Neon SQL Editor.
+-- ============================================================
+
+-- ── Schema ──────────────────────────────────────────────────
+
 -- CreateTable
-CREATE TABLE "users" (
+CREATE TABLE IF NOT EXISTS "users" (
     "id" TEXT NOT NULL,
     "email" TEXT NOT NULL,
     "passwordHash" TEXT NOT NULL,
@@ -17,7 +24,7 @@ CREATE TABLE "users" (
 );
 
 -- CreateTable
-CREATE TABLE "courses" (
+CREATE TABLE IF NOT EXISTS "courses" (
     "id" TEXT NOT NULL,
     "creatorId" TEXT NOT NULL,
     "title" TEXT NOT NULL,
@@ -49,7 +56,7 @@ CREATE TABLE "courses" (
 );
 
 -- CreateTable
-CREATE TABLE "modules" (
+CREATE TABLE IF NOT EXISTS "modules" (
     "id" TEXT NOT NULL,
     "courseId" TEXT NOT NULL,
     "title" TEXT NOT NULL,
@@ -61,7 +68,7 @@ CREATE TABLE "modules" (
 );
 
 -- CreateTable
-CREATE TABLE "lessons" (
+CREATE TABLE IF NOT EXISTS "lessons" (
     "id" TEXT NOT NULL,
     "moduleId" TEXT NOT NULL,
     "title" TEXT NOT NULL,
@@ -76,7 +83,7 @@ CREATE TABLE "lessons" (
 );
 
 -- CreateTable
-CREATE TABLE "questions" (
+CREATE TABLE IF NOT EXISTS "questions" (
     "id" TEXT NOT NULL,
     "lessonId" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
@@ -90,7 +97,7 @@ CREATE TABLE "questions" (
 );
 
 -- CreateTable
-CREATE TABLE "answers" (
+CREATE TABLE IF NOT EXISTS "answers" (
     "id" TEXT NOT NULL,
     "questionId" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
@@ -104,7 +111,7 @@ CREATE TABLE "answers" (
 );
 
 -- CreateTable
-CREATE TABLE "announcements" (
+CREATE TABLE IF NOT EXISTS "announcements" (
     "id" TEXT NOT NULL,
     "courseId" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
@@ -119,7 +126,7 @@ CREATE TABLE "announcements" (
 );
 
 -- CreateTable
-CREATE TABLE "nexa_conversations" (
+CREATE TABLE IF NOT EXISTS "nexa_conversations" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "courseId" TEXT,
@@ -131,7 +138,7 @@ CREATE TABLE "nexa_conversations" (
 );
 
 -- CreateTable
-CREATE TABLE "nexa_messages" (
+CREATE TABLE IF NOT EXISTS "nexa_messages" (
     "id" TEXT NOT NULL,
     "conversationId" TEXT NOT NULL,
     "role" TEXT NOT NULL,
@@ -146,7 +153,7 @@ CREATE TABLE "nexa_messages" (
 );
 
 -- CreateTable
-CREATE TABLE "orders" (
+CREATE TABLE IF NOT EXISTS "orders" (
     "id" TEXT NOT NULL,
     "studentId" TEXT NOT NULL,
     "courseId" TEXT NOT NULL,
@@ -169,7 +176,7 @@ CREATE TABLE "orders" (
 );
 
 -- CreateTable
-CREATE TABLE "payment_logs" (
+CREATE TABLE IF NOT EXISTS "payment_logs" (
     "id" TEXT NOT NULL,
     "orderId" TEXT NOT NULL,
     "transactionRef" TEXT NOT NULL,
@@ -183,7 +190,7 @@ CREATE TABLE "payment_logs" (
 );
 
 -- CreateTable
-CREATE TABLE "swipe_assets" (
+CREATE TABLE IF NOT EXISTS "swipe_assets" (
     "id" TEXT NOT NULL,
     "courseId" TEXT NOT NULL,
     "title" TEXT NOT NULL,
@@ -196,7 +203,7 @@ CREATE TABLE "swipe_assets" (
 );
 
 -- CreateTable
-CREATE TABLE "system_assets" (
+CREATE TABLE IF NOT EXISTS "system_assets" (
     "id" TEXT NOT NULL,
     "key" TEXT NOT NULL,
     "fileUrl" TEXT NOT NULL,
@@ -207,7 +214,7 @@ CREATE TABLE "system_assets" (
 );
 
 -- CreateTable
-CREATE TABLE "venues" (
+CREATE TABLE IF NOT EXISTS "venues" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "city" TEXT NOT NULL,
@@ -220,7 +227,7 @@ CREATE TABLE "venues" (
 );
 
 -- CreateTable
-CREATE TABLE "instructors" (
+CREATE TABLE IF NOT EXISTS "instructors" (
     "id" TEXT NOT NULL,
     "fullName" TEXT NOT NULL,
     "bio" TEXT,
@@ -232,7 +239,7 @@ CREATE TABLE "instructors" (
 );
 
 -- CreateTable
-CREATE TABLE "enrollments" (
+CREATE TABLE IF NOT EXISTS "enrollments" (
     "id" TEXT NOT NULL,
     "studentId" TEXT NOT NULL,
     "courseId" TEXT NOT NULL,
@@ -247,7 +254,7 @@ CREATE TABLE "enrollments" (
 );
 
 -- CreateTable
-CREATE TABLE "waitlist" (
+CREATE TABLE IF NOT EXISTS "waitlist" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "courseId" TEXT NOT NULL,
@@ -258,7 +265,7 @@ CREATE TABLE "waitlist" (
 );
 
 -- CreateTable
-CREATE TABLE "reviews" (
+CREATE TABLE IF NOT EXISTS "reviews" (
     "id" TEXT NOT NULL,
     "courseId" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
@@ -271,7 +278,7 @@ CREATE TABLE "reviews" (
 );
 
 -- CreateTable
-CREATE TABLE "wishlists" (
+CREATE TABLE IF NOT EXISTS "wishlists" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "courseId" TEXT NOT NULL,
@@ -281,7 +288,7 @@ CREATE TABLE "wishlists" (
 );
 
 -- CreateTable
-CREATE TABLE "notifications" (
+CREATE TABLE IF NOT EXISTS "notifications" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "type" TEXT NOT NULL,
@@ -295,7 +302,7 @@ CREATE TABLE "notifications" (
 );
 
 -- CreateTable
-CREATE TABLE "lesson_progress" (
+CREATE TABLE IF NOT EXISTS "lesson_progress" (
     "id" TEXT NOT NULL,
     "enrollmentId" TEXT NOT NULL,
     "lessonId" TEXT NOT NULL,
@@ -306,7 +313,7 @@ CREATE TABLE "lesson_progress" (
 );
 
 -- CreateTable
-CREATE TABLE "subscriptions" (
+CREATE TABLE IF NOT EXISTS "subscriptions" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "planId" TEXT NOT NULL,
@@ -321,7 +328,7 @@ CREATE TABLE "subscriptions" (
 );
 
 -- CreateTable
-CREATE TABLE "system_audit_log" (
+CREATE TABLE IF NOT EXISTS "system_audit_log" (
     "id" TEXT NOT NULL,
     "action" TEXT NOT NULL,
     "details" TEXT,
@@ -332,7 +339,7 @@ CREATE TABLE "system_audit_log" (
 );
 
 -- CreateTable
-CREATE TABLE "nexa_ai_config" (
+CREATE TABLE IF NOT EXISTS "nexa_ai_config" (
     "id" TEXT NOT NULL,
     "key" TEXT NOT NULL,
     "provider" TEXT NOT NULL DEFAULT 'OPENAI',
@@ -348,7 +355,7 @@ CREATE TABLE "nexa_ai_config" (
 );
 
 -- CreateTable
-CREATE TABLE "chatbot_replies" (
+CREATE TABLE IF NOT EXISTS "chatbot_replies" (
     "id" TEXT NOT NULL,
     "key" TEXT NOT NULL,
     "role" TEXT NOT NULL DEFAULT 'ALL',
@@ -364,7 +371,7 @@ CREATE TABLE "chatbot_replies" (
 );
 
 -- CreateTable
-CREATE TABLE "nexa_global_config" (
+CREATE TABLE IF NOT EXISTS "nexa_global_config" (
     "id" TEXT NOT NULL,
     "key" TEXT NOT NULL,
     "name" TEXT NOT NULL DEFAULT 'Nexa',
@@ -382,7 +389,7 @@ CREATE TABLE "nexa_global_config" (
 );
 
 -- CreateTable
-CREATE TABLE "coupons" (
+CREATE TABLE IF NOT EXISTS "coupons" (
     "id" TEXT NOT NULL,
     "code" TEXT NOT NULL,
     "discountType" TEXT NOT NULL,
@@ -399,7 +406,7 @@ CREATE TABLE "coupons" (
 );
 
 -- CreateTable
-CREATE TABLE "payouts" (
+CREATE TABLE IF NOT EXISTS "payouts" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "amountGhs" DOUBLE PRECISION NOT NULL,
@@ -414,7 +421,7 @@ CREATE TABLE "payouts" (
 );
 
 -- CreateTable
-CREATE TABLE "certificates" (
+CREATE TABLE IF NOT EXISTS "certificates" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
     "courseId" TEXT NOT NULL,
@@ -427,7 +434,7 @@ CREATE TABLE "certificates" (
 );
 
 -- CreateTable
-CREATE TABLE "advertisements" (
+CREATE TABLE IF NOT EXISTS "advertisements" (
     "id" TEXT NOT NULL,
     "title" TEXT NOT NULL,
     "body" TEXT,
@@ -449,155 +456,217 @@ CREATE TABLE "advertisements" (
 );
 
 -- CreateIndex
-CREATE UNIQUE INDEX "users_email_key" ON "users"("email");
+CREATE UNIQUE INDEX IF NOT EXISTS "users_email_key" ON "users"("email");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "courses_slug_key" ON "courses"("slug");
+CREATE UNIQUE INDEX IF NOT EXISTS "courses_slug_key" ON "courses"("slug");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "orders_idempotencyKey_key" ON "orders"("idempotencyKey");
+CREATE UNIQUE INDEX IF NOT EXISTS "orders_idempotencyKey_key" ON "orders"("idempotencyKey");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "payment_logs_orderId_key" ON "payment_logs"("orderId");
+CREATE UNIQUE INDEX IF NOT EXISTS "payment_logs_orderId_key" ON "payment_logs"("orderId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "payment_logs_transactionRef_key" ON "payment_logs"("transactionRef");
+CREATE UNIQUE INDEX IF NOT EXISTS "payment_logs_transactionRef_key" ON "payment_logs"("transactionRef");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "system_assets_key_key" ON "system_assets"("key");
+CREATE UNIQUE INDEX IF NOT EXISTS "system_assets_key_key" ON "system_assets"("key");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "enrollments_orderId_key" ON "enrollments"("orderId");
+CREATE UNIQUE INDEX IF NOT EXISTS "enrollments_orderId_key" ON "enrollments"("orderId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "enrollments_studentId_courseId_key" ON "enrollments"("studentId", "courseId");
+CREATE UNIQUE INDEX IF NOT EXISTS "enrollments_studentId_courseId_key" ON "enrollments"("studentId", "courseId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "waitlist_userId_courseId_key" ON "waitlist"("userId", "courseId");
+CREATE UNIQUE INDEX IF NOT EXISTS "waitlist_userId_courseId_key" ON "waitlist"("userId", "courseId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "reviews_courseId_userId_key" ON "reviews"("courseId", "userId");
+CREATE UNIQUE INDEX IF NOT EXISTS "reviews_courseId_userId_key" ON "reviews"("courseId", "userId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "wishlists_userId_courseId_key" ON "wishlists"("userId", "courseId");
+CREATE UNIQUE INDEX IF NOT EXISTS "wishlists_userId_courseId_key" ON "wishlists"("userId", "courseId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "lesson_progress_enrollmentId_lessonId_key" ON "lesson_progress"("enrollmentId", "lessonId");
+CREATE UNIQUE INDEX IF NOT EXISTS "lesson_progress_enrollmentId_lessonId_key" ON "lesson_progress"("enrollmentId", "lessonId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "nexa_ai_config_key_key" ON "nexa_ai_config"("key");
+CREATE UNIQUE INDEX IF NOT EXISTS "nexa_ai_config_key_key" ON "nexa_ai_config"("key");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "chatbot_replies_key_key" ON "chatbot_replies"("key");
+CREATE UNIQUE INDEX IF NOT EXISTS "chatbot_replies_key_key" ON "chatbot_replies"("key");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "nexa_global_config_key_key" ON "nexa_global_config"("key");
+CREATE UNIQUE INDEX IF NOT EXISTS "nexa_global_config_key_key" ON "nexa_global_config"("key");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "coupons_code_key" ON "coupons"("code");
+CREATE UNIQUE INDEX IF NOT EXISTS "coupons_code_key" ON "coupons"("code");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "certificates_certificateId_key" ON "certificates"("certificateId");
+CREATE UNIQUE INDEX IF NOT EXISTS "certificates_certificateId_key" ON "certificates"("certificateId");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "certificates_userId_courseId_key" ON "certificates"("userId", "courseId");
+CREATE UNIQUE INDEX IF NOT EXISTS "certificates_userId_courseId_key" ON "certificates"("userId", "courseId");
 
 -- AddForeignKey
-ALTER TABLE "courses" ADD CONSTRAINT "courses_creatorId_fkey" FOREIGN KEY ("creatorId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "courses" ADD CONSTRAINT "courses_creatorId_fkey" FOREIGN KEY ("creatorId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "courses" ADD CONSTRAINT "courses_venueId_fkey" FOREIGN KEY ("venueId") REFERENCES "venues"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "courses" ADD CONSTRAINT "courses_venueId_fkey" FOREIGN KEY ("venueId") REFERENCES "venues"("id") ON DELETE SET NULL ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "courses" ADD CONSTRAINT "courses_instructorId_fkey" FOREIGN KEY ("instructorId") REFERENCES "instructors"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "courses" ADD CONSTRAINT "courses_instructorId_fkey" FOREIGN KEY ("instructorId") REFERENCES "instructors"("id") ON DELETE SET NULL ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "modules" ADD CONSTRAINT "modules_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "modules" ADD CONSTRAINT "modules_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "lessons" ADD CONSTRAINT "lessons_moduleId_fkey" FOREIGN KEY ("moduleId") REFERENCES "modules"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "lessons" ADD CONSTRAINT "lessons_moduleId_fkey" FOREIGN KEY ("moduleId") REFERENCES "modules"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "questions" ADD CONSTRAINT "questions_lessonId_fkey" FOREIGN KEY ("lessonId") REFERENCES "lessons"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "questions" ADD CONSTRAINT "questions_lessonId_fkey" FOREIGN KEY ("lessonId") REFERENCES "lessons"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "questions" ADD CONSTRAINT "questions_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "questions" ADD CONSTRAINT "questions_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "answers" ADD CONSTRAINT "answers_questionId_fkey" FOREIGN KEY ("questionId") REFERENCES "questions"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "answers" ADD CONSTRAINT "answers_questionId_fkey" FOREIGN KEY ("questionId") REFERENCES "questions"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "answers" ADD CONSTRAINT "answers_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "answers" ADD CONSTRAINT "answers_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "announcements" ADD CONSTRAINT "announcements_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "announcements" ADD CONSTRAINT "announcements_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "announcements" ADD CONSTRAINT "announcements_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "announcements" ADD CONSTRAINT "announcements_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "nexa_conversations" ADD CONSTRAINT "nexa_conversations_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "nexa_conversations" ADD CONSTRAINT "nexa_conversations_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "nexa_messages" ADD CONSTRAINT "nexa_messages_conversationId_fkey" FOREIGN KEY ("conversationId") REFERENCES "nexa_conversations"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "nexa_messages" ADD CONSTRAINT "nexa_messages_conversationId_fkey" FOREIGN KEY ("conversationId") REFERENCES "nexa_conversations"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "orders" ADD CONSTRAINT "orders_couponId_fkey" FOREIGN KEY ("couponId") REFERENCES "coupons"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "orders" ADD CONSTRAINT "orders_couponId_fkey" FOREIGN KEY ("couponId") REFERENCES "coupons"("id") ON DELETE SET NULL ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "orders" ADD CONSTRAINT "orders_studentId_fkey" FOREIGN KEY ("studentId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "orders" ADD CONSTRAINT "orders_studentId_fkey" FOREIGN KEY ("studentId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "orders" ADD CONSTRAINT "orders_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "orders" ADD CONSTRAINT "orders_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "payment_logs" ADD CONSTRAINT "payment_logs_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "orders"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "payment_logs" ADD CONSTRAINT "payment_logs_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "orders"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "swipe_assets" ADD CONSTRAINT "swipe_assets_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "swipe_assets" ADD CONSTRAINT "swipe_assets_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "enrollments" ADD CONSTRAINT "enrollments_studentId_fkey" FOREIGN KEY ("studentId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "enrollments" ADD CONSTRAINT "enrollments_studentId_fkey" FOREIGN KEY ("studentId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "enrollments" ADD CONSTRAINT "enrollments_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "enrollments" ADD CONSTRAINT "enrollments_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "enrollments" ADD CONSTRAINT "enrollments_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "orders"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "enrollments" ADD CONSTRAINT "enrollments_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "orders"("id") ON DELETE SET NULL ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "waitlist" ADD CONSTRAINT "waitlist_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "waitlist" ADD CONSTRAINT "waitlist_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "waitlist" ADD CONSTRAINT "waitlist_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "waitlist" ADD CONSTRAINT "waitlist_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "reviews" ADD CONSTRAINT "reviews_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "reviews" ADD CONSTRAINT "reviews_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "reviews" ADD CONSTRAINT "reviews_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "reviews" ADD CONSTRAINT "reviews_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "wishlists" ADD CONSTRAINT "wishlists_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "wishlists" ADD CONSTRAINT "wishlists_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "wishlists" ADD CONSTRAINT "wishlists_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "wishlists" ADD CONSTRAINT "wishlists_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "notifications" ADD CONSTRAINT "notifications_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "notifications" ADD CONSTRAINT "notifications_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "lesson_progress" ADD CONSTRAINT "lesson_progress_enrollmentId_fkey" FOREIGN KEY ("enrollmentId") REFERENCES "enrollments"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "lesson_progress" ADD CONSTRAINT "lesson_progress_enrollmentId_fkey" FOREIGN KEY ("enrollmentId") REFERENCES "enrollments"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "subscriptions" ADD CONSTRAINT "subscriptions_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "subscriptions" ADD CONSTRAINT "subscriptions_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "payouts" ADD CONSTRAINT "payouts_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "payouts" ADD CONSTRAINT "payouts_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "certificates" ADD CONSTRAINT "certificates_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "certificates" ADD CONSTRAINT "certificates_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 -- AddForeignKey
-ALTER TABLE "certificates" ADD CONSTRAINT "certificates_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+DO $$ BEGIN ALTER TABLE "certificates" ADD CONSTRAINT "certificates_courseId_fkey" FOREIGN KEY ("courseId") REFERENCES "courses"("id") ON DELETE CASCADE ON UPDATE CASCADE; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
+-- Ensure new columns exist on pre-existing tables
+ALTER TABLE "courses" ADD COLUMN IF NOT EXISTS "isBasic" BOOLEAN NOT NULL DEFAULT false;
+
+-- ============================================================
+-- SEED DATA
+-- ============================================================
+
+-- Users
+INSERT INTO "users" ("id","email","passwordHash","fullName","role","phone","emailVerified","createdAt","updatedAt")
+VALUES
+('11111111-1111-1111-1111-111111111111','admin@nexuslearn.app','$2a$10$BvB3kWEdkHOjbSZqVTKdUu57mxgCwr0tItEumnLCIWz8per0wBlva','System Administrator','ADMIN','+233200000000',true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('22222222-2222-2222-2222-222222222222','creator@nexuslearn.app','$2a$10$r5XS9nkiCTZ2J4Y5JwkpS.eg4.fqqOZ/UX6KSwuJdwtjj8jskSnPG','Kofi Mensah','ADMIN','+233201234567',true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('33333333-3333-3333-3333-333333333333','student@nexuslearn.app','$2a$10$pHF8Z1ul2v49afARBQNibutiNmZWz67Sa/pP5SDmaGZWsLWKloT36','Ama Osei','STUDENT','+233205555555',true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)
+ON CONFLICT ("email") DO NOTHING;
+
+-- Courses (sample + basic)
+INSERT INTO "courses" ("id","creatorId","title","slug","description","type","status","priceGhs","isBasic","teaserUrl","hasOrderBump","orderBumpTitle","orderBumpPriceGhs","maxSeats","bookedSeats","venueLocation","labDates","depositGhs","balanceDueDays","createdAt","updatedAt")
+VALUES
+('44444444-4444-4444-4444-444444444444','22222222-2222-2222-2222-222222222222','Mastering Digital Marketing in Ghana','mastering-digital-marketing-ghana','Comprehensive course on social media ads, SEO, and local marketing strategies for the Ghanaian market.','DIGITAL','PUBLISHED',250,false,'https://cdn.nexuslearn.app/trailers/digital-marketing.mp4',true,'Include VIP Copywriting Swipe Files',35,0,0,NULL,NULL,NULL,NULL,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('55555555-5555-5555-5555-555555555555','22222222-2222-2222-2222-222222222222','High-Ticket Physical Sales Intensive','high-ticket-physical-sales-intensive','3-Day physical workshop in Accra covering direct sales strategy, closing techniques, and MoMo payment integration.','IN_PERSON_LAB','PUBLISHED',800,false,'https://cdn.nexuslearn.app/trailers/sales-intensive.mp4',true,'Add 1-on-1 Direct Consulting Call',150,30,22,'Accra Digital Center, Ring Road West, Accra','October 15 - October 17, 2026',200,7,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('66666666-6666-6666-6666-666666666661','22222222-2222-2222-2222-222222222222','Basic English','basic-english','Core English reading, writing, and communication skills.','DIGITAL','PUBLISHED',0,true,'https://www.youtube.com/watch?v=dQw4w9WgXcQ',false,NULL,0,0,0,NULL,NULL,NULL,NULL,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('66666666-6666-6666-6666-666666666662','22222222-2222-2222-2222-222222222222','Basic Math','basic-math','Fundamental arithmetic, algebra, and problem solving.','DIGITAL','PUBLISHED',0,true,'https://www.youtube.com/watch?v=dQw4w9WgXcQ',false,NULL,0,0,0,NULL,NULL,NULL,NULL,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('66666666-6666-6666-6666-666666666663','22222222-2222-2222-2222-222222222222','Basic Science','basic-science','Introduction to science concepts and experiments.','DIGITAL','PUBLISHED',0,true,'https://www.youtube.com/watch?v=dQw4w9WgXcQ',false,NULL,0,0,0,NULL,NULL,NULL,NULL,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('66666666-6666-6666-6666-666666666664','22222222-2222-2222-2222-222222222222','Basic Mathematics','basic-mathematics','Deeper mathematics foundations and applications.','DIGITAL','PUBLISHED',0,true,'https://www.youtube.com/watch?v=dQw4w9WgXcQ',false,NULL,0,0,0,NULL,NULL,NULL,NULL,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)
+ON CONFLICT ("slug") DO NOTHING;
+
+-- Modules
+INSERT INTO "modules" ("id","courseId","title","orderIndex","createdAt","updatedAt") VALUES
+('77777777-7777-7777-7777-777777777771','44444444-4444-4444-4444-444444444444','Module 1: Foundations of West African E-Commerce',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('77777777-7777-7777-7777-777777777772','66666666-6666-6666-6666-666666666661','Module 1: Getting Started',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('77777777-7777-7777-7777-777777777773','66666666-6666-6666-6666-666666666662','Module 1: Getting Started',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('77777777-7777-7777-7777-777777777774','66666666-6666-6666-6666-666666666663','Module 1: Getting Started',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('77777777-7777-7777-7777-777777777775','66666666-6666-6666-6666-666666666664','Module 1: Getting Started',1,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)
+ON CONFLICT ("id") DO NOTHING;
+
+-- Lessons
+INSERT INTO "lessons" ("id","moduleId","title","videoUrl","content","orderIndex","isFreePreview","createdAt","updatedAt") VALUES
+('88888888-8888-8888-8888-888888888881','77777777-7777-7777-7777-777777777771','Lesson 1.1: Understanding Mobile Money Consumer Behavior','https://cdn.nexuslearn.app/lessons/momo-behavior.mp4','### Key Lecture Notes\n\nMobile Money accounts for over **80%** of online payments in Ghana. Understanding consumer behavior around MoMo is critical for any digital marketer.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-888888888882','77777777-7777-7777-7777-777777777771','Lesson 1.2: The Ghanaian Digital Consumer Profile','https://cdn.nexuslearn.app/lessons/consumer-profile.mp4','### Lecture Notes\n\nGhana''s digital consumer is mobile-first, social-media-engaged, and increasingly comfortable with online payments. This lesson explores demographics, spending patterns, and trust factors.',2,false,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-888888888891','77777777-7777-7777-7777-777777777772','Lesson 1: Introduction','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Welcome to Basic English.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-888888888892','77777777-7777-7777-7777-777777777773','Lesson 1: Introduction','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Welcome to Basic Math.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-888888888893','77777777-7777-7777-7777-777777777774','Lesson 1: Introduction','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Welcome to Basic Science.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('88888888-8888-8888-8888-888888888894','77777777-7777-7777-7777-777777777775','Lesson 1: Introduction','https://www.youtube.com/watch?v=dQw4w9WgXcQ','Welcome to Basic Mathematics.',1,true,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)
+ON CONFLICT ("id") DO NOTHING;
+
+-- Enrollments (student in the four basic courses)
+INSERT INTO "enrollments" ("id","studentId","courseId","accessGranted","progress","streakCount","createdAt","updatedAt")
+VALUES
+('99999999-9999-9999-9999-999999999991','33333333-3333-3333-3333-333333333333','66666666-6666-6666-6666-666666666661',true,0,0,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('99999999-9999-9999-9999-999999999992','33333333-3333-3333-3333-333333333333','66666666-6666-6666-6666-666666666662',true,0,0,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('99999999-9999-9999-9999-999999999993','33333333-3333-3333-3333-333333333333','66666666-6666-6666-6666-666666666663',true,0,0,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('99999999-9999-9999-9999-999999999994','33333333-3333-3333-3333-333333333333','66666666-6666-6666-6666-666666666664',true,0,0,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP)
+ON CONFLICT ("studentId","courseId") DO NOTHING;
+
+-- System assets
+INSERT INTO "system_assets" ("id","key","fileUrl","mimeType","updatedAt") VALUES
+('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1','LOGO_MAIN','/assets/branding/logo-main.svg','image/svg+xml',CURRENT_TIMESTAMP),
+('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa2','LOGO_MAIN_LIGHT','/assets/branding/logo-main-light.svg','image/svg+xml',CURRENT_TIMESTAMP),
+('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa3','LOGO_NEXA','/assets/branding/logo-nexa.svg','image/svg+xml',CURRENT_TIMESTAMP),
+('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa4','PLACEHOLDER_COURSE','/assets/branding/placeholder-course.jpg','image/jpeg',CURRENT_TIMESTAMP),
+('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa5','PLACEHOLDER_AVATAR','/assets/branding/placeholder-avatar.png','image/png',CURRENT_TIMESTAMP)
+ON CONFLICT ("key") DO NOTHING;
