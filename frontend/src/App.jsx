@@ -103,31 +103,63 @@ function PortalLogo({ portal }) {
 function StudentLayout({ children }) {
   const { logout } = useAuth();
   const { dark, toggle } = useTheme();
+  const location = useLocation();
+  const navItems = [
+    { href: '/student', icon: Layout, label: 'Dashboard' },
+    { href: '/student/orders', icon: ShoppingBag, label: 'Orders' },
+    { href: '/student/profile', icon: User, label: 'Profile' },
+    { href: '/nexa', icon: Brain, label: 'Nexa AI' },
+  ];
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white flex">
-      <aside className="w-60 min-h-screen bg-slate-100 dark:bg-[#0B1120] border-r border-slate-200 dark:border-white/5 flex flex-col flex-shrink-0">
-        <div className="p-4 border-b border-slate-200 dark:border-white/5">
-          <PortalLogo portal="Student" />
-        </div>
-        <nav className="flex-1 p-3 space-y-1">
-          <NavItem href="/student" icon={Layout} label="Dashboard" />
-          <NavItem href="/student/orders" icon={ShoppingBag} label="Orders" />
-          <NavItem href="/student/profile" icon={User} label="Profile" />
-          <NavItem href="/nexa" icon={Brain} label="Nexa AI" />
-        </nav>
-        <div className="p-3 border-t border-slate-200 dark:border-white/5 space-y-1">
-          <button onClick={toggle} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
-            {dark ? <Sun className="w-4 h-4 flex-shrink-0" /> : <Moon className="w-4 h-4 flex-shrink-0" />}
-            <span>{dark ? 'Light mode' : 'Dark mode'}</span>
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white">
+      {/* Desktop sidebar */}
+      <div className="hidden md:flex">
+        <aside className="w-60 min-h-screen bg-slate-100 dark:bg-[#0B1120] border-r border-slate-200 dark:border-white/5 flex flex-col flex-shrink-0">
+          <div className="p-4 border-b border-slate-200 dark:border-white/5">
+            <PortalLogo portal="Student" />
+          </div>
+          <nav className="flex-1 p-3 space-y-1">
+            {navItems.map((n) => <NavItem key={n.href} href={n.href} icon={n.icon} label={n.label} />)}
+          </nav>
+          <div className="p-3 border-t border-slate-200 dark:border-white/5 space-y-1">
+            <button onClick={toggle} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
+              {dark ? <Sun className="w-4 h-4 flex-shrink-0" /> : <Moon className="w-4 h-4 flex-shrink-0" />}
+              <span>{dark ? 'Light mode' : 'Dark mode'}</span>
+            </button>
+            <button onClick={logout} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
+              <LogOut className="w-4 h-4 flex-shrink-0" /><span>Logout</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+      {/* Mobile top bar */}
+      <header className="md:hidden sticky top-0 z-30 bg-slate-100 dark:bg-[#0B1120] border-b border-slate-200 dark:border-white/5 px-4 py-3 flex items-center justify-between">
+        <PortalLogo portal="Student" />
+        <div className="flex items-center gap-2">
+          <button onClick={toggle} className="p-2 rounded-lg text-slate-600 dark:text-white/60">
+            {dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
           </button>
-          <button onClick={logout} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
-            <LogOut className="w-4 h-4 flex-shrink-0" /><span>Logout</span>
+          <button onClick={logout} className="p-2 rounded-lg text-slate-600 dark:text-white/60">
+            <LogOut className="w-5 h-5" />
           </button>
         </div>
-      </aside>
-      <main className="flex-1 p-6 overflow-auto">
+      </header>
+      <main className="md:ml-0 p-4 md:p-6 pb-24 md:pb-6 overflow-auto">
         <Suspense fallback={<PageLoader />}>{children}</Suspense>
       </main>
+      {/* Mobile bottom nav */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-100 dark:bg-[#0B1120] border-t border-slate-200 dark:border-white/5 flex justify-around px-2 py-2">
+        {navItems.map((n) => {
+          const Icon = n.icon;
+          const active = location.pathname === n.href || (n.href !== '/' && location.pathname.startsWith(n.href));
+          return (
+            <Link key={n.href} to={n.href} className={`flex flex-col items-center gap-1 px-3 py-1 rounded-lg text-xs ${active ? 'text-violet-600 dark:text-violet-400' : 'text-slate-500 dark:text-white/50'}`}>
+              <Icon className="w-5 h-5" />
+              <span>{n.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
     </div>
   );
 }
@@ -152,36 +184,70 @@ function NavItem({ href, icon: Icon, label }) {
 function AdminLayout({ children }) {
   const { logout } = useAuth();
   const { dark, toggle } = useTheme();
+  const location = useLocation();
+  const navItems = [
+    { href: '/admin', icon: Layout, label: 'Dashboard' },
+    { href: '/admin/staging', icon: ClipboardList, label: 'Staging' },
+    { href: '/admin/course/new', icon: PlusCircle, label: 'Create' },
+    { href: '/admin/metrics', icon: BarChart3, label: 'Metrics' },
+    { href: '/admin/users', icon: Users, label: 'Users' },
+    { href: '/admin/assets', icon: FolderOpen, label: 'Assets' },
+    { href: '/admin/nexa-settings', icon: Brain, label: 'Nexa' },
+    { href: '/admin/ads', icon: ShoppingBag, label: 'Ads' },
+    { href: '/profile', icon: User, label: 'Profile' },
+  ];
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white flex">
-      <aside className="w-60 min-h-screen bg-slate-100 dark:bg-[#0B1120] border-r border-slate-200 dark:border-white/5 flex flex-col flex-shrink-0">
-        <div className="p-4 border-b border-slate-200 dark:border-white/5">
-          <PortalLogo portal="Admin" />
-        </div>
-        <nav className="flex-1 p-3 space-y-1">
-          <NavItem href="/admin" icon={Layout} label="Dashboard" />
-          <NavItem href="/admin/staging" icon={ClipboardList} label="Staging Queue" />
-          <NavItem href="/admin/course/new" icon={PlusCircle} label="Create Course" />
-          <NavItem href="/admin/metrics" icon={BarChart3} label="Metrics" />
-          <NavItem href="/admin/users" icon={Users} label="Users" />
-          <NavItem href="/admin/assets" icon={FolderOpen} label="Assets" />
-          <NavItem href="/admin/nexa-settings" icon={Brain} label="Nexa AI" />
-          <NavItem href="/admin/ads" icon={ShoppingBag} label="Ad Manager" />
-          <NavItem href="/profile" icon={User} label="Profile" />
-        </nav>
-        <div className="p-3 border-t border-slate-200 dark:border-white/5 space-y-1">
-          <button onClick={toggle} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
-            {dark ? <Sun className="w-4 h-4 flex-shrink-0" /> : <Moon className="w-4 h-4 flex-shrink-0" />}
-            <span>{dark ? 'Light mode' : 'Dark mode'}</span>
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white">
+      {/* Desktop sidebar */}
+      <div className="hidden md:flex">
+        <aside className="w-60 min-h-screen bg-slate-100 dark:bg-[#0B1120] border-r border-slate-200 dark:border-white/5 flex flex-col flex-shrink-0">
+          <div className="p-4 border-b border-slate-200 dark:border-white/5">
+            <PortalLogo portal="Admin" />
+          </div>
+          <nav className="flex-1 p-3 space-y-1">
+            {navItems.map((n) => <NavItem key={n.href} href={n.href} icon={n.icon} label={n.label} />)}
+          </nav>
+          <div className="p-3 border-t border-slate-200 dark:border-white/5 space-y-1">
+            <button onClick={toggle} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
+              {dark ? <Sun className="w-4 h-4 flex-shrink-0" /> : <Moon className="w-4 h-4 flex-shrink-0" />}
+              <span>{dark ? 'Light mode' : 'Dark mode'}</span>
+            </button>
+            <button onClick={logout} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
+              <LogOut className="w-4 h-4 flex-shrink-0" /><span>Logout</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+      {/* Mobile top bar */}
+      <header className="md:hidden sticky top-0 z-30 bg-slate-100 dark:bg-[#0B1120] border-b border-slate-200 dark:border-white/5 px-4 py-3 flex items-center justify-between">
+        <PortalLogo portal="Admin" />
+        <div className="flex items-center gap-2">
+          <button onClick={toggle} className="p-2 rounded-lg text-slate-600 dark:text-white/60">
+            {dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
           </button>
-          <button onClick={logout} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
-            <LogOut className="w-4 h-4 flex-shrink-0" /><span>Logout</span>
+          <button onClick={logout} className="p-2 rounded-lg text-slate-600 dark:text-white/60">
+            <LogOut className="w-5 h-5" />
           </button>
         </div>
-      </aside>
-      <main className="flex-1 p-6 overflow-auto">
+      </header>
+      <main className="p-4 md:p-6 pb-24 md:pb-6 overflow-auto">
         <Suspense fallback={<PageLoader />}>{children}</Suspense>
       </main>
+      {/* Mobile bottom nav (scrollable) */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-100 dark:bg-[#0B1120] border-t border-slate-200 dark:border-white/5 overflow-x-auto">
+        <div className="flex gap-1 px-2 py-2 min-w-max">
+          {navItems.map((n) => {
+            const Icon = n.icon;
+            const active = location.pathname === n.href || (n.href !== '/' && location.pathname.startsWith(n.href));
+            return (
+              <Link key={n.href} to={n.href} className={`flex flex-col items-center gap-1 px-3 py-1 rounded-lg text-xs whitespace-nowrap ${active ? 'text-violet-600 dark:text-violet-400' : 'text-slate-500 dark:text-white/50'}`}>
+                <Icon className="w-5 h-5" />
+                <span>{n.label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 }

@@ -72,7 +72,7 @@ function CreatorSkeleton() {
           <div className="h-4 bg-slate-200 dark:bg-white/10 rounded w-64" />
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         {[1, 2, 3].map(i => <div key={i} className="h-20 bg-slate-100 dark:bg-white/5 rounded-xl" />)}
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -205,7 +205,7 @@ export default function CreatorProfile() {
         </div>
 
         {/* Stats row */}
-        <div className="grid grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl p-4 text-center">
             <div className="w-9 h-9 bg-purple-500/20 rounded-lg flex items-center justify-center mx-auto mb-2">
               <Users className="w-5 h-5 text-purple-400" />
