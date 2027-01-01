@@ -7,14 +7,26 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate, Navigate, Link } from 'react-router-dom';
 import axios from 'axios';
 import {
-  Play, ChevronDown, ChevronRight, Video, FileText, HelpCircle,
+  Play, ChevronDown, ChevronRight, Video, FileText, HelpCircle, Volume2,
   CheckCircle2, Circle, ChevronLeft, ChevronRight as ChevronRightIcon,
   Loader2, AlertCircle, Star, BookOpen, Award, MessageCircle, Bell
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import QAPanel from '../../components/course/QAPanel';
+import TechCoursePlayer from './TechCoursePlayer';
 
 const API_BASE = '/api/v1';
+
+function interactiveAppUrl(course) {
+  if (!course) return null;
+  const slug = (course.slug || '').toLowerCase();
+  const title = (course.title || '').toLowerCase();
+  if (slug === 'python-programming' || title.includes('python programming')) return '/courses/pyquest/index.html';
+  if (slug === 'python-learn-code' || title.includes('learn code')) return '/learn-code/index.html';
+  if (slug === 'web-development' || title === 'web development') return '/lesson-notes/index.html';
+  if (slug === 'coding-fundamentals-kids' || title.includes('coding fundamentals')) return '/lesson-notes/index.html';
+  return null;
+}
 
 function lessonType(lesson) {
   if (!lesson) return 'VIDEO';
@@ -165,7 +177,7 @@ function TextLesson({ lesson, onComplete }) {
     if (e.target.scrollHeight - e.target.scrollTop <= e.target.clientHeight + 50 && !read) { setRead(true); onComplete?.(); }
   }, [read, onComplete]);
   return (
-    <div onScroll={handleScroll} className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-6 text-sm text-slate-700 dark:text-white/70 leading-relaxed max-h-64 overflow-y-auto">
+    <div onScroll={handleScroll} className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-6 text-sm text-slate-700 dark:text-white/70 leading-relaxed max-h-[70vh] overflow-y-auto">
       <div dangerouslySetInnerHTML={{ __html: lesson.content || '' }} />
     </div>
   );
@@ -314,6 +326,7 @@ export default function CoursePlayer() {
   }, [courseId, token, api]);
 
   const allLessons = course?.modules?.flatMap(m => m.lessons || []) || [];
+  const isInteractive = !!interactiveAppUrl(course);
   const currentIndex = allLessons.findIndex(l => l.id === currentLesson?.id);
   const prevLesson = currentIndex > 0 ? allLessons[currentIndex - 1] : null;
   const nextLesson = currentIndex < allLessons.length - 1 ? allLessons[currentIndex + 1] : null;
@@ -326,6 +339,17 @@ export default function CoursePlayer() {
       return next;
     });
   }, [nextLesson]);
+
+  function isTechCourse(c) {
+    if (!c) return false;
+    const slug = (c.slug || '').toLowerCase();
+    if (slug.startsWith('basic-')) return false;
+    return true;
+  }
+
+  if (!loading && course && isTechCourse(course)) {
+    return <TechCoursePlayer course={course} />;
+  }
 
   if (authError) return <Navigate to="/login" replace />;
 
@@ -374,7 +398,9 @@ export default function CoursePlayer() {
         <div className="flex-1 min-w-0">
           {loading ? <VideoSkeleton /> : (
             <>
-              <VideoPlayer lesson={currentLesson} onComplete={() => currentLesson && markComplete(currentLesson.id)} />
+              {!isInteractive && (
+                <VideoPlayer lesson={currentLesson} onComplete={() => currentLesson && markComplete(currentLesson.id)} />
+              )}
 
               {currentLesson && (
                 <div className="mt-4 flex items-center gap-3">
@@ -397,8 +423,25 @@ export default function CoursePlayer() {
 
               {lessonType(currentLesson) === 'VIDEO' && currentLesson?.content && (
                 <div className="mt-4 bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-5">
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-2 flex items-center gap-2"><FileText className="w-4 h-4 text-[#7C3AED]" />Lesson Notes & Resources</h3>
+                  <div className="flex items-center justify-between mb-2">
+                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2"><FileText className="w-4 h-4 text-[#7C3AED]" />Lesson Notes & Resources</h3>
+                    <button onClick={() => {
+                      if (!('speechSynthesis' in window)) return;
+                      if (window.speechSynthesis.speaking) { window.speechSynthesis.cancel(); return; }
+                      const text = (currentLesson.title || '') + '. ' + (currentLesson.content || '').replace(/<[^>]*>/g, ' ');
+                      const u = new SpeechSynthesisUtterance(text);
+                      window.speechSynthesis.speak(u);
+                    }} className="flex items-center gap-1.5 text-xs text-[#7C3AED] hover:text-[#8b5cf6] transition-colors">
+                      <Volume2 className="w-3.5 h-3.5" />Read Aloud
+                    </button>
+                  </div>
                   <div className="text-sm text-slate-700 dark:text-white/70 leading-relaxed prose dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: currentLesson.content }} />
+                </div>
+              )}
+
+              {isInteractive && (
+                <div className="mt-4 h-[70vh] bg-black rounded-xl overflow-hidden border border-slate-200 dark:border-white/10">
+                  <iframe src={interactiveAppUrl(course)} title={course?.title} className="w-full h-full" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" />
                 </div>
               )}
 
@@ -415,9 +458,11 @@ export default function CoursePlayer() {
                 </>
               )}
 
+              {!isInteractive && (
               <LessonNav prev={prevLesson} next={nextLesson}
                 onPrev={() => prevLesson && setCurrentLesson(prevLesson)}
                 onNext={() => { if (nextLesson) { setCurrentLesson(nextLesson); if (!completedLessons.includes(nextLesson.id)) markComplete(nextLesson.id); } }} />
+              )}
             </>
           )}
         </div>

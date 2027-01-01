@@ -16,6 +16,7 @@
   const resetBtn = $('#reset-btn');
   const prevBtn = $('#prev-btn');
   const nextBtn = $('#next-btn');
+  const readBtn = $('#read-btn');
 
   function saveProgress() {
     localStorage.setItem('nl_notes_progress', JSON.stringify(progress));
@@ -157,6 +158,27 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  function stripHtml(s) {
+    return String(s).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function readAloud() {
+    if (!current || !('speechSynthesis' in window)) return;
+    if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      readBtn.textContent = 'Read Aloud';
+      return;
+    }
+    const c = courses[current.ci];
+    const l = c.lessons[current.li];
+    const text = c.title + '. ' + l.title + '. ' + stripHtml(l.instructions || '') + (l.hints && l.hints.length ? ' Hints: ' + l.hints.join('. ') : '');
+    const u = new SpeechSynthesisUtterance(text);
+    u.onend = function () { readBtn.textContent = 'Read Aloud'; };
+    u.onerror = function () { readBtn.textContent = 'Read Aloud'; };
+    readBtn.textContent = 'Stop';
+    window.speechSynthesis.speak(u);
+  }
+
   function navigate(delta) {
     if (!current) return;
     const c = courses[current.ci];
@@ -184,6 +206,7 @@
   });
   prevBtn.addEventListener('click', () => navigate(-1));
   nextBtn.addEventListener('click', () => navigate(1));
+  if (readBtn) readBtn.addEventListener('click', readAloud);
   editor.addEventListener('keydown', function (e) {
     if (e.key === 'Tab') {
       e.preventDefault();

@@ -60,6 +60,8 @@ model Course {
   status             String   @default("DRAFT")
   priceGhs           Float
   isBasic            Boolean @default(false) // Included for all students by default
+  level              String  @default("Beginner") // Beginner | Intermediate | Advanced
+  subject            String  @default("")         // e.g. English, Math, Science, Computing
 
   teaserUrl          String  // Required 30-90s trailer
   coverImageUrl      String?

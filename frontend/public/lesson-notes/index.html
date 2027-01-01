@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NexusLearn - Interactive Lesson Notes</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <h1>NexusLearn Notes</h1>
+    <div class="sub">Interactive lessons like freeCodeCamp</div>
+    <div id="course-list"></div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <h2 id="lesson-title">Select a lesson</h2>
+      <button class="btn secondary" id="prev-btn">Prev</button>
+      <button class="btn secondary" id="next-btn">Next</button>
+      <button class="btn" id="run-btn">Run</button>
+      <button class="btn secondary" id="reset-btn">Reset</button>
+      <button class="btn secondary" id="read-btn">Read Aloud</button>
+    </div>
+    <div class="content">
+      <section class="instructions" id="instructions"></section>
+      <div class="workspace">
+        <div class="editor-wrap">
+          <div class="editor-bar">index.html / style.css / script.js (combined)</div>
+          <textarea class="editor" id="editor" spellcheck="false"></textarea>
+        </div>
+        <div class="preview-frame">
+          <iframe id="preview" sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="console" id="console"></div>
+  </main>
+</div>
+<script src="lessons-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

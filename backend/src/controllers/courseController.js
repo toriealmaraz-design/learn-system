@@ -36,7 +36,7 @@ function validateTeaserUrl(url) {
 // ─── LIST PUBLISHED COURSES (Public) ───────────────────────
 async function listCourses(req, res) {
   try {
-    const { type, search, page = 1, limit = 10, basic } = req.query;
+    const { type, search, page = 1, limit = 10, basic, level, subject } = req.query;
     const pageNum = Math.max(1, parseInt(page, 10));
     const limitNum = Math.min(50, Math.max(1, parseInt(limit, 10)));
     const skip = (pageNum - 1) * limitNum;
@@ -45,6 +45,8 @@ async function listCourses(req, res) {
       status: 'PUBLISHED',
       ...(basic !== undefined ? { isBasic: basic === 'true' } : {}),
       ...(type && type !== 'all' ? { type } : {}),
+      ...(level && level !== 'all' ? { level } : {}),
+      ...(subject && subject !== 'all' ? { subject } : {}),
       ...(search ? {
         OR: [
           { title: { contains: search } },
@@ -151,6 +153,8 @@ async function createCourse(req, res) {
       type = 'DIGITAL',
       priceGhs,
       isBasic,
+      level,
+      subject,
       teaserUrl,
       hasOrderBump,
       orderBumpTitle,
@@ -211,6 +215,8 @@ async function createCourse(req, res) {
         type,
         priceGhs: isBasic ? 0 : priceGhs,
         isBasic: Boolean(isBasic),
+        level: level || 'Beginner',
+        subject: subject || '',
         teaserUrl: teaserUrl.trim(),
         hasOrderBump: hasOrderBump || false,
         orderBumpTitle: orderBumpTitle || null,
@@ -281,6 +287,8 @@ async function updateCourse(req, res) {
       type,
       priceGhs,
       isBasic,
+      level,
+      subject,
       teaserUrl,
       hasOrderBump,
       orderBumpTitle,
@@ -316,6 +324,8 @@ async function updateCourse(req, res) {
         ...(type && { type }),
         ...(priceGhs !== undefined && { priceGhs }),
         ...(isBasic !== undefined && { isBasic: Boolean(isBasic) }),
+        ...(level !== undefined && { level }),
+        ...(subject !== undefined && { subject }),
         ...(teaserUrl && { teaserUrl: teaserUrl.trim() }),
         ...(hasOrderBump !== undefined && { hasOrderBump }),
         ...(orderBumpTitle !== undefined && { orderBumpTitle }),

@@ -2,13 +2,14 @@
  * NexusLearn Platform — Master Client Router & Context Wrapper
  */
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, Link, useNavigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { CartProvider } from './context/CartContext';
 import { Layout, ClipboardList, BarChart3, Users, FolderOpen, LogOut, Link2, BookOpen, PlusCircle, DollarSign, ShoppingBag, User, Brain, Trophy, ShoppingCart, Sun, Moon, Gamepad2 } from 'lucide-react';
 import { ToastProvider } from './components/common/Toast';
 import NexaWidget from './components/NexaWidget';
+import StudentShell from './components/StudentShell';
 import OnboardingTour from './components/tour/OnboardingTour';
 
 // ─── Page components ─────────────────────────────────────────
@@ -102,67 +103,21 @@ function PortalLogo({ portal }) {
 
 // ─── Student Layout ───────────────────────────────────────────
 function StudentLayout({ children }) {
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const { dark, toggle } = useTheme();
   const location = useLocation();
-  const navItems = [
-    { href: '/student', icon: Layout, label: 'Dashboard' },
-    { href: '/student/games', icon: Gamepad2, label: 'Games' },
-    { href: '/student/orders', icon: ShoppingBag, label: 'Orders' },
-    { href: '/student/profile', icon: User, label: 'Profile' },
-    { href: '/nexa', icon: Brain, label: 'Nexa AI' },
-  ];
+  const navigate = useNavigate();
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white flex flex-col md:flex-row">
-      {/* Desktop sidebar */}
-      <div className="hidden md:flex">
-        <aside className="w-60 min-h-screen bg-slate-100 dark:bg-[#0B1120] border-r border-slate-200 dark:border-white/5 flex flex-col flex-shrink-0">
-          <div className="p-4 border-b border-slate-200 dark:border-white/5">
-            <PortalLogo portal="Student" />
-          </div>
-          <nav className="flex-1 p-3 space-y-1">
-            {navItems.map((n) => <NavItem key={n.href} href={n.href} icon={n.icon} label={n.label} />)}
-          </nav>
-          <div className="p-3 border-t border-slate-200 dark:border-white/5 space-y-1">
-            <button onClick={toggle} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
-              {dark ? <Sun className="w-4 h-4 flex-shrink-0" /> : <Moon className="w-4 h-4 flex-shrink-0" />}
-              <span>{dark ? 'Light mode' : 'Dark mode'}</span>
-            </button>
-            <button onClick={logout} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
-              <LogOut className="w-4 h-4 flex-shrink-0" /><span>Logout</span>
-            </button>
-          </div>
-        </aside>
-      </div>
-      {/* Mobile top bar */}
-      <header className="md:hidden sticky top-0 z-30 bg-slate-100 dark:bg-[#0B1120] border-b border-slate-200 dark:border-white/5 px-4 py-3 flex items-center justify-between">
-        <PortalLogo portal="Student" />
-        <div className="flex items-center gap-2">
-          <button onClick={toggle} className="p-2 rounded-lg text-slate-600 dark:text-white/60">
-            {dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-          </button>
-          <button onClick={logout} className="p-2 rounded-lg text-slate-600 dark:text-white/60">
-            <LogOut className="w-5 h-5" />
-          </button>
-        </div>
-      </header>
-      <main className="flex-1 p-4 md:p-6 pb-24 md:pb-6 overflow-auto">
-        <Suspense fallback={<PageLoader />}>{children}</Suspense>
-      </main>
-      {/* Mobile bottom nav */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-100 dark:bg-[#0B1120] border-t border-slate-200 dark:border-white/5 flex justify-around px-2 py-2">
-        {navItems.map((n) => {
-          const Icon = n.icon;
-          const active = location.pathname === n.href || (n.href !== '/' && location.pathname.startsWith(n.href));
-          return (
-            <Link key={n.href} to={n.href} className={`flex flex-col items-center gap-1 px-3 py-1 rounded-lg text-xs ${active ? 'text-violet-600 dark:text-violet-400' : 'text-slate-500 dark:text-white/50'}`}>
-              <Icon className="w-5 h-5" />
-              <span>{n.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
-    </div>
+    <StudentShell
+      name={user?.fullName || 'Learner'}
+      path={location.pathname}
+      dark={dark}
+      onToggle={toggle}
+      onLogout={() => { logout(); navigate('/'); }}
+      onOpen={(href) => navigate(href)}
+    >
+      <Suspense fallback={<PageLoader />}>{children}</Suspense>
+    </StudentShell>
   );
 }
 
@@ -232,7 +187,7 @@ function AdminLayout({ children }) {
           </button>
         </div>
       </header>
-      <main className="flex-1 p-4 md:p-6 pb-24 md:pb-6 overflow-auto">
+      <main className="flex-1 p-4 md:p-6 pb-24 md:pb-6 overflow-auto animate-fade-in">
         <Suspense fallback={<PageLoader />}>{children}</Suspense>
       </main>
       {/* Mobile bottom nav (scrollable) */}
