@@ -265,7 +265,7 @@ async function main() {
   ];
 
   for (const subj of platformZeroCourses) {
-    await prisma.course.upsert({
+    const course = await prisma.course.upsert({
       where: { slug: subj.slug },
       update: {},
       create: {
@@ -281,6 +281,21 @@ async function main() {
         level: subj.level,
         subject: subj.subject,
         teaserUrl: 'https://www.youtube.com/watch?v=Fxj0qydni_E',
+      },
+    });
+    await prisma.module.deleteMany({ where: { courseId: course.id } });
+    const mod = await prisma.module.create({
+      data: { id: crypto.randomUUID(), courseId: course.id, title: 'Module 1: Platform Zero', orderIndex: 1 },
+    });
+    await prisma.lesson.create({
+      data: {
+        id: crypto.randomUUID(),
+        moduleId: mod.id,
+        title: 'Open in Platform Zero',
+        videoUrl: null,
+        content: '<p>This course runs in the Platform Zero interactive environment. Open it to start learning.</p>',
+        orderIndex: 1,
+        isFreePreview: true,
       },
     });
     console.log(`[SEED] Platform Zero course: ${subj.title}`);
