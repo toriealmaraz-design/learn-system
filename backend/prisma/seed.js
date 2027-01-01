@@ -148,7 +148,7 @@ async function main() {
         status: 'PUBLISHED',
         priceGhs: 0,
         isBasic: true,
-        teaserUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+        teaserUrl: 'https://www.youtube.com/watch?v=Fxj0qydni_E',
       },
     });
     // Replace any existing modules/lessons so the seed stays idempotent.

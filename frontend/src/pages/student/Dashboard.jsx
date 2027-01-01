@@ -10,13 +10,12 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, DollarSign, TrendingUp, Flame } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { useCart } from '../../context/CartContext';
+
 import { SkeletonStats, SkeletonGrid, SkeletonRow } from '../../components/Skeleton';
 import axios from 'axios';
 
 export default function StudentDashboard() {
   const { user, logout } = useAuth();
-  const { checkoutCourse, openCheckout, closeCheckout, includeOrderBump, toggleOrderBump, calculateTotal } = useCart();
 
   const [courses, setCourses] = useState([]);
   const [basicCourses, setBasicCourses] = useState([]);
@@ -24,6 +23,24 @@ export default function StudentDashboard() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('my');
+  const [enrollingId, setEnrollingId] = useState(null);
+
+  const handleEnroll = async (courseId) => {
+    const token = localStorage.getItem('nexuslearn_token');
+    if (!token) { window.location.href = '/login'; return; }
+    setEnrollingId(courseId);
+    try {
+      await axios.post(`/courses/${courseId}/enroll`, {}, { headers: { Authorization: `Bearer ${token}` } });
+      const basicRes = await axios.get('/courses', { params: { basic: 'true', limit: 20 } });
+      setBasicCourses(basicRes.data.data || []);
+      const enrRes = await axios.get('/enrollments', { headers: { Authorization: `Bearer ${token}` } });
+      setEnrollments(enrRes.data.data || []);
+    } catch (e) {
+      alert(e.response?.data?.message || 'Enrollment failed');
+    } finally {
+      setEnrollingId(null);
+    }
+  };
 
   useEffect(() => {
     axios.get('/courses')
@@ -95,7 +112,7 @@ export default function StudentDashboard() {
               : 0;
             return [
               { label: 'Enrolled Courses', value: enrollments.length?.toString() || '0', icon: BookOpen, color: 'text-[#7C3AED]' },
-              { label: 'Total Spent', value: `GH₵ ${(orders.reduce((s, o) => s + o.totalAmountGhs, 0)).toFixed(2)}`, icon: DollarSign, color: 'text-emerald-400' },
+              { label: 'Completed Courses', value: `${enrollments.filter(e => e.progress >= 100).length}`, icon: BookOpen, color: 'text-emerald-400' },
               { label: 'Avg. Progress', value: `${avgProgress}%`, icon: TrendingUp, color: 'text-blue-400' },
               { label: 'Current Streak', value: `${maxStreak} days`, icon: Flame, color: 'text-amber-400' },
             ];
@@ -186,17 +203,13 @@ export default function StudentDashboard() {
                   <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1 line-clamp-2">{course.title}</h3>
                   <p className="text-xs text-slate-300 dark:text-white/30 mb-2 line-clamp-2">{course.description}</p>
                   <div className="flex items-center justify-between">
-                    <div>
-                      <span className="text-xs text-slate-300 dark:text-white/30">by {course.creator?.fullName}</span>
-                      <div className="text-[#7C3AED] font-bold text-lg mt-0.5">
-                        GH₵ {(course.priceGhs || 0).toFixed(2)}
-                      </div>
-                    </div>
+                    <span className="text-xs text-slate-300 dark:text-white/30">by {course.creator?.fullName}</span>
                     <button
-                      onClick={() => openCheckout(course)}
-                      className="bg-[#7C3AED] text-black px-4 py-2 rounded-xl text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all duration-150"
+                      onClick={() => handleEnroll(course.id)}
+                      disabled={enrollingId === course.id}
+                      className="bg-[#7C3AED] text-white px-4 py-2 rounded-xl text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all duration-150 disabled:opacity-50"
                     >
-                      Buy Now
+                      {enrollingId === course.id ? 'Enrolling...' : 'Enroll Free'}
                     </button>
                   </div>
                   {/* Seat indicator */}
@@ -226,14 +239,6 @@ export default function StudentDashboard() {
                       <span>30-90s trailer available</span>
                     </div>
                   )}
-                  {/* Order bump indicator */}
-                  {course.hasOrderBump && course.orderBumpTitle && (
-                    <div className="mt-2 flex items-center gap-2 text-xs text-amber-400 bg-amber-500/10 p-2 rounded-xl border border-amber-500/20">
-                      <span className="text-base leading-none">+</span>
-                      <span className="flex-1">{course.orderBumpTitle}</span>
-                      <span className="font-medium">GH₵ {course.orderBumpPriceGhs?.toFixed(2)}</span>
-                    </div>
-                  )}
                 </div>
               </div>
             ))}
@@ -247,7 +252,7 @@ export default function StudentDashboard() {
       <section className="mb-8">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">My Learning</h2>
-          <Link to="/student/courses" className="text-sm text-[#7C3AED] font-medium hover:underline">View All Courses →</Link>
+          <Link to="/courses" className="text-sm text-[#7C3AED] font-medium hover:underline">View All Courses →</Link>
         </div>
         <Link
           to="/student/courses"
@@ -278,7 +283,7 @@ export default function StudentDashboard() {
       <section className="mb-8">
         <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white">Recent Activity</h2>
-                <Link to="/student/courses" className="text-sm text-[#7C3AED] font-medium hover:underline">Manage →</Link>
+                <Link to="/courses" className="text-sm text-[#7C3AED] font-medium hover:underline">Manage →</Link>
               </div>
               {enrollments.length === 0 ? (
                 <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-8 text-center">
@@ -298,7 +303,7 @@ export default function StudentDashboard() {
                       <div>
                         <h3 className="text-base font-bold text-slate-900 dark:text-white">{e.course?.title}</h3>
                         <p className="text-sm text-slate-400 dark:text-white/40 mt-1">
-                          GH₵ {e.course?.priceGhs?.toFixed(2) || '0.00'} · Progress {e.progress}%
+                          Progress {e.progress}%
                         </p>
                         <div className="mt-3">
                           <div className="flex items-center justify-between text-xs text-slate-300 dark:text-white/30 mb-1">

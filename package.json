@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:backend": "cd backend && node --watch src/server.js",
-    "dev:frontend": "cd frontend && (test -x node_modules/.bin/vite || npm install) && npx vite --port 5173 --host 127.0.0.1",
+    "dev:frontend": "cd frontend && (test -x node_modules/.bin/vite || npm install) && npx vite --port 3000 --host 127.0.0.1",
     "build": "cd frontend && (test -x node_modules/.bin/vite || npm install) && npx vite build",
     "preview": "cd frontend && (test -x node_modules/.bin/vite || npm install) && npx vite preview",
     "postinstall": "cd frontend && npm install"

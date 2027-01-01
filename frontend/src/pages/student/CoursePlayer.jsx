@@ -16,6 +16,14 @@ import QAPanel from '../../components/course/QAPanel';
 
 const API_BASE = '/api/v1';
 
+function lessonType(lesson) {
+  if (!lesson) return 'VIDEO';
+  if (lesson.type) return lesson.type;
+  if (lesson.videoUrl) return 'VIDEO';
+  if (lesson.quiz?.questions?.length) return 'QUIZ';
+  return 'TEXT';
+}
+
 function getProgressKey(courseId) { return `nexuslearn_progress_${courseId}`; }
 function loadProgress(courseId) { try { return JSON.parse(localStorage.getItem(getProgressKey(courseId)) || '[]'); } catch { return []; } }
 function saveProgress(courseId, completedIds) { localStorage.setItem(getProgressKey(courseId), JSON.stringify(completedIds)); }
@@ -373,8 +381,8 @@ export default function CoursePlayer() {
                   <div className="flex-1">
                     <h2 className="text-lg font-bold text-slate-900 dark:text-white">{currentLesson.title}</h2>
                     <div className="flex items-center gap-2 mt-1">
-                      <LessonTypeIcon type={currentLesson.type} />
-                      <span className="text-xs text-slate-400 dark:text-white/40 capitalize">{currentLesson.type?.toLowerCase()} Lesson</span>
+                      <LessonTypeIcon type={lessonType(currentLesson)} />
+                      <span className="text-xs text-slate-400 dark:text-white/40 capitalize">{lessonType(currentLesson).toLowerCase()} Lesson</span>
                       {currentLesson.duration && <><span className="text-slate-900 dark:text-white/20">·</span><span className="text-xs text-slate-400 dark:text-white/40">{currentLesson.duration}</span></>}
                     </div>
                   </div>
@@ -384,8 +392,15 @@ export default function CoursePlayer() {
                 </div>
               )}
 
-              {currentLesson?.type === 'TEXT' && <div className="mt-4"><TextLesson lesson={currentLesson} onComplete={() => markComplete(currentLesson.id)} /></div>}
-              {currentLesson?.type === 'QUIZ' && <div className="mt-4"><QuizLesson lesson={currentLesson} onComplete={() => markComplete(currentLesson.id)} /></div>}
+              {lessonType(currentLesson) === 'TEXT' && <div className="mt-4"><TextLesson lesson={currentLesson} onComplete={() => markComplete(currentLesson.id)} /></div>}
+              {lessonType(currentLesson) === 'QUIZ' && <div className="mt-4"><QuizLesson lesson={currentLesson} onComplete={() => markComplete(currentLesson.id)} /></div>}
+
+              {lessonType(currentLesson) === 'VIDEO' && currentLesson?.content && (
+                <div className="mt-4 bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-5">
+                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-2 flex items-center gap-2"><FileText className="w-4 h-4 text-[#7C3AED]" />Lesson Notes & Resources</h3>
+                  <div className="text-sm text-slate-700 dark:text-white/70 leading-relaxed prose dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: currentLesson.content }} />
+                </div>
+              )}
 
               {allLessons.length > 0 && completedLessons.length === allLessons.length && (
                 <>

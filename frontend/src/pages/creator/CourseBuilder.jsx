@@ -31,7 +31,7 @@ import { Skeleton } from '../../components/Skeleton';
 
 const COURSE_TYPES = ['ONLINE_COURSE', 'IN_PERSON_LAB'];
 const SKILL_LEVELS = ['BEGINNER', 'INTERMEDIATE', 'ADVANCED'];
-const CATEGORIES = ['Technology', 'Business', 'Design', 'Health', 'Other'];
+const CATEGORIES = ['Technology', 'Business', 'Design', 'Health'];
 const LANGUAGES = ['English', 'French', 'Spanish', 'Portuguese', 'Twi', 'Ga', 'Hausa'];
 const LESSON_TYPES = ['VIDEO', 'TEXT', 'QUIZ'];
 

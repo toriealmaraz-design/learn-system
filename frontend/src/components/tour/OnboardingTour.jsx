@@ -142,6 +142,7 @@ function ConnectorArrow({ fromRect, toRect, tooltipRect, position }) {
 
 // ─── Tooltip Card ─────────────────────────────────────────────────────
 function TooltipCard({ step, stepIndex, totalSteps, onNext, onPrev, onSkip, onJump, isFirst, isLast, mascotPose }) {
+  if (!step) return null;
   const Icon = ICON_MAP[step.icon] || Brain;
 
   return (
@@ -360,6 +361,7 @@ function MobileProgressBar({ steps, currentIndex, onJump }) {
 
 // ─── Bottom Sheet (Mobile) ────────────────────────────────────────────
 function BottomSheet({ step, stepIndex, totalSteps, onNext, onPrev, onSkip, onJump, isFirst, isLast, mascotPose }) {
+  if (!step) return null;
   const Icon = ICON_MAP[step.icon] || Brain;
 
   return (

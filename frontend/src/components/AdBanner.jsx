@@ -14,7 +14,7 @@ export default function AdBanner({ placement, limit = 1 }) {
   useEffect(() => {
     if (!placement) return;
     axios
-      .get(`/api/v1/advertisements?placement=${encodeURIComponent(placement)}&limit=${limit}`)
+      .get(`/advertisements?placement=${encodeURIComponent(placement)}&limit=${limit}`)
       .then(res => setAds(res.data.data || []))
       .catch(() => setAds([]))
       .finally(() => setLoading(false));

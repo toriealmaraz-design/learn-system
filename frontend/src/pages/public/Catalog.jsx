@@ -77,7 +77,7 @@ function CourseCard({ course }) {
         )}
         {/* Category badge */}
         <span className="absolute top-3 left-3 bg-[#7C3AED] text-white text-xs font-semibold px-2.5 py-1 rounded-full capitalize">
-          {course.category || 'Other'}
+          {course.category || 'General'}
         </span>
         {course.isBasic && (
           <span className="absolute top-3 right-3 bg-emerald-600 text-white text-xs font-semibold px-2.5 py-1 rounded-full">
@@ -259,7 +259,6 @@ export default function Catalog() {
     { value: 'Business', label: 'Business' },
     { value: 'Design', label: 'Design' },
     { value: 'Health', label: 'Health' },
-    { value: 'Other', label: 'Other' },
   ];
 
   const levelOptions = [
