@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 
 const GAMES_3D = [
+  { slug: 'phet', title: 'PhET Simulations', desc: 'Interactive maths and science sims (CC BY 4.0, embedded).', path: '/games/phet/index.html' },
   { slug: 'abyssal-garden', title: 'Abyssal Garden', desc: 'WebGPU underwater world (MIT).', path: '/games/abyssal-garden/index.html' },
   { slug: 'sky-isles', title: 'Sky Isles', desc: 'Floating-islands 3D adventure (MIT).', path: '/games/sky-isles/index.html' },
   { slug: 'tinyworld', title: 'TinyWorld', desc: 'Three-island exploration, React + Three.js (MIT).', path: '/games/tinyworld/index.html' },
   { slug: 'ex-baron', title: 'Baron Flight', desc: 'Biplane flying game (BSD-2).', path: '/games/ex-baron/index.html' },
   { slug: 'cayley', title: 'Cayley Flight', desc: 'Browser flight simulator (MIT).', path: '/games/cayley/index.html' },
+  { slug: 'blockly-games', title: 'Blockly Games', desc: 'Block-based logic puzzles (Apache 2.0, hosted).', path: 'https://blockly.games' },
 ];
 
 const COURSES = [
@@ -13,6 +15,7 @@ const COURSES = [
   { title: 'PyQuest', desc: 'Python in 14 days, 215 exercises (MIT).', path: '/courses/pyquest/index.html' },
   { title: 'Platform Zero', desc: 'Multi-language code school (MIT).', path: '/courses/platform-zero/index.html' },
   { title: 'English Reading Course', desc: 'Research-backed English reading, levels 0-7 (CC BY 4.0).', path: '/reading-course/course/level-0/start-here.md' },
+  { title: 'Web-Dev-For-Beginners', desc: 'HTML, CSS, JavaScript lessons for JHS/SHS (MIT).', path: 'https://microsoft.github.io/Web-Dev-For-Beginners/' },
 ];
 
 export default function Arcade() {
