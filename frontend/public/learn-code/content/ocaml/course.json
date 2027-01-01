@@ -1,0 +1,108 @@
+{
+  "id": "ocaml",
+  "name": "OCaml",
+  "status": "outline",
+  "tagline": "Industrial-strength functional programming with a pragmatic streak.",
+  "blurb": "OCaml is a research-grade type system with a day job: it trades billions at Jane Street, proves theorems inside Coq, and quietly shaped the design of Rust. The compiler infers every type and checks every case of every match, then produces fast native code — safety without giving up loops, mutation, or predictable performance. Learn it and you start thinking in values and cases instead of statements, a habit that follows you into every other language.",
+  "level": "easier after one other language",
+  "runner": null,
+  "repl": "https://onecompiler.com/ocaml",
+  "modules": [
+    {
+      "id": "meeting-ocaml",
+      "title": "Meeting OCaml",
+      "summary": "Where OCaml came from, a working toolchain with opam and utop, and your first types — inferred by the compiler, no annotations required.",
+      "lessons": [
+        { "id": "why-ocaml", "title": "Why OCaml", "minutes": 7 },
+        { "id": "installing-opam-and-the-compiler", "title": "Installing opam and the compiler", "minutes": 10 },
+        { "id": "the-utop-toplevel", "title": "The utop toplevel", "minutes": 8 },
+        { "id": "expressions-and-let-bindings", "title": "Expressions and let bindings", "minutes": 10 },
+        { "id": "type-inference", "title": "Type inference", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "functions-all-the-way-down",
+      "title": "Functions all the way down",
+      "summary": "Every OCaml function takes exactly one argument — currying, partial application, and the pipeline operator all follow from that one strange fact.",
+      "lessons": [
+        { "id": "defining-functions", "title": "Defining functions", "minutes": 10 },
+        { "id": "currying-and-partial-application", "title": "Currying and partial application", "minutes": 12 },
+        { "id": "recursion-and-tail-calls", "title": "Recursion and tail calls", "minutes": 12 },
+        { "id": "higher-order-functions", "title": "Higher-order functions", "minutes": 10 },
+        { "id": "labeled-and-optional-arguments", "title": "Labeled and optional arguments", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "variants-and-pattern-matching",
+      "title": "Variants and pattern matching",
+      "summary": "The heart of the language: model data as a set of cases with variants, then take it apart with match — and let the compiler tell you which case you forgot.",
+      "lessons": [
+        { "id": "tuples-and-records", "title": "Tuples and records", "minutes": 10 },
+        { "id": "lists", "title": "Lists", "minutes": 10 },
+        { "id": "pattern-matching", "title": "Pattern matching", "minutes": 12 },
+        { "id": "variants", "title": "Variants", "minutes": 12 },
+        { "id": "map-filter-and-fold", "title": "map, filter, and fold", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "absence-and-failure",
+      "title": "Absence and failure",
+      "summary": "OCaml has no null — absence and failure are ordinary values of type option and result, and the type checker makes you handle both.",
+      "lessons": [
+        { "id": "the-option-type", "title": "The option type", "minutes": 10 },
+        { "id": "the-result-type", "title": "The result type", "minutes": 10 },
+        { "id": "exceptions", "title": "Exceptions", "minutes": 10 },
+        { "id": "making-illegal-states-unrepresentable", "title": "Making illegal states unrepresentable", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "the-module-system",
+      "title": "The module system",
+      "summary": "OCaml's real superpower: structures, signatures that hide what callers shouldn't see, and functors — functions from modules to modules, the machinery behind Map.Make.",
+      "lessons": [
+        { "id": "modules-and-structures", "title": "Modules and structures", "minutes": 10 },
+        { "id": "signatures-and-mli-files", "title": "Signatures and mli files", "minutes": 12 },
+        { "id": "abstract-types", "title": "Abstract types", "minutes": 10 },
+        { "id": "functors", "title": "Functors", "minutes": 14 },
+        { "id": "first-class-modules", "title": "First-class modules", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "imperative-ocaml",
+      "title": "Imperative OCaml",
+      "summary": "OCaml is pragmatically impure — refs, arrays, hash tables, and honest for loops for the moments when mutation is simply the right tool.",
+      "lessons": [
+        { "id": "refs-and-mutable-fields", "title": "Refs and mutable fields", "minutes": 10 },
+        { "id": "arrays-and-loops", "title": "Arrays and loops", "minutes": 10 },
+        { "id": "hash-tables", "title": "Hash tables", "minutes": 8 },
+        { "id": "strings-bytes-and-buffers", "title": "Strings, bytes, and buffers", "minutes": 10 },
+        { "id": "printf-and-format-strings", "title": "printf and format strings", "minutes": 10 },
+        { "id": "the-o-in-ocaml", "title": "The O in OCaml", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "building-real-projects",
+      "title": "Building real projects",
+      "summary": "The working setup: dune builds it, opam ships it, Alcotest and expect tests keep it honest, and ppx derivers write the boring code for you.",
+      "lessons": [
+        { "id": "building-with-dune", "title": "Building with dune", "minutes": 12 },
+        { "id": "libraries-and-executables", "title": "Libraries and executables", "minutes": 10 },
+        { "id": "using-opam-packages", "title": "Using opam packages", "minutes": 10 },
+        { "id": "testing-with-alcotest", "title": "Testing with Alcotest", "minutes": 12 },
+        { "id": "ppx-and-deriving", "title": "ppx and deriving", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "the-wider-world",
+      "title": "The wider world",
+      "summary": "Promises with Lwt, real parallelism on the OCaml 5 runtime, a web server in Dream, and OCaml compiled for the browser.",
+      "lessons": [
+        { "id": "promises-with-lwt", "title": "Promises with Lwt", "minutes": 12 },
+        { "id": "domains-and-effects-in-ocaml-5", "title": "Domains and effects in OCaml 5", "minutes": 12 },
+        { "id": "a-web-server-with-dream", "title": "A web server with Dream", "minutes": 14 },
+        { "id": "ocaml-in-the-browser", "title": "OCaml in the browser", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

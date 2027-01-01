@@ -1,17 +1,17 @@
 /**
- * Student Dashboard — Portal Shell
- * Course marketplace browsing, single-step checkout, learning portal, progress tracker, reviews.
+ * Student Dashboard — Learning Portal
  *
- * Design: Grodital dark theme (deep black + gold accents)
- * Reference: PRD 6.5, SRS Persona D
+ * Shows enrolled courses, progress, continue-learning, and marketplace discovery.
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, DollarSign, TrendingUp, Flame } from 'lucide-react';
+import {
+  BookOpen, TrendingUp, Flame, Award, PlayCircle,
+  ArrowRight, Sparkles, Clock, CheckCircle2, Star
+} from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-
-import { SkeletonStats, SkeletonGrid, SkeletonRow } from '../../components/Skeleton';
+import { SkeletonStats, SkeletonGrid } from '../../components/Skeleton';
 import axios from 'axios';
 
 export default function StudentDashboard() {
@@ -20,10 +20,36 @@ export default function StudentDashboard() {
   const [courses, setCourses] = useState([]);
   const [basicCourses, setBasicCourses] = useState([]);
   const [enrollments, setEnrollments] = useState([]);
-  const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('my');
   const [enrollingId, setEnrollingId] = useState(null);
+
+  // Nexa assistant state
+  const [nexaPrompt, setNexaPrompt] = useState('');
+  const [nexaReply, setNexaReply] = useState('');
+  const [nexaLoading, setNexaLoading] = useState(false);
+  const [nexaConversationId, setNexaConversationId] = useState(null);
+  const nexaInputRef = useRef(null);
+
+  const handleNexaAsk = async () => {
+    if (!nexaPrompt.trim() || nexaLoading) return;
+    setNexaLoading(true);
+    setNexaReply('');
+    try {
+      const token = localStorage.getItem('nexuslearn_token');
+      const res = await axios.post('/nexa/chat', {
+        prompt: nexaPrompt.trim(),
+        conversationId: nexaConversationId,
+      }, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+      const data = res.data?.data || res.data;
+      setNexaReply(data?.reply || 'No response received.');
+      if (data?.conversationId) setNexaConversationId(data.conversationId);
+    } catch (e) {
+      setNexaReply(e.response?.data?.message || 'Sorry, Nexa is unavailable right now. Please try again later.');
+    } finally {
+      setNexaLoading(false);
+    }
+  };
 
   const handleEnroll = async (courseId) => {
     const token = localStorage.getItem('nexuslearn_token');
@@ -31,9 +57,11 @@ export default function StudentDashboard() {
     setEnrollingId(courseId);
     try {
       await axios.post(`/courses/${courseId}/enroll`, {}, { headers: { Authorization: `Bearer ${token}` } });
-      const basicRes = await axios.get('/courses', { params: { basic: 'true', limit: 20 } });
+      const [basicRes, enrRes] = await Promise.all([
+        axios.get('/courses', { params: { basic: 'true', limit: 20 } }),
+        axios.get('/enrollments', { headers: { Authorization: `Bearer ${token}` } }),
+      ]);
       setBasicCourses(basicRes.data.data || []);
-      const enrRes = await axios.get('/enrollments', { headers: { Authorization: `Bearer ${token}` } });
       setEnrollments(enrRes.data.data || []);
     } catch (e) {
       alert(e.response?.data?.message || 'Enrollment failed');
@@ -43,337 +71,413 @@ export default function StudentDashboard() {
   };
 
   useEffect(() => {
-    axios.get('/courses')
-      .then(res => setCourses(res.data.data))
-      .catch(() => {});
-    axios.get('/courses', { params: { basic: 'true', limit: 20 } })
-      .then(res => setBasicCourses(res.data.data || []))
-      .catch(() => {});
     const token = localStorage.getItem('nexuslearn_token');
-    if (token) {
-      axios.get('/orders/my-orders', {
-        headers: { Authorization: `Bearer ${token}` },
-      }).then(res => setOrders(res.data.data || [])).catch(() => {});
-      // Fetch enrollments with progress data
-      axios.get('/enrollments', {
-        headers: { Authorization: `Bearer ${token}` },
-      }).then(res => setEnrollments(res.data.data || [])).catch(() => {});
-    } else {
-      setOrders([]);
-      setEnrollments([]);
-    }
-    setLoading(false);
+    Promise.all([
+      axios.get('/courses').then(r => setCourses(r.data.data || [])).catch(() => {}),
+      axios.get('/courses', { params: { basic: 'true', limit: 20 } }).then(r => setBasicCourses(r.data.data || [])).catch(() => {}),
+      token ? axios.get('/enrollments', { headers: { Authorization: `Bearer ${token}` } }).then(r => setEnrollments(r.data.data || [])).catch(() => {}) : Promise.resolve(),
+    ]).finally(() => setLoading(false));
   }, []);
 
-  const enrolledCourses = orders
-    .filter(o => o.paymentStatus === 'SUCCESSFUL')
-    .map(o => ({ ...o.course, order: o }));
+  // Derived data
+  const enrolledCourseIds = new Set(enrollments.map(e => e.courseId));
+  const inProgress = enrollments.filter(e => e.progress > 0 && e.progress < 100);
+  const completed = enrollments.filter(e => e.progress >= 100);
+  const notEnrolledCourses = courses.filter(c => !enrolledCourseIds.has(c.id));
+  const avgProgress = enrollments.length > 0
+    ? Math.round(enrollments.reduce((s, e) => s + (e.progress || 0), 0) / enrollments.length)
+    : 0;
+  const maxStreak = enrollments.length > 0
+    ? Math.max(...enrollments.map(e => e.streakCount || 0))
+    : 0;
+
+  const stats = [
+    { label: 'Enrolled', value: enrollments.length, icon: BookOpen, color: 'text-neon-purple-400', bg: 'bg-neon-purple-500/10' },
+    { label: 'Completed', value: completed.length, icon: CheckCircle2, color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
+    { label: 'Avg Progress', value: `${avgProgress}%`, icon: TrendingUp, color: 'text-blue-400', bg: 'bg-blue-500/10' },
+    { label: 'Day Streak', value: maxStreak, icon: Flame, color: 'text-amber-400', bg: 'bg-amber-500/10' },
+  ];
 
   return (
-    <div className="max-w-6xl">
-      {/* Page header */}
-      <div className="mb-8 flex items-start justify-between">
+    <div className="max-w-7xl mx-auto space-y-8 animate-fade-in">
+      {/* ── Welcome Header ── */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Student Dashboard</h1>
-          <p className="text-slate-400 dark:text-white/40 text-sm mt-1">Your courses, progress, and learning tools.</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            Welcome back, <span className="text-neon-purple-400">{user?.fullName?.split(' ')[0] || 'Learner'}</span>
+          </h1>
+          <p className="text-sm text-slate-500 dark:text-white/50 mt-1">
+            {enrollments.length > 0
+              ? `You have ${inProgress.length} course${inProgress.length !== 1 ? 's' : ''} in progress. Keep going!`
+              : 'Start your learning journey today.'}
+          </p>
         </div>
-        <span className="text-xs bg-[#7C3AED]/20 text-[#7C3AED] font-medium px-2 py-1 rounded-full">
-          {user?.role}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-xs bg-neon-purple-500/20 text-neon-purple-400 font-medium px-3 py-1.5 rounded-full capitalize">
+            {user?.role?.toLowerCase()}
+          </span>
+        </div>
       </div>
 
-      {/* Tabs */}
-      <div className="flex gap-2 mb-6 border-b border-slate-200 dark:border-white/10">
-        <button
-          onClick={() => setActiveTab('my')}
-          className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${activeTab === 'my' ? 'border-[#7C3AED] text-[#7C3AED]' : 'border-transparent text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white'}`}
-        >
-          My Courses
-        </button>
-        <button
-          onClick={() => setActiveTab('browse')}
-          className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors ${activeTab === 'browse' ? 'border-[#7C3AED] text-[#7C3AED]' : 'border-transparent text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white'}`}
-        >
-          Browse Courses
-        </button>
-      </div>
-
-      {/* Stats */}
+      {/* ── Stats ── */}
       {loading ? (
         <SkeletonStats />
       ) : (
-        <div data-tour="student-stats-grid" className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {(() => {
-            const avgProgress = enrollments.length > 0
-              ? Math.round(enrollments.reduce((s, e) => s + e.progress, 0) / enrollments.length)
-              : 0;
-            const maxStreak = enrollments.length > 0
-              ? Math.max(...enrollments.map(e => e.streakCount || 0))
-              : 0;
-            return [
-              { label: 'Enrolled Courses', value: enrollments.length?.toString() || '0', icon: BookOpen, color: 'text-[#7C3AED]' },
-              { label: 'Completed Courses', value: `${enrollments.filter(e => e.progress >= 100).length}`, icon: BookOpen, color: 'text-emerald-400' },
-              { label: 'Avg. Progress', value: `${avgProgress}%`, icon: TrendingUp, color: 'text-blue-400' },
-              { label: 'Current Streak', value: `${maxStreak} days`, icon: Flame, color: 'text-amber-400' },
-            ];
-          })().map(stat => {
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {stats.map((stat) => {
             const Icon = stat.icon;
             return (
-              <div key={stat.label} className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-3 sm:p-4 hover:border-white/20 transition-colors">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-slate-600 dark:text-white/60"><Icon className="w-5 h-5" /></span>
-                  <span className="text-xs font-medium text-slate-400 dark:text-white/40 uppercase tracking-wider">{stat.label}</span>
+              <div
+                key={stat.label}
+                className="bg-white dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl p-4 hover:border-neon-purple-500/30 transition-all duration-200 group"
+              >
+                <div className="flex items-center gap-3 mb-3">
+                  <div className={`w-10 h-10 ${stat.bg} rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                    <Icon className={`w-5 h-5 ${stat.color}`} />
+                  </div>
+                  <span className="text-xs font-medium text-slate-400 dark:text-white/40 uppercase tracking-wider">
+                    {stat.label}
+                  </span>
                 </div>
-                <p className={`text-xl font-bold text-slate-900 dark:text-white ${stat.color}`}>{stat.value}</p>
+                <p className={`text-2xl font-bold text-slate-900 dark:text-white`}>{stat.value}</p>
               </div>
             );
           })}
         </div>
       )}
 
-      {activeTab === 'my' && (
-        <>
-      <div className="mb-8">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">My basic courses</h2>
-        {basicCourses.length === 0 ? (
-          <p className="text-sm text-slate-400 dark:text-white/40">No basic courses yet.</p>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            {basicCourses.map(c => {
-              const enr = enrollments.find(e => e.courseId === c.id);
-              return (
-                <Link key={c.id} to={`/student/course/${c.id}`} className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-3 sm:p-4 hover:border-white/20 transition-colors">
-                  <h3 className="font-semibold text-slate-900 dark:text-white text-sm line-clamp-2">{c.title}</h3>
-                  <p className="text-xs text-slate-400 dark:text-white/40 mt-1">{enr?.progress || 0}% complete</p>
-                </Link>
-              );
-            })}
-          </div>
-        )}
+      {/* ── Tabs ── */}
+      <div className="flex gap-1 border-b border-slate-200 dark:border-white/10">
+        {[
+          { key: 'my', label: 'My Courses', count: enrollments.length },
+          { key: 'browse', label: 'Discover', count: notEnrolledCourses.length },
+        ].map(tab => (
+          <button
+            key={tab.key}
+            onClick={() => setActiveTab(tab.key)}
+            className={`px-4 py-2.5 text-sm font-medium border-b-2 transition-colors flex items-center gap-2 ${
+              activeTab === tab.key
+                ? 'border-neon-purple-500 text-neon-purple-400'
+                : 'border-transparent text-slate-500 dark:text-white/50 hover:text-slate-900 dark:hover:text-white'
+            }`}
+          >
+            {tab.label}
+            {tab.count > 0 && (
+              <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                activeTab === tab.key ? 'bg-neon-purple-500/20 text-neon-purple-400' : 'bg-slate-200 dark:bg-white/10 text-slate-400 dark:text-white/40'
+              }`}>
+                {tab.count}
+              </span>
+            )}
+          </button>
+        ))}
       </div>
 
-        </>
+      {/* ── My Courses Tab ── */}
+      {activeTab === 'my' && (
+        <div className="space-y-8">
+          {/* Continue Learning */}
+          {inProgress.length > 0 && (
+            <section>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <PlayCircle className="w-5 h-5 text-neon-purple-400" />
+                  Continue Learning
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {inProgress.slice(0, 4).map((enr) => (
+                  <Link
+                    key={enr.id}
+                    to={`/student/course/${enr.courseId}`}
+                    className="group bg-gradient-to-br from-neon-purple-500/10 to-transparent border border-neon-purple-500/20 rounded-2xl p-5 hover:border-neon-purple-500/40 transition-all duration-200"
+                  >
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-neon-purple-400 transition-colors line-clamp-1">
+                          {enr.course?.title}
+                        </h3>
+                        <p className="text-xs text-slate-500 dark:text-white/50 mt-0.5">
+                          {enr.totalLessons || 0} lessons · {enr.progress}% complete
+                        </p>
+                      </div>
+                      <div className="w-10 h-10 bg-neon-purple-500/20 rounded-xl flex items-center justify-center group-hover:bg-neon-purple-500/30 transition-colors flex-shrink-0 ml-3">
+                        <PlayCircle className="w-5 h-5 text-neon-purple-400" />
+                      </div>
+                    </div>
+                    <div className="h-2 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
+                      <div
+                        className="h-full bg-gradient-to-r from-neon-purple-500 to-neon-cyan-400 rounded-full transition-all duration-500"
+                        style={{ width: `${enr.progress}%` }}
+                      />
+                    </div>
+                    <div className="flex items-center justify-between mt-2">
+                      <span className="text-xs text-slate-400 dark:text-white/40">{enr.progress}%</span>
+                      <span className="text-xs text-neon-purple-400 font-medium group-hover:underline">Continue →</span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* All My Courses */}
+          <section>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">My Courses</h2>
+              {enrollments.length > 0 && (
+                <span className="text-xs text-slate-400 dark:text-white/40">{enrollments.length} enrolled</span>
+              )}
+            </div>
+
+            {loading ? (
+              <SkeletonGrid cols={3} count={3} />
+            ) : enrollments.length === 0 ? (
+              <div className="bg-white dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl p-10 text-center">
+                <div className="w-16 h-16 bg-neon-purple-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <BookOpen className="w-8 h-8 text-neon-purple-400" />
+                </div>
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">No courses yet</h3>
+                <p className="text-sm text-slate-500 dark:text-white/50 mb-6 max-w-md mx-auto">
+                  Browse the marketplace and enroll in courses to start learning. All basic courses are free!
+                </p>
+                <button
+                  onClick={() => setActiveTab('browse')}
+                  className="inline-flex items-center gap-2 bg-neon-purple-500 text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all"
+                >
+                  Browse Courses <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {enrollments.map((enr) => (
+                  <Link
+                    key={enr.id}
+                    to={`/student/course/${enr.courseId}`}
+                    className="group bg-white dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden hover:border-neon-purple-500/30 transition-all duration-200"
+                  >
+                    {/* Course header */}
+                    <div className="h-2 bg-slate-200 dark:bg-white/10">
+                      <div
+                        className="h-full bg-gradient-to-r from-neon-purple-500 to-neon-cyan-400 transition-all duration-500"
+                        style={{ width: `${enr.progress || 0}%` }}
+                      />
+                    </div>
+                    <div className="p-5">
+                      <div className="flex items-start justify-between mb-3">
+                        <div className="flex-1 min-w-0">
+                          <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-neon-purple-400 transition-colors line-clamp-2">
+                            {enr.course?.title}
+                          </h3>
+                          <p className="text-xs text-slate-400 dark:text-white/40 mt-1">
+                            by {enr.course?.creator?.fullName || 'NexusLearn'}
+                          </p>
+                        </div>
+                        {enr.progress >= 100 && (
+                          <div className="w-8 h-8 bg-emerald-500/10 rounded-lg flex items-center justify-center flex-shrink-0 ml-2">
+                            <Award className="w-4 h-4 text-emerald-400" />
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Progress info */}
+                      <div className="flex items-center justify-between text-xs text-slate-400 dark:text-white/40 mb-2">
+                        <span>{enr.progress || 0}% complete</span>
+                        <span>{enr.totalLessons || 0} lessons</span>
+                      </div>
+
+                      {/* Streak badge */}
+                      {enr.streakCount > 0 && (
+                        <div className="flex items-center gap-1 text-xs text-amber-400 mt-2">
+                          <Flame className="w-3.5 h-3.5" />
+                          <span>{enr.streakCount} day streak</span>
+                        </div>
+                      )}
+
+                      {/* Basic badge */}
+                      {enr.course?.isBasic && (
+                        <span className="inline-block mt-2 text-[10px] bg-neon-cyan-500/10 text-neon-cyan-400 px-2 py-0.5 rounded-full font-medium">
+                          Free Course
+                        </span>
+                      )}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {/* Basic Courses (auto-enrolled) */}
+          {basicCourses.length > 0 && (
+            <section>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-neon-cyan-400" />
+                  Free Basic Courses
+                </h2>
+                <span className="text-xs text-slate-400 dark:text-white/40">{basicCourses.length} available</span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                {basicCourses.map((c) => {
+                  const enr = enrollments.find(e => e.courseId === c.id);
+                  return (
+                    <Link
+                      key={c.id}
+                      to={`/student/course/${c.id}`}
+                      className="group bg-white dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-4 hover:border-neon-cyan-500/30 transition-all duration-200"
+                    >
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="w-8 h-8 bg-neon-cyan-500/10 rounded-lg flex items-center justify-center">
+                          <BookOpen className="w-4 h-4 text-neon-cyan-400" />
+                        </div>
+                        <span className="text-[10px] bg-neon-cyan-500/10 text-neon-cyan-400 px-1.5 py-0.5 rounded-full font-medium">
+                          Free
+                        </span>
+                      </div>
+                      <h3 className="text-sm font-semibold text-slate-900 dark:text-white line-clamp-2 group-hover:text-neon-cyan-400 transition-colors">
+                        {c.title}
+                      </h3>
+                      {enr && (
+                        <div className="mt-2">
+                          <div className="h-1.5 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
+                            <div
+                              className="h-full bg-neon-cyan-400 rounded-full transition-all"
+                              style={{ width: `${enr.progress || 0}%` }}
+                            />
+                          </div>
+                          <p className="text-[10px] text-slate-400 dark:text-white/40 mt-1">{enr.progress || 0}% complete</p>
+                        </div>
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+        </div>
       )}
 
+      {/* ── Discover Tab ── */}
       {activeTab === 'browse' && (
-      <section className="mb-8">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">Browse Marketplace</h2>
-          <Link to="/marketplace" className="text-sm text-[#7C3AED] font-medium hover:underline">View All →</Link>
-        </div>
-        {loading ? (
-          <SkeletonGrid cols={2} count={2} />
-        ) : courses.length === 0 ? (
-          <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-8 text-center">
-            <div className="mb-3 flex justify-center">
-              <svg className="w-10 h-10 text-slate-300 dark:text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.24 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.759 18 7.5 18s3.332.477 4.5 1.253m0-13C13.832 5.477 15.423 5 17.144 5c1.722 0 3.314.477 4.936 1.253v13C21.314 18.477 19.724 18 18.144 18c-1.581 0-3.172.477-4.754 1.253"/></svg>
-            </div>
-            <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-1">No courses available</h3>
-            <p className="text-sm text-slate-400 dark:text-white/40">Check back later for new course listings.</p>
+        <section className="space-y-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Discover Courses</h2>
+            <Link to="/marketplace" className="text-sm text-neon-purple-400 font-medium hover:underline flex items-center gap-1">
+              View All <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {courses.slice(0, 4).map(course => (
-              <div key={course.id} className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden hover:border-white/20 transition-colors">
-                {/* Thumbnail */}
-                <div className="aspect-video bg-slate-50 dark:bg-[#0F172A] relative">
-                  {course.coverImageUrl ? (
-                    <img src={course.coverImageUrl} alt={course.title} className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center">
-                      <span className="text-3xl text-slate-300 dark:text-white/30">{course.title.charAt(0)}</span>
-                    </div>
-                  )}
-                  <span className="absolute top-2 left-2 bg-slate-200 dark:bg-white/10 text-slate-800 dark:text-white/80 text-xs font-medium px-2 py-0.5 rounded-full capitalize flex items-center gap-1">
-                    {course.type === 'IN_PERSON_LAB' ? (
-                      <>
-                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
-                        Lab
-                      </>
-                    ) : (
-                      <>
-                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                        Digital
-                      </>
-                    )}
-                  </span>
-                </div>
-                {/* Content */}
-                <div className="p-4">
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1 line-clamp-2">{course.title}</h3>
-                  <p className="text-xs text-slate-300 dark:text-white/30 mb-2 line-clamp-2">{course.description}</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs text-slate-300 dark:text-white/30">by {course.creator?.fullName}</span>
-                    <button
-                      onClick={() => handleEnroll(course.id)}
-                      disabled={enrollingId === course.id}
-                      className="bg-[#7C3AED] text-white px-4 py-2 rounded-xl text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all duration-150 disabled:opacity-50"
-                    >
-                      {enrollingId === course.id ? 'Enrolling...' : 'Enroll Free'}
-                    </button>
-                  </div>
-                  {/* Seat indicator */}
-                  {course.type === 'IN_PERSON_LAB' && course.maxSeats && (
-                    <div className="mt-3 pt-3 border-t border-slate-200 dark:border-white/10">
-                      <div className="flex items-center justify-between text-xs text-slate-300 dark:text-white/30 mb-1">
-                        <span>Seats: {course.bookedSeats || 0} / {course.maxSeats}</span>
-                        <span>{course.maxSeats - (course.bookedSeats || 0)} remaining</span>
-                      </div>
-                      <div className="h-1.5 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
-                        <div
-                          className={`h-full rounded-full transition-all
-                            ${((course.bookedSeats || 0) / course.maxSeats) < 0.7 ? 'bg-emerald-500'
-                              : ((course.bookedSeats || 0) / course.maxSeats) < 0.9 ? 'bg-amber-500'
-                              : 'bg-red-500 animate-pulse'}`}
-                          style={{ width: `${((course.bookedSeats || 0) / course.maxSeats) * 100}%` }}
-                        />
-                      </div>
-                    </div>
-                  )}
-                  {/* Trailer badge */}
-                  {course.teaserUrl && (
-                    <div className="mt-2 flex items-center gap-1 text-xs text-slate-300 dark:text-white/30">
-                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                      </svg>
-                      <span>30-90s trailer available</span>
-                    </div>
-                  )}
-                </div>
+
+          {loading ? (
+            <SkeletonGrid cols={2} count={4} />
+          ) : notEnrolledCourses.length === 0 ? (
+            <div className="bg-white dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl p-10 text-center">
+              <div className="w-16 h-16 bg-neon-purple-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <Star className="w-8 h-8 text-neon-purple-400" />
               </div>
-            ))}
+              <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">All caught up!</h3>
+              <p className="text-sm text-slate-500 dark:text-white/50">You've enrolled in all available courses.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {notEnrolledCourses.slice(0, 6).map((course) => (
+                <div
+                  key={course.id}
+                  className="group bg-white dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden hover:border-neon-purple-500/30 transition-all duration-200"
+                >
+                  {/* Thumbnail */}
+                  <div className="aspect-video bg-slate-100 dark:bg-[#0F172A] relative overflow-hidden">
+                    {course.coverImageUrl ? (
+                      <img src={course.coverImageUrl} alt={course.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <span className="text-4xl text-slate-300 dark:text-white/20 font-bold">{course.title.charAt(0)}</span>
+                      </div>
+                    )}
+                    <span className="absolute top-3 left-3 bg-black/60 backdrop-blur-sm text-white text-xs font-medium px-2.5 py-1 rounded-full capitalize">
+                      {course.type === 'IN_PERSON_LAB' ? 'Lab' : 'Digital'}
+                    </span>
+                  </div>
+                  {/* Content */}
+                  <div className="p-5">
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1 line-clamp-2 group-hover:text-neon-purple-400 transition-colors">
+                      {course.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-white/50 mb-3 line-clamp-2">{course.description}</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-slate-400 dark:text-white/40">
+                        by {course.creator?.fullName || 'NexusLearn'}
+                      </span>
+                      <button
+                        onClick={() => handleEnroll(course.id)}
+                        disabled={enrollingId === course.id}
+                        className="bg-neon-purple-500 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all duration-150 disabled:opacity-50"
+                      >
+                        {enrollingId === course.id ? 'Enrolling...' : 'Enroll Free'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* ── Nexa Assistant ── */}
+      <section className="bg-white dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-2xl p-6">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-10 h-10 bg-neon-purple-500 rounded-xl flex items-center justify-center text-white font-bold text-lg">
+            N
+          </div>
+          <div>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Nexa Learning Assistant</h2>
+            <p className="text-xs text-slate-400 dark:text-white/40">Your AI study companion</p>
+          </div>
+        </div>
+        <p className="text-sm text-slate-500 dark:text-white/50 mb-4">
+          Ask Nexa about your course progress, lesson topics, and study tips. Get instant help with your learning.
+        </p>
+        <div className="flex gap-2">
+          <input
+            ref={nexaInputRef}
+            type="text"
+            value={nexaPrompt}
+            onChange={(e) => setNexaPrompt(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter' && nexaPrompt.trim() && !nexaLoading) handleNexaAsk(); }}
+            placeholder="Ask Nexa anything about your courses..."
+            disabled={nexaLoading}
+            className="flex-1 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-white/30 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-neon-purple-500 disabled:opacity-50"
+          />
+          <button
+            onClick={handleNexaAsk}
+            disabled={!nexaPrompt.trim() || nexaLoading}
+            className="bg-neon-purple-500 text-white px-5 py-2.5 rounded-xl text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {nexaLoading ? 'Thinking...' : 'Ask'}
+          </button>
+        </div>
+        {nexaReply && (
+          <div className="mt-4 bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl p-4">
+            <div className="flex items-start gap-2">
+              <div className="w-6 h-6 bg-neon-purple-500 rounded-lg flex items-center justify-center text-white font-bold text-xs flex-shrink-0 mt-0.5">
+                N
+              </div>
+              <p className="text-sm text-slate-700 dark:text-white/80 leading-relaxed whitespace-pre-wrap">{nexaReply}</p>
+            </div>
           </div>
         )}
       </section>
-      )}
 
-      {activeTab === 'my' && (
-        <>
-      <section className="mb-8">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">My Learning</h2>
-          <Link to="/courses" className="text-sm text-[#7C3AED] font-medium hover:underline">View All Courses →</Link>
-        </div>
-        <Link
-          to="/student/courses"
-          className="group block bg-gradient-to-r from-[#1E1B4B] to-[#0F172A] border border-slate-200 dark:border-white/10 rounded-2xl p-6 hover:border-[#7C3AED]/40 transition-all duration-200"
-        >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-[#7C3AED]/20 rounded-xl flex items-center justify-center group-hover:bg-[#7C3AED]/30 transition-colors">
-                <BookOpen className="w-6 h-6 text-[#7C3AED]" />
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-[#7C3AED] transition-colors">My Courses</h3>
-                <p className="text-sm text-slate-400 dark:text-white/40 mt-0.5">
-                  {enrolledCourses.length > 0
-                    ? `${enrolledCourses.length} enrolled course${enrolledCourses.length === 1 ? '' : 's'} — track progress and continue learning`
-                    : 'Browse and enroll in courses'}
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 text-[#7C3AED]">
-              <span className="text-sm font-medium">Go to Courses</span>
-              <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-            </div>
+      {/* ── User Footer ── */}
+      <div className="pt-4 border-t border-slate-200 dark:border-white/5 flex items-center justify-between text-sm">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 bg-neon-purple-500/20 rounded-full flex items-center justify-center text-neon-purple-400 font-bold text-sm">
+            {user?.fullName?.charAt(0) || 'S'}
           </div>
-        </Link>
-      </section>
-
-      <section className="mb-8">
-        <div className="flex items-center justify-between mb-4">
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white">Recent Activity</h2>
-                <Link to="/courses" className="text-sm text-[#7C3AED] font-medium hover:underline">Manage →</Link>
-              </div>
-              {enrollments.length === 0 ? (
-                <div className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-8 text-center">
-                  <div className="mb-3 flex justify-center">
-                    <svg className="w-10 h-10 text-slate-300 dark:text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
-                  </div>
-                  <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-1">No courses enrolled yet</h3>
-                  <p className="text-sm text-slate-400 dark:text-white/40 mb-4">Browse the marketplace and enroll in a course.</p>
-                  <Link to="/marketplace" className="inline-block bg-[#7C3AED] text-black px-4 py-2 rounded-xl text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all duration-150">
-                    Browse Courses
-                  </Link>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {enrollments.map(e => (
-                    <div key={e.id} className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 rounded-xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 hover:border-white/20 transition-colors">
-                      <div>
-                        <h3 className="text-base font-bold text-slate-900 dark:text-white">{e.course?.title}</h3>
-                        <p className="text-sm text-slate-400 dark:text-white/40 mt-1">
-                          Progress {e.progress}%
-                        </p>
-                        <div className="mt-3">
-                          <div className="flex items-center justify-between text-xs text-slate-300 dark:text-white/30 mb-1">
-                            <span>Progress</span>
-                            <span>{e.progress}%</span>
-                          </div>
-                          <div className="h-2 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
-                            <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${e.progress}%` }} />
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs text-amber-400 bg-amber-500/10 px-2 py-1 rounded-full">
-                          🔥 {e.streakCount || 0} day streak
-                        </span>
-                        <Link
-                          to={`/student/course/${e.courseId}`}
-                          className="bg-slate-50 dark:bg-[#0F172A] text-slate-900 dark:text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-50 dark:bg-[#0F172A] transition-colors"
-                        >
-                          Continue Learning
-                        </Link>
-                        <Link
-                          to={`/student/course/${e.courseId}/review`}
-                          className="border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 px-3 py-2 rounded-xl text-sm hover:bg-slate-100 dark:hover:bg-white/5 transition-colors"
-                        >
-                          Review
-                        </Link>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </section>
-        </>
-      )}
-
-
-      {/* Nexa Assistant */}
-      <section className="bg-slate-200 dark:bg-[#1E1B4B] border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white rounded-2xl p-6">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-[#7C3AED] rounded-full flex items-center justify-center text-black text-sm font-bold">N</div>
-            <h2 className="text-lg font-bold">Nexa Learning Assistant</h2>
+          <div>
+            <p className="text-sm font-medium text-slate-900 dark:text-white">{user?.fullName}</p>
+            <p className="text-xs text-slate-400 dark:text-white/40">{user?.email}</p>
           </div>
-          <span className="text-xs bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white/70 px-2 py-1 rounded-full">STUDENT SCOPE</span>
-        </div>
-        <p className="text-sm text-slate-500 dark:text-white/50">
-          Ask Nexa about your course progress, order receipts, workshop logistics, and platform FAQs.
-          Nexa is scoped strictly to your student data and public information.
-        </p>
-        <div className="mt-4 flex gap-2">
-          <input
-            type="text"
-            placeholder="Nexa, how do I access my enrolled course?"
-            className="flex-1 bg-slate-200 dark:bg-white/10 border border-white/20 text-slate-900 dark:text-white placeholder-white/40 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED]"
-          />
-          <button className="bg-[#7C3AED] text-black px-4 py-2 rounded-xl text-sm font-semibold hover:brightness-110 active:scale-[0.98] transition-all duration-150">
-            Ask
-          </button>
-        </div>
-      </section>
-
-      {/* User info */}
-      <div className="mt-8 pt-4 border-t border-slate-200 dark:border-white/5 flex items-center justify-between text-sm">
-        <div>
-          <p className="text-sm font-medium text-slate-900 dark:text-white">{user?.fullName}</p>
-          <p className="text-xs text-slate-400 dark:text-white/40">{user?.email}</p>
-          <span className="inline-block mt-1 px-2 py-0.5 bg-[#7C3AED] text-black text-xs font-medium rounded-full">
-            {user?.role}
-          </span>
         </div>
         <button
           onClick={logout}

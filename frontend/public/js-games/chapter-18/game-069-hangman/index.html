@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 69 — Hangman</title>
+<style>
+
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select,textarea{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select,textarea{background:rgba(0,0,0,.25);font-weight:700}
+textarea{width:100%;min-height:120px;resize:vertical}
+button{cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+
+.word{display:flex;gap:8px;flex-wrap:wrap}
+.letter{width:38px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22);
+display:grid;place-items:center;font-weight:1000;font-size:20px}
+.keys{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.k{width:44px;height:44px;border-radius:14px}
+.k:disabled{opacity:.4;cursor:default}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+<h1 style="margin:0;font-size:20px">Game 69 — Hangman</h1>
+<p style="margin:6px 0 0;color:var(--mut);font-size:13px">Guess letters. Limited mistakes!</p>
+</div></header>
+<main>
+<section class="card">
+  <div class="hd"><strong>Guess</strong></div>
+  <div class="bd">
+    <div class="row">
+      <button id="new">New</button>
+      <span class="pill">Mistakes: <span id="m">0</span>/6</span>
+      <span class="pill">Wins: <span id="w">0</span></span>
+    </div>
+    <div id="word" class="word" style="margin-top:12px"></div>
+    <div id="keys" class="keys"></div>
+    <p id="msg" class="note" aria-live="polite">Tip: start with vowels and common consonants.</p>
+  </div>
+</section>
+<aside class="card">
+  <div class="hd"><strong>What you learn</strong></div>
+  <div class="bd">
+    <ul>
+      <li>Sets for guessed letters.</li>
+      <li>Rendering masked words.</li>
+      <li>Win/lose checks and keyboard input.</li>
+    </ul>
+  </div>
+</aside>
+</main>
+<script>
+(() => {
+  const wordEl=document.getElementById("word");
+  const keysEl=document.getElementById("keys");
+  const mEl=document.getElementById("m");
+  const wEl=document.getElementById("w");
+  const msg=document.getElementById("msg");
+
+  const words=["JAVASCRIPT","FUNCTION","VARIABLE","DOCUMENT","EVENTS","CLOSURE","ASYNC","PROMISE","BROWSER","ELEMENT","NODELIST","CALLBACK"];
+  const state={secret:"", guessed:new Set(), mistakes:0, wins:0, over:false};
+
+  function renderWord(){
+    wordEl.innerHTML="";
+    for(const ch of state.secret){
+      const d=document.createElement("div");
+      d.className="letter";
+      d.textContent = state.guessed.has(ch) ? ch : "";
+      wordEl.appendChild(d);
+    }
+  }
+
+  function renderKeys(){
+    keysEl.innerHTML="";
+    for(let i=65;i<=90;i++){
+      const ch=String.fromCharCode(i);
+      const b=document.createElement("button");
+      b.className="k";
+      b.textContent=ch;
+      b.disabled = state.guessed.has(ch) || state.over;
+      b.dataset.ch=ch;
+      keysEl.appendChild(b);
+    }
+  }
+
+  function hud(){
+    mEl.textContent=String(state.mistakes);
+    wEl.textContent=String(state.wins);
+  }
+
+  function isWin(){
+    for(const ch of state.secret) if(!state.guessed.has(ch)) return false;
+    return true;
+  }
+
+  function guess(ch){
+    if(state.over) return;
+    if(state.guessed.has(ch)) return;
+    state.guessed.add(ch);
+
+    if(!state.secret.includes(ch)){
+      state.mistakes++;
+      msg.textContent="Nope: "+ch;
+    } else {
+      msg.textContent="Yes: "+ch;
+    }
+
+    if(state.mistakes>=6){
+      state.over=true;
+      msg.textContent="You lost. Word was "+state.secret+". Press New.";
+    } else if(isWin()){
+      state.over=true;
+      state.wins++;
+      msg.textContent="You win! Word was "+state.secret+". Press New.";
+    }
+
+    renderWord();
+    renderKeys();
+    hud();
+  }
+
+  function newGame(){
+    state.secret = words[Math.floor(Math.random()*words.length)];
+    state.guessed=new Set();
+    state.mistakes=0;
+    state.over=false;
+    msg.textContent="New word. Guess a letter.";
+    renderWord();
+    renderKeys();
+    hud();
+  }
+
+  keysEl.addEventListener("click",(e)=>{
+    const b=e.target.closest("button"); if(!b) return;
+    guess(b.dataset.ch);
+  });
+  window.addEventListener("keydown",(e)=>{
+    const ch=e.key.toUpperCase();
+    if(ch.length===1 && ch>="A" && ch<="Z") guess(ch);
+  });
+  document.getElementById("new").addEventListener("click", newGame);
+
+  newGame();
+})();
+</script>
+</body></html>

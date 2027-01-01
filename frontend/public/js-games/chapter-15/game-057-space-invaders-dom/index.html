@@ -1,0 +1,189 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 57 — Space Invaders DOM</title>
+<style>
+
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select{background:rgba(0,0,0,.25);font-weight:700}
+button{cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+
+main{grid-template-columns:1fr 380px}.stage{height:560px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);position:relative;overflow:hidden}.ship{position:absolute;bottom:18px;width:52px;height:24px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(96,165,250,.55)}.alien{position:absolute;width:28px;height:20px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(167,139,250,.45)}.bullet{position:absolute;width:6px;height:14px;border-radius:6px;background:rgba(251,191,36,.95)}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 57 — Space Invaders DOM</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Move, shoot, clear the fleet. Arrow keys + Space.</p>
+</div></header>
+<main>
+<section class="card"><div class="hd"><strong>Play</strong></div><div class="bd">
+
+<div class="row">
+  <span class="pill">Score: <span id="s">0</span></span>
+  <span class="pill">Lives: <span id="l">3</span></span>
+  <button id="new">New</button>
+</div>
+<div id="st" class="stage" style="margin-top:12px" tabindex="0"></div>
+<p id="msg" class="note" aria-live="polite">Arrow keys move. Space shoots.</p>
+
+</div></section>
+<aside class="card"><div class="hd"><strong>What you learn</strong></div><div class="bd"><ul><li>DOM sprites (absolute positioned divs).</li><li>Group motion + edge bounce.</li><li>Projectile collisions and cleanup.</li></ul></div></aside>
+</main>
+<script>
+
+(() => {
+  const st=document.getElementById('st');
+  const sEl=document.getElementById('s');
+  const lEl=document.getElementById('l');
+  const msg=document.getElementById('msg');
+
+  const state={ship:null,x:0, bullets:[], aliens:[], dir:1, vx:70, vyStep:18,
+               score:0,lives:3,last:0,running:true,left:false,right:false,canShoot:true};
+
+  function rr(){ return st.getBoundingClientRect(); }
+  function clamp(v,min,max){ return Math.max(min, Math.min(max,v)); }
+
+  function hud(){ sEl.textContent=String(state.score); lEl.textContent=String(state.lives); }
+
+  function makeShip(){
+    const d=document.createElement('div');
+    d.className='ship';
+    st.appendChild(d);
+    state.ship=d;
+    const r=rr();
+    state.x=r.width/2-26;
+    d.style.left=state.x+'px';
+  }
+
+  function makeFleet(){
+    state.aliens.forEach(a=>a.el.remove());
+    state.aliens=[];
+    const rows=5, cols=9;
+    const x0=80, y0=60, dx=46, dy=34;
+    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+      const el=document.createElement('div');
+      el.className='alien';
+      st.appendChild(el);
+      const a={el,x:x0+c*dx,y:y0+r*dy};
+      el.style.left=a.x+'px'; el.style.top=a.y+'px';
+      state.aliens.push(a);
+    }
+    state.dir=1; state.vx=70;
+  }
+
+  function shoot(){
+    if(!state.canShoot || !state.running) return;
+    state.canShoot=false;
+    const b=document.createElement('div');
+    b.className='bullet';
+    st.appendChild(b);
+    const y=rr().height-46;
+    b.style.left=(state.x+23)+'px';
+    b.style.top=y+'px';
+    state.bullets.push({el:b,x:state.x+23,y,vy:-420});
+    setTimeout(()=>state.canShoot=true, 140);
+  }
+
+  function rect(el){
+    const r=el.getBoundingClientRect();
+    const s=st.getBoundingClientRect();
+    return {x:r.left-s.left,y:r.top-s.top,w:r.width,h:r.height};
+  }
+
+  function reset(){
+    st.innerHTML='';
+    state.bullets=[];
+    state.score=0; state.lives=3;
+    state.running=true; state.left=false; state.right=false;
+    makeShip(); makeFleet();
+    msg.textContent='Defend!';
+    hud();
+  }
+
+  function step(dt){
+    if(state.left) state.x-=320*dt;
+    if(state.right) state.x+=320*dt;
+    const r=rr();
+    state.x=clamp(state.x, 6, r.width-58);
+    state.ship.style.left=state.x+'px';
+
+    let minX=1e9, maxX=-1e9;
+    for(const a of state.aliens){
+      a.x += state.dir*state.vx*dt;
+      minX=Math.min(minX,a.x);
+      maxX=Math.max(maxX,a.x+28);
+    }
+    if(minX<10 || maxX>r.width-10){
+      state.dir*=-1;
+      for(const a of state.aliens) a.y += state.vyStep;
+      state.vx = Math.min(200, state.vx+6);
+    }
+    for(const a of state.aliens){
+      a.el.style.left=a.x+'px';
+      a.el.style.top=a.y+'px';
+      if(a.y>r.height-110) state.lives=0;
+    }
+
+    for(let i=state.bullets.length-1;i>=0;i--){
+      const b=state.bullets[i];
+      b.y += b.vy*dt;
+      b.el.style.top=b.y+'px';
+      if(b.y<-30){ b.el.remove(); state.bullets.splice(i,1); continue; }
+      const br=rect(b.el);
+      for(let j=state.aliens.length-1;j>=0;j--){
+        const a=state.aliens[j];
+        const ar=rect(a.el);
+        const hit = !(br.x>ar.x+ar.w || br.x+br.w<ar.x || br.y>ar.y+ar.h || br.y+br.h<ar.y);
+        if(hit){
+          a.el.remove(); state.aliens.splice(j,1);
+          b.el.remove(); state.bullets.splice(i,1);
+          state.score+=10;
+          break;
+        }
+      }
+    }
+
+    if(state.aliens.length===0){ state.running=false; msg.textContent='Wave cleared! Press New.'; }
+    if(state.lives<=0){ state.running=false; msg.textContent='Defeat. Press New.'; }
+    hud();
+  }
+
+  function loop(now){
+    const dt=Math.min(0.04,(now-(state.last||now))/1000);
+    state.last=now;
+    if(state.running) step(dt);
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('keydown',(e)=>{
+    if(e.key==='ArrowLeft') state.left=true;
+    if(e.key==='ArrowRight') state.right=true;
+    if(e.key===' ') shoot();
+  });
+  window.addEventListener('keyup',(e)=>{
+    if(e.key==='ArrowLeft') state.left=false;
+    if(e.key==='ArrowRight') state.right=false;
+  });
+
+  document.getElementById('new').addEventListener('click', reset);
+
+  reset();
+  requestAnimationFrame(loop);
+})();
+
+</script>
+</body></html>

@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 59 — Wordle Mini</title>
+<style>
+
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select{background:rgba(0,0,0,.25);font-weight:700}
+button{cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+
+main{grid-template-columns:1fr 380px}.board{display:grid;grid-template-rows:repeat(6,1fr);gap:10px;width:min(520px,100%);aspect-ratio:5/6}.roww{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.cell{border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22);display:grid;place-items:center;font-weight:1000;font-size:22px}.cell.g{background:rgba(52,211,153,.25);outline:2px solid rgba(52,211,153,.30)}.cell.y{background:rgba(251,191,36,.22);outline:2px solid rgba(251,191,36,.25)}.cell.b{background:rgba(148,163,184,.10)}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 59 — Wordle Mini</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Guess the 5-letter word in 6 tries. Enter submits.</p>
+</div></header>
+<main>
+<section class="card"><div class="hd"><strong>Play</strong></div><div class="bd">
+
+<div class="row">
+  <button id="new">New</button>
+  <label class="note">Hard mode <input id="hard" type="checkbox"></label>
+</div>
+<div id="board" class="board" style="margin-top:12px"></div>
+<input id="inp" placeholder="type 5 letters and press Enter" maxlength="5" style="margin-top:12px;width:100%">
+<p id="msg" class="note" aria-live="polite">Green=correct spot, Yellow=wrong spot, Gray=not in word.</p>
+
+</div></section>
+<aside class="card"><div class="hd"><strong>What you learn</strong></div><div class="bd"><ul><li>String comparisons + letter counts.</li><li>Rendering feedback with classes.</li><li>Optional constraint rules (hard mode).</li></ul></div></aside>
+</main>
+<script>
+
+(() => {
+  const words=['CRANE','SHEEP','PLANT','TRAIL','CLOUD','BRICK','SWORD','HONEY','GHOST','CANDY','ROBOT','QUICK','PIXEL','MUSIC','JAZZY'];
+  const boardEl=document.getElementById('board');
+  const inp=document.getElementById('inp');
+  const msg=document.getElementById('msg');
+  const hard=document.getElementById('hard');
+
+  let secret='', row=0, over=false;
+  let mustHave=new Set();
+  let fixedPos={};
+
+  function newGame(){
+    secret=words[Math.floor(Math.random()*words.length)];
+    row=0; over=false; mustHave=new Set(); fixedPos={};
+    boardEl.innerHTML='';
+    for(let r=0;r<6;r++){
+      const rr=document.createElement('div');
+      rr.className='roww';
+      for(let c=0;c<5;c++){
+        const d=document.createElement('div');
+        d.className='cell';
+        rr.appendChild(d);
+      }
+      boardEl.appendChild(rr);
+    }
+    inp.value=''; inp.disabled=false; inp.focus();
+    msg.textContent='New word selected. Enter to submit.';
+  }
+
+  function validateHard(g){
+    if(!hard.checked) return true;
+    for(const ch of mustHave) if(!g.includes(ch)) return false;
+    for(const k in fixedPos){
+      const i=Number(k);
+      if(g[i]!==fixedPos[k]) return false;
+    }
+    return true;
+  }
+
+  function grade(guess){
+    const res=Array(5).fill('b');
+    const sec=secret.split('');
+    const g=guess.split('');
+
+    for(let i=0;i<5;i++){
+      if(g[i]===sec[i]){
+        res[i]='g';
+        sec[i]=null; g[i]=null;
+        fixedPos[i]=guess[i];
+      }
+    }
+    for(let i=0;i<5;i++){
+      if(g[i]==null) continue;
+      const j=sec.indexOf(g[i]);
+      if(j>=0){
+        res[i]='y';
+        sec[j]=null;
+        mustHave.add(g[i]);
+      }
+    }
+    return res;
+  }
+
+  function renderRow(r, guess, res){
+    const rowEl=boardEl.children[r];
+    for(let i=0;i<5;i++){
+      const c=rowEl.children[i];
+      c.textContent=guess[i];
+      c.classList.add(res[i]);
+    }
+  }
+
+  function submit(){
+    if(over) return;
+    const guess=(inp.value||'').toUpperCase().trim();
+    if(guess.length!==5){ msg.textContent='Type 5 letters.'; return; }
+    if(!/^[A-Z]{5}$/.test(guess)){ msg.textContent='Letters only.'; return; }
+    if(!validateHard(guess)){ msg.textContent='Hard mode: must use known letters/positions.'; return; }
+
+    const res=grade(guess);
+    renderRow(row, guess, res);
+
+    if(guess===secret){
+      over=true; inp.disabled=true;
+      msg.textContent='Correct! The word was '+secret+'.';
+      return;
+    }
+    row++;
+    inp.value='';
+    if(row>=6){
+      over=true; inp.disabled=true;
+      msg.textContent='Out of tries. The word was '+secret+'.';
+    } else {
+      msg.textContent='Try again.';
+    }
+  }
+
+  inp.addEventListener('keydown',(e)=>{ if(e.key==='Enter') submit(); });
+  document.getElementById('new').addEventListener('click', newGame);
+
+  newGame();
+})();
+
+</script>
+</body></html>

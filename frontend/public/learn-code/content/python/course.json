@@ -1,0 +1,107 @@
+{
+  "id": "python",
+  "name": "Python",
+  "status": "course",
+  "tagline": "Readable, patient, and everywhere from spreadsheets to spacecraft.",
+  "blurb": "Python reads almost like prose, which makes it the kindest place to learn the genuinely hard parts of programming: breaking a problem into steps, naming things honestly, and debugging your own thinking. This course runs from your first print call to decorators, generators, and typed, tested code — the Python professionals actually write.",
+  "level": "no experience needed",
+  "runner": null,
+  "repl": "https://onecompiler.com/python",
+  "modules": [
+    {
+      "id": "first-steps",
+      "title": "First Steps",
+      "summary": "Get Python running, meet the interpreter, and write programs that store and transform real values.",
+      "lessons": [
+        { "id": "what-python-is", "title": "What Python Is", "minutes": 7 },
+        { "id": "installing-python", "title": "Installing Python", "minutes": 10 },
+        { "id": "hello-world", "title": "Hello, World", "minutes": 8 },
+        { "id": "variables", "title": "Variables", "minutes": 10 },
+        { "id": "numbers-and-math", "title": "Numbers and Math", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "making-decisions",
+      "title": "Making Decisions",
+      "summary": "Programs earn their keep by choosing and repeating. Booleans, branching, and both kinds of loop.",
+      "lessons": [
+        { "id": "booleans-and-comparisons", "title": "Booleans and Comparisons", "minutes": 10 },
+        { "id": "if-elif-else", "title": "if, elif, else", "minutes": 12 },
+        { "id": "while-loops", "title": "while Loops", "minutes": 10 },
+        { "id": "for-loops-and-range", "title": "for Loops and range", "minutes": 12 },
+        { "id": "break-continue-else", "title": "break, continue, and loop else", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "collections",
+      "title": "Collections",
+      "summary": "Lists, tuples, dictionaries, and sets — Python's four ways of holding many things at once, and when each one earns its place.",
+      "lessons": [
+        { "id": "lists", "title": "Lists", "minutes": 12 },
+        { "id": "tuples", "title": "Tuples", "minutes": 8 },
+        { "id": "dictionaries", "title": "Dictionaries", "minutes": 12 },
+        { "id": "sets", "title": "Sets", "minutes": 8 },
+        { "id": "comprehensions", "title": "Comprehensions", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "summary": "Name a computation once, reuse it everywhere. Arguments, scope, and functions as values.",
+      "lessons": [
+        { "id": "defining-functions", "title": "Defining Functions", "minutes": 10 },
+        { "id": "parameters-and-arguments", "title": "Parameters and Arguments", "minutes": 12 },
+        { "id": "scope", "title": "Scope", "minutes": 10 },
+        { "id": "first-class-functions", "title": "First-Class Functions", "minutes": 12 },
+        { "id": "modules-and-imports", "title": "Modules and Imports", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "working-with-data",
+      "title": "Working With Data",
+      "summary": "The everyday craft: shaping strings, reading files, surviving errors, and speaking JSON and CSV.",
+      "lessons": [
+        { "id": "string-methods", "title": "String Methods", "minutes": 10 },
+        { "id": "f-strings-and-formatting", "title": "f-strings and Formatting", "minutes": 10 },
+        { "id": "reading-and-writing-files", "title": "Reading and Writing Files", "minutes": 12 },
+        { "id": "exceptions", "title": "Exceptions", "minutes": 12 },
+        { "id": "json-and-csv", "title": "JSON and CSV", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "classes",
+      "title": "Classes and Objects",
+      "summary": "Bundle data with the code that owns it. Classes, inheritance, and the dunder methods that make objects feel native.",
+      "lessons": [
+        { "id": "defining-classes", "title": "Defining Classes", "minutes": 12 },
+        { "id": "attributes-and-methods", "title": "Attributes and Methods", "minutes": 12 },
+        { "id": "inheritance", "title": "Inheritance", "minutes": 12 },
+        { "id": "dunder-methods", "title": "Dunder Methods", "minutes": 12 },
+        { "id": "dataclasses", "title": "Dataclasses", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "deeper-python",
+      "title": "Deeper Python",
+      "summary": "The ideas that separate Python users from Python writers: iteration protocol, generators, decorators, context managers, and type hints.",
+      "lessons": [
+        { "id": "iterators", "title": "Iterators", "minutes": 12 },
+        { "id": "generators", "title": "Generators", "minutes": 12 },
+        { "id": "decorators", "title": "Decorators", "minutes": 14 },
+        { "id": "context-managers", "title": "Context Managers", "minutes": 10 },
+        { "id": "type-hints", "title": "Type Hints", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "python-in-practice",
+      "title": "Python in Practice",
+      "summary": "Working like the professionals do: isolated environments, tests you trust, concurrency without mystery, and where to go from here.",
+      "lessons": [
+        { "id": "virtual-environments-and-pip", "title": "Virtual Environments and pip", "minutes": 10 },
+        { "id": "writing-tests", "title": "Writing Tests", "minutes": 12 },
+        { "id": "concurrency", "title": "Threads, Processes, and asyncio", "minutes": 14 },
+        { "id": "where-to-go-next", "title": "Where to Go Next", "minutes": 8 }
+      ]
+    }
+  ]
+}

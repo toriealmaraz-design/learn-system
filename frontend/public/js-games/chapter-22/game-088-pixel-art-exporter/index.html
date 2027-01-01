@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 88 — Pixel Art Exporter</title>
+<style>
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select,textarea{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select,textarea{background:rgba(0,0,0,.25);font-weight:700}
+textarea{width:100%;min-height:120px;resize:vertical}
+button{cursor:pointer}button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+main{grid-template-columns:1fr 380px}</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto"><h1 style="margin:0;font-size:20px">Game 88 — Pixel Art Exporter</h1>
+<p style="margin:6px 0 0;color:var(--mut);font-size:13px">Paint pixels; export PNG (data URL).</p></div></header>
+<main><section class="card"><div class="hd"><strong>Play</strong></div><div class="bd"><div class="row"><button id="exp">Export</button><button id="clr">Clear</button><select id="sz"><option>16</option><option selected>24</option><option>32</option></select><input id="col" type="color" value="#60a5fa" style="height:42px;padding:0 6px"><span id="out" class="note"></span></div><canvas id="cv" width="720" height="720" style="width:min(560px,100%);aspect-ratio:1;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);margin-top:12px;touch-action:none"></canvas><p id="msg" class="note" aria-live="polite"></p></div></section>
+<aside class="card"><div class="hd"><strong>What you learn</strong></div><div class="bd"><ul><li>DOM state + rendering</li><li>Events + input</li><li>Rules + feedback</li></ul></div></aside></main>
+<script>(()=>{const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),sz=document.getElementById("sz"),col=document.getElementById("col"),out=document.getElementById("out"),msg=document.getElementById("msg");
+let N=24,grid=[],down=false;
+const init=()=>{N=+sz.value||24;grid=Array.from({length:N},()=>Array(N).fill(""));draw();out.textContent="";msg.textContent="Draw then Export";};
+const cell=e=>{const r=cv.getBoundingClientRect();const x=(e.clientX-r.left)*(cv.width/r.width),y=(e.clientY-r.top)*(cv.height/r.height);const s=cv.width/N;
+return {x:Math.max(0,Math.min(N-1,Math.floor(x/s))),y:Math.max(0,Math.min(N-1,Math.floor(y/s)))};};
+const draw=()=>{ctx.clearRect(0,0,cv.width,cv.height);const s=cv.width/N;
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=grid[y][x];if(c){ctx.fillStyle=c;ctx.fillRect(x*s,y*s,s,s);}}
+ctx.strokeStyle="rgba(255,255,255,.08)";for(let i=0;i<=N;i++){ctx.beginPath();ctx.moveTo(i*s,0);ctx.lineTo(i*s,cv.height);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*s);ctx.lineTo(cv.width,i*s);ctx.stroke();}};
+const paint=(x,y)=>{grid[y][x]=col.value;draw();};
+cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);const c=cell(e);paint(c.x,c.y);};
+cv.onpointermove=e=>{if(!down)return;const c=cell(e);paint(c.x,c.y);};
+cv.onpointerup=()=>down=false;
+document.getElementById("exp").onclick=()=>{const c=document.createElement("canvas");c.width=N;c.height=N;const g=c.getContext("2d");
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){const v=grid[y][x];if(v){g.fillStyle=v;g.fillRect(x,y,1,1);}}
+const url=c.toDataURL("image/png");out.innerHTML=`<a href="${url}" download="pixel.png" style="color:rgba(96,165,250,.95);font-weight:1000">Download PNG</a>`;msg.textContent="Exported";};
+document.getElementById("clr").onclick=init;sz.onchange=init;init();})();</script></body></html>

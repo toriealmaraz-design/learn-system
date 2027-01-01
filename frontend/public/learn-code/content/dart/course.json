@@ -1,0 +1,115 @@
+{
+  "id": "dart",
+  "name": "Dart",
+  "status": "outline",
+  "tagline": "The language behind Flutter — one codebase, every screen.",
+  "blurb": "Dart is what a mainstream language looks like on its second draft: familiar curly-brace syntax carrying sound null safety, records and pattern matching, and isolates instead of shared-memory threads. It compiles JIT while you develop — that's what makes Flutter's hot reload possible — and AOT to native code or JavaScript when you ship. This course teaches the language on its own terms first; Flutter arrives at the end, once you can read the Dart it's written in.",
+  "level": "no experience needed",
+  "runner": null,
+  "repl": "https://onecompiler.com/dart",
+  "modules": [
+    {
+      "id": "meeting-dart",
+      "title": "Meeting Dart",
+      "summary": "Why Google built a second language for the web, how it ended up powering Flutter, and first programs with var, final, const, and interpolated strings.",
+      "lessons": [
+        { "id": "what-dart-is", "title": "What Dart Is", "minutes": 7 },
+        { "id": "dartpad-and-the-sdk", "title": "DartPad and the SDK", "minutes": 10 },
+        { "id": "hello-world", "title": "Hello, World", "minutes": 8 },
+        { "id": "var-final-and-const", "title": "var, final, and const", "minutes": 12 },
+        { "id": "strings-and-interpolation", "title": "Strings and Interpolation", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "making-decisions",
+      "title": "Making Decisions",
+      "summary": "Numbers with a real int type and the ~/ operator, booleans, branching, and Dart's four loops.",
+      "lessons": [
+        { "id": "numbers-and-operators", "title": "Numbers and Operators", "minutes": 10 },
+        { "id": "booleans-and-comparisons", "title": "Booleans and Comparisons", "minutes": 10 },
+        { "id": "if-and-else", "title": "if and else", "minutes": 10 },
+        { "id": "loops", "title": "Loops", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "summary": "Arrow syntax, named parameters marked required, closures you'll pass to every Flutter callback, and libraries where a leading underscore is the whole privacy system.",
+      "lessons": [
+        { "id": "defining-functions-and-arrow-syntax", "title": "Defining Functions and Arrow Syntax", "minutes": 10 },
+        { "id": "named-and-optional-parameters", "title": "Named and Optional Parameters", "minutes": 12 },
+        { "id": "closures-and-functions-as-values", "title": "Closures and Functions as Values", "minutes": 12 },
+        { "id": "libraries-and-imports", "title": "Libraries and Imports", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "collections",
+      "title": "Collections",
+      "summary": "Lists, sets, and maps, the collection-if and spread syntax Flutter layouts lean on, lazy Iterables, and generics Dart keeps at runtime.",
+      "lessons": [
+        { "id": "lists", "title": "Lists", "minutes": 10 },
+        { "id": "sets-and-maps", "title": "Sets and Maps", "minutes": 12 },
+        { "id": "collection-if-for-and-spread", "title": "Collection if, Collection for, and Spread", "minutes": 10 },
+        { "id": "map-where-and-fold", "title": "map, where, and fold", "minutes": 12 },
+        { "id": "generics", "title": "Generics", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "null-safety-and-errors",
+      "title": "Null Safety and Errors",
+      "summary": "Sound null safety moves the null crash to compile time; late, type promotion, and exceptions cover everything it can't.",
+      "lessons": [
+        { "id": "sound-null-safety", "title": "Sound Null Safety", "minutes": 12 },
+        { "id": "null-aware-operators", "title": "Null-Aware Operators", "minutes": 10 },
+        { "id": "late-and-type-promotion", "title": "late and Type Promotion", "minutes": 10 },
+        { "id": "throwing-and-catching", "title": "Throwing and Catching", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "classes-mixins-and-extensions",
+      "title": "Classes, Mixins, and Extensions",
+      "summary": "Constructors in Dart's several flavors — named, const, factory — plus implicit interfaces, mixins, cascades, and extension methods.",
+      "lessons": [
+        { "id": "classes-and-constructors", "title": "Classes and Constructors", "minutes": 12 },
+        { "id": "named-const-and-factory-constructors", "title": "Named, const, and Factory Constructors", "minutes": 12 },
+        { "id": "inheritance-and-implicit-interfaces", "title": "Inheritance and Implicit Interfaces", "minutes": 12 },
+        { "id": "mixins", "title": "Mixins", "minutes": 12 },
+        { "id": "cascades-and-extension-methods", "title": "Cascades and Extension Methods", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "records-patterns-and-sealed-types",
+      "title": "Records, Patterns, and Sealed Types",
+      "summary": "The Dart 3 additions: records for multiple return values, destructuring patterns, switch expressions with guards, and sealed hierarchies checked for exhaustiveness.",
+      "lessons": [
+        { "id": "records", "title": "Records", "minutes": 10 },
+        { "id": "patterns-and-destructuring", "title": "Patterns and Destructuring", "minutes": 12 },
+        { "id": "switch-expressions", "title": "switch Expressions", "minutes": 12 },
+        { "id": "sealed-classes-and-exhaustiveness", "title": "Sealed Classes and Exhaustiveness", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "asynchronous-dart",
+      "title": "Asynchronous Dart",
+      "summary": "One thread and an event loop, Futures and Streams to schedule work on it, and isolates — no shared memory — when you need true parallelism.",
+      "lessons": [
+        { "id": "the-event-loop", "title": "The Event Loop", "minutes": 10 },
+        { "id": "futures-async-and-await", "title": "Futures, async, and await", "minutes": 14 },
+        { "id": "streams", "title": "Streams", "minutes": 12 },
+        { "id": "isolates", "title": "Isolates", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "dart-in-practice",
+      "title": "Dart in Practice",
+      "summary": "pub.dev and pubspec.yaml, the formatter that ends style debates, package:test, and a first Flutter app rebuilt live with hot reload.",
+      "lessons": [
+        { "id": "pub-and-pubspec", "title": "pub and pubspec.yaml", "minutes": 10 },
+        { "id": "formatter-analyzer-and-lints", "title": "Formatter, Analyzer, and Lints", "minutes": 10 },
+        { "id": "testing-with-package-test", "title": "Testing with package:test", "minutes": 12 },
+        { "id": "a-first-flutter-app", "title": "A First Flutter App", "minutes": 14 },
+        { "id": "where-to-go-next", "title": "Where to Go Next", "minutes": 8 }
+      ]
+    }
+  ]
+}

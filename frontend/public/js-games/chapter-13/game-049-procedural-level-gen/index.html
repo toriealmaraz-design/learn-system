@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 49 — Procedural Level Generator</title>
+<style>
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select{background:rgba(0,0,0,.25);font-weight:700}
+button{cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+
+.canvas{width:min(560px,100%);aspect-ratio:1;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.sw{display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}
+.box{width:14px;height:14px;border-radius:5px;border:1px solid rgba(255,255,255,.16)}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 49 — Procedural Level Generator</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Generate mazes from a seed. Same seed → same level.</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>Maze</strong></div>
+    <div class="bd">
+      <div class="row">
+        <label class="note">Seed <input id="seed" value="12345"/></label>
+        <label class="note">Size
+          <select id="size">
+            <option value="15">15</option>
+            <option value="21" selected>21</option>
+            <option value="29">29</option>
+          </select>
+        </label>
+        <button id="gen">Generate</button>
+        <button id="solve">Solve Path</button>
+      </div>
+      <canvas id="cv" class="canvas" width="600" height="600" style="margin-top:12px"></canvas>
+      <div class="legend">
+        <span class="sw"><span class="box" style="background:rgba(255,255,255,.10)"></span> Wall</span>
+        <span class="sw"><span class="box" style="background:rgba(52,211,153,.35)"></span> Path</span>
+        <span class="sw"><span class="box" style="background:rgba(96,165,250,.40)"></span> Start</span>
+        <span class="sw"><span class="box" style="background:rgba(251,191,36,.45)"></span> Exit</span>
+      </div>
+      <p id="msg" class="note" aria-live="polite">Try changing the seed and regenerating.</p>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>Seeded randomness (repeatable output).</li>
+        <li>Grid generation algorithms.</li>
+        <li>Optional BFS solve to verify a level.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const cv=document.getElementById("cv");
+  const ctx=cv.getContext("2d");
+  const seedEl=document.getElementById("seed");
+  const sizeEl=document.getElementById("size");
+  const msg=document.getElementById("msg");
+
+  let grid=[], N=21, start={r:1,c:1}, end={r:19,c:19};
+
+  function mulberry32(a) {
+    return function() {
+      let t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    }
+  }
+
+  function draw(path){
+    path = path || null;
+    const w=cv.width;
+    ctx.clearRect(0,0,w,w);
+    const cell = w / N;
+
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+      const v=grid[r][c];
+      ctx.fillStyle = v===1 ? "rgba(255,255,255,.10)" : "rgba(0,0,0,0)";
+      ctx.fillRect(c*cell, r*cell, cell, cell);
+    }
+
+    if(path){
+      ctx.fillStyle="rgba(52,211,153,.35)";
+      for(const rc of path) ctx.fillRect(rc[1]*cell, rc[0]*cell, cell, cell);
+    }
+
+    ctx.fillStyle="rgba(96,165,250,.40)";
+    ctx.fillRect(start.c*cell, start.r*cell, cell, cell);
+
+    ctx.fillStyle="rgba(251,191,36,.45)";
+    ctx.fillRect(end.c*cell, end.r*cell, cell, cell);
+  }
+
+  function carveMaze(seed){
+    N = Number(sizeEl.value);
+    grid = Array.from({length:N},()=>Array(N).fill(1));
+    start={r:1,c:1}; end={r:N-2,c:N-2};
+    const rand=mulberry32(seed);
+
+    function neighbors(r,c){
+      const dirs=[[2,0],[-2,0],[0,2],[0,-2]];
+      const out=[];
+      for(const d of dirs){
+        const nr=r+d[0], nc=c+d[1];
+        if(nr>0&&nr<N-1&&nc>0&&nc<N-1) out.push([nr,nc,d[0],d[1]]);
+      }
+      out.sort(()=>rand()-0.5);
+      return out;
+    }
+
+    const st=[[start.r,start.c]];
+    grid[start.r][start.c]=0;
+
+    while(st.length){
+      const top=st[st.length-1];
+      const r=top[0], c=top[1];
+      const ns=neighbors(r,c).filter(x=>grid[x[0]][x[1]]===1);
+      if(ns.length===0){ st.pop(); continue; }
+      const pick=ns[0];
+      const nr=pick[0], nc=pick[1], dr=pick[2], dc=pick[3];
+      grid[r+dr/2][c+dc/2]=0;
+      grid[nr][nc]=0;
+      st.push([nr,nc]);
+    }
+
+    draw();
+    msg.textContent="Generated. Press Solve Path to verify a route.";
+  }
+
+  function solve(){
+    const q=[[start.r,start.c]];
+    const prev=new Map();
+    const key=(r,c)=>String(r)+","+String(c);
+    prev.set(key(start.r,start.c), null);
+
+    const dirs=[[1,0],[-1,0],[0,1],[0,-1]];
+    while(q.length){
+      const cur=q.shift();
+      const r=cur[0], c=cur[1];
+      if(r===end.r && c===end.c) break;
+      for(const d of dirs){
+        const nr=r+d[0], nc=c+d[1];
+        if(nr<0||nr>=N||nc<0||nc>=N) continue;
+        if(grid[nr][nc]===1) continue;
+        const k=key(nr,nc);
+        if(prev.has(k)) continue;
+        prev.set(k, [r,c]);
+        q.push([nr,nc]);
+      }
+    }
+
+    const endKey=key(end.r,end.c);
+    if(!prev.has(endKey)){
+      msg.textContent="No path found (rare). Generate again.";
+      draw();
+      return;
+    }
+
+    const path=[];
+    let cur=[end.r,end.c];
+    while(cur){
+      path.push(cur);
+      cur = prev.get(key(cur[0],cur[1]));
+    }
+    path.reverse();
+    draw(path);
+    msg.textContent="Solved path length: "+String(path.length)+".";
+  }
+
+  document.getElementById("gen").addEventListener("click", ()=>{
+    const seed = parseInt(seedEl.value||"0",10) || 0;
+    carveMaze(seed);
+  });
+  document.getElementById("solve").addEventListener("click", solve);
+
+  carveMaze(12345);
+})();
+</script>
+</body></html>

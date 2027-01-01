@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 67 — Quiz Adventure</title>
+<style>
+
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select,textarea{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select,textarea{background:rgba(0,0,0,.25);font-weight:700}
+textarea{width:100%;min-height:120px;resize:vertical}
+button{cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+
+.card .bd{display:grid;gap:12px}
+.choice{text-align:left;width:100%;padding:12px 14px;border-radius:16px}
+.choice.good{outline:2px solid rgba(52,211,153,.35)}
+.choice.bad{outline:2px solid rgba(251,113,133,.35)}
+.story{border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);padding:14px;color:var(--mut)}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+<h1 style="margin:0;font-size:20px">Game 67 — Quiz Adventure</h1>
+<p style="margin:6px 0 0;color:var(--mut);font-size:13px">Choose answers. Your path changes based on your decisions.</p>
+</div></header>
+<main>
+<section class="card">
+  <div class="hd"><strong>Adventure</strong></div>
+  <div class="bd">
+    <div class="row">
+      <button id="restart">Restart</button>
+      <span class="pill">XP: <span id="xp">0</span></span>
+      <span class="pill">Node: <span id="node">start</span></span>
+    </div>
+    <div id="story" class="story"></div>
+    <div id="choices"></div>
+    <p id="msg" class="note" aria-live="polite">Tip: read the feedback—every choice teaches a concept.</p>
+  </div>
+</section>
+<aside class="card">
+  <div class="hd"><strong>What you learn</strong></div>
+  <div class="bd">
+    <ul>
+      <li>Data-driven UI (render from JSON).</li>
+      <li>Event delegation and state machines.</li>
+      <li>Progress tracking (XP) and branching paths.</li>
+    </ul>
+  </div>
+</aside>
+</main>
+<script>
+(() => {
+  const storyEl=document.getElementById("story");
+  const choicesEl=document.getElementById("choices");
+  const xpEl=document.getElementById("xp");
+  const nodeEl=document.getElementById("node");
+  const msg=document.getElementById("msg");
+
+  const nodes={
+    start:{
+      text:"You wake up in the DOM Dungeon. A gate reads: “Only those who understand events may pass.”",
+      q:"Which line attaches a click handler?",
+      a:[
+        {t:"el.addEventListener('click', fn)", ok:true, next:"evt"},
+        {t:"el.on('click', fn)", ok:false, next:"evt"},
+        {t:"el.listen('click', fn)", ok:false, next:"evt"}
+      ],
+      explainOk:"Correct: addEventListener registers a listener for an event type.",
+      explainBad:"Not quite. In vanilla JS, addEventListener is the standard API."
+    },
+    evt:{
+      text:"The gate opens. Inside, a maze shifts when you press keys.",
+      q:"What does event.target usually point to?",
+      a:[
+        {t:"The element that triggered the event", ok:true, next:"state"},
+        {t:"Always the document element", ok:false, next:"state"},
+        {t:"The last element you clicked earlier", ok:false, next:"state"}
+      ],
+      explainOk:"Yes: target is the originating element (often different from currentTarget).",
+      explainBad:"Nope—target is the origin element for that event."
+    },
+    state:{
+      text:"A robot asks for the current game state, so it can render the UI.",
+      q:"Best place to store game state?",
+      a:[
+        {t:"In JS variables/objects, then render DOM from it", ok:true, next:"end"},
+        {t:"Only inside the HTML markup", ok:false, next:"end"},
+        {t:"In CSS classes only", ok:false, next:"end"}
+      ],
+      explainOk:"Exactly: keep data as state, then update the DOM based on that state.",
+      explainBad:"The DOM is for display; state belongs in JS, then you render."
+    },
+    end:{
+      text:"You escape the dungeon! Your final XP reflects how many concepts you nailed.",
+      q:"Play again and try for perfect XP?",
+      a:[
+        {t:"Yes — restart", ok:true, next:"start"},
+        {t:"No — stay free", ok:true, next:"start"}
+      ],
+      explainOk:"Nice. Repetition builds fluency.",
+      explainBad:""
+    }
+  };
+
+  const state={node:"start", xp:0};
+
+  function render(){
+    const n=nodes[state.node];
+    nodeEl.textContent=state.node;
+    xpEl.textContent=String(state.xp);
+
+    storyEl.innerHTML = `<div style="font-weight:1000;color:var(--ink);margin-bottom:6px">${n.text}</div>
+                         <div style="font-weight:1000;color:var(--ink)">${n.q}</div>`;
+
+    choicesEl.innerHTML="";
+    n.a.forEach((c,idx)=>{
+      const b=document.createElement("button");
+      b.className="choice";
+      b.textContent=c.t;
+      b.dataset.idx=String(idx);
+      choicesEl.appendChild(b);
+    });
+  }
+
+  function pick(i){
+    const n=nodes[state.node];
+    const c=n.a[i];
+    if(!c) return;
+
+    [...choicesEl.querySelectorAll("button")].forEach(b=>b.disabled=true);
+
+    if(c.ok){
+      state.xp += 10;
+      msg.textContent=n.explainOk;
+      choicesEl.children[i].classList.add("good");
+    } else {
+      msg.textContent=n.explainBad;
+      choicesEl.children[i].classList.add("bad");
+    }
+    xpEl.textContent=String(state.xp);
+
+    setTimeout(()=>{
+      state.node=c.next;
+      render();
+    }, 650);
+  }
+
+  choicesEl.addEventListener("click",(e)=>{
+    const b=e.target.closest("button"); if(!b) return;
+    pick(Number(b.dataset.idx));
+  });
+
+  document.getElementById("restart").addEventListener("click", ()=>{
+    state.node="start"; state.xp=0;
+    msg.textContent="Restarted.";
+    render();
+  });
+
+  render();
+})();
+</script>
+</body></html>

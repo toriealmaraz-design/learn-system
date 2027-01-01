@@ -1,0 +1,108 @@
+{
+  "id": "go",
+  "name": "Go",
+  "status": "outline",
+  "tagline": "Small language, fast compiler, boring on purpose.",
+  "blurb": "Go was built at Google to keep large codebases boring: one loop keyword, one code format, errors handled where they occur. In exchange you get goroutines — concurrency cheap enough to use casually — and a compiler fast enough that the edit-run loop feels like scripting. This course runs from your first package to a concurrent JSON API served straight from the standard library, which is how most production Go actually ships.",
+  "level": "no experience needed; smoother after one other language",
+  "runner": null,
+  "repl": "https://go.dev/play/",
+  "modules": [
+    {
+      "id": "getting-going",
+      "title": "Getting going",
+      "summary": "Install a toolchain that is one binary, meet the go command, and write a first package that compiles in under a second.",
+      "lessons": [
+        { "id": "why-go", "title": "Why Go exists", "minutes": 7 },
+        { "id": "installing-go", "title": "Installing Go", "minutes": 8 },
+        { "id": "hello-world", "title": "Hello, world", "minutes": 8 },
+        { "id": "variables-and-zero-values", "title": "Variables and zero values", "minutes": 10 },
+        { "id": "basic-types-and-conversions", "title": "Basic types and conversions", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "control-flow",
+      "title": "Control flow",
+      "summary": "Go keeps control flow deliberately small: one loop keyword, an unparenthesized if, and a switch that knows when to stop.",
+      "lessons": [
+        { "id": "if-and-else", "title": "if, without parentheses", "minutes": 8 },
+        { "id": "for-the-only-loop", "title": "for, the only loop", "minutes": 10 },
+        { "id": "switch", "title": "switch, which doesn't fall through", "minutes": 8 },
+        { "id": "constants-and-iota", "title": "Constants and iota", "minutes": 8 },
+        { "id": "printing-with-fmt", "title": "Printing with fmt", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "slices-maps-and-strings",
+      "title": "Slices, maps, and strings",
+      "summary": "Slices are Go's answer to almost everything list-shaped — learn the underlying array and append stops being surprising.",
+      "lessons": [
+        { "id": "arrays-and-slices", "title": "Arrays and slices", "minutes": 12 },
+        { "id": "append-length-and-capacity", "title": "append, length, and capacity", "minutes": 12 },
+        { "id": "maps", "title": "Maps", "minutes": 10 },
+        { "id": "iterating-with-range", "title": "Iterating with range", "minutes": 8 },
+        { "id": "strings-bytes-and-runes", "title": "Strings, bytes, and runes", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "functions-and-errors",
+      "title": "Functions and errors",
+      "summary": "Multiple return values make Go's bargain possible: errors are ordinary values you check on the spot, not exceptions you hope someone catches.",
+      "lessons": [
+        { "id": "functions-and-multiple-return-values", "title": "Functions and multiple return values", "minutes": 10 },
+        { "id": "errors-are-values", "title": "Errors are values", "minutes": 12 },
+        { "id": "defer", "title": "defer", "minutes": 8 },
+        { "id": "panic-and-recover", "title": "panic and recover", "minutes": 8 },
+        { "id": "wrapping-errors", "title": "Wrapping errors", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "structs-methods-and-interfaces",
+      "title": "Structs, methods, and interfaces",
+      "summary": "No classes and no inheritance — structs carry the data, methods attach to any named type, and interfaces are satisfied without ever saying so.",
+      "lessons": [
+        { "id": "structs", "title": "Structs", "minutes": 10 },
+        { "id": "pointers-without-arithmetic", "title": "Pointers, without arithmetic", "minutes": 10 },
+        { "id": "methods-and-receivers", "title": "Methods and receivers", "minutes": 12 },
+        { "id": "interfaces", "title": "Interfaces, satisfied implicitly", "minutes": 12 },
+        { "id": "embedding-and-composition", "title": "Embedding and composition", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "goroutines-and-channels",
+      "title": "Goroutines and channels",
+      "summary": "The reason many people come to Go: goroutines cheap enough to start by the thousand, and channels so they communicate instead of sharing memory.",
+      "lessons": [
+        { "id": "goroutines", "title": "Goroutines", "minutes": 10 },
+        { "id": "channels", "title": "Channels", "minutes": 12 },
+        { "id": "select", "title": "select", "minutes": 10 },
+        { "id": "waitgroups-and-mutexes", "title": "WaitGroups and mutexes", "minutes": 10 },
+        { "id": "cancellation-with-context", "title": "Cancellation with context", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "toolchain-tests-and-generics",
+      "title": "The toolchain, tests, and generics",
+      "summary": "gofmt ends the style argument, go test needs no framework, go.mod pins dependencies, and generics finally arrived in Go 1.18.",
+      "lessons": [
+        { "id": "modules-and-go-mod", "title": "Modules and go.mod", "minutes": 10 },
+        { "id": "gofmt-vet-and-the-race-detector", "title": "gofmt, vet, and the race detector", "minutes": 8 },
+        { "id": "testing-with-go-test", "title": "Testing with go test", "minutes": 12 },
+        { "id": "table-driven-tests-and-benchmarks", "title": "Table-driven tests and benchmarks", "minutes": 12 },
+        { "id": "generics", "title": "Generics with type parameters", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "go-on-the-network",
+      "title": "Go on the network",
+      "summary": "The standard library is the killer framework: net/http has served production traffic since 2009, no imports beyond std required.",
+      "lessons": [
+        { "id": "a-web-server-from-the-standard-library", "title": "A web server from the standard library", "minutes": 12 },
+        { "id": "json-and-struct-tags", "title": "JSON and struct tags", "minutes": 12 },
+        { "id": "building-a-json-api", "title": "Building a JSON API", "minutes": 14 },
+        { "id": "one-static-binary-anywhere", "title": "One static binary, anywhere", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to Go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

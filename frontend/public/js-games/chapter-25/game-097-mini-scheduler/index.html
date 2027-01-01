@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 97 — Mini Scheduler</title>
+<style>
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 380px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select,textarea{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select,textarea{background:rgba(0,0,0,.25);font-weight:700}
+textarea{width:100%;min-height:120px;resize:vertical}
+button{cursor:pointer}button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+a{color:rgba(96,165,250,.95);font-weight:1000;text-decoration:none}
+a:hover{text-decoration:underline}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto"><h1 style="margin:0;font-size:20px">Game 97 — Mini Scheduler</h1>
+<p style="margin:6px 0 0;color:var(--mut);font-size:13px">Drag to create time blocks in a day view. Stored in localStorage.</p></div></header>
+<main><section class="card"><div class="hd"><strong>Play</strong></div><div class="bd">
+<section class="card" style="margin-top:12px">
+  <div class="hd"><strong>Game Info</strong></div>
+  <div class="bd">
+    <div class="pill" style="display:inline-block;margin-bottom:8px">Game 97</div>
+    <h2 style="margin:0 0 8px;font-size:18px">Mini Scheduler</h2>
+    <p class="note" style="margin:0 0 10px">Drag on a timeline to create events. Click an event to delete it. Stored per‑day in localStorage.</p>
+    <div style="display:grid;gap:8px">
+      <div><strong>What you learn</strong></div>
+      <ul style="margin:0;padding-left:18px"><li>Pointer events</li><li>Drag selection UI</li><li>Absolute positioning</li><li>Persistence</li></ul>
+    </div>
+    
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px">
+  
+  <a href="../index.html">Back to Chapter</a>
+  <a href="../game-098-text-particle-explode/index.html">Next →</a>
+</div>
+
+  </div>
+</section>
+<div class="row"><button id="today">Today</button><button id="clear">Clear Day</button><span class="pill">Date: <span id="d">—</span></span></div><div id="day" style="margin-top:12px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);overflow:hidden"></div><div class="note">Drag inside the timeline to create an event. Click an event to delete it.</div><p id="msg" class="note" aria-live="polite"></p></div></section>
+<aside class="card"><div class="hd"><strong>What you learn</strong></div><div class="bd"><ul><li>State + rendering</li><li>Events + input</li><li>Advanced browser APIs</li></ul></div></aside></main>
+<script>(()=>{const day=document.getElementById("day"),dEl=document.getElementById("d"),msg=document.getElementById("msg");
+const KEY="dg_sched97"; let date=new Date(); date.setHours(0,0,0,0);
+const fmt=d=>d.toISOString().slice(0,10);
+let st=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||"")}catch{return {}}})()||{};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const k=()=>fmt(date);
+const hours=24;
+function render(){
+  dEl.textContent=k();
+  day.innerHTML=""; day.style.position="relative"; day.style.height="720px";
+  for(let h=0;h<=hours;h++){
+    const line=document.createElement("div");
+    line.style.position="absolute"; line.style.left="0"; line.style.right="0";
+    line.style.top=(h*(720/hours))+"px";
+    line.style.borderTop="1px solid rgba(255,255,255,.08)";
+    day.appendChild(line);
+    if(h<hours){
+      const lab=document.createElement("div");
+      lab.textContent=(h+"").padStart(2,"0")+":00";
+      lab.style.position="absolute"; lab.style.left="10px"; lab.style.top=(h*(720/hours)+4)+"px";
+      lab.style.color="rgba(148,163,184,.85)"; lab.style.fontWeight="900"; lab.style.fontSize="12px";
+      day.appendChild(lab);
+    }
+  }
+  (st[k()]||[]).forEach((e,idx)=>{
+    const b=document.createElement("button");
+    const top=e.start*(720/hours), ht=(e.end-e.start)*(720/hours);
+    b.style.position="absolute"; b.style.left="80px"; b.style.right="14px";
+    b.style.top=top+"px"; b.style.height=Math.max(24,ht)+"px";
+    b.style.borderRadius="14px"; b.style.border="1px solid rgba(255,255,255,.14)";
+    b.style.background="rgba(96,165,250,.18)"; b.style.textAlign="left";
+    b.textContent=`${e.title} (${e.start.toFixed(2)}–${e.end.toFixed(2)})`;
+    b.dataset.idx=idx; day.appendChild(b);
+  });
+}
+function yToHour(y){
+  const r=day.getBoundingClientRect();
+  const t=Math.max(0,Math.min(720, y-r.top));
+  return t/(720/hours);
+}
+let drag=null, ghost=null;
+day.addEventListener("pointerdown",(e)=>{
+  if(e.target.closest("button")) return;
+  drag={h0:yToHour(e.clientY)};
+  ghost=document.createElement("div");
+  ghost.style.position="absolute"; ghost.style.left="80px"; ghost.style.right="14px";
+  ghost.style.borderRadius="14px"; ghost.style.border="1px dashed rgba(251,191,36,.35)";
+  ghost.style.background="rgba(251,191,36,.10)";
+  day.appendChild(ghost);
+  day.setPointerCapture(e.pointerId);
+});
+day.addEventListener("pointermove",(e)=>{
+  if(!drag||!ghost) return;
+  const h1=yToHour(e.clientY);
+  const a=Math.min(drag.h0,h1), b=Math.max(drag.h0,h1);
+  ghost.style.top=(a*(720/hours))+"px";
+  ghost.style.height=Math.max(18,(b-a)*(720/hours))+"px";
+});
+day.addEventListener("pointerup",(e)=>{
+  if(!drag||!ghost) return;
+  const h1=yToHour(e.clientY);
+  const start=Math.min(drag.h0,h1), end=Math.max(drag.h0,h1);
+  ghost.remove(); ghost=null; drag=null;
+  if(end-start<0.25){ msg.textContent="Too small—drag longer."; return; }
+  const title=prompt("Event title?","Focus Block");
+  if(!title) return;
+  st[k()]=st[k()]||[];
+  st[k()].push({title:title.slice(0,40), start:+start.toFixed(2), end:+end.toFixed(2)});
+  save(); render(); msg.textContent="Added.";
+});
+day.addEventListener("click",(e)=>{
+  const b=e.target.closest("button"); if(!b) return;
+  const idx=+b.dataset.idx;
+  if(confirm("Delete this event?")){ st[k()].splice(idx,1); save(); render(); msg.textContent="Deleted."; }
+});
+document.getElementById("today").onclick=()=>{date=new Date(); date.setHours(0,0,0,0); render(); msg.textContent="Today.";};
+document.getElementById("clear").onclick=()=>{if(confirm("Clear day?")){st[k()]=[];save();render();msg.textContent="Cleared."}};
+render();})();</script></body></html>

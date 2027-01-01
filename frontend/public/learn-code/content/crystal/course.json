@@ -1,0 +1,108 @@
+{
+  "id": "crystal",
+  "name": "Crystal",
+  "status": "outline",
+  "tagline": "Ruby's syntax compiled to native speed.",
+  "blurb": "Crystal makes one clean bet: keep Ruby's syntax, add a real type system, and compile to a native binary. You write code that looks dynamic — annotations are mostly optional — while the compiler infers every type, proves nil can't sneak through, and emits machine code in C's performance neighborhood. It is the gentlest way to learn what static typing actually buys you, and its macros and effortless C bindings reward staying past the basics.",
+  "level": "no experience needed — Ruby speakers will feel at home",
+  "runner": null,
+  "repl": "https://godbolt.org/",
+  "modules": [
+    {
+      "id": "meeting-crystal",
+      "title": "Meeting Crystal",
+      "summary": "What it means for Ruby-shaped code to become a native binary, and the crystal run and crystal build commands you'll live in.",
+      "lessons": [
+        { "id": "why-crystal", "title": "Why Crystal", "minutes": 7 },
+        { "id": "installing-the-compiler", "title": "Installing the compiler", "minutes": 10 },
+        { "id": "hello-world-with-crystal-run", "title": "Hello, world with crystal run", "minutes": 8 },
+        { "id": "variables-and-type-inference", "title": "Variables and type inference", "minutes": 10 },
+        { "id": "everything-is-an-object", "title": "Everything is an object", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "values-and-decisions",
+      "title": "Values and decisions",
+      "summary": "The Ruby-flavored basics — numbers, strings, truthiness where only nil and false are falsey — with the type checker quietly watching every line.",
+      "lessons": [
+        { "id": "numbers-and-math", "title": "Numbers and math", "minutes": 10 },
+        { "id": "strings-and-interpolation", "title": "Strings and interpolation", "minutes": 10 },
+        { "id": "bool-nil-and-truthiness", "title": "Bool, nil, and truthiness", "minutes": 10 },
+        { "id": "if-unless-and-case", "title": "if, unless, and case", "minutes": 12 },
+        { "id": "while-until-and-loop", "title": "while, until, and loop", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "collections-and-blocks",
+      "title": "Collections and blocks",
+      "summary": "Arrays, hashes, and stack-allocated tuples, plus the block-and-yield style that replaces the for loop Crystal deliberately doesn't have.",
+      "lessons": [
+        { "id": "arrays", "title": "Arrays", "minutes": 10 },
+        { "id": "hashes", "title": "Hashes", "minutes": 10 },
+        { "id": "tuples-and-named-tuples", "title": "Tuples and named tuples", "minutes": 10 },
+        { "id": "blocks-and-yield", "title": "Blocks and yield", "minutes": 12 },
+        { "id": "each-map-and-enumerable", "title": "each, map, and Enumerable", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "methods-and-the-type-system",
+      "title": "Methods and the type system",
+      "summary": "Overloading on type restrictions, union types, and the compile-time nil check that deletes a whole category of runtime crashes.",
+      "lessons": [
+        { "id": "defining-methods", "title": "Defining methods", "minutes": 10 },
+        { "id": "type-restrictions-and-overloading", "title": "Type restrictions and overloading", "minutes": 12 },
+        { "id": "union-types", "title": "Union types", "minutes": 12 },
+        { "id": "nil-and-the-compiler", "title": "Nil and the compiler", "minutes": 12 },
+        { "id": "procs-and-captured-blocks", "title": "Procs and captured blocks", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "classes-structs-and-mixins",
+      "title": "Classes, structs, and mixins",
+      "summary": "Reference types on the heap, value-type structs on the stack, modules as mixins, and the property macros that write your boilerplate for you.",
+      "lessons": [
+        { "id": "classes-and-initializers", "title": "Classes and initializers", "minutes": 12 },
+        { "id": "getter-setter-and-property", "title": "getter, setter, and property", "minutes": 8 },
+        { "id": "structs-versus-classes", "title": "Structs versus classes", "minutes": 10 },
+        { "id": "modules-as-mixins", "title": "Modules as mixins", "minutes": 10 },
+        { "id": "inheritance-and-abstract-classes", "title": "Inheritance and abstract classes", "minutes": 12 },
+        { "id": "enums-and-exhaustive-case", "title": "Enums and exhaustive case", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "errors-data-and-specs",
+      "title": "Errors, data, and specs",
+      "summary": "Exceptions, files and IO, JSON::Serializable for parsing without ceremony, and the RSpec-style spec runner that ships with the compiler.",
+      "lessons": [
+        { "id": "exceptions", "title": "Exceptions", "minutes": 10 },
+        { "id": "files-and-io", "title": "Files and IO", "minutes": 10 },
+        { "id": "json-and-serializable", "title": "JSON and Serializable", "minutes": 12 },
+        { "id": "writing-specs", "title": "Writing specs", "minutes": 12 },
+        { "id": "the-formatter-and-generated-docs", "title": "The formatter and generated docs", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "compile-time-powers",
+      "title": "Compile-time powers",
+      "summary": "Generics, the macro system that writes code before the type checker sees it, and lib bindings that call C libraries without writing any C.",
+      "lessons": [
+        { "id": "generics", "title": "Generics", "minutes": 12 },
+        { "id": "macros", "title": "Macros", "minutes": 14 },
+        { "id": "binding-to-c-libraries", "title": "Binding to C libraries", "minutes": 12 },
+        { "id": "release-builds-and-benchmarks", "title": "Release builds and benchmarks", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "concurrency-and-shipping",
+      "title": "Concurrency and shipping",
+      "summary": "Fibers and channels for CSP-style concurrency, shards for dependencies, and a real web service on Kemal atop the standard library's HTTP::Server.",
+      "lessons": [
+        { "id": "fibers-and-spawn", "title": "Fibers and spawn", "minutes": 12 },
+        { "id": "channels", "title": "Channels", "minutes": 12 },
+        { "id": "shards-and-shard-yml", "title": "Shards and shard.yml", "minutes": 10 },
+        { "id": "a-web-service-with-kemal", "title": "A web service with Kemal", "minutes": 14 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

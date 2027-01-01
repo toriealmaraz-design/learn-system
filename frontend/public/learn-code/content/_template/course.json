@@ -1,0 +1,20 @@
+{
+  "id": "your-language-id",
+  "name": "Your Language",
+  "status": "outline",
+  "tagline": "One line, copied exactly from index.json.",
+  "blurb": "Two to four sentences making the intellectual case for this language. Why does learning it change how someone thinks?",
+  "level": "no experience needed",
+  "runner": null,
+  "repl": null,
+  "modules": [
+    {
+      "id": "example-module",
+      "title": "Example Module",
+      "summary": "One sentence on what this module delivers, specific to this language.",
+      "lessons": [
+        { "id": "example-lesson", "title": "Example Lesson", "minutes": 10 }
+      ]
+    }
+  ]
+}

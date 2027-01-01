@@ -1,0 +1,108 @@
+{
+  "id": "cpp",
+  "name": "C++",
+  "status": "outline",
+  "tagline": "Zero-cost abstractions and forty years of sharp edges.",
+  "blurb": "C++ is what you write when performance is non-negotiable but you refuse to give up abstraction — browsers, game engines, trading systems, and most of the compilers behind other languages. Its founding bargain is that a well-designed abstraction should cost nothing at runtime, and learning to hold the language to that bargain teaches you more about machines and software design than almost anything else. This course sticks to the modern, disciplined subset — RAII, the STL, smart pointers, move semantics — and is honest about the sharp edges the tagline promises.",
+  "level": "easier after one other language — C especially",
+  "runner": null,
+  "repl": "https://godbolt.org/",
+  "modules": [
+    {
+      "id": "meeting-cpp",
+      "title": "Meeting C++",
+      "summary": "What C++ is for, how source becomes a binary, and first programs with iostream, auto, and the type system's ground rules.",
+      "lessons": [
+        { "id": "why-cpp", "title": "Why C++", "minutes": 7 },
+        { "id": "compilers-and-the-build", "title": "Compilers and the build pipeline", "minutes": 10 },
+        { "id": "hello-world-with-iostream", "title": "Hello, world with iostream", "minutes": 8 },
+        { "id": "variables-types-and-auto", "title": "Variables, types, and auto", "minutes": 10 },
+        { "id": "branches-and-loops", "title": "Branches and loops", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "functions-and-structure",
+      "title": "Functions and program structure",
+      "summary": "Overloading, references, const correctness, and the header–source split that shapes every C++ codebase.",
+      "lessons": [
+        { "id": "functions-and-overloading", "title": "Functions and overloading", "minutes": 10 },
+        { "id": "references-and-const", "title": "References and const", "minutes": 12 },
+        { "id": "enums-structs-and-namespaces", "title": "Enums, structs, and namespaces", "minutes": 10 },
+        { "id": "headers-and-translation-units", "title": "Headers and translation units", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "the-standard-library",
+      "title": "The standard library",
+      "summary": "std::string, vector, maps, and the iterator–algorithm pairing that replaces most hand-written loops.",
+      "lessons": [
+        { "id": "string-and-string-view", "title": "std::string and string_view", "minutes": 10 },
+        { "id": "std-vector", "title": "std::vector", "minutes": 12 },
+        { "id": "iterators", "title": "Iterators", "minutes": 10 },
+        { "id": "maps-and-sets", "title": "Maps and sets", "minutes": 10 },
+        { "id": "the-algorithms-library", "title": "The algorithms library", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "classes-and-raii",
+      "title": "Classes and RAII",
+      "summary": "Constructors, destructors, and the idiom that ties every resource's lifetime to a scope — the reason C++ code survives exceptions.",
+      "lessons": [
+        { "id": "defining-classes", "title": "Defining classes", "minutes": 10 },
+        { "id": "constructors-and-destructors", "title": "Constructors and destructors", "minutes": 12 },
+        { "id": "raii", "title": "RAII", "minutes": 14 },
+        { "id": "operator-overloading", "title": "Operator overloading", "minutes": 10 },
+        { "id": "copying-and-the-rule-of-three", "title": "Copying and the rule of three", "minutes": 12 },
+        { "id": "exceptions-and-exception-safety", "title": "Exceptions and exception safety", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "ownership-and-move-semantics",
+      "title": "Ownership and move semantics",
+      "summary": "The heap without leaks: unique_ptr and shared_ptr for ownership, rvalue references and moves for speed.",
+      "lessons": [
+        { "id": "new-delete-and-the-heap", "title": "new, delete, and the heap", "minutes": 12 },
+        { "id": "unique-ptr", "title": "unique_ptr and exclusive ownership", "minutes": 12 },
+        { "id": "shared-ptr-and-weak-ptr", "title": "shared_ptr and weak_ptr", "minutes": 10 },
+        { "id": "move-semantics-and-rvalue-references", "title": "Move semantics and rvalue references", "minutes": 14 },
+        { "id": "the-rule-of-five-and-zero", "title": "The rule of five and the rule of zero", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "inheritance-and-polymorphism",
+      "title": "Inheritance and polymorphism",
+      "summary": "Virtual dispatch and what it costs — vtables, virtual destructors, object slicing, and when std::variant is the better tool.",
+      "lessons": [
+        { "id": "inheritance", "title": "Inheritance", "minutes": 10 },
+        { "id": "virtual-functions-and-the-vtable", "title": "Virtual functions and the vtable", "minutes": 12 },
+        { "id": "abstract-classes-and-interfaces", "title": "Abstract classes and interfaces", "minutes": 10 },
+        { "id": "slicing-and-virtual-destructors", "title": "Slicing and virtual destructors", "minutes": 10 },
+        { "id": "variant-and-polymorphism-without-inheritance", "title": "std::variant and polymorphism without inheritance", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "templates-and-compile-time",
+      "title": "Templates and compile time",
+      "summary": "Generic code the C++ way — templates, lambdas, constexpr, and the C++20 concepts that turn template errors into readable ones.",
+      "lessons": [
+        { "id": "function-templates", "title": "Function templates", "minutes": 12 },
+        { "id": "class-templates", "title": "Class templates", "minutes": 12 },
+        { "id": "lambdas", "title": "Lambdas", "minutes": 12 },
+        { "id": "constexpr", "title": "constexpr and compile-time evaluation", "minutes": 10 },
+        { "id": "concepts", "title": "Concepts", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "cpp-in-practice",
+      "title": "C++ in practice",
+      "summary": "CMake builds, dependencies with vcpkg, tests with GoogleTest, and the sanitizers that catch undefined behavior before production does.",
+      "lessons": [
+        { "id": "cmake", "title": "CMake", "minutes": 12 },
+        { "id": "vcpkg-and-conan", "title": "Dependencies with vcpkg and Conan", "minutes": 10 },
+        { "id": "testing-with-googletest", "title": "Testing with GoogleTest", "minutes": 12 },
+        { "id": "sanitizers-and-undefined-behavior", "title": "Sanitizers and undefined behavior", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

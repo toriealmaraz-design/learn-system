@@ -1,0 +1,108 @@
+{
+  "id": "r",
+  "name": "R",
+  "status": "outline",
+  "tagline": "Built by statisticians, for statisticians — plots included.",
+  "blurb": "R was written by statisticians for their own daily work, and every design choice shows it: vectors are the default unit of thought, missing values are built into the language rather than bolted on, and a publication-quality plot is a few lines away. It is not a general-purpose language that also does data — it is a data language, and inside that territory almost nothing beats it. This course runs from the console to the tidyverse, ggplot2, and models you can defend.",
+  "level": "no experience needed — comfort with data helps",
+  "runner": null,
+  "repl": "https://onecompiler.com/r",
+  "modules": [
+    {
+      "id": "getting-started",
+      "title": "Getting started",
+      "summary": "Install R and RStudio, meet the console where R does its thinking, and make your first assignments with the arrow everyone asks about.",
+      "lessons": [
+        { "id": "what-r-is", "title": "What R is", "minutes": 7 },
+        { "id": "installing-r-and-rstudio", "title": "Installing R and RStudio", "minutes": 10 },
+        { "id": "the-console-and-scripts", "title": "The console and scripts", "minutes": 8 },
+        { "id": "objects-and-assignment", "title": "Objects and assignment", "minutes": 10 },
+        { "id": "getting-help", "title": "Getting help", "minutes": 6 }
+      ]
+    },
+    {
+      "id": "vectors",
+      "title": "Vectors",
+      "summary": "R's founding decision — there are no scalars, only vectors — and everything that follows from it: vectorized arithmetic, recycling, and NA.",
+      "lessons": [
+        { "id": "everything-is-a-vector", "title": "Everything is a vector", "minutes": 10 },
+        { "id": "types-and-coercion", "title": "Types and coercion", "minutes": 10 },
+        { "id": "vectorized-arithmetic-and-recycling", "title": "Vectorized arithmetic and recycling", "minutes": 12 },
+        { "id": "subsetting-with-brackets", "title": "Subsetting with brackets", "minutes": 12 },
+        { "id": "missing-values-and-na", "title": "Missing values and NA", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "data-structures",
+      "title": "Data structures",
+      "summary": "Lists that hold anything, matrices that hold numbers, factors that hold categories, and the data frame that holds your dataset.",
+      "lessons": [
+        { "id": "lists", "title": "Lists", "minutes": 10 },
+        { "id": "matrices-and-arrays", "title": "Matrices and arrays", "minutes": 10 },
+        { "id": "data-frames", "title": "Data frames", "minutes": 12 },
+        { "id": "factors", "title": "Factors", "minutes": 10 },
+        { "id": "reading-data-in", "title": "Reading data in", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "control-flow-and-functions",
+      "title": "Control flow and functions",
+      "summary": "Branches and loops exist, but idiomatic R reaches for functions and the apply family first — powered by lexical scoping and lazy arguments.",
+      "lessons": [
+        { "id": "conditionals", "title": "Conditionals", "minutes": 8 },
+        { "id": "loops-and-when-to-skip-them", "title": "Loops and when to skip them", "minutes": 10 },
+        { "id": "writing-functions", "title": "Writing functions", "minutes": 12 },
+        { "id": "the-apply-family", "title": "The apply family", "minutes": 12 },
+        { "id": "environments-and-scoping", "title": "Environments and scoping", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "the-tidyverse",
+      "title": "The tidyverse",
+      "summary": "The dialect most working R is written in: packages from CRAN, pipes feeding dplyr verbs, tidy data reshaped with tidyr, and tables joined by key.",
+      "lessons": [
+        { "id": "packages-and-cran", "title": "Packages and CRAN", "minutes": 8 },
+        { "id": "the-pipe", "title": "The pipe", "minutes": 8 },
+        { "id": "dplyr-verbs", "title": "dplyr verbs", "minutes": 14 },
+        { "id": "grouped-summaries", "title": "Grouped summaries", "minutes": 12 },
+        { "id": "tidy-data-and-pivoting", "title": "Tidy data and pivoting", "minutes": 12 },
+        { "id": "joining-tables", "title": "Joining tables", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "graphics-with-ggplot2",
+      "title": "Graphics with ggplot2",
+      "summary": "The grammar of graphics — map columns to aesthetics, add geoms in layers — and why R plots fill the world's journals.",
+      "lessons": [
+        { "id": "plots-without-packages", "title": "Plots without packages", "minutes": 8 },
+        { "id": "the-grammar-of-graphics", "title": "The grammar of graphics", "minutes": 10 },
+        { "id": "aesthetics-and-geoms", "title": "Aesthetics and geoms", "minutes": 12 },
+        { "id": "facets-scales-and-themes", "title": "Facets, scales, and themes", "minutes": 12 },
+        { "id": "saving-figures", "title": "Saving figures", "minutes": 6 }
+      ]
+    },
+    {
+      "id": "statistics-and-models",
+      "title": "Statistics and models",
+      "summary": "What R was built for: distributions on demand, honest hypothesis tests, and the formula y ~ x that fits a model in one line.",
+      "lessons": [
+        { "id": "describing-data", "title": "Describing data", "minutes": 10 },
+        { "id": "distributions-and-random-numbers", "title": "Distributions and random numbers", "minutes": 10 },
+        { "id": "hypothesis-tests", "title": "Hypothesis tests", "minutes": 12 },
+        { "id": "formulas-and-linear-models", "title": "Formulas and linear models", "minutes": 14 },
+        { "id": "generalized-linear-models", "title": "Generalized linear models", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "r-in-practice",
+      "title": "R in practice",
+      "summary": "Reproducible reports in Quarto, interactive apps in Shiny, and packaging your own code the way CRAN's twenty thousand authors do.",
+      "lessons": [
+        { "id": "reports-with-quarto", "title": "Reports with Quarto", "minutes": 12 },
+        { "id": "interactive-apps-with-shiny", "title": "Interactive apps with Shiny", "minutes": 14 },
+        { "id": "building-a-package", "title": "Building a package", "minutes": 14 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

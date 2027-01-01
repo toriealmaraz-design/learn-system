@@ -1,0 +1,108 @@
+{
+  "id": "lua",
+  "name": "Lua",
+  "status": "outline",
+  "tagline": "A whole scripting language in a few hundred kilobytes — games love it.",
+  "blurb": "Lua fits a complete language — closures, coroutines, incremental garbage collection — into a few hundred kilobytes of C, which is why World of Warcraft, Roblox, Neovim, and Redis all carry it inside. It has exactly one data structure, the table, and much of learning Lua is discovering how far that single idea stretches: arrays, records, modules, and classes are all tables wearing different hats. If you want to script games, or to see how a language stays small without being a toy, start here.",
+  "level": "no experience needed",
+  "runner": null,
+  "repl": "https://onecompiler.com/lua",
+  "modules": [
+    {
+      "id": "starting-small",
+      "title": "Starting small",
+      "summary": "What a language built to live inside other programs looks like, and how to run it on its own with the lua interpreter and REPL.",
+      "lessons": [
+        { "id": "what-lua-is", "title": "What Lua is", "minutes": 7 },
+        { "id": "installing-and-running-lua", "title": "Installing and running Lua", "minutes": 9 },
+        { "id": "hello-world", "title": "Hello, world", "minutes": 8 },
+        { "id": "values-and-types", "title": "Values and types", "minutes": 10 },
+        { "id": "local-global-and-g", "title": "local, global, and _G", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "making-decisions",
+      "title": "Making decisions",
+      "summary": "Branching and looping with Lua's own accent — repeat until, no switch statement, and only two values that count as false.",
+      "lessons": [
+        { "id": "nil-false-and-truth", "title": "nil, false, and truth", "minutes": 8 },
+        { "id": "if-elseif-else", "title": "if, elseif, else", "minutes": 10 },
+        { "id": "while-and-repeat-until", "title": "while and repeat until", "minutes": 10 },
+        { "id": "the-numeric-for-loop", "title": "The numeric for loop", "minutes": 10 },
+        { "id": "and-or-idioms", "title": "and, or, and the default-value idiom", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "summary": "Functions are ordinary values in Lua, and multiple returns, varargs, and closures do work other languages need classes for.",
+      "lessons": [
+        { "id": "defining-functions", "title": "Defining functions", "minutes": 10 },
+        { "id": "multiple-return-values", "title": "Multiple return values", "minutes": 10 },
+        { "id": "varargs-and-select", "title": "Varargs and select", "minutes": 10 },
+        { "id": "functions-as-values", "title": "Functions as values", "minutes": 10 },
+        { "id": "closures-and-upvalues", "title": "Closures and upvalues", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "tables",
+      "title": "Tables",
+      "summary": "Lua has exactly one data structure — arrays that start at 1, dictionaries, and records are all the same table underneath.",
+      "lessons": [
+        { "id": "the-only-data-structure", "title": "The only data structure", "minutes": 10 },
+        { "id": "tables-as-arrays", "title": "Tables as arrays", "minutes": 10 },
+        { "id": "tables-as-dictionaries", "title": "Tables as dictionaries", "minutes": 10 },
+        { "id": "pairs-ipairs-and-length", "title": "pairs, ipairs, and the length operator", "minutes": 10 },
+        { "id": "the-table-library", "title": "The table library", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "strings-files-and-errors",
+      "title": "Strings, files, and errors",
+      "summary": "The string library, Lua's pattern language that is deliberately not regex, the io library, and errors you catch with pcall.",
+      "lessons": [
+        { "id": "the-string-library", "title": "The string library", "minutes": 10 },
+        { "id": "lua-patterns", "title": "Lua patterns", "minutes": 12 },
+        { "id": "gmatch-gsub-and-captures", "title": "gmatch, gsub, and captures", "minutes": 12 },
+        { "id": "reading-and-writing-files", "title": "Reading and writing files", "minutes": 10 },
+        { "id": "error-pcall-and-xpcall", "title": "error, pcall, and xpcall", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "metatables-and-objects",
+      "title": "Metatables and objects",
+      "summary": "Lua ships no class system; metatables and __index let you build one in a dozen lines, and this module builds it.",
+      "lessons": [
+        { "id": "metatables", "title": "Metatables", "minutes": 12 },
+        { "id": "index-and-prototypes", "title": "__index and prototypes", "minutes": 12 },
+        { "id": "operator-metamethods", "title": "Operator metamethods", "minutes": 10 },
+        { "id": "the-colon-self-and-methods", "title": "The colon, self, and methods", "minutes": 10 },
+        { "id": "classes-and-inheritance", "title": "Classes and inheritance from scratch", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "coroutines-and-modules",
+      "title": "Coroutines and modules",
+      "summary": "Cooperative multitasking with coroutine.yield — the trick game scripting runs on — plus writing modules, require, and LuaRocks.",
+      "lessons": [
+        { "id": "coroutines", "title": "Coroutines", "minutes": 12 },
+        { "id": "coroutines-in-practice", "title": "Generators and pipelines with yield", "minutes": 12 },
+        { "id": "writing-a-module", "title": "Writing a module", "minutes": 10 },
+        { "id": "require-and-package-path", "title": "require and package.path", "minutes": 10 },
+        { "id": "luarocks", "title": "LuaRocks", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "lua-in-the-wild",
+      "title": "Lua in the wild",
+      "summary": "Why Redis, Neovim, and half the games industry embed Lua — the C API and its stack, the dialect zoo from LuaJIT to Luau, and a real game in LÖVE.",
+      "lessons": [
+        { "id": "embedding-lua-in-c", "title": "Embedding Lua in C", "minutes": 14 },
+        { "id": "the-many-luas", "title": "The many Luas", "minutes": 10 },
+        { "id": "a-game-loop-in-love", "title": "A game loop in LÖVE", "minutes": 14 },
+        { "id": "testing-with-busted", "title": "Testing with busted", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

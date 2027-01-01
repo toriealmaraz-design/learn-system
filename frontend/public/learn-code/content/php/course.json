@@ -1,0 +1,108 @@
+{
+  "id": "php",
+  "name": "PHP",
+  "status": "outline",
+  "tagline": "The unfashionable language quietly serving most of the web.",
+  "blurb": "PHP was built to assemble a web page one request at a time, and no language has ever done that job with less ceremony — which is why it still serves most of the web, from WordPress to Wikipedia. Modern PHP is a different animal from its reputation: real type declarations, a fast engine, first-class dependency management in Composer, and in Laravel one of the most productive web frameworks anywhere. This course teaches the PHP professionals write today, not the PHP that got mocked in 2010.",
+  "level": "no experience needed — a little HTML helps",
+  "runner": null,
+  "repl": "https://onecompiler.com/php",
+  "modules": [
+    {
+      "id": "first-steps",
+      "title": "First steps",
+      "summary": "Install PHP, meet the <?php tag, and write your first pages where code and HTML share a file — the way the web worked in 1995 and quietly still does.",
+      "lessons": [
+        { "id": "what-php-is", "title": "What PHP is", "minutes": 7 },
+        { "id": "installing-php", "title": "Installing PHP", "minutes": 10 },
+        { "id": "php-inside-html", "title": "PHP inside HTML", "minutes": 8 },
+        { "id": "variables-and-types", "title": "Variables and types", "minutes": 10 },
+        { "id": "strings-quotes-and-heredoc", "title": "Strings, quotes, and heredoc", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "making-decisions",
+      "title": "Making decisions",
+      "summary": "Branching and looping with PHP's particular edges: loose versus strict comparison, foreach as the everyday loop, and the modern match expression.",
+      "lessons": [
+        { "id": "comparisons-and-type-juggling", "title": "Comparisons and type juggling", "minutes": 12 },
+        { "id": "if-elseif-else", "title": "if, elseif, else", "minutes": 10 },
+        { "id": "while-and-for-loops", "title": "while and for loops", "minutes": 10 },
+        { "id": "foreach", "title": "foreach", "minutes": 10 },
+        { "id": "match-and-switch", "title": "match and switch", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays",
+      "summary": "PHP has one array type that plays list, dictionary, and everything in between, backed by a standard library of some eighty array_ functions.",
+      "lessons": [
+        { "id": "indexed-arrays", "title": "Indexed arrays", "minutes": 10 },
+        { "id": "associative-arrays", "title": "Associative arrays", "minutes": 12 },
+        { "id": "nested-arrays", "title": "Nested arrays", "minutes": 10 },
+        { "id": "the-array-function-library", "title": "The array function library", "minutes": 12 },
+        { "id": "destructuring-and-spread", "title": "Destructuring and spread", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "summary": "Named arguments, closures that capture with use, arrow functions, and the optional type declarations that make PHP exactly as strict as you ask it to be.",
+      "lessons": [
+        { "id": "defining-functions", "title": "Defining functions", "minutes": 10 },
+        { "id": "type-declarations-and-strict-types", "title": "Type declarations and strict_types", "minutes": 12 },
+        { "id": "named-default-and-variadic-arguments", "title": "Named, default, and variadic arguments", "minutes": 10 },
+        { "id": "closures-and-arrow-functions", "title": "Closures and arrow functions", "minutes": 12 },
+        { "id": "dealing-with-null", "title": "Dealing with null", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "php-on-the-web",
+      "title": "PHP on the web",
+      "summary": "The language's natural habitat: one request, one script, one response — superglobals, form input, escaping what you echo, and sessions.",
+      "lessons": [
+        { "id": "the-request-lifecycle", "title": "The request lifecycle", "minutes": 10 },
+        { "id": "superglobals", "title": "Superglobals", "minutes": 10 },
+        { "id": "handling-form-input", "title": "Handling form input", "minutes": 12 },
+        { "id": "escaping-output", "title": "Escaping output", "minutes": 10 },
+        { "id": "sessions-and-cookies", "title": "Sessions and cookies", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "objects-the-modern-way",
+      "title": "Objects the modern way",
+      "summary": "Modern PHP object-orientation: constructor property promotion, interfaces, traits, enums, and the namespaces that make a codebase autoloadable.",
+      "lessons": [
+        { "id": "classes-and-constructor-promotion", "title": "Classes and constructor promotion", "minutes": 12 },
+        { "id": "inheritance-and-interfaces", "title": "Inheritance and interfaces", "minutes": 12 },
+        { "id": "traits", "title": "Traits", "minutes": 10 },
+        { "id": "enums-and-readonly", "title": "Enums and readonly", "minutes": 10 },
+        { "id": "namespaces-and-autoloading", "title": "Namespaces and autoloading", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "errors-files-and-databases",
+      "title": "Errors, files, and databases",
+      "summary": "Exceptions, files, JSON, and PDO with prepared statements — the line between a database query and a security incident.",
+      "lessons": [
+        { "id": "exceptions", "title": "Exceptions", "minutes": 12 },
+        { "id": "files-and-json", "title": "Files and JSON", "minutes": 10 },
+        { "id": "talking-to-a-database-with-pdo", "title": "Talking to a database with PDO", "minutes": 12 },
+        { "id": "prepared-statements-and-sql-injection", "title": "Prepared statements and SQL injection", "minutes": 12 },
+        { "id": "storing-passwords-safely", "title": "Storing passwords safely", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "professional-php",
+      "title": "Professional PHP",
+      "summary": "Composer and Packagist, tests with PHPUnit, a first taste of Laravel, and how a PHP application actually reaches a server.",
+      "lessons": [
+        { "id": "composer-and-packagist", "title": "Composer and Packagist", "minutes": 12 },
+        { "id": "testing-with-phpunit", "title": "Testing with PHPUnit", "minutes": 12 },
+        { "id": "a-taste-of-laravel", "title": "A taste of Laravel", "minutes": 14 },
+        { "id": "deploying-php", "title": "Deploying PHP", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

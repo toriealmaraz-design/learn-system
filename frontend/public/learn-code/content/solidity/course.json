@@ -1,0 +1,110 @@
+{
+  "id": "solidity",
+  "name": "Solidity",
+  "status": "outline",
+  "tagline": "Contracts that execute themselves on Ethereum.",
+  "blurb": "Solidity contracts run on a computer nobody owns, in public, and can never be patched — every bug ships forever and every function call costs money. Few languages force you to reason this carefully about state, failure, and adversaries, because few languages make sloppiness this expensive. This course goes from a first contract in Remix to tested Foundry projects, the token standards Ethereum's economy runs on, and the attacks that shaped the language.",
+  "level": "easier after one other language — mistakes here cost real money",
+  "runner": null,
+  "repl": "https://remix.ethereum.org/",
+  "modules": [
+    {
+      "id": "the-world-computer",
+      "title": "The world computer",
+      "summary": "What Ethereum actually is — accounts, transactions, and gas — ending with a first contract deployed to the in-browser VM in Remix.",
+      "lessons": [
+        { "id": "why-solidity", "title": "Why Solidity", "minutes": 7 },
+        { "id": "blockchains-and-ethereum", "title": "Blockchains and Ethereum", "minutes": 10 },
+        { "id": "accounts-transactions-and-gas", "title": "Accounts, transactions, and gas", "minutes": 12 },
+        { "id": "the-evm", "title": "The EVM", "minutes": 10 },
+        { "id": "your-first-contract-in-remix", "title": "Your first contract in Remix", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "contract-fundamentals",
+      "title": "Contract fundamentals",
+      "summary": "The anatomy of a contract: SPDX and pragma lines, state variables, value types like address and bytes32, and functions that declare their visibility and mutability up front.",
+      "lessons": [
+        { "id": "anatomy-of-a-contract", "title": "Anatomy of a contract", "minutes": 10 },
+        { "id": "value-types", "title": "Value types", "minutes": 12 },
+        { "id": "functions-and-visibility", "title": "Functions and visibility", "minutes": 12 },
+        { "id": "view-pure-and-payable", "title": "view, pure, and payable", "minutes": 10 },
+        { "id": "constructors-constants-and-immutables", "title": "Constructors, constants, and immutables", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "state-and-data-locations",
+      "title": "State and data locations",
+      "summary": "Where data lives on the EVM — storage, memory, or calldata — and the mappings, structs, and dynamic arrays that hold contract state.",
+      "lessons": [
+        { "id": "storage-memory-and-calldata", "title": "Storage, memory, and calldata", "minutes": 14 },
+        { "id": "mappings", "title": "Mappings", "minutes": 12 },
+        { "id": "arrays-and-structs", "title": "Arrays and structs", "minutes": 12 },
+        { "id": "strings-and-bytes", "title": "Strings and bytes", "minutes": 8 },
+        { "id": "msg-block-and-tx", "title": "msg, block, and tx", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "moving-ether",
+      "title": "Moving Ether",
+      "summary": "Contracts that hold and pay out real Ether: receive and fallback, the three ways to send, and the require guards, modifiers, and events around every transfer.",
+      "lessons": [
+        { "id": "receive-and-fallback", "title": "receive and fallback", "minutes": 12 },
+        { "id": "transfer-send-and-call", "title": "transfer, send, and call", "minutes": 12 },
+        { "id": "require-revert-and-custom-errors", "title": "require, revert, and custom errors", "minutes": 12 },
+        { "id": "function-modifiers", "title": "Function modifiers", "minutes": 10 },
+        { "id": "events-and-logs", "title": "Events and logs", "minutes": 10 },
+        { "id": "a-crowdfunding-contract", "title": "A crowdfunding contract, start to finish", "minutes": 16 }
+      ]
+    },
+    {
+      "id": "contracts-talking-to-contracts",
+      "title": "Contracts talking to contracts",
+      "summary": "Inheritance, interfaces, and libraries, plus OpenZeppelin — the audited base contracts nearly every production project builds on.",
+      "lessons": [
+        { "id": "inheritance-and-override", "title": "Inheritance and override", "minutes": 12 },
+        { "id": "abstract-contracts-and-interfaces", "title": "Abstract contracts and interfaces", "minutes": 10 },
+        { "id": "libraries-and-using-for", "title": "Libraries and using for", "minutes": 10 },
+        { "id": "calling-other-contracts", "title": "Calling other contracts", "minutes": 12 },
+        { "id": "openzeppelin", "title": "OpenZeppelin", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "tokens",
+      "title": "Tokens",
+      "summary": "The standards Ethereum's economy runs on: an ERC-20 built from the spec up, an NFT with ERC-721, and the approval-and-allowance pattern both share.",
+      "lessons": [
+        { "id": "the-erc-20-standard", "title": "The ERC-20 standard", "minutes": 12 },
+        { "id": "building-an-erc-20", "title": "Building an ERC-20", "minutes": 14 },
+        { "id": "approvals-and-allowances", "title": "Approvals and allowances", "minutes": 10 },
+        { "id": "nfts-and-erc-721", "title": "NFTs and ERC-721", "minutes": 12 },
+        { "id": "erc-1155-and-beyond", "title": "ERC-1155 and beyond", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "foundry",
+      "title": "Foundry",
+      "summary": "The toolchain serious Solidity teams use — forge builds and tests contracts in Solidity itself, anvil runs a local chain, and cast talks to any node.",
+      "lessons": [
+        { "id": "forge-cast-and-anvil", "title": "forge, cast, and anvil", "minutes": 12 },
+        { "id": "writing-tests-in-solidity", "title": "Writing tests in Solidity", "minutes": 14 },
+        { "id": "fuzzing-and-invariant-tests", "title": "Fuzzing and invariant tests", "minutes": 12 },
+        { "id": "deployment-scripts", "title": "Deployment scripts", "minutes": 10 },
+        { "id": "testnets-and-verification", "title": "Testnets and contract verification", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "security-and-the-deep-evm",
+      "title": "Security and the deep EVM",
+      "summary": "Reentrancy — the bug that split a blockchain — plus checks-effects-interactions, gas optimization, delegatecall proxies, and the low-level calls underneath it all.",
+      "lessons": [
+        { "id": "reentrancy", "title": "Reentrancy and checks-effects-interactions", "minutes": 14 },
+        { "id": "classic-attacks", "title": "tx.origin, front-running, and other classic attacks", "minutes": 12 },
+        { "id": "gas-optimization", "title": "Gas optimization", "minutes": 12 },
+        { "id": "delegatecall-and-proxies", "title": "delegatecall and upgradeable proxies", "minutes": 12 },
+        { "id": "abi-encoding-and-low-level-calls", "title": "ABI encoding and low-level calls", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

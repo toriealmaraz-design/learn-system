@@ -1,0 +1,108 @@
+{
+  "id": "elm",
+  "name": "Elm",
+  "status": "outline",
+  "tagline": "No runtime exceptions, kind compiler errors, honest web UIs.",
+  "blurb": "Elm makes a promise most languages can't: if it compiles, it does not throw runtime exceptions. The price is a small, strict, purely functional language where every side effect is data and every possible state is written down; the reward is refactoring without fear. Along the way you learn the Model–view–update architecture that Redux borrowed, from the language that invented it.",
+  "level": "no experience needed — a little HTML helps",
+  "runner": null,
+  "repl": null,
+  "modules": [
+    {
+      "id": "first-steps",
+      "title": "First steps",
+      "summary": "Install the compiler, meet the repl and elm reactor, and put your first Html on screen — guided by error messages that read like a patient colleague.",
+      "lessons": [
+        { "id": "what-elm-promises", "title": "What Elm promises", "minutes": 7 },
+        { "id": "installing-elm", "title": "Installing Elm", "minutes": 10 },
+        { "id": "the-elm-repl", "title": "The Elm repl", "minutes": 8 },
+        { "id": "your-first-page", "title": "Your first page", "minutes": 10 },
+        { "id": "reading-compiler-errors", "title": "Reading compiler errors", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "functions-and-types",
+      "title": "Functions and types",
+      "summary": "Every Elm function is curried and every annotation is checked — definitions, partial application, and the pipeline operator that shapes idiomatic code.",
+      "lessons": [
+        { "id": "defining-functions", "title": "Defining functions", "minutes": 10 },
+        { "id": "type-annotations", "title": "Type annotations", "minutes": 10 },
+        { "id": "currying-and-partial-application", "title": "Currying and partial application", "minutes": 12 },
+        { "id": "pipelines-and-composition", "title": "Pipelines and composition", "minutes": 10 },
+        { "id": "if-and-let-expressions", "title": "if and let expressions", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "collections-and-records",
+      "title": "Collections and records",
+      "summary": "Immutable lists, tuples, and records with update syntax — how Elm holds data when nothing can be mutated in place.",
+      "lessons": [
+        { "id": "lists", "title": "Lists", "minutes": 10 },
+        { "id": "map-filter-and-fold", "title": "map, filter, and fold", "minutes": 12 },
+        { "id": "tuples", "title": "Tuples", "minutes": 8 },
+        { "id": "records", "title": "Records", "minutes": 10 },
+        { "id": "type-aliases", "title": "Type aliases", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "modeling-with-types",
+      "title": "Modeling with types",
+      "summary": "Custom types and exhaustive case expressions, Maybe where other languages have null, and the Elm habit of making impossible states impossible.",
+      "lessons": [
+        { "id": "custom-types", "title": "Custom types", "minutes": 12 },
+        { "id": "case-expressions", "title": "case expressions", "minutes": 10 },
+        { "id": "maybe-instead-of-null", "title": "Maybe instead of null", "minutes": 12 },
+        { "id": "result-and-errors-as-values", "title": "Result and errors as values", "minutes": 10 },
+        { "id": "impossible-states", "title": "Making impossible states impossible", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "the-elm-architecture",
+      "title": "The Elm Architecture",
+      "summary": "The Model–view–update loop every Elm program shares, from a Browser.sandbox counter to a working interactive app.",
+      "lessons": [
+        { "id": "model-view-update", "title": "Model, view, update", "minutes": 12 },
+        { "id": "browser-sandbox", "title": "Browser.sandbox", "minutes": 10 },
+        { "id": "messages-and-events", "title": "Messages and events", "minutes": 12 },
+        { "id": "text-fields-and-forms", "title": "Text fields and forms", "minutes": 10 },
+        { "id": "build-a-to-do-list", "title": "Build a to-do list", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "commands-and-subscriptions",
+      "title": "Commands and subscriptions",
+      "summary": "Side effects are data in Elm — your update function returns a Cmd or listens through a Sub, and the runtime does the dirty work.",
+      "lessons": [
+        { "id": "effects-as-data", "title": "Effects as data", "minutes": 10 },
+        { "id": "browser-element-and-cmd", "title": "Browser.element and Cmd", "minutes": 12 },
+        { "id": "random-values", "title": "Random values", "minutes": 10 },
+        { "id": "time-and-subscriptions", "title": "Time and subscriptions", "minutes": 10 },
+        { "id": "talking-to-servers-with-http", "title": "Talking to servers with Http", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "json-flags-and-ports",
+      "title": "JSON, flags, and ports",
+      "summary": "Life at the JavaScript border: decoders that refuse malformed JSON, flags handed over at startup, and ports for everything Elm won't do itself.",
+      "lessons": [
+        { "id": "json-decoders", "title": "JSON decoders", "minutes": 14 },
+        { "id": "combining-decoders", "title": "Combining decoders", "minutes": 12 },
+        { "id": "modeling-remote-data", "title": "Modeling remote data", "minutes": 10 },
+        { "id": "flags", "title": "Flags", "minutes": 8 },
+        { "id": "ports", "title": "Ports", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "elm-at-scale",
+      "title": "Elm at scale",
+      "summary": "Single-page apps with Browser.application and Url.Parser, fuzz tests with elm-test, and a package ecosystem where semantic versioning is enforced by the compiler.",
+      "lessons": [
+        { "id": "single-page-apps-and-routing", "title": "Single-page apps and routing", "minutes": 14 },
+        { "id": "scaling-the-architecture", "title": "Scaling the architecture", "minutes": 12 },
+        { "id": "testing-with-elm-test", "title": "Testing with elm-test", "minutes": 12 },
+        { "id": "packages-and-tooling", "title": "Packages and tooling", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 20 — Mini Escape Room (Branching)</title>
+<style>
+:root{--bg:#0b1022;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--card:rgba(255,255,255,.06);
+--shadow:0 14px 34px rgba(0,0,0,.4);--r:18px;--a:#fbbf24;--good:#34d399;--bad:#fb7185}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(251,191,36,.16) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.14) 0%, transparent 55%),
+linear-gradient(180deg,#070a14,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:980px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 320px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}.bd{padding:14px}
+.scene{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;background:rgba(0,0,0,.22)}
+.choices{display:grid;gap:10px;margin-top:12px}
+button{appearance:none;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900;cursor:pointer;text-align:left}
+button:hover{filter:brightness(1.08)}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900;margin-right:6px}
+.inv{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.item{padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);font-weight:900;font-size:13px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+</style></head><body>
+<header><div style="max-width:980px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 20 — Mini Escape Room</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">A tiny story game driven by state + DOM updates.</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>Room</strong></div>
+    <div class="bd">
+      <div id="scene" class="scene"></div>
+      <div class="choices" id="choices"></div>
+      <p class="note">Inventory:</p>
+      <div id="inv" class="inv"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button id="restart" style="text-align:center">Restart</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>State machines + branching choices.</li>
+        <li>Rendering from data (scenes array).</li>
+        <li>Reusable render() function that updates the UI.</li>
+      </ul>
+      <p class="note">Try extending: add a new room + puzzle step.</p>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const sceneEl = document.getElementById("scene");
+  const choicesEl = document.getElementById("choices");
+  const invEl = document.getElementById("inv");
+
+  const state = { room:"cell", inventory:new Set(), flags:{} };
+
+  const scenes = {
+    cell: {
+      text: "You wake in a quiet room. A locked door, a desk, and a vent. The air smells like dust.",
+      choices: [
+        { label:"Search the desk", to:"desk" },
+        { label:"Inspect the door", to:"door" },
+        { label:"Check the vent", to:"vent" },
+      ]
+    },
+    desk: {
+      text: "The desk drawer sticks. You tug it open. Inside: a small key and a note that says “LIGHT.”",
+      onEnter: () => state.inventory.add("Small Key"),
+      choices: [
+        { label:"Go back", to:"cell" },
+        { label:"Look for a light switch", to:"switch" }
+      ]
+    },
+    switch: {
+      text: "A hidden switch clicks. A panel slides open, revealing a fuse slot.",
+      onEnter: () => state.flags.panelOpen = true,
+      choices: [
+        { label:"Return to the room", to:"cell" }
+      ]
+    },
+    vent: {
+      text: "The vent cover is loose. You find a tiny metal fuse behind it.",
+      onEnter: () => state.inventory.add("Fuse"),
+      choices: [
+        { label:"Return to the room", to:"cell" }
+      ]
+    },
+    door: {
+      text: "The door has two locks: a key lock and a powered lock (needs electricity).",
+      choices: [
+        { label:"Try the small key", action:"tryKey" },
+        { label:"Insert fuse into panel (if open)", action:"tryFuse" },
+        { label:"Return to the room", to:"cell" },
+      ]
+    },
+    win: {
+      text: "The powered lock hums. The key turns. The door swings open. You’re out.",
+      choices: [
+        { label:"Play again", action:"restart" }
+      ]
+    }
+  };
+
+  function has(item){ return state.inventory.has(item); }
+
+  function renderInv(){
+    invEl.innerHTML = "";
+    if (state.inventory.size === 0){
+      invEl.innerHTML = '<span class="item" style="opacity:.6">Empty</span>';
+      return;
+    }
+    [...state.inventory].forEach(it=>{
+      const d=document.createElement("div");
+      d.className="item";
+      d.textContent=it;
+      invEl.appendChild(d);
+    });
+  }
+
+  function go(room){
+    state.room = room;
+    const sc = scenes[room];
+    sc.onEnter?.();
+    render();
+  }
+
+  function act(action){
+    if (action==="restart") restart();
+    if (action==="tryKey"){
+      if (has("Small Key")){
+        state.flags.keyUsed=true;
+        render();
+      } else {
+        flash("You don't have a key yet.");
+      }
+    }
+    if (action==="tryFuse"){
+      if (!state.flags.panelOpen) { flash("You don't see a fuse panel (find the switch)."); return; }
+      if (!has("Fuse")) { flash("You need a fuse."); return; }
+      state.flags.powered=true;
+      render();
+    }
+  }
+
+  function flash(text){
+    const old = sceneEl.innerHTML;
+    sceneEl.innerHTML = old + `<p class="note" style="margin-top:10px;color:#fb7185"><span class="tag">Hint</span>${text}</p>`;
+  }
+
+  function canWin(){
+    return state.flags.keyUsed && state.flags.powered;
+  }
+
+  function render(){
+    const sc = scenes[state.room];
+    sceneEl.innerHTML = `<strong>${state.room.toUpperCase()}</strong><p style="margin:8px 0 0;color:var(--mut)">${sc.text}</p>`;
+
+    // special win condition check
+    if (state.room==="door" && canWin()){
+      go("win");
+      return;
+    }
+
+    choicesEl.innerHTML="";
+    sc.choices.forEach(ch=>{
+      const b=document.createElement("button");
+      b.type="button";
+      b.innerHTML = `<span class="tag">Choice</span>${ch.label}`;
+      b.addEventListener("click", ()=>{
+        if (ch.to) go(ch.to);
+        if (ch.action) act(ch.action);
+      });
+      choicesEl.appendChild(b);
+    });
+
+    renderInv();
+  }
+
+  function restart(){
+    state.room="cell";
+    state.inventory=new Set();
+    state.flags={};
+    render();
+  }
+
+  document.getElementById("restart").addEventListener("click", restart);
+
+  render();
+})();
+</script>
+</body></html>

@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 31 — Memory Matrix</title>
+<style>
+:root{--bg:#0a1020;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.16) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(167,139,250,.14) 0%, transparent 55%),
+linear-gradient(180deg,#060a14,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:980px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 320px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}.bd{padding:14px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px}
+.tile{height:90px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22);
+cursor:pointer;user-select:none;display:grid;place-items:center;font-weight:1000;font-size:18px}
+.tile.on{outline:2px solid rgba(96,165,250,.5);box-shadow:0 0 26px rgba(96,165,250,.14);background:rgba(96,165,250,.12)}
+.tile.hit{outline:2px solid rgba(52,211,153,.55);background:rgba(52,211,153,.10)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);
+color:var(--ink);font-weight:900;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+</style></head><body>
+<header><div style="max-width:980px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 31 — Memory Matrix</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Watch the sequence, then click tiles in order.</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>Matrix</strong></div>
+    <div class="bd">
+      <div class="row">
+        <button id="start">Start</button>
+        <button id="new">New Game</button>
+      </div>
+      <p class="note">Level: <span id="lvl" class="pill">1</span> • Mistakes: <span id="mis" class="pill">0</span></p>
+      <div id="board" class="board" style="margin-top:12px"></div>
+      <p id="msg" class="note" aria-live="polite">Start to play.</p>
+    </div>
+  </section>
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>State machines (show phase vs input phase).</li>
+        <li>Async sequences with await + delays.</li>
+        <li>Click handling + validating user input.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const board = document.getElementById("board");
+  const lvlEl = document.getElementById("lvl");
+  const misEl = document.getElementById("mis");
+  const msg = document.getElementById("msg");
+
+  const tiles=[];
+  for(let i=0;i<16;i++){
+    const b=document.createElement("button");
+    b.type="button";
+    b.className="tile";
+    b.dataset.i=String(i);
+    b.textContent=String(i+1);
+    board.appendChild(b);
+    tiles.push(b);
+  }
+
+  const state = { seq:[], pos:0, level:1, mistakes:0, phase:"idle", lock:false };
+
+  const sleep = (ms)=>new Promise(r=>setTimeout(r,ms));
+
+  function render(){
+    lvlEl.textContent=String(state.level);
+    misEl.textContent=String(state.mistakes);
+  }
+
+  function clearHighlights(){
+    tiles.forEach(t=>t.classList.remove("on","hit"));
+  }
+
+  async function flash(i){
+    const t=tiles[i];
+    t.classList.add("on");
+    await sleep(260);
+    t.classList.remove("on");
+    await sleep(120);
+  }
+
+  async function showSeq(){
+    state.phase="show";
+    state.lock=true;
+    msg.textContent="Watch…";
+    clearHighlights();
+    for(const i of state.seq) await flash(i);
+    state.lock=false;
+    state.phase="input";
+    state.pos=0;
+    msg.textContent="Your turn. Click the tiles in order.";
+  }
+
+  function addStep(){
+    state.seq.push(Math.floor(Math.random()*tiles.length));
+  }
+
+  function resetAll(){
+    state.seq=[]; state.pos=0; state.level=1; state.mistakes=0; state.phase="idle"; state.lock=false;
+    addStep();
+    render();
+    msg.textContent="New game ready. Press Start.";
+    clearHighlights();
+  }
+
+  async function start(){
+    if(state.phase==="show"||state.lock) return;
+    await showSeq();
+  }
+
+  function clickTile(i){
+    if(state.lock || state.phase!=="input") return;
+    tiles[i].classList.add("hit");
+    const want = state.seq[state.pos];
+    if(i===want){
+      state.pos++;
+      if(state.pos===state.seq.length){
+        state.level++;
+        render();
+        msg.textContent="Nice. Next level…";
+        state.phase="idle";
+        addStep();
+        setTimeout(()=>showSeq(), 450);
+      }
+    } else {
+      state.mistakes++;
+      render();
+      msg.textContent="Wrong tile. Try the sequence again.";
+      state.phase="idle";
+      setTimeout(()=>showSeq(), 450);
+    }
+  }
+
+  board.addEventListener("click",(e)=>{
+    const t=e.target.closest(".tile"); if(!t) return;
+    clickTile(Number(t.dataset.i));
+  });
+
+  document.getElementById("start").addEventListener("click", start);
+  document.getElementById("new").addEventListener("click", resetAll);
+
+  resetAll();
+})();
+</script>
+</body></html>

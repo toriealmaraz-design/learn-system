@@ -1,0 +1,108 @@
+{
+  "id": "fsharp",
+  "name": "F#",
+  "status": "outline",
+  "tagline": "Functional-first on .NET, quietly excellent at data.",
+  "blurb": "F# brings the ML tradition — type inference, immutability by default, types that describe the domain — to .NET, where the libraries, tooling, and jobs already are. Programs become pipelines of small functions over immutable data, and whole categories of bugs (null, mutation at a distance, impossible states) turn into compile errors instead of incidents. And it is functional-first, not functional-only: when you need a class, a C# library, or a web server, they are one line away.",
+  "level": "no experience needed — one prior language helps",
+  "runner": null,
+  "repl": "https://onecompiler.com/fsharp",
+  "modules": [
+    {
+      "id": "meeting-fsharp",
+      "title": "Meeting F#",
+      "summary": "Install the .NET SDK, meet F# Interactive, and pick up the habit the whole language is built on: values that never change.",
+      "lessons": [
+        { "id": "what-fsharp-is", "title": "What F# Is", "minutes": 7 },
+        { "id": "installing-the-dotnet-sdk", "title": "Installing the .NET SDK", "minutes": 10 },
+        { "id": "fsi-and-scripts", "title": "F# Interactive and .fsx Scripts", "minutes": 10 },
+        { "id": "let-and-immutability", "title": "let Bindings and Immutability", "minutes": 10 },
+        { "id": "everything-is-an-expression", "title": "Everything Is an Expression", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "thinking-in-functions",
+      "title": "Thinking in Functions",
+      "summary": "Functions are F#'s unit of design — currying, partial application, and the |> pipeline that makes data flow left to right.",
+      "lessons": [
+        { "id": "defining-functions", "title": "Defining Functions", "minutes": 10 },
+        { "id": "type-inference", "title": "Type Inference", "minutes": 10 },
+        { "id": "currying-and-partial-application", "title": "Currying and Partial Application", "minutes": 12 },
+        { "id": "pipelines", "title": "Pipelines with |>", "minutes": 10 },
+        { "id": "composition", "title": "Function Composition", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "modeling-data-with-types",
+      "title": "Modeling Data with Types",
+      "summary": "Records, discriminated unions, and pattern matching — the tools for modeling a domain so precisely that wrong states won't compile.",
+      "lessons": [
+        { "id": "tuples-and-records", "title": "Tuples and Records", "minutes": 10 },
+        { "id": "discriminated-unions", "title": "Discriminated Unions", "minutes": 12 },
+        { "id": "pattern-matching", "title": "Pattern Matching", "minutes": 12 },
+        { "id": "options-instead-of-null", "title": "Options Instead of Null", "minutes": 10 },
+        { "id": "illegal-states-unrepresentable", "title": "Making Illegal States Unrepresentable", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "collections-and-pipelines",
+      "title": "Collections and Pipelines",
+      "summary": "Immutable lists, lazy sequences, and the map–filter–fold vocabulary that replaces most of the loops you would otherwise write.",
+      "lessons": [
+        { "id": "lists-and-cons", "title": "Lists and the Cons Operator", "minutes": 10 },
+        { "id": "recursion-over-lists", "title": "Recursion and Tail Calls", "minutes": 12 },
+        { "id": "map-filter-fold", "title": "map, filter, and fold", "minutes": 12 },
+        { "id": "sequences-and-laziness", "title": "Sequences and Laziness", "minutes": 10 },
+        { "id": "maps-sets-arrays", "title": "Maps, Sets, and Arrays", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "the-type-system-at-work",
+      "title": "The Type System at Work",
+      "summary": "F#'s quieter powers: honest errors with Result, units of measure that catch physics bugs, active patterns, and type providers that read a schema so you don't have to.",
+      "lessons": [
+        { "id": "result-and-railway-errors", "title": "Result and Railway-Oriented Errors", "minutes": 12 },
+        { "id": "units-of-measure", "title": "Units of Measure", "minutes": 10 },
+        { "id": "active-patterns", "title": "Active Patterns", "minutes": 12 },
+        { "id": "generics-and-generalization", "title": "Generics and Automatic Generalization", "minutes": 10 },
+        { "id": "type-providers", "title": "Type Providers", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "computation-expressions",
+      "title": "Computation Expressions",
+      "summary": "The builder syntax behind async, task, and seq — how F# tames effects, and eventually how you write a builder of your own.",
+      "lessons": [
+        { "id": "why-computation-expressions", "title": "Why Computation Expressions Exist", "minutes": 10 },
+        { "id": "async-workflows", "title": "async Workflows", "minutes": 12 },
+        { "id": "task-and-dotnet-async", "title": "task and .NET Async", "minutes": 10 },
+        { "id": "mailboxprocessor-agents", "title": "MailboxProcessor Agents", "minutes": 12 },
+        { "id": "writing-your-own-builder", "title": "Writing Your Own Builder", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "a-citizen-of-dotnet",
+      "title": "A Citizen of .NET",
+      "summary": "F# lives on the CLR: dotnet projects, modules and namespaces, objects when you actually need them, and two-way traffic with C#.",
+      "lessons": [
+        { "id": "projects-and-the-dotnet-cli", "title": "Projects and the dotnet CLI", "minutes": 10 },
+        { "id": "modules-and-namespaces", "title": "Modules and Namespaces", "minutes": 10 },
+        { "id": "classes-interfaces-object-expressions", "title": "Classes, Interfaces, and Object Expressions", "minutes": 12 },
+        { "id": "using-csharp-libraries", "title": "Using C# Libraries", "minutes": 10 },
+        { "id": "nuget-and-paket", "title": "NuGet and Paket", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "fsharp-in-practice",
+      "title": "F# in Practice",
+      "summary": "Tests that prove properties, real data in F# Interactive, web servers with Giraffe, F# in the browser with Fable, and where the language goes from here.",
+      "lessons": [
+        { "id": "testing-with-expecto-and-fscheck", "title": "Testing with Expecto and FsCheck", "minutes": 12 },
+        { "id": "data-scripting", "title": "Data Scripting in F# Interactive", "minutes": 12 },
+        { "id": "web-servers-with-giraffe", "title": "Web Servers with Giraffe", "minutes": 12 },
+        { "id": "fable-and-the-safe-stack", "title": "Fable and the SAFE Stack", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to Go Next", "minutes": 8 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 94 — Canvas Filter Lab</title>
+<style>
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 380px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select,textarea{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select,textarea{background:rgba(0,0,0,.25);font-weight:700}
+textarea{width:100%;min-height:120px;resize:vertical}
+button{cursor:pointer}button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+a{color:rgba(96,165,250,.95);font-weight:1000;text-decoration:none}
+a:hover{text-decoration:underline}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto"><h1 style="margin:0;font-size:20px">Game 94 — Canvas Filter Lab</h1>
+<p style="margin:6px 0 0;color:var(--mut);font-size:13px">Upload an image and apply filters using canvas pixels.</p></div></header>
+<main><section class="card"><div class="hd"><strong>Play</strong></div><div class="bd">
+<section class="card" style="margin-top:12px">
+  <div class="hd"><strong>Game Info</strong></div>
+  <div class="bd">
+    <div class="pill" style="display:inline-block;margin-bottom:8px">Game 94</div>
+    <h2 style="margin:0 0 8px;font-size:18px">Canvas Filter Lab</h2>
+    <p class="note" style="margin:0 0 10px">Upload an image (or load a demo) and apply brightness/contrast/saturation/invert by editing canvas pixels.</p>
+    <div style="display:grid;gap:8px">
+      <div><strong>What you learn</strong></div>
+      <ul style="margin:0;padding-left:18px"><li>Canvas ImageData</li><li>Pixel loops</li><li>UI controls (range/checkbox)</li><li>Clamping + transforms</li></ul>
+    </div>
+    
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px">
+  <a href="../game-093-kanban-sprint/index.html">← Previous</a>
+  <a href="../index.html">Back to Chapter</a>
+  <a href="../game-095-procedural-dungeon/index.html">Next →</a>
+</div>
+
+  </div>
+</section>
+<div class="row"><input id="file" type="file" accept="image/*"><button id="demo">Load Demo</button></div><div class="row" style="margin-top:10px"><label class="note">Brightness <input id="br" type="range" min="-80" max="80" value="0"></label><label class="note">Contrast <input id="ct" type="range" min="-80" max="80" value="0"></label><label class="note">Saturation <input id="sa" type="range" min="-80" max="80" value="0"></label><label class="note">Invert <input id="inv" type="checkbox"></label><button id="reset">Reset</button></div><canvas id="cv" width="900" height="520" style="width:min(860px,100%);aspect-ratio:16/10;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);margin-top:12px"></canvas><p id="msg" class="note" aria-live="polite"></p></div></section>
+<aside class="card"><div class="hd"><strong>What you learn</strong></div><div class="bd"><ul><li>State + rendering</li><li>Events + input</li><li>Advanced browser APIs</li></ul></div></aside></main>
+<script>(()=>{const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),msg=document.getElementById("msg");
+const br=document.getElementById("br"),ct=document.getElementById("ct"),sa=document.getElementById("sa"),inv=document.getElementById("inv");
+let base=null;
+const clamp=v=>Math.max(0,Math.min(255,v));
+function apply(){
+  if(!base) return;
+  const b=+br.value,c=+ct.value,s=+sa.value,invert=inv.checked;
+  const d=new ImageData(new Uint8ClampedArray(base.data), base.width, base.height);
+  const data=d.data;
+  const cf=(259*(c+255))/(255*(259-c));
+  for(let i=0;i<data.length;i+=4){
+    let r=data[i],g=data[i+1],bl=data[i+2];
+    r+=b; g+=b; bl+=b;
+    r=cf*(r-128)+128; g=cf*(g-128)+128; bl=cf*(bl-128)+128;
+    const l=0.2126*r+0.7152*g+0.0722*bl;
+    r=l+(r-l)*(1+s/100); g=l+(g-l)*(1+s/100); bl=l+(bl-l)*(1+s/100);
+    if(invert){r=255-r; g=255-g; bl=255-bl;}
+    data[i]=clamp(r); data[i+1]=clamp(g); data[i+2]=clamp(bl);
+  }
+  ctx.putImageData(d,0,0);
+}
+function loadImage(img){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const sc=Math.min(cv.width/img.width, cv.height/img.height);
+  const w=img.width*sc,h=img.height*sc,x=(cv.width-w)/2,y=(cv.height-h)/2;
+  ctx.fillStyle="rgba(0,0,0,.22)"; ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.drawImage(img,x,y,w,h);
+  base=ctx.getImageData(0,0,cv.width,cv.height);
+  apply(); msg.textContent="Loaded. Move sliders.";
+}
+document.getElementById("file").addEventListener("change",(e)=>{
+  const f=e.target.files&&e.target.files[0]; if(!f) return;
+  const img=new Image();
+  img.onload=()=>loadImage(img);
+  img.src=URL.createObjectURL(f);
+});
+document.getElementById("demo").onclick=()=>{
+  const off=document.createElement("canvas"); off.width=900; off.height=520;
+  const g=off.getContext("2d");
+  const grd=g.createLinearGradient(0,0,900,520);
+  grd.addColorStop(0,"#60a5fa"); grd.addColorStop(.5,"#a78bfa"); grd.addColorStop(1,"#34d399");
+  g.fillStyle=grd; g.fillRect(0,0,900,520);
+  g.fillStyle="rgba(0,0,0,.25)"; g.fillRect(60,60,780,400);
+  g.fillStyle="rgba(248,250,252,.95)"; g.font="900 56px system-ui"; g.fillText("FILTER LAB", 240, 290);
+  const img=new Image(); img.onload=()=>loadImage(img); img.src=off.toDataURL();
+};
+[br,ct,sa,inv].forEach(el=>el.addEventListener("input",apply));
+document.getElementById("reset").onclick=()=>{br.value=0;ct.value=0;sa.value=0;inv.checked=false;apply();msg.textContent="Reset filters.";};
+msg.textContent="Upload an image or click Load Demo.";})();</script></body></html>

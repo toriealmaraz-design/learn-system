@@ -1,0 +1,112 @@
+{
+  "id": "delphi",
+  "name": "Delphi / Object Pascal",
+  "status": "outline",
+  "tagline": "Object Pascal, still shipping desktop apps after thirty years.",
+  "blurb": "Delphi took Wirth's teaching language and made it ship software: Object Pascal compiles to a fast native executable, and the IDE invented the drop-a-button, wire-an-event style of desktop development everyone else copied. The language is readable the way Pascal always was — begin and end instead of braces, a compiler that catches mistakes early — and it still runs a surprising share of the world's point-of-sale, medical, and industrial software. Learn it and you get two educations at once: classic strongly typed programming, and the RAD ideas its designer carried straight into C#.",
+  "level": "no experience needed",
+  "runner": null,
+  "repl": "https://onecompiler.com/pascal",
+  "modules": [
+    {
+      "id": "meeting-delphi",
+      "title": "Meeting Delphi",
+      "summary": "The line from Wirth's Pascal through Turbo Pascal to Delphi, the Community Edition installed, and a first console program compiled to a native executable.",
+      "lessons": [
+        { "id": "why-delphi", "title": "Why Delphi", "minutes": 7 },
+        { "id": "from-pascal-to-object-pascal", "title": "From Pascal to Object Pascal", "minutes": 8 },
+        { "id": "installing-the-community-edition", "title": "Installing the Community Edition", "minutes": 10 },
+        { "id": "touring-the-ide", "title": "Touring the IDE", "minutes": 10 },
+        { "id": "program-begin-end", "title": "program, begin, end", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "pascal-foundations",
+      "title": "Pascal foundations",
+      "summary": "The strongly typed core Delphi inherited: := assignment, ordinal types, readable control flow, and routines that say var, const, or out and mean it.",
+      "lessons": [
+        { "id": "variables-and-assignment", "title": "Variables and assignment", "minutes": 10 },
+        { "id": "ordinal-types-enums-subranges", "title": "Ordinal types, enums, and subranges", "minutes": 10 },
+        { "id": "if-and-case", "title": "if and case", "minutes": 10 },
+        { "id": "for-while-repeat", "title": "for, while, and repeat", "minutes": 10 },
+        { "id": "procedures-and-functions", "title": "Procedures and functions", "minutes": 12 },
+        { "id": "var-const-out-parameters", "title": "var, const, and out parameters", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "structured-data",
+      "title": "Structured data",
+      "summary": "Arrays static and dynamic, records, Pascal's built-in set type, and the string — a type with thirty years of ShortString-to-Unicode history behind it.",
+      "lessons": [
+        { "id": "static-and-dynamic-arrays", "title": "Static and dynamic arrays", "minutes": 12 },
+        { "id": "records", "title": "Records", "minutes": 10 },
+        { "id": "sets", "title": "Sets", "minutes": 8 },
+        { "id": "strings", "title": "Strings", "minutes": 12 },
+        { "id": "building-hangman-in-the-console", "title": "Building hangman in the console", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "units-and-errors",
+      "title": "Units and errors",
+      "summary": "Delphi programs grow by splitting into units with interface and implementation halves; exceptions and try..finally keep failure and cleanup honest across them.",
+      "lessons": [
+        { "id": "units-interface-implementation", "title": "Units, interface, and implementation", "minutes": 12 },
+        { "id": "the-uses-clause", "title": "The uses clause", "minutes": 10 },
+        { "id": "a-tour-of-the-rtl", "title": "A tour of the RTL", "minutes": 10 },
+        { "id": "exceptions-and-try-except", "title": "Exceptions and try..except", "minutes": 12 },
+        { "id": "try-finally-and-cleanup", "title": "try..finally and cleanup", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "classes-and-interfaces",
+      "title": "Classes and interfaces",
+      "summary": "Object Pascal's object model: explicit Create and Free, properties with read and write specifiers, virtual methods, and interfaces that count their own references.",
+      "lessons": [
+        { "id": "classes-create-free", "title": "Classes, Create, and Free", "minutes": 12 },
+        { "id": "properties", "title": "Properties", "minutes": 10 },
+        { "id": "inheritance-and-virtual-methods", "title": "Inheritance and virtual methods", "minutes": 12 },
+        { "id": "interfaces-and-reference-counting", "title": "Interfaces and reference counting", "minutes": 12 },
+        { "id": "generics-and-tlist", "title": "Generics and TList<T>", "minutes": 12 },
+        { "id": "anonymous-methods", "title": "Anonymous methods", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "vcl-and-the-form-designer",
+      "title": "The VCL and the form designer",
+      "summary": "The framework that made Delphi famous: drop a TButton on a TForm, wire its OnClick in the Object Inspector, and watch the .dfm file keep pace with your code both ways.",
+      "lessons": [
+        { "id": "your-first-form", "title": "Your first form", "minutes": 10 },
+        { "id": "components-and-the-object-inspector", "title": "Components and the Object Inspector", "minutes": 10 },
+        { "id": "events-and-event-handlers", "title": "Events and event handlers", "minutes": 12 },
+        { "id": "what-the-dfm-file-knows", "title": "What the .dfm file knows", "minutes": 10 },
+        { "id": "align-anchors-layout", "title": "Align, anchors, and layout", "minutes": 10 },
+        { "id": "owners-parents-who-frees-what", "title": "Owners, parents, and who frees what", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "data-and-databases",
+      "title": "Data, files, and databases",
+      "summary": "Streams and TStringList for files, System.JSON for interchange, and FireDAC with data-aware controls — the database plumbing Delphi shops have always run on.",
+      "lessons": [
+        { "id": "streams-and-file-io", "title": "Streams and file I/O", "minutes": 12 },
+        { "id": "tstringlist", "title": "TStringList", "minutes": 8 },
+        { "id": "json-with-system-json", "title": "JSON with System.JSON", "minutes": 10 },
+        { "id": "firedac-and-tdataset", "title": "FireDAC and TDataSet", "minutes": 12 },
+        { "id": "data-aware-controls-and-data-modules", "title": "Data-aware controls and data modules", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "delphi-in-practice",
+      "title": "Delphi in practice",
+      "summary": "The working ecosystem: GetIt packages, DUnitX tests, TThread and the Parallel Programming Library, FireMonkey beyond Windows, and the free Lazarus route.",
+      "lessons": [
+        { "id": "getit-and-third-party-packages", "title": "GetIt and third-party packages", "minutes": 8 },
+        { "id": "testing-with-dunitx", "title": "Testing with DUnitX", "minutes": 12 },
+        { "id": "tthread-and-the-ppl", "title": "TThread and the Parallel Programming Library", "minutes": 12 },
+        { "id": "firemonkey-and-cross-platform", "title": "FireMonkey and cross-platform Delphi", "minutes": 10 },
+        { "id": "free-pascal-and-lazarus", "title": "Free Pascal and Lazarus", "minutes": 8 },
+        { "id": "where-to-go-next", "title": "Where to Go Next", "minutes": 8 }
+      ]
+    }
+  ]
+}

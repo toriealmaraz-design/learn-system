@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 82 — DOM Diff Patcher</title>
+<style>
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select,textarea{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select,textarea{background:rgba(0,0,0,.25);font-weight:700}
+textarea{width:100%;min-height:120px;resize:vertical}
+button{cursor:pointer}button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+main{grid-template-columns:1fr 380px}</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto"><h1 style="margin:0;font-size:20px">Game 82 — DOM Diff Patcher</h1>
+<p style="margin:6px 0 0;color:var(--mut);font-size:13px">Edit lines; Apply will minimally patch the DOM list.</p></div></header>
+<main><section class="card"><div class="hd"><strong>Play</strong></div><div class="bd"><textarea id="src">Alpha
+Beta
+Gamma</textarea><div class="row" style="margin-top:10px"><button id="apply">Apply</button><button id="demo">Demo</button><span class="pill">Ops: <span id="ops">0</span></span></div><ol id="list" style="margin-top:12px"></ol><p id="msg" class="note" aria-live="polite"></p></div></section>
+<aside class="card"><div class="hd"><strong>What you learn</strong></div><div class="bd"><ul><li>DOM state + rendering</li><li>Events + input</li><li>Rules + feedback</li></ul></div></aside></main>
+<script>(()=>{const src=document.getElementById("src"),list=document.getElementById("list"),opsEl=document.getElementById("ops"),msg=document.getElementById("msg");
+const lines=()=>src.value.split("\n").map(s=>s.trim()).filter(Boolean);
+function patch(next){let ops=0;for(const li of [...list.children]) if(!next.includes(li.dataset.k)){li.remove();ops++;}
+next.forEach((k,i)=>{let li=[...list.children].find(n=>n.dataset.k===k); if(!li){li=document.createElement("li");li.dataset.k=k;li.textContent=k;list.appendChild(li);ops++;}
+const at=list.children[i]; if(at!==li){list.insertBefore(li,at||null);ops++;}});
+opsEl.textContent=ops;msg.textContent=`Patched with ${ops} ops`; }
+document.getElementById("apply").onclick=()=>patch(lines());
+document.getElementById("demo").onclick=()=>{const a=lines();a.splice(1,0,"New-"+(Math.random()*99|0));if(a.length>6)a.pop();src.value=a.join("\n");patch(lines());};
+patch(lines());})();</script></body></html>

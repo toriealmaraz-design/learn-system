@@ -1,0 +1,115 @@
+{
+  "id": "sql",
+  "name": "SQL",
+  "status": "outline",
+  "tagline": "Not general-purpose, just essential — the language of every database.",
+  "blurb": "SQL is declarative: you describe the result you want and the database decides how to fetch it — a way of thinking fifty years of alternatives have failed to retire. Nearly every application you have ever used keeps its facts in tables, and SQL is how you ask those tables questions. This course runs from your first SELECT to joins, window functions, transactions, and reading a query plan — the SQL that real data work demands.",
+  "level": "no experience needed",
+  "runner": null,
+  "repl": "https://onecompiler.com/postgresql",
+  "modules": [
+    {
+      "id": "meeting-the-relational-model",
+      "title": "Meeting the Relational Model",
+      "summary": "What a relational database actually is, how to get one running, and your first questions asked in SELECT and WHERE.",
+      "lessons": [
+        { "id": "why-sql-endures", "title": "Why SQL Endures", "minutes": 7 },
+        { "id": "tables-rows-and-columns", "title": "Tables, Rows, and Columns", "minutes": 8 },
+        { "id": "getting-a-database", "title": "Getting a Database", "minutes": 10 },
+        { "id": "your-first-select", "title": "Your First SELECT", "minutes": 8 },
+        { "id": "filtering-with-where", "title": "Filtering with WHERE", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "shaping-results",
+      "title": "Shaping Results",
+      "summary": "Sorting, computed columns, CASE, and the three-valued logic that makes NULL the most misunderstood value in SQL.",
+      "lessons": [
+        { "id": "sorting-and-limiting", "title": "Sorting and Limiting", "minutes": 8 },
+        { "id": "expressions-aliases-and-case", "title": "Expressions, Aliases, and CASE", "minutes": 10 },
+        { "id": "null-and-three-valued-logic", "title": "NULL and Three-Valued Logic", "minutes": 10 },
+        { "id": "strings-dates-and-casts", "title": "Strings, Dates, and Casts", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "joins",
+      "title": "Joins",
+      "summary": "The heart of the relational model: keys relate tables so nothing is stored twice, and joins bring them back together.",
+      "lessons": [
+        { "id": "keys-and-relationships", "title": "Keys and Relationships", "minutes": 10 },
+        { "id": "inner-joins", "title": "Inner Joins", "minutes": 12 },
+        { "id": "outer-joins", "title": "Outer Joins", "minutes": 12 },
+        { "id": "self-joins-and-cross-joins", "title": "Self Joins and Cross Joins", "minutes": 10 },
+        { "id": "union-intersect-except", "title": "UNION, INTERSECT, EXCEPT", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "aggregation",
+      "title": "Aggregation",
+      "summary": "Collapsing many rows into few with COUNT, SUM, and friends — and the GROUP BY and HAVING rules that trip everyone up exactly once.",
+      "lessons": [
+        { "id": "aggregate-functions", "title": "Aggregate Functions", "minutes": 10 },
+        { "id": "group-by", "title": "GROUP BY", "minutes": 12 },
+        { "id": "having", "title": "HAVING", "minutes": 8 },
+        { "id": "distinct-and-counting-traps", "title": "DISTINCT and Counting Traps", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "subqueries-and-ctes",
+      "title": "Subqueries and CTEs",
+      "summary": "Queries inside queries — EXISTS, correlated subqueries, and the WITH clause that keeps a hard question readable, even a recursive one.",
+      "lessons": [
+        { "id": "subqueries", "title": "Subqueries", "minutes": 10 },
+        { "id": "exists-and-correlated-subqueries", "title": "EXISTS and Correlated Subqueries", "minutes": 12 },
+        { "id": "common-table-expressions", "title": "Common Table Expressions", "minutes": 10 },
+        { "id": "recursive-ctes", "title": "Recursive CTEs", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "window-functions",
+      "title": "Window Functions",
+      "summary": "Aggregate context without collapsing the rows: OVER, PARTITION BY, rankings, running totals, and the classic top-n-per-group problem.",
+      "lessons": [
+        { "id": "over-and-partition-by", "title": "OVER and PARTITION BY", "minutes": 12 },
+        { "id": "ranking-rows", "title": "Ranking Rows", "minutes": 10 },
+        { "id": "lag-lead-and-running-totals", "title": "LAG, LEAD, and Running Totals", "minutes": 12 },
+        { "id": "top-n-per-group", "title": "Top n per Group", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "designing-tables",
+      "title": "Designing Tables",
+      "summary": "The DDL side of the language: choosing types, enforcing constraints, normalizing to third normal form, and altering schemas that already hold data.",
+      "lessons": [
+        { "id": "create-table-and-data-types", "title": "CREATE TABLE and Data Types", "minutes": 12 },
+        { "id": "constraints", "title": "Constraints", "minutes": 12 },
+        { "id": "normal-forms", "title": "Normal Forms", "minutes": 12 },
+        { "id": "views", "title": "Views", "minutes": 8 },
+        { "id": "alter-table-and-migrations", "title": "ALTER TABLE and Migrations", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "changing-data",
+      "title": "Changing Data",
+      "summary": "INSERT, UPDATE, DELETE, and upserts — wrapped in the transactions and isolation levels that let a database survive two writers at once.",
+      "lessons": [
+        { "id": "insert", "title": "INSERT", "minutes": 8 },
+        { "id": "update-and-delete", "title": "UPDATE and DELETE", "minutes": 10 },
+        { "id": "upserts", "title": "Upserts", "minutes": 10 },
+        { "id": "transactions", "title": "Transactions", "minutes": 12 },
+        { "id": "isolation-levels", "title": "Isolation Levels", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "sql-in-the-wild",
+      "title": "SQL in the Wild",
+      "summary": "Why a query is slow and how EXPLAIN tells you, why injection still tops the vulnerability lists, and how PostgreSQL, MySQL, SQLite, and SQL Server actually differ.",
+      "lessons": [
+        { "id": "indexes-and-explain", "title": "Indexes and EXPLAIN", "minutes": 14 },
+        { "id": "injection-and-parameterized-queries", "title": "Injection and Parameterized Queries", "minutes": 10 },
+        { "id": "the-dialect-landscape", "title": "The Dialect Landscape", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to Go Next", "minutes": 8 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "rust",
+  "name": "Rust",
+  "status": "outline",
+  "tagline": "Memory safety without a garbage collector — the compiler argues so production doesn't.",
+  "blurb": "Rust asks what systems programming looks like when memory safety is checked at compile time instead of patched in production, and the answer has been rewriting infrastructure for a decade. The price of admission is the borrow checker, which will reject programs you are sure are fine until you understand why they aren't. In exchange you get C-class performance, whole categories of bugs made unrepresentable, and the best tooling of any compiled language. The first two weeks are uphill; the payoff lasts years.",
+  "level": "easier after one other language",
+  "runner": null,
+  "repl": "https://godbolt.org/",
+  "modules": [
+    {
+      "id": "starting-rust",
+      "title": "Starting Rust",
+      "summary": "Install the toolchain with rustup, meet Cargo, and write a first program in a language where variables are immutable until you say otherwise.",
+      "lessons": [
+        { "id": "why-rust", "title": "Why Rust", "minutes": 7 },
+        { "id": "rustup-cargo-and-the-toolchain", "title": "rustup, Cargo, and the toolchain", "minutes": 10 },
+        { "id": "hello-cargo", "title": "Hello, Cargo", "minutes": 8 },
+        { "id": "variables-mutability-and-types", "title": "Variables, mutability, and types", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "functions-and-control-flow",
+      "title": "Functions and control flow",
+      "summary": "Almost everything in Rust is an expression — if returns a value, loop can break with one — and it ends in the traditional Cargo guessing game.",
+      "lessons": [
+        { "id": "functions-and-expressions", "title": "Functions and expressions", "minutes": 10 },
+        { "id": "branching-and-loops", "title": "Branching and loops", "minutes": 12 },
+        { "id": "tuples-and-arrays", "title": "Tuples and arrays", "minutes": 10 },
+        { "id": "building-a-guessing-game", "title": "Building a guessing game", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "ownership-and-borrowing",
+      "title": "Ownership and borrowing",
+      "summary": "The idea Rust is famous for: every value has one owner, borrows are checked at compile time, and use-after-free never makes it past the compiler.",
+      "lessons": [
+        { "id": "the-ownership-rules", "title": "The ownership rules", "minutes": 12 },
+        { "id": "moves-copies-and-clones", "title": "Moves, copies, and clones", "minutes": 10 },
+        { "id": "references-and-borrowing", "title": "References and borrowing", "minutes": 12 },
+        { "id": "arguing-with-the-borrow-checker", "title": "Arguing with the borrow checker", "minutes": 12 },
+        { "id": "slices", "title": "Slices", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "structs-enums-and-matching",
+      "title": "Structs, enums, and pattern matching",
+      "summary": "Algebraic data types in working clothes: enums that carry data, Option instead of null, and match arms the compiler refuses to let you leave incomplete.",
+      "lessons": [
+        { "id": "structs-impl-blocks-and-methods", "title": "Structs, impl blocks, and methods", "minutes": 12 },
+        { "id": "enums-and-option", "title": "Enums and Option", "minutes": 12 },
+        { "id": "match-and-exhaustiveness", "title": "match and exhaustiveness", "minutes": 12 },
+        { "id": "if-let-while-let-and-let-else", "title": "if let, while let, and let else", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "collections-and-error-handling",
+      "title": "Collections and error handling",
+      "summary": "Growable data on the heap — Vec, the two string types, HashMap — and errors as ordinary values with Result and the ? operator.",
+      "lessons": [
+        { "id": "vectors", "title": "Vectors", "minutes": 10 },
+        { "id": "string-and-str", "title": "String and &str", "minutes": 12 },
+        { "id": "hashmaps", "title": "HashMaps", "minutes": 10 },
+        { "id": "result-and-the-question-mark-operator", "title": "Result and the ? operator", "minutes": 12 },
+        { "id": "panics-unwrap-and-error-strategy", "title": "Panics, unwrap, and error strategy", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "generics-traits-and-lifetimes",
+      "title": "Generics, traits, and lifetimes",
+      "summary": "Rust's answer to interfaces and generics — zero-cost through monomorphization — plus the lifetime annotations that tell the compiler how long a borrow lasts.",
+      "lessons": [
+        { "id": "generic-functions-and-types", "title": "Generic functions and types", "minutes": 12 },
+        { "id": "defining-and-implementing-traits", "title": "Defining and implementing traits", "minutes": 12 },
+        { "id": "trait-bounds-and-derive", "title": "Trait bounds and derive", "minutes": 10 },
+        { "id": "trait-objects-and-dyn", "title": "Trait objects and dyn", "minutes": 12 },
+        { "id": "lifetimes", "title": "Lifetimes", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "closures-and-iterators",
+      "title": "Closures and iterators",
+      "summary": "Lazy pipelines that compile down to the loop you would have written by hand — map, filter, collect, and implementing Iterator yourself.",
+      "lessons": [
+        { "id": "closures-and-the-fn-traits", "title": "Closures and the Fn traits", "minutes": 12 },
+        { "id": "the-iterator-trait", "title": "The Iterator trait", "minutes": 10 },
+        { "id": "adapters-collect-and-the-turbofish", "title": "Adapters, collect, and the turbofish", "minutes": 12 },
+        { "id": "writing-your-own-iterator", "title": "Writing your own iterator", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "smart-pointers-and-concurrency",
+      "title": "Smart pointers and fearless concurrency",
+      "summary": "Shared ownership when one owner isn't enough, and the Send and Sync traits that turn data races into compile errors instead of production incidents.",
+      "lessons": [
+        { "id": "box-and-the-heap", "title": "Box and the heap", "minutes": 10 },
+        { "id": "rc-refcell-and-interior-mutability", "title": "Rc, RefCell, and interior mutability", "minutes": 12 },
+        { "id": "threads-send-and-sync", "title": "Threads, Send, and Sync", "minutes": 12 },
+        { "id": "channels-mutex-and-arc", "title": "Channels, Mutex, and Arc", "minutes": 12 },
+        { "id": "async-await-and-tokio", "title": "async, await, and Tokio", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "rust-in-practice",
+      "title": "Rust in practice",
+      "summary": "The habits of working Rust: a module tree that scales, dependencies from crates.io, three kinds of test under cargo test, and the tools that keep a codebase idiomatic.",
+      "lessons": [
+        { "id": "modules-crates-and-crates-io", "title": "Modules, crates, and crates.io", "minutes": 12 },
+        { "id": "testing-with-cargo-test", "title": "Testing with cargo test", "minutes": 12 },
+        { "id": "clippy-rustfmt-and-rustdoc", "title": "Clippy, rustfmt, and rustdoc", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NexusLearn</title>
+<script>
+const segments = location.pathname.split("/").filter(Boolean)
+const base = location.hostname.endsWith("github.io") && segments.length ? "/" + segments[0] + "/" : "/"
+location.replace(base)
+</script>
+</head>
+<body>
+<p><a href="../">Back to NexusLearn</a></p>
+</body>
+</html>

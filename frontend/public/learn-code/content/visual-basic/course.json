@@ -1,0 +1,108 @@
+{
+  "id": "visual-basic",
+  "name": "Visual Basic",
+  "status": "outline",
+  "tagline": "The language a generation of business software grew up on.",
+  "blurb": "Visual Basic taught more people to program than any language before it, because it made the intimidating part — windows, buttons, events — the easy part. The modern language runs on .NET with generics, LINQ, and a real type system, spelled in readable English keywords instead of braces. Millions of lines of it still run back offices everywhere, and someone has to understand them.",
+  "level": "no experience needed",
+  "runner": null,
+  "repl": "https://onecompiler.com/vb",
+  "modules": [
+    {
+      "id": "meeting-visual-basic",
+      "title": "Meeting Visual Basic",
+      "summary": "Thirty years of history from BASIC to .NET, a working toolchain, and first programs built on Dim, As, and End If instead of braces.",
+      "lessons": [
+        { "id": "what-visual-basic-is", "title": "What Visual Basic is", "minutes": 7 },
+        { "id": "installing-the-dotnet-sdk", "title": "Installing the .NET SDK", "minutes": 10 },
+        { "id": "hello-world", "title": "Hello, World", "minutes": 8 },
+        { "id": "dim-as-and-the-basic-types", "title": "Dim, As, and the basic types", "minutes": 12 },
+        { "id": "option-explicit-and-option-strict", "title": "Option Explicit and Option Strict", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "decisions-and-loops",
+      "title": "Decisions and loops",
+      "summary": "If...Then...End If, Select Case, and VB's several loop spellings — plus the & operator and why it beats + for strings.",
+      "lessons": [
+        { "id": "operators-and-the-ampersand", "title": "Operators and the & sign", "minutes": 10 },
+        { "id": "if-then-else", "title": "If, Then, Else", "minutes": 10 },
+        { "id": "select-case", "title": "Select Case", "minutes": 10 },
+        { "id": "for-next-and-do-loops", "title": "For...Next and Do...Loop", "minutes": 12 },
+        { "id": "for-each", "title": "For Each", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "subs-functions-and-modules",
+      "title": "Subs, Functions, and Modules",
+      "summary": "VB splits callable code in two — Subs that act and Functions that return — with ByVal, ByRef, and Optional deciding what crosses the boundary.",
+      "lessons": [
+        { "id": "sub-versus-function", "title": "Sub versus Function", "minutes": 10 },
+        { "id": "byval-and-byref", "title": "ByVal and ByRef", "minutes": 12 },
+        { "id": "optional-and-named-arguments", "title": "Optional and named arguments", "minutes": 8 },
+        { "id": "modules-and-scope", "title": "Modules and scope", "minutes": 10 },
+        { "id": "msgbox-inputbox-and-my", "title": "MsgBox, InputBox, and the My namespace", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "working-with-data",
+      "title": "Working with data",
+      "summary": "Strings, arrays that ReDim, the .NET collections, dates, and files — the raw material of every line-of-business program VB has ever shipped.",
+      "lessons": [
+        { "id": "strings-and-their-methods", "title": "Strings and their methods", "minutes": 10 },
+        { "id": "arrays-and-redim-preserve", "title": "Arrays and ReDim Preserve", "minutes": 10 },
+        { "id": "lists-and-dictionaries", "title": "Lists and Dictionaries", "minutes": 12 },
+        { "id": "dates-and-times", "title": "Dates and times", "minutes": 8 },
+        { "id": "reading-and-writing-files", "title": "Reading and writing files", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "classes-and-objects",
+      "title": "Classes and objects",
+      "summary": "Full .NET object orientation in VB spelling: Class...End Class, Property blocks, Inherits, Overrides, and Implements.",
+      "lessons": [
+        { "id": "classes-and-constructors", "title": "Classes and constructors", "minutes": 12 },
+        { "id": "property-blocks", "title": "Property blocks", "minutes": 10 },
+        { "id": "inherits-and-overrides", "title": "Inherits and Overrides", "minutes": 12 },
+        { "id": "interfaces-and-implements", "title": "Interfaces and Implements", "minutes": 10 },
+        { "id": "structures-enums-and-nothing", "title": "Structures, Enums, and Nothing", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "events-and-errors",
+      "title": "Events and errors",
+      "summary": "The event model that made VB famous — WithEvents, Handles, RaiseEvent — alongside Try...Catch and the On Error GoTo waiting in older code.",
+      "lessons": [
+        { "id": "lambdas-and-addressof", "title": "Lambdas and AddressOf", "minutes": 12 },
+        { "id": "withevents-handles-and-raiseevent", "title": "WithEvents, Handles, and RaiseEvent", "minutes": 12 },
+        { "id": "try-catch-finally", "title": "Try, Catch, Finally", "minutes": 10 },
+        { "id": "on-error-goto-and-legacy-code", "title": "On Error GoTo and legacy code", "minutes": 10 },
+        { "id": "debugging-in-visual-studio", "title": "Debugging in Visual Studio", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "windows-forms",
+      "title": "Windows Forms",
+      "summary": "The framework VB was born for: drag controls onto a form, wire their events, and ship a real Windows desktop app.",
+      "lessons": [
+        { "id": "your-first-form", "title": "Your first form", "minutes": 10 },
+        { "id": "controls-and-the-properties-window", "title": "Controls and the Properties window", "minutes": 10 },
+        { "id": "wiring-up-events", "title": "Wiring up events", "minutes": 12 },
+        { "id": "menus-dialogs-and-messagebox", "title": "Menus, dialogs, and MessageBox", "minutes": 10 },
+        { "id": "building-a-small-app", "title": "Building a small app", "minutes": 16 }
+      ]
+    },
+    {
+      "id": "the-wider-dotnet-world",
+      "title": "The wider .NET world",
+      "summary": "LINQ with VB's extra query clauses, XML literals no other language has, NuGet packages, unit tests, and an honest look at VB's future.",
+      "lessons": [
+        { "id": "linq-in-vb", "title": "LINQ in VB", "minutes": 12 },
+        { "id": "xml-literals", "title": "XML literals", "minutes": 10 },
+        { "id": "nuget-and-the-dotnet-cli", "title": "NuGet and the dotnet CLI", "minutes": 10 },
+        { "id": "unit-testing", "title": "Unit testing", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to Go Next", "minutes": 8 }
+      ]
+    }
+  ]
+}

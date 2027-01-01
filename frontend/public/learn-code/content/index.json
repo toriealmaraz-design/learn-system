@@ -1,0 +1,714 @@
+{
+  "categories": [
+    {
+      "id": "popular",
+      "name": "Popular & general-purpose"
+    },
+    {
+      "id": "systems",
+      "name": "Systems & low-level"
+    },
+    {
+      "id": "scripting",
+      "name": "Shells & scripting"
+    },
+    {
+      "id": "data",
+      "name": "Data & scientific"
+    },
+    {
+      "id": "functional",
+      "name": "Functional & logic"
+    },
+    {
+      "id": "special",
+      "name": "Special purpose & heritage"
+    }
+  ],
+  "languages": [
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "popular",
+      "year": 1991,
+      "status": "course",
+      "lessons": 39,
+      "tagline": "Readable, patient, and everywhere from spreadsheets to spacecraft.",
+      "tags": [
+        "dynamic",
+        "general-purpose",
+        "beginner-friendly"
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "popular",
+      "year": 1995,
+      "status": "course",
+      "lessons": 40,
+      "tagline": "The one language every browser on earth agrees to run.",
+      "tags": [
+        "dynamic",
+        "web",
+        "beginner-friendly"
+      ]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "popular",
+      "year": 2012,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "JavaScript with a seatbelt — types catch the crash before it ships.",
+      "tags": [
+        "typed",
+        "web"
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "category": "popular",
+      "year": 1995,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Verbose, dependable, and holding up half the world's enterprises.",
+      "tags": [
+        "typed",
+        "jvm",
+        "enterprise"
+      ]
+    },
+    {
+      "id": "csharp",
+      "name": "C#",
+      "category": "popular",
+      "year": 2000,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "The engine under Windows apps, enterprise back ends, and Unity games.",
+      "tags": [
+        "typed",
+        "dotnet",
+        "games"
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "category": "popular",
+      "year": 2009,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Small language, fast compiler, boring on purpose.",
+      "tags": [
+        "typed",
+        "concurrency",
+        "servers"
+      ]
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "category": "popular",
+      "year": 1995,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Optimized for programmer happiness; the web owes it Rails.",
+      "tags": [
+        "dynamic",
+        "web",
+        "expressive"
+      ]
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "category": "popular",
+      "year": 1995,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "The unfashionable language quietly serving most of the web.",
+      "tags": [
+        "dynamic",
+        "web"
+      ]
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "category": "popular",
+      "year": 2014,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Apple's answer to what comes after Objective-C.",
+      "tags": [
+        "typed",
+        "mobile",
+        "apple"
+      ]
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "category": "popular",
+      "year": 2011,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Java without the ceremony — Android's favorite language.",
+      "tags": [
+        "typed",
+        "jvm",
+        "mobile"
+      ]
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "category": "popular",
+      "year": 2011,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "The language behind Flutter — one codebase, every screen.",
+      "tags": [
+        "typed",
+        "mobile",
+        "ui"
+      ]
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "category": "systems",
+      "year": 1972,
+      "status": "course",
+      "lessons": 36,
+      "tagline": "Where memory has addresses and nothing is hidden from you.",
+      "tags": [
+        "compiled",
+        "low-level",
+        "foundational"
+      ]
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "category": "systems",
+      "year": 1985,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Zero-cost abstractions and forty years of sharp edges.",
+      "tags": [
+        "compiled",
+        "low-level",
+        "performance"
+      ]
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "category": "systems",
+      "year": 2010,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Memory safety without a garbage collector — the compiler argues so production doesn't.",
+      "tags": [
+        "compiled",
+        "safety",
+        "performance"
+      ]
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "category": "systems",
+      "year": 2016,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Manual memory management with modern manners.",
+      "tags": [
+        "compiled",
+        "low-level",
+        "emerging"
+      ]
+    },
+    {
+      "id": "nim",
+      "name": "Nim",
+      "category": "systems",
+      "year": 2008,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Python's looks, C's speed, its own mind.",
+      "tags": [
+        "compiled",
+        "expressive",
+        "emerging"
+      ]
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal",
+      "category": "systems",
+      "year": 2014,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Ruby's syntax compiled to native speed.",
+      "tags": [
+        "compiled",
+        "expressive",
+        "emerging"
+      ]
+    },
+    {
+      "id": "d",
+      "name": "D",
+      "category": "systems",
+      "year": 2001,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "What C++ might look like with a fresh start.",
+      "tags": [
+        "compiled",
+        "performance"
+      ]
+    },
+    {
+      "id": "ada",
+      "name": "Ada",
+      "category": "systems",
+      "year": 1983,
+      "status": "outline",
+      "lessons": 44,
+      "tagline": "Designed for planes, trains, and missiles — safety lives in the type system.",
+      "tags": [
+        "compiled",
+        "safety",
+        "aerospace"
+      ]
+    },
+    {
+      "id": "assembly-x86",
+      "name": "x86-64 Assembly",
+      "category": "systems",
+      "year": 1978,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "No abstractions left — just you and the processor.",
+      "tags": [
+        "low-level",
+        "hardware"
+      ]
+    },
+    {
+      "id": "fortran",
+      "name": "Fortran",
+      "category": "systems",
+      "year": 1957,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "The oldest language still doing frontier science.",
+      "tags": [
+        "compiled",
+        "scientific",
+        "heritage"
+      ]
+    },
+    {
+      "id": "bash",
+      "name": "Bash",
+      "category": "scripting",
+      "year": 1989,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Glue for everything on a Unix box — pipes, files, and processes.",
+      "tags": [
+        "shell",
+        "automation",
+        "unix"
+      ]
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell",
+      "category": "scripting",
+      "year": 2006,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "A shell where output is objects, not text.",
+      "tags": [
+        "shell",
+        "automation",
+        "windows"
+      ]
+    },
+    {
+      "id": "perl",
+      "name": "Perl",
+      "category": "scripting",
+      "year": 1987,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "The original Swiss-army chainsaw of text processing.",
+      "tags": [
+        "dynamic",
+        "text",
+        "unix"
+      ]
+    },
+    {
+      "id": "lua",
+      "name": "Lua",
+      "category": "scripting",
+      "year": 1993,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "A whole scripting language in a few hundred kilobytes — games love it.",
+      "tags": [
+        "dynamic",
+        "embedded",
+        "games"
+      ]
+    },
+    {
+      "id": "awk",
+      "name": "AWK",
+      "category": "scripting",
+      "year": 1977,
+      "status": "outline",
+      "lessons": 42,
+      "tagline": "One-line programs for column-shaped data.",
+      "tags": [
+        "text",
+        "unix",
+        "tiny"
+      ]
+    },
+    {
+      "id": "vba",
+      "name": "VBA",
+      "category": "scripting",
+      "year": 1993,
+      "status": "outline",
+      "lessons": 42,
+      "tagline": "The macro language hiding inside a billion spreadsheets.",
+      "tags": [
+        "automation",
+        "office"
+      ]
+    },
+    {
+      "id": "groovy",
+      "name": "Groovy",
+      "category": "scripting",
+      "year": 2003,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "The JVM's scripting sidekick — Gradle speaks it fluently.",
+      "tags": [
+        "dynamic",
+        "jvm",
+        "automation"
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "data",
+      "year": 1974,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Not general-purpose, just essential — the language of every database.",
+      "tags": [
+        "declarative",
+        "data"
+      ]
+    },
+    {
+      "id": "r",
+      "name": "R",
+      "category": "data",
+      "year": 1993,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Built by statisticians, for statisticians — plots included.",
+      "tags": [
+        "statistics",
+        "data",
+        "plots"
+      ]
+    },
+    {
+      "id": "julia",
+      "name": "Julia",
+      "category": "data",
+      "year": 2012,
+      "status": "outline",
+      "lessons": 43,
+      "tagline": "Loops as fast as Fortran, syntax as friendly as Python.",
+      "tags": [
+        "scientific",
+        "performance",
+        "data"
+      ]
+    },
+    {
+      "id": "matlab",
+      "name": "MATLAB",
+      "category": "data",
+      "year": 1984,
+      "status": "outline",
+      "lessons": 42,
+      "tagline": "The matrix-first language of labs and engineering floors.",
+      "tags": [
+        "numeric",
+        "engineering"
+      ]
+    },
+    {
+      "id": "haskell",
+      "name": "Haskell",
+      "category": "functional",
+      "year": 1990,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Pure functions, lazy evaluation, and types that do the proving.",
+      "tags": [
+        "functional",
+        "typed",
+        "lazy"
+      ]
+    },
+    {
+      "id": "ocaml",
+      "name": "OCaml",
+      "category": "functional",
+      "year": 1996,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Industrial-strength functional programming with a pragmatic streak.",
+      "tags": [
+        "functional",
+        "typed"
+      ]
+    },
+    {
+      "id": "fsharp",
+      "name": "F#",
+      "category": "functional",
+      "year": 2005,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Functional-first on .NET, quietly excellent at data.",
+      "tags": [
+        "functional",
+        "typed",
+        "dotnet"
+      ]
+    },
+    {
+      "id": "elixir",
+      "name": "Elixir",
+      "category": "functional",
+      "year": 2012,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Ruby's syntax on Erlang's unkillable runtime.",
+      "tags": [
+        "functional",
+        "concurrency"
+      ]
+    },
+    {
+      "id": "erlang",
+      "name": "Erlang",
+      "category": "functional",
+      "year": 1986,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Built for telephone switches; now it runs your chat apps.",
+      "tags": [
+        "functional",
+        "concurrency",
+        "telecom"
+      ]
+    },
+    {
+      "id": "clojure",
+      "name": "Clojure",
+      "category": "functional",
+      "year": 2007,
+      "status": "outline",
+      "lessons": 45,
+      "tagline": "A modern Lisp that took the JVM as its host.",
+      "tags": [
+        "functional",
+        "lisp",
+        "jvm"
+      ]
+    },
+    {
+      "id": "common-lisp",
+      "name": "Common Lisp",
+      "category": "functional",
+      "year": 1984,
+      "status": "outline",
+      "lessons": 45,
+      "tagline": "The programmable programming language.",
+      "tags": [
+        "lisp",
+        "macros",
+        "heritage"
+      ]
+    },
+    {
+      "id": "scheme",
+      "name": "Scheme",
+      "category": "functional",
+      "year": 1975,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Small enough to hold in your head, deep enough for a career.",
+      "tags": [
+        "lisp",
+        "minimal",
+        "academic"
+      ]
+    },
+    {
+      "id": "racket",
+      "name": "Racket",
+      "category": "functional",
+      "year": 1995,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "The language laboratory — a Scheme for building languages.",
+      "tags": [
+        "lisp",
+        "languages",
+        "academic"
+      ]
+    },
+    {
+      "id": "elm",
+      "name": "Elm",
+      "category": "functional",
+      "year": 2012,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "No runtime exceptions, kind compiler errors, honest web UIs.",
+      "tags": [
+        "functional",
+        "web",
+        "typed"
+      ]
+    },
+    {
+      "id": "scala",
+      "name": "Scala",
+      "category": "functional",
+      "year": 2004,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Functional programming that pays rent on the JVM.",
+      "tags": [
+        "functional",
+        "typed",
+        "jvm"
+      ]
+    },
+    {
+      "id": "prolog",
+      "name": "Prolog",
+      "category": "functional",
+      "year": 1972,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Describe the problem; let unification find the answer.",
+      "tags": [
+        "logic",
+        "declarative"
+      ]
+    },
+    {
+      "id": "cobol",
+      "name": "COBOL",
+      "category": "special",
+      "year": 1959,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Sixty years of payroll and banking, still on the clock.",
+      "tags": [
+        "heritage",
+        "business"
+      ]
+    },
+    {
+      "id": "visual-basic",
+      "name": "Visual Basic",
+      "category": "special",
+      "year": 1991,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "The language a generation of business software grew up on.",
+      "tags": [
+        "heritage",
+        "windows"
+      ]
+    },
+    {
+      "id": "delphi",
+      "name": "Delphi / Object Pascal",
+      "category": "special",
+      "year": 1995,
+      "status": "outline",
+      "lessons": 44,
+      "tagline": "Object Pascal, still shipping desktop apps after thirty years.",
+      "tags": [
+        "heritage",
+        "desktop"
+      ]
+    },
+    {
+      "id": "objective-c",
+      "name": "Objective-C",
+      "category": "special",
+      "year": 1984,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Smalltalk in C's clothing; four decades of Apple history.",
+      "tags": [
+        "apple",
+        "heritage"
+      ]
+    },
+    {
+      "id": "solidity",
+      "name": "Solidity",
+      "category": "special",
+      "year": 2014,
+      "status": "outline",
+      "lessons": 42,
+      "tagline": "Contracts that execute themselves on Ethereum.",
+      "tags": [
+        "blockchain",
+        "contracts"
+      ]
+    },
+    {
+      "id": "gdscript",
+      "name": "GDScript",
+      "category": "special",
+      "year": 2014,
+      "status": "outline",
+      "lessons": 40,
+      "tagline": "Godot's built-in language — game scripting without friction.",
+      "tags": [
+        "games",
+        "dynamic"
+      ]
+    }
+  ]
+}

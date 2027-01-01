@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 21 — Circuit Switch (Logic Puzzle)</title>
+<style>
+:root{--bg:#05070d;--ink:#f8fafc;--mut:#a1a1aa;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--g:#34d399;--r:#fb7185;--y:#fbbf24;--b:#60a5fa;--shadow:0 16px 40px rgba(0,0,0,.55);--rad:20px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 18% 12%, rgba(96,165,250,.16) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.14) 0%, transparent 55%),
+linear-gradient(180deg,#03040a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+.wrap{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--rad);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px 14px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.sw{height:64px;border-radius:18px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);
+display:grid;place-items:center;font-weight:1000;cursor:pointer;user-select:none;position:relative}
+.sw.on{outline:2px solid rgba(52,211,153,.35);box-shadow:0 0 24px rgba(52,211,153,.15);background:rgba(52,211,153,.08)}
+.sw::after{content:"";position:absolute;inset:10px;border-radius:14px;border:1px dashed rgba(255,255,255,.14);opacity:.7}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);
+color:var(--ink);font-weight:900;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.kpi{display:flex;gap:10px;flex-wrap:wrap}
+.pill{min-width:110px;padding:10px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)}
+.lab{display:block;color:var(--mut);font-size:12px}.val{font-weight:1000;font-size:18px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+.k{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 21 — Circuit Switch</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Toggle switches to power every light. Clicking one switch flips itself + neighbors.</p>
+</div></header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="hd"><strong>Switch Panel</strong></div>
+    <div class="bd">
+      <div class="kpi">
+        <div class="pill"><span class="lab">Moves</span><span id="moves" class="val">0</span></div>
+        <div class="pill"><span class="lab">Powered</span><span id="powered" class="val">0/25</span></div>
+      </div>
+      <div id="grid" class="grid" style="margin-top:12px"></div>
+      <div class="row">
+        <button id="new">New Puzzle</button>
+        <button id="solveHint">Hint</button>
+        <button id="reset">Reset</button>
+      </div>
+      <p id="msg" class="note" aria-live="polite">Goal: turn all switches ON.</p>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>2D indexing in a 1D array.</li>
+        <li>Updating UI from state (render loop).</li>
+        <li>Event delegation (one listener for 25 buttons).</li>
+        <li>Simple puzzle generation (random scrambles).</li>
+      </ul>
+      <p class="note">Vibe prompt: “Ask AI to explain how neighbor indexes work for top row vs middle rows.”</p>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const grid = document.getElementById("grid");
+  const movesEl = document.getElementById("moves");
+  const poweredEl = document.getElementById("powered");
+  const msg = document.getElementById("msg");
+
+  const W=5, H=5, N=W*H;
+  let start = Array(N).fill(false);
+  let state = Array(N).fill(false);
+  let moves=0;
+
+  function idx(r,c){ return r*W+c; }
+  function inb(r,c){ return r>=0 && r<H && c>=0 && c<W; }
+
+  function build(){
+    grid.innerHTML="";
+    for(let i=0;i<N;i++){
+      const b=document.createElement("button");
+      b.type="button";
+      b.className="sw";
+      b.dataset.i=String(i);
+      b.textContent = String(i+1);
+      grid.appendChild(b);
+    }
+  }
+
+  function countOn(arr){ return arr.reduce((a,v)=>a+(v?1:0),0); }
+
+  function render(){
+    [...grid.children].forEach(el=>{
+      const i=Number(el.dataset.i);
+      el.classList.toggle("on", state[i]);
+    });
+    movesEl.textContent = String(moves);
+    poweredEl.textContent = `${countOn(state)}/${N}`;
+    if (countOn(state)===N) msg.textContent = `Solved in ${moves} moves! New Puzzle to play again.`;
+  }
+
+  function flip(i){ state[i]=!state[i]; }
+
+  function clickAt(i){
+    const r=Math.floor(i/W), c=i%W;
+    const pts=[[r,c],[r-1,c],[r+1,c],[r,c-1],[r,c+1]];
+    pts.forEach(([rr,cc])=>{ if(inb(rr,cc)) flip(idx(rr,cc)); });
+    moves++;
+    render();
+  }
+
+  function newPuzzle(){
+    moves=0;
+    state = Array(N).fill(false);
+    // scramble by doing random clicks (ensures solvable)
+    const steps = 10 + Math.floor(Math.random()*12);
+    for(let k=0;k<steps;k++){
+      clickAt(Math.floor(Math.random()*N));
+      moves--; // don't count scramble moves
+    }
+    start = state.slice();
+    moves=0;
+    msg.textContent="Puzzle ready. Try to power everything.";
+    render();
+  }
+
+  function reset(){
+    state = start.slice();
+    moves=0;
+    msg.textContent="Reset to starting layout.";
+    render();
+  }
+
+  function hint(){
+    // simple hint: highlight an OFF switch near center
+    const order=[12,7,11,13,17,6,8,16,18,0,4,20,24];
+    const i = order.find(i=>!state[i]) ?? state.findIndex(v=>!v);
+    if (i<0){ msg.textContent="Already solved!"; return; }
+    const el = grid.querySelector(`[data-i="${i}"]`);
+    el.animate([{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}], {duration:420});
+    msg.textContent="Hint: try clicking the pulsing switch.";
+  }
+
+  grid.addEventListener("click", (e)=>{
+    const b=e.target.closest(".sw"); if(!b) return;
+    clickAt(Number(b.dataset.i));
+  });
+
+  document.getElementById("new").addEventListener("click", newPuzzle);
+  document.getElementById("reset").addEventListener("click", reset);
+  document.getElementById("solveHint").addEventListener("click", hint);
+
+  build();
+  newPuzzle();
+})();
+</script>
+</body></html>

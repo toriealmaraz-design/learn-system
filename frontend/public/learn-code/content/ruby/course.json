@@ -1,0 +1,108 @@
+{
+  "id": "ruby",
+  "name": "Ruby",
+  "status": "outline",
+  "tagline": "Optimized for programmer happiness; the web owes it Rails.",
+  "blurb": "Ruby is built on one bet: code optimized for the human reading it beats code optimized for the machine. Everything is an object, iteration flows through blocks, and the syntax gets out of the way of your sentences. This course runs from irb to metaprogramming — the layer where Ruby lets you rewrite Ruby — and ends at Rails, the framework that taught the modern web how to ship.",
+  "level": "no experience needed",
+  "runner": null,
+  "repl": "https://onecompiler.com/ruby",
+  "modules": [
+    {
+      "id": "first-steps",
+      "title": "First steps",
+      "summary": "Install Ruby, meet irb, and absorb the language's founding claim: everything, even a number, is an object.",
+      "lessons": [
+        { "id": "what-ruby-is", "title": "What Ruby is", "minutes": 7 },
+        { "id": "installing-ruby", "title": "Installing Ruby", "minutes": 10 },
+        { "id": "irb-a-conversation-with-ruby", "title": "irb, a conversation with Ruby", "minutes": 8 },
+        { "id": "everything-is-an-object", "title": "Everything is an object", "minutes": 10 },
+        { "id": "variables-and-interpolation", "title": "Variables and string interpolation", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "making-decisions",
+      "title": "Making decisions",
+      "summary": "Ruby's control flow bends toward readable English — unless, until, statement modifiers, and exactly two values that count as false.",
+      "lessons": [
+        { "id": "truthiness-and-nil", "title": "Truthiness and nil", "minutes": 8 },
+        { "id": "if-unless-and-modifiers", "title": "if, unless, and statement modifiers", "minutes": 10 },
+        { "id": "case-when-and-pattern-matching", "title": "case, when, and pattern matching", "minutes": 12 },
+        { "id": "while-until-and-loop", "title": "while, until, and loop", "minutes": 10 },
+        { "id": "ranges", "title": "Ranges", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "collections-and-blocks",
+      "title": "Collections and blocks",
+      "summary": "Arrays, hashes, symbols, and the block — the construct that makes Ruby iteration read like intent instead of plumbing.",
+      "lessons": [
+        { "id": "arrays", "title": "Arrays", "minutes": 10 },
+        { "id": "hashes-and-symbols", "title": "Hashes and symbols", "minutes": 12 },
+        { "id": "blocks-and-yield", "title": "Blocks and yield", "minutes": 12 },
+        { "id": "each-map-select-reduce", "title": "each, map, select, and reduce", "minutes": 14 },
+        { "id": "procs-and-lambdas", "title": "Procs and lambdas", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "objects-of-your-own",
+      "title": "Objects of your own",
+      "summary": "Methods the Ruby way — implicit returns, question-mark predicates, bang methods — then classes that hold state and answer messages.",
+      "lessons": [
+        { "id": "defining-methods", "title": "Defining methods", "minutes": 10 },
+        { "id": "classes-and-initialize", "title": "Classes and initialize", "minutes": 12 },
+        { "id": "instance-variables-and-attr-accessor", "title": "Instance variables and attr_accessor", "minutes": 10 },
+        { "id": "inheritance-and-super", "title": "Inheritance and super", "minutes": 10 },
+        { "id": "duck-typing", "title": "Duck typing", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "modules-and-mixins",
+      "title": "Modules and mixins",
+      "summary": "Ruby's answer to multiple inheritance: modules that namespace, mixins that share behavior, and the one method that buys you all of Comparable or Enumerable.",
+      "lessons": [
+        { "id": "modules-as-namespaces", "title": "Modules as namespaces", "minutes": 8 },
+        { "id": "include-and-extend", "title": "Mixins with include and extend", "minutes": 12 },
+        { "id": "earning-comparable-and-enumerable", "title": "Earning Comparable and Enumerable", "minutes": 12 },
+        { "id": "struct-and-value-objects", "title": "Struct and value objects", "minutes": 8 },
+        { "id": "open-classes-and-monkey-patching", "title": "Open classes and monkey patching", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "the-everyday-craft",
+      "title": "The everyday craft",
+      "summary": "Strings, regular expressions, files, and failure — the working vocabulary of every Ruby script.",
+      "lessons": [
+        { "id": "strings-in-depth", "title": "Strings in depth", "minutes": 10 },
+        { "id": "regular-expressions", "title": "Regular expressions", "minutes": 12 },
+        { "id": "files-and-io", "title": "Files and IO", "minutes": 10 },
+        { "id": "raise-rescue-and-ensure", "title": "raise, rescue, and ensure", "minutes": 12 },
+        { "id": "json-csv-and-the-standard-library", "title": "JSON, CSV, and the standard library", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "metaprogramming",
+      "title": "Metaprogramming",
+      "summary": "The layer beneath the syntax: classes are objects too, methods can be conjured at runtime, and a hand-rolled DSL is the reward.",
+      "lessons": [
+        { "id": "the-object-model", "title": "The object model", "minutes": 12 },
+        { "id": "send-and-respond-to", "title": "send and respond_to?", "minutes": 10 },
+        { "id": "method-missing", "title": "method_missing", "minutes": 12 },
+        { "id": "define-method", "title": "define_method", "minutes": 10 },
+        { "id": "building-a-dsl", "title": "Building a DSL", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "ruby-in-practice",
+      "title": "Ruby in practice",
+      "summary": "The professional toolkit: gems and Bundler, RSpec and Ruby's testing culture, and the framework that made the language famous.",
+      "lessons": [
+        { "id": "gems-and-bundler", "title": "Gems and Bundler", "minutes": 10 },
+        { "id": "testing-with-rspec", "title": "Testing with RSpec", "minutes": 12 },
+        { "id": "rack-and-sinatra", "title": "Rack and Sinatra", "minutes": 10 },
+        { "id": "a-first-look-at-rails", "title": "A first look at Rails", "minutes": 14 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "vba",
+  "name": "VBA",
+  "status": "outline",
+  "tagline": "The macro language hiding inside a billion spreadsheets.",
+  "blurb": "VBA is already installed on the computer you use at work — it lives inside Excel, Word, and Outlook, one Alt+F11 away from the spreadsheet your office runs on. It may be the most consequential programming that nobody calls programming: a twenty-line loop that gives someone their Friday afternoons back. This course goes from the macro recorder to the Excel object model, real error handling, and class modules — the distance between a recorded macro and a tool your colleagues quietly depend on.",
+  "level": "no experience needed — comfort with Excel helps",
+  "runner": null,
+  "repl": null,
+  "modules": [
+    {
+      "id": "first-macros",
+      "title": "First macros",
+      "summary": "Enable the Developer tab, record a macro, and open the Visual Basic Editor to read the code Excel wrote for you.",
+      "lessons": [
+        { "id": "what-vba-is", "title": "What VBA is", "minutes": 7 },
+        { "id": "macro-security-and-the-developer-tab", "title": "Macro security and the Developer tab", "minutes": 8 },
+        { "id": "recording-your-first-macro", "title": "Recording your first macro", "minutes": 10 },
+        { "id": "a-tour-of-the-visual-basic-editor", "title": "A tour of the Visual Basic Editor", "minutes": 10 },
+        { "id": "reading-the-code-the-recorder-wrote", "title": "Reading the code the recorder wrote", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "the-language-under-the-macros",
+      "title": "The language under the macros",
+      "summary": "Behind the recorder sits a real language — variables, types, the shape-shifting Variant, and why Option Explicit goes at the top of every module.",
+      "lessons": [
+        { "id": "subs-and-the-immediate-window", "title": "Subs and the Immediate window", "minutes": 10 },
+        { "id": "variables-and-dim", "title": "Variables and Dim", "minutes": 10 },
+        { "id": "data-types-and-the-variant", "title": "Data types and the Variant", "minutes": 12 },
+        { "id": "option-explicit", "title": "Option Explicit", "minutes": 8 },
+        { "id": "msgbox-and-inputbox", "title": "MsgBox and InputBox", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "control-flow",
+      "title": "Control flow",
+      "summary": "Decisions and repetition, VBA style — If blocks, Select Case, counted For loops, and Do loops that run until the data runs out.",
+      "lessons": [
+        { "id": "if-elseif-else", "title": "If, ElseIf, Else", "minutes": 10 },
+        { "id": "select-case", "title": "Select Case", "minutes": 8 },
+        { "id": "for-next-loops", "title": "For Next loops", "minutes": 10 },
+        { "id": "do-loops", "title": "Do loops", "minutes": 10 },
+        { "id": "exit-and-nested-loops", "title": "Exit and nested loops", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "the-excel-object-model",
+      "title": "The Excel object model",
+      "summary": "The heart of Excel VBA — the Application, Workbook, Worksheet, Range hierarchy, and the habits that keep you off the Select-and-Activate treadmill.",
+      "lessons": [
+        { "id": "the-object-hierarchy", "title": "The object hierarchy", "minutes": 10 },
+        { "id": "range-and-cells", "title": "Range and Cells", "minutes": 12 },
+        { "id": "set-objects-and-with-blocks", "title": "Set, objects, and With blocks", "minutes": 10 },
+        { "id": "for-each-over-sheets-and-ranges", "title": "For Each over sheets and ranges", "minutes": 10 },
+        { "id": "finding-the-last-row", "title": "Finding the last row", "minutes": 10 },
+        { "id": "why-select-and-activate-are-traps", "title": "Why Select and Activate are traps", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "procedures-and-functions",
+      "title": "Procedures and functions",
+      "summary": "Split work into Subs and Functions, pass arguments ByRef or ByVal, and write functions you can call straight from a worksheet cell.",
+      "lessons": [
+        { "id": "sub-procedures-and-arguments", "title": "Sub procedures and arguments", "minutes": 10 },
+        { "id": "byref-and-byval", "title": "ByRef and ByVal", "minutes": 10 },
+        { "id": "function-procedures", "title": "Function procedures", "minutes": 10 },
+        { "id": "your-own-worksheet-functions", "title": "Your own worksheet functions", "minutes": 12 },
+        { "id": "scope-modules-and-private", "title": "Scope, modules, and Private", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "arrays-collections-and-strings",
+      "title": "Arrays, collections, and strings",
+      "summary": "Hold many things at once — arrays that swallow whole ranges in a single assignment, Collections, the Scripting.Dictionary, and the string and date functions everything else leans on.",
+      "lessons": [
+        { "id": "arrays-and-redim", "title": "Arrays and ReDim", "minutes": 12 },
+        { "id": "ranges-to-arrays-and-back", "title": "Ranges to arrays and back", "minutes": 12 },
+        { "id": "collections", "title": "Collections", "minutes": 10 },
+        { "id": "the-scripting-dictionary", "title": "The Scripting.Dictionary", "minutes": 12 },
+        { "id": "string-functions", "title": "String functions", "minutes": 10 },
+        { "id": "dates-and-times", "title": "Dates and times", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "errors-events-and-debugging",
+      "title": "Errors, events, and debugging",
+      "summary": "On Error GoTo is all the error handling VBA gives you — learn to use it well, then let workbook and worksheet events run your code without a button click.",
+      "lessons": [
+        { "id": "on-error-goto", "title": "On Error GoTo", "minutes": 12 },
+        { "id": "the-err-object-and-resume", "title": "The Err object and Resume", "minutes": 10 },
+        { "id": "stepping-breakpoints-and-watches", "title": "Stepping, breakpoints, and watches", "minutes": 12 },
+        { "id": "workbook-and-worksheet-events", "title": "Workbook and worksheet events", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "vba-in-practice",
+      "title": "VBA in practice",
+      "summary": "The working professional's toolkit — UserForms, driving Word and Outlook from Excel, class modules, and the Application settings that make a slow macro fast.",
+      "lessons": [
+        { "id": "userforms", "title": "UserForms", "minutes": 14 },
+        { "id": "automating-word-and-outlook", "title": "Automating Word and Outlook", "minutes": 12 },
+        { "id": "the-filesystemobject-and-text-files", "title": "The FileSystemObject and text files", "minutes": 12 },
+        { "id": "making-slow-macros-fast", "title": "Making slow macros fast", "minutes": 10 },
+        { "id": "class-modules", "title": "Class modules", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

@@ -38,6 +38,7 @@ const CheckoutPage = lazy(() => import('./pages/public/Checkout'));
 const StudentCertificate = lazy(() => import('./pages/student/Certificate'));
 const StudentReviews = lazy(() => import('./pages/student/CourseReviews'));
 const StudentNexaHistory = lazy(() => import('./pages/student/NexaChatHistory'));
+const StudentArcade = lazy(() => import('./pages/student/Arcade'));
 
 // ─── Loading fallback ────────────────────────────────────────
 function PageLoader() {
@@ -106,6 +107,7 @@ function StudentLayout({ children }) {
   const location = useLocation();
   const navItems = [
     { href: '/student', icon: Layout, label: 'Dashboard' },
+    { href: '/student/games', icon: Gamepad2, label: 'Games' },
     { href: '/student/orders', icon: ShoppingBag, label: 'Orders' },
     { href: '/student/profile', icon: User, label: 'Profile' },
     { href: '/nexa', icon: Brain, label: 'Nexa AI' },
@@ -305,6 +307,7 @@ export default function App() {
                 <Route path="/student/course/:courseId/certificate" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentCertificate /></StudentLayout></ProtectedRoute>} />
                 <Route path="/student/course/:courseId/review" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentReviews /></StudentLayout></ProtectedRoute>} />
                 <Route path="/student/nexa-history" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentNexaHistory /></StudentLayout></ProtectedRoute>} />
+                <Route path="/student/games" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentArcade /></StudentLayout></ProtectedRoute>} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
               <NexaWidget />

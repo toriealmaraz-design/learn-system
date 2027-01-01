@@ -1,0 +1,108 @@
+{
+  "id": "assembly-x86",
+  "name": "x86-64 Assembly",
+  "status": "outline",
+  "tagline": "No abstractions left — just you and the processor.",
+  "blurb": "Everything you have ever run — every language, every framework — ends up as something like this. x86-64 assembly is the processor's own vocabulary: sixteen registers, a stack, and instructions that each do one small thing, with no types, no variables, and no safety net. Learn it and the machine stops being folklore — you can read what compilers emit, know what a function call actually costs, and finally understand what a segfault is trying to tell you.",
+  "level": "best after C — you should already know what a pointer is",
+  "runner": null,
+  "repl": "https://godbolt.org/",
+  "modules": [
+    {
+      "id": "meeting-the-machine",
+      "title": "Meeting the machine",
+      "summary": "What a CPU actually does all day, why hexadecimal is the native tongue, and a first program assembled with NASM and linked by hand.",
+      "lessons": [
+        { "id": "why-assembly", "title": "Why assembly", "minutes": 7 },
+        { "id": "how-a-cpu-executes", "title": "How a CPU executes", "minutes": 10 },
+        { "id": "bits-hex-and-twos-complement", "title": "Bits, hex, and two's complement", "minutes": 12 },
+        { "id": "nasm-ld-and-the-toolchain", "title": "NASM, ld, and the toolchain", "minutes": 10 },
+        { "id": "a-first-program-dissected", "title": "A first program, dissected", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "registers-and-instructions",
+      "title": "Registers and instructions",
+      "summary": "The sixteen general-purpose registers from rax to r15, mov in all its operand forms, and the flags that silently record what just happened.",
+      "lessons": [
+        { "id": "the-sixteen-registers", "title": "The sixteen registers", "minutes": 10 },
+        { "id": "registers-within-registers", "title": "Registers within registers", "minutes": 8 },
+        { "id": "mov-and-its-operands", "title": "mov and its operands", "minutes": 10 },
+        { "id": "intel-and-att-syntax", "title": "Intel and AT&T syntax", "minutes": 8 },
+        { "id": "add-sub-inc-dec", "title": "add, sub, inc, dec", "minutes": 10 },
+        { "id": "the-flags-register", "title": "The flags register", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "memory-and-addressing",
+      "title": "Memory and addressing",
+      "summary": "Where data lives — .data, .bss, and .text — plus x86's base-index-scale addressing, operand sizes, and the little-endian truth about byte order.",
+      "lessons": [
+        { "id": "data-bss-and-text", "title": ".data, .bss, and .text", "minutes": 10 },
+        { "id": "addressing-modes", "title": "Addressing modes", "minutes": 12 },
+        { "id": "lea-the-everything-instruction", "title": "lea, the everything instruction", "minutes": 10 },
+        { "id": "byte-order-and-operand-sizes", "title": "Byte order and operand sizes", "minutes": 10 },
+        { "id": "walking-an-array", "title": "Walking an array", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "branches-and-jumps",
+      "title": "Branches and jumps",
+      "summary": "There is no if and no while — only cmp, test, and a family of conditional jumps that quietly encode signedness.",
+      "lessons": [
+        { "id": "jmp-and-labels", "title": "jmp and labels", "minutes": 8 },
+        { "id": "cmp-test-and-conditional-jumps", "title": "cmp, test, and the conditional jumps", "minutes": 14 },
+        { "id": "signed-and-unsigned-comparisons", "title": "Signed and unsigned comparisons", "minutes": 10 },
+        { "id": "a-fizzbuzz-in-pure-assembly", "title": "A FizzBuzz in pure assembly", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "the-stack-and-calling-conventions",
+      "title": "The stack and calling conventions",
+      "summary": "push, pop, call, ret, and the System V ABI — the contract that lets your code call anything on a Linux box and be called back.",
+      "lessons": [
+        { "id": "push-pop-and-rsp", "title": "push, pop, and rsp", "minutes": 10 },
+        { "id": "call-ret-and-stack-frames", "title": "call, ret, and stack frames", "minutes": 12 },
+        { "id": "the-system-v-calling-convention", "title": "The System V calling convention", "minutes": 14 },
+        { "id": "caller-saved-and-callee-saved-registers", "title": "Caller-saved and callee-saved registers", "minutes": 10 },
+        { "id": "recursion-on-a-real-stack", "title": "Recursion on a real stack", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "talking-to-the-operating-system",
+      "title": "Talking to the operating system",
+      "summary": "Linux system calls by number in rax, file descriptors, argc and argv straight off the stack, and libc for when you would rather not do everything yourself.",
+      "lessons": [
+        { "id": "system-calls", "title": "System calls", "minutes": 12 },
+        { "id": "reading-and-writing-files", "title": "Reading and writing files", "minutes": 12 },
+        { "id": "argc-and-argv-on-the-stack", "title": "argc and argv on the stack", "minutes": 10 },
+        { "id": "calling-into-libc", "title": "Calling into libc", "minutes": 12 },
+        { "id": "mmap-and-dynamic-memory", "title": "mmap and dynamic memory", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "bits-math-and-simd",
+      "title": "Bits, math, and SIMD",
+      "summary": "Shifts and masks, the rdx:rax multiplication quirk, floating point in the xmm registers, and doing sixteen additions with one instruction.",
+      "lessons": [
+        { "id": "bitwise-operations-and-shifts", "title": "Bitwise operations and shifts", "minutes": 10 },
+        { "id": "mul-imul-div-idiv", "title": "mul, imul, div, idiv", "minutes": 12 },
+        { "id": "the-string-instructions", "title": "The string instructions", "minutes": 10 },
+        { "id": "floating-point-in-xmm-registers", "title": "Floating point in xmm registers", "minutes": 12 },
+        { "id": "simd-with-sse-and-avx", "title": "SIMD with SSE and AVX", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "under-the-microscope",
+      "title": "Under the microscope",
+      "summary": "Stepping through instructions in gdb, reading what gcc emits on Compiler Explorer, dropping assembly into C, and why the microarchitecture makes some correct code slow.",
+      "lessons": [
+        { "id": "debugging-with-gdb", "title": "Debugging with gdb", "minutes": 12 },
+        { "id": "reading-compiler-output", "title": "Reading compiler output", "minutes": 12 },
+        { "id": "inline-assembly-and-intrinsics", "title": "Inline assembly and intrinsics", "minutes": 12 },
+        { "id": "pipelines-caches-and-branch-prediction", "title": "Pipelines, caches, and branch prediction", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

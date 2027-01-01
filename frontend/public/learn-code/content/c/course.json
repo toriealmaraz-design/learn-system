@@ -1,0 +1,97 @@
+{
+  "id": "c",
+  "name": "C",
+  "status": "course",
+  "tagline": "Where memory has addresses and nothing is hidden from you.",
+  "blurb": "C is small, sharp, and honest about what a computer really does. Learn it and every language you touch afterwards makes more sense — you'll know what a pointer costs, where memory lives, and why some bugs only strike at 2 a.m. This course rewards a slower pace. Take it.",
+  "level": "easier after one other language — or with patience",
+  "runner": null,
+  "repl": "https://godbolt.org/",
+  "modules": [
+    {
+      "id": "meeting-c",
+      "title": "Meeting C",
+      "summary": "Why a fifty-year-old language still matters, how compilation works, and your first dissected program.",
+      "lessons": [
+        { "id": "why-c", "title": "Why C", "minutes": 7 },
+        { "id": "compilers-and-toolchains", "title": "Compilers and Toolchains", "minutes": 12 },
+        { "id": "hello-world-dissected", "title": "Hello, World — Dissected", "minutes": 10 },
+        { "id": "variables-and-types", "title": "Variables and Types", "minutes": 12 },
+        { "id": "printf-and-scanf", "title": "printf and scanf", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "control-flow",
+      "title": "Control Flow",
+      "summary": "Operators, branches, and loops — familiar ideas with C's particular edges, ending in a real program.",
+      "lessons": [
+        { "id": "operators", "title": "Operators", "minutes": 10 },
+        { "id": "conditionals", "title": "Conditionals", "minutes": 10 },
+        { "id": "loops", "title": "Loops", "minutes": 10 },
+        { "id": "switch", "title": "switch", "minutes": 8 },
+        { "id": "project-number-guessing", "title": "Project: Number Guessing", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "functions-and-structure",
+      "title": "Functions and Program Structure",
+      "summary": "Prototypes, headers, the preprocessor, and how C programs grow beyond one file without falling over.",
+      "lessons": [
+        { "id": "functions", "title": "Functions", "minutes": 10 },
+        { "id": "prototypes-and-headers", "title": "Prototypes and Headers", "minutes": 10 },
+        { "id": "scope-and-lifetime", "title": "Scope and Lifetime", "minutes": 10 },
+        { "id": "the-preprocessor", "title": "The Preprocessor", "minutes": 12 },
+        { "id": "multi-file-programs", "title": "Multi-File Programs", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "pointers",
+      "title": "Pointers",
+      "summary": "The module C is famous for. Addresses, indirection, pointer arithmetic, and the classic mistakes — named, explained, and defused.",
+      "lessons": [
+        { "id": "memory-and-addresses", "title": "Memory and Addresses", "minutes": 12 },
+        { "id": "pointer-basics", "title": "Pointer Basics", "minutes": 12 },
+        { "id": "pointers-as-parameters", "title": "Pointers as Parameters", "minutes": 10 },
+        { "id": "pointer-arithmetic", "title": "Pointer Arithmetic", "minutes": 12 },
+        { "id": "pointer-pitfalls", "title": "Pointer Pitfalls", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "arrays-and-strings",
+      "title": "Arrays and Strings",
+      "summary": "Contiguous memory, the array–pointer relationship, and C strings — which are honest, dangerous, and everywhere.",
+      "lessons": [
+        { "id": "arrays", "title": "Arrays", "minutes": 10 },
+        { "id": "arrays-and-pointers", "title": "Arrays and Pointers", "minutes": 12 },
+        { "id": "strings", "title": "Strings", "minutes": 12 },
+        { "id": "the-string-library", "title": "The String Library", "minutes": 10 },
+        { "id": "command-line-arguments", "title": "Command-Line Arguments", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "structs-and-the-heap",
+      "title": "Structs and the Heap",
+      "summary": "Your own types, dynamic allocation, a linked list built by hand, and the discipline that keeps malloc honest.",
+      "lessons": [
+        { "id": "structs", "title": "Structs", "minutes": 10 },
+        { "id": "enums-typedefs-unions", "title": "Enums, Typedefs, Unions", "minutes": 10 },
+        { "id": "malloc-and-free", "title": "malloc and free", "minutes": 14 },
+        { "id": "building-a-linked-list", "title": "Building a Linked List", "minutes": 16 },
+        { "id": "debugging-memory", "title": "Debugging Memory", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "advanced-c",
+      "title": "Advanced C",
+      "summary": "Function pointers, file I/O, bit manipulation, real build systems, and the undefined behavior that keeps C reviewers employed.",
+      "lessons": [
+        { "id": "function-pointers", "title": "Function Pointers", "minutes": 12 },
+        { "id": "file-io", "title": "File I/O", "minutes": 12 },
+        { "id": "bits-and-bytes", "title": "Bits and Bytes", "minutes": 12 },
+        { "id": "make-and-builds", "title": "make and Builds", "minutes": 10 },
+        { "id": "undefined-behavior", "title": "Undefined Behavior", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to Go Next", "minutes": 8 }
+      ]
+    }
+  ]
+}

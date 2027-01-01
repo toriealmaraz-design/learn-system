@@ -1,0 +1,110 @@
+{
+  "id": "matlab",
+  "name": "MATLAB",
+  "status": "outline",
+  "tagline": "The matrix-first language of labs and engineering floors.",
+  "blurb": "MATLAB starts from an unusual premise: the natural unit of computation is the matrix, not the number. One line of code multiplies a thousand values, solves a linear system, or draws the result — which is why it has run engineering labs, control rooms, and signal-processing benches for forty years. This course goes from the Command Window to vectorized, profiled, tested code, and the toolbox ecosystem engineers actually build on.",
+  "level": "no experience needed — comfort with basic algebra helps",
+  "runner": null,
+  "repl": null,
+  "modules": [
+    {
+      "id": "meeting-matlab",
+      "title": "Meeting MATLAB",
+      "summary": "The desktop, the Command Window, and the idea the whole language rests on — every value is a matrix, even the number 5.",
+      "lessons": [
+        { "id": "what-matlab-is", "title": "What MATLAB is", "minutes": 7 },
+        { "id": "touring-the-desktop", "title": "Touring the desktop", "minutes": 8 },
+        { "id": "everything-is-a-matrix", "title": "Everything is a matrix", "minutes": 10 },
+        { "id": "variables-ans-workspace", "title": "Variables, ans, and the workspace", "minutes": 9 },
+        { "id": "scripts-and-the-semicolon", "title": "Scripts and the semicolon", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "building-and-slicing-matrices",
+      "title": "Building and slicing matrices",
+      "summary": "Creating, indexing, and reshaping arrays with the colon operator, end, and logical masks — the slicing skills everything else stands on.",
+      "lessons": [
+        { "id": "building-vectors-and-matrices", "title": "Building vectors and matrices", "minutes": 10 },
+        { "id": "the-colon-operator-and-linspace", "title": "The colon operator and linspace", "minutes": 10 },
+        { "id": "indexing-and-end", "title": "Indexing and end", "minutes": 12 },
+        { "id": "logical-indexing-and-find", "title": "Logical indexing and find", "minutes": 12 },
+        { "id": "size-reshape-and-transpose", "title": "size, reshape, and transpose", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "matrix-arithmetic",
+      "title": "Matrix arithmetic",
+      "summary": "Where MATLAB earns its name: element-wise versus matrix operators, implicit expansion, and solving Ax = b with a single backslash.",
+      "lessons": [
+        { "id": "star-versus-dot-star", "title": "Star versus dot-star", "minutes": 12 },
+        { "id": "implicit-expansion", "title": "Implicit expansion", "minutes": 10 },
+        { "id": "reductions-along-dimensions", "title": "sum, mean, and max along dimensions", "minutes": 10 },
+        { "id": "solving-ax-b-with-backslash", "title": "Solving Ax = b with backslash", "minutes": 12 },
+        { "id": "rand-randn-reproducibility", "title": "rand, randn, and reproducibility", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "control-flow-and-functions",
+      "title": "Control flow and functions",
+      "summary": "Branches and loops for when vectorization won't do, then functions in .m files, separate workspaces, and the anonymous @ syntax.",
+      "lessons": [
+        { "id": "if-elseif-else-end", "title": "if, elseif, else, end", "minutes": 10 },
+        { "id": "for-and-while-loops", "title": "for and while loops", "minutes": 10 },
+        { "id": "switch-break-continue", "title": "switch, break, and continue", "minutes": 8 },
+        { "id": "functions-in-their-own-files", "title": "Functions in their own files", "minutes": 12 },
+        { "id": "local-functions-and-workspaces", "title": "Local functions and workspaces", "minutes": 10 },
+        { "id": "anonymous-functions-and-handles", "title": "Anonymous functions and handles", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "data-beyond-the-matrix",
+      "title": "Data beyond the matrix",
+      "summary": "Cell arrays, structs, strings, and tables — the containers MATLAB grew once real data stopped being purely numeric.",
+      "lessons": [
+        { "id": "cell-arrays-and-curly-braces", "title": "Cell arrays and curly braces", "minutes": 10 },
+        { "id": "structs-and-struct-arrays", "title": "Structs and struct arrays", "minutes": 10 },
+        { "id": "char-arrays-versus-strings", "title": "char arrays versus strings", "minutes": 10 },
+        { "id": "tables-and-readtable", "title": "Tables and readtable", "minutes": 12 },
+        { "id": "importing-and-exporting-data", "title": "Importing and exporting data", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "plotting",
+      "title": "Plotting",
+      "summary": "figure, plot, hold on, and tiledlayout — in MATLAB the plot is usually the deliverable, so it gets a full module.",
+      "lessons": [
+        { "id": "your-first-plot", "title": "Your first plot", "minutes": 8 },
+        { "id": "labels-legends-and-hold-on", "title": "Labels, legends, and hold on", "minutes": 10 },
+        { "id": "subplots-with-tiledlayout", "title": "Subplots with tiledlayout", "minutes": 10 },
+        { "id": "surf-mesh-and-3d-plots", "title": "surf, mesh, and 3-D plots", "minutes": 12 },
+        { "id": "live-scripts", "title": "Live scripts", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "matlab-in-practice",
+      "title": "MATLAB in practice",
+      "summary": "Vectorization, preallocation, the Profiler, the debugger, and unit tests — the habits that turn lab scripts into code a colleague can trust.",
+      "lessons": [
+        { "id": "vectorize-first", "title": "Vectorize first", "minutes": 12 },
+        { "id": "preallocation-and-growing-arrays", "title": "Preallocation and growing arrays", "minutes": 10 },
+        { "id": "tic-toc-and-the-profiler", "title": "tic, toc, and the Profiler", "minutes": 10 },
+        { "id": "breakpoints-and-the-debugger", "title": "Breakpoints and the debugger", "minutes": 10 },
+        { "id": "unit-tests-with-matlab-unittest", "title": "Unit tests with matlab.unittest", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "the-wider-matlab",
+      "title": "The wider MATLAB",
+      "summary": "ODE solvers, curve fitting, classdef objects, and the toolbox and Simulink ecosystem that MATLAB careers are actually built on.",
+      "lessons": [
+        { "id": "solving-odes-with-ode45", "title": "Solving ODEs with ode45", "minutes": 12 },
+        { "id": "polyfit-interp1-fitting-data", "title": "polyfit, interp1, and fitting data", "minutes": 12 },
+        { "id": "objects-with-classdef", "title": "Objects with classdef", "minutes": 12 },
+        { "id": "toolboxes-and-simulink", "title": "Toolboxes and Simulink", "minutes": 10 },
+        { "id": "app-designer", "title": "App Designer", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

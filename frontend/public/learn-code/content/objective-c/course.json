@@ -1,0 +1,108 @@
+{
+  "id": "objective-c",
+  "name": "Objective-C",
+  "status": "outline",
+  "tagline": "Smalltalk in C's clothing; four decades of Apple history.",
+  "blurb": "Objective-C bolted Smalltalk's message passing onto plain C and then carried Apple from NeXT to the iPhone. Learn it and you get two educations at once: how a genuinely dynamic object system works — every method call resolved at run time by objc_msgSend — and how millions of lines of still-shipping Mac and iOS code actually think. Swift replaced it at the podium, not in the codebases.",
+  "level": "easier after C — the C in the name is literal",
+  "runner": null,
+  "repl": "https://onecompiler.com/objectivec",
+  "modules": [
+    {
+      "id": "meeting-objective-c",
+      "title": "Meeting Objective-C",
+      "summary": "Where Smalltalk's messages met C's machine model, and how to get a forty-year-old Apple language compiling on your desk today.",
+      "lessons": [
+        { "id": "why-objective-c", "title": "Why Objective-C", "minutes": 7 },
+        { "id": "smalltalk-plus-c", "title": "Smalltalk plus C", "minutes": 8 },
+        { "id": "xcode-clang-gnustep", "title": "Xcode, clang, and GNUstep", "minutes": 10 },
+        { "id": "hello-from-nslog", "title": "Hello from NSLog", "minutes": 8 },
+        { "id": "the-c-underneath", "title": "The C underneath", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "objects-and-messages",
+      "title": "Objects and messages",
+      "summary": "The square brackets are message sends, not function calls — Objective-C's one big idea, taken straight from Smalltalk.",
+      "lessons": [
+        { "id": "sending-messages", "title": "Sending messages", "minutes": 10 },
+        { "id": "alloc-and-init", "title": "alloc and init", "minutes": 12 },
+        { "id": "nsobject-root-of-everything", "title": "NSObject, the root of everything", "minutes": 10 },
+        { "id": "class-and-instance-methods", "title": "Class and instance methods", "minutes": 8 },
+        { "id": "messaging-nil", "title": "Messaging nil", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "writing-classes",
+      "title": "Writing classes",
+      "summary": "@interface in the header, @implementation in the .m file — how Objective-C splits a class in two, and the properties, initializers, and categories that fill both halves.",
+      "lessons": [
+        { "id": "interface-and-implementation", "title": "@interface and @implementation", "minutes": 12 },
+        { "id": "headers-and-import", "title": "Headers and #import", "minutes": 8 },
+        { "id": "properties-and-dot-syntax", "title": "Properties and dot syntax", "minutes": 12 },
+        { "id": "designated-initializers", "title": "Designated initializers and instancetype", "minutes": 10 },
+        { "id": "categories-and-extensions", "title": "Categories and class extensions", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "foundation",
+      "title": "Foundation",
+      "summary": "The framework beneath every Cocoa program: NSString, the collection classes, boxed numbers, @-literals, and errors passed by NSError pointer.",
+      "lessons": [
+        { "id": "nsstring-and-format-strings", "title": "NSString and format strings", "minutes": 10 },
+        { "id": "collection-classes", "title": "NSArray, NSDictionary, and NSSet", "minutes": 12 },
+        { "id": "mutable-and-immutable", "title": "Mutable and immutable", "minutes": 10 },
+        { "id": "boxing-and-literals", "title": "NSNumber, NSValue, and literal syntax", "minutes": 10 },
+        { "id": "errors-the-nserror-way", "title": "Errors the NSError way", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "memory-and-arc",
+      "title": "Memory and ARC",
+      "summary": "Reference counting was manual for thirty years and the rules still matter — ARC just writes the retain and release calls for you.",
+      "lessons": [
+        { "id": "retain-release-autorelease", "title": "retain, release, and autorelease", "minutes": 12 },
+        { "id": "automatic-reference-counting", "title": "Automatic reference counting", "minutes": 10 },
+        { "id": "strong-weak-copy", "title": "strong, weak, and copy", "minutes": 12 },
+        { "id": "retain-cycles", "title": "Retain cycles and the weak–strong dance", "minutes": 12 },
+        { "id": "autorelease-pools", "title": "Autorelease pools", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "protocols-delegates-blocks",
+      "title": "Protocols, delegates, and blocks",
+      "summary": "Cocoa's working vocabulary — protocols declare what an object can do, delegates hand decisions to someone else, and blocks carry code as values into Grand Central Dispatch.",
+      "lessons": [
+        { "id": "protocols", "title": "Protocols", "minutes": 10 },
+        { "id": "delegation", "title": "Delegation", "minutes": 12 },
+        { "id": "blocks", "title": "Blocks", "minutes": 12 },
+        { "id": "block-capture", "title": "Block capture and __block", "minutes": 12 },
+        { "id": "grand-central-dispatch", "title": "Grand Central Dispatch", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "the-runtime",
+      "title": "The runtime",
+      "summary": "Every message resolves at run time, not compile time — meet objc_msgSend, selectors, KVC and KVO, forwarding, and the swizzling that makes debuggers sweat.",
+      "lessons": [
+        { "id": "id-sel-and-selectors", "title": "id, SEL, and selectors", "minutes": 10 },
+        { "id": "introspection", "title": "Introspection", "minutes": 10 },
+        { "id": "objc-msgsend", "title": "objc_msgSend", "minutes": 12 },
+        { "id": "kvc-and-kvo", "title": "Key-value coding and observing", "minutes": 12 },
+        { "id": "forwarding-and-swizzling", "title": "Message forwarding and swizzling", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "objective-c-in-practice",
+      "title": "Objective-C in practice",
+      "summary": "Cocoa's patterns, tests in XCTest, dependencies from CocoaPods, and the Swift bridge every working Objective-C programmer eventually crosses.",
+      "lessons": [
+        { "id": "a-tour-of-cocoa", "title": "A tour of Cocoa", "minutes": 12 },
+        { "id": "testing-with-xctest", "title": "Testing with XCTest", "minutes": 10 },
+        { "id": "cocoapods", "title": "CocoaPods", "minutes": 10 },
+        { "id": "living-with-swift", "title": "Living with Swift", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

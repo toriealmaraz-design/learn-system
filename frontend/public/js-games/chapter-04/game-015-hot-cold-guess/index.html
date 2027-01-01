@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 15 — Hot / Cold Guess</title>
+<style>
+:root{--bg:#0a1020;--ink:#e5e7eb;--mut:#9ca3af;--bd:rgba(255,255,255,.14);--card:rgba(255,255,255,.06);
+--shadow:0 14px 34px rgba(0,0,0,.4);--r:18px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(59,130,246,.18) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(244,63,94,.16) 0%, transparent 55%),
+linear-gradient(180deg,#060a14,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:980px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 320px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}.bd{padding:14px}
+input{width:100%;padding:12px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25);color:var(--ink);font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{appearance:none;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.therm{height:180px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.25);position:relative;overflow:hidden;margin-top:12px}
+.fill{position:absolute;left:0;right:0;bottom:0;height:0%;background:linear-gradient(180deg, rgba(244,63,94,.85), rgba(59,130,246,.85));transition:height .2s ease}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+</style></head><body>
+<header><div style="max-width:980px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 15 — Hot / Cold Guess</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Guess the secret number (1–100). The thermometer shows how close you are.</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>Guess</strong></div>
+    <div class="bd">
+      <input id="guess" type="number" min="1" max="100" placeholder="Enter 1 to 100"/>
+      <div class="row">
+        <button id="submit">Submit</button>
+        <button id="new">New Number</button>
+      </div>
+      <div class="therm" aria-label="Closeness meter"><div id="fill" class="fill"></div></div>
+      <p id="msg" class="note" aria-live="polite">Make a guess.</p>
+      <p class="note">Attempts: <strong id="tries">0</strong></p>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>Math: distance, clamping, mapping values to UI.</li>
+        <li>Input validation + feedback messaging.</li>
+        <li>State: secret, attempts, best distance.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const inp = document.getElementById("guess");
+  const fill = document.getElementById("fill");
+  const msg = document.getElementById("msg");
+  const triesEl = document.getElementById("tries");
+
+  const state = { secret:0, tries:0 };
+
+  function newSecret(){
+    state.secret = 1 + Math.floor(Math.random()*100);
+    state.tries = 0;
+    triesEl.textContent = "0";
+    fill.style.height = "0%";
+    msg.textContent = "New number chosen. Guess 1–100.";
+    inp.value="";
+    inp.focus();
+  }
+
+  function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+
+  function submit(){
+    const n = Number(inp.value);
+    if (!Number.isFinite(n) || n<1 || n>100){
+      msg.textContent = "Enter a number from 1 to 100.";
+      return;
+    }
+    state.tries++;
+    triesEl.textContent = String(state.tries);
+
+    const dist = Math.abs(n - state.secret); // 0..99
+    const closeness = 100 - Math.round((dist/99)*100); // 100 best
+    fill.style.height = clamp(closeness, 0, 100) + "%";
+
+    if (dist === 0){
+      msg.textContent = `Correct! ${n} was the number. Attempts: ${state.tries}.`;
+    } else if (dist <= 3){
+      msg.textContent = "Boiling hot! Very close.";
+    } else if (dist <= 8){
+      msg.textContent = "Hot. Close.";
+    } else if (dist <= 18){
+      msg.textContent = "Warm.";
+    } else if (dist <= 35){
+      msg.textContent = "Cool.";
+    } else {
+      msg.textContent = "Cold. Far away.";
+    }
+  }
+
+  document.getElementById("submit").addEventListener("click", submit);
+  document.getElementById("new").addEventListener("click", newSecret);
+  inp.addEventListener("keydown", (e)=>{ if (e.key==="Enter") submit(); });
+
+  newSecret();
+})();
+</script>
+</body></html>

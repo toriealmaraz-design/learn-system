@@ -1,0 +1,119 @@
+{
+  "id": "ada",
+  "name": "Ada",
+  "status": "outline",
+  "tagline": "Designed for planes, trains, and missiles — safety lives in the type system.",
+  "blurb": "Ada was commissioned for software that must not fail — avionics, rail signalling, spacecraft — and every part of the language remembers it: ranges are checked, case statements must cover every value, and a distance is never a duration no matter how alike the bits look. Learning Ada trains a discipline most languages only recommend: say exactly what you mean, and let the compiler hold you to it. The course runs from your first constrained integer to tasks, protected objects, and contracts SPARK can prove.",
+  "level": "easier after one other language",
+  "runner": null,
+  "repl": "https://godbolt.org/",
+  "modules": [
+    {
+      "id": "meeting-ada",
+      "title": "Meeting Ada",
+      "summary": "Where Ada came from, what it was built to survive, and a first program compiled with GNAT and managed with Alire.",
+      "lessons": [
+        { "id": "why-ada", "title": "Why Ada", "minutes": 7 },
+        { "id": "gnat-and-alire", "title": "GNAT and Alire", "minutes": 12 },
+        { "id": "hello-world", "title": "Hello, World", "minutes": 8 },
+        { "id": "the-shape-of-an-ada-program", "title": "The shape of an Ada program", "minutes": 10 },
+        { "id": "ada-text-io", "title": "Ada.Text_IO", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "types-that-mean-something",
+      "title": "Types that mean something",
+      "summary": "Ada's core bet — subtypes, ranges, and derived types that keep meters out of feet and raise Constraint_Error before bad data travels.",
+      "lessons": [
+        { "id": "integers-subtypes-and-ranges", "title": "Integers, subtypes, and ranges", "minutes": 12 },
+        { "id": "derived-types", "title": "Derived types", "minutes": 12 },
+        { "id": "enumeration-types", "title": "Enumeration types", "minutes": 10 },
+        { "id": "modular-fixed-point-and-decimal-types", "title": "Modular, fixed-point, and decimal types", "minutes": 12 },
+        { "id": "attributes", "title": "Attributes", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "control-flow-and-subprograms",
+      "title": "Control flow and subprograms",
+      "summary": "Familiar statements with Ada's edges — case coverage the compiler enforces, parameter modes that declare which way data flows — ending in a project only strong typing could carry.",
+      "lessons": [
+        { "id": "if-and-case", "title": "if and case", "minutes": 10 },
+        { "id": "loops-and-exit", "title": "Loops and exit", "minutes": 10 },
+        { "id": "procedures-and-functions", "title": "Procedures and functions", "minutes": 10 },
+        { "id": "parameter-modes", "title": "Parameter modes", "minutes": 12 },
+        { "id": "named-parameters-and-defaults", "title": "Named parameters and defaults", "minutes": 8 },
+        { "id": "units-that-refuse-to-mix", "title": "Units that refuse to mix", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "arrays-records-and-strings",
+      "title": "Arrays, records, and strings",
+      "summary": "Arrays indexed by any discrete type you choose, records with discriminants, and the three string types Ada offers where other languages offer one.",
+      "lessons": [
+        { "id": "arrays-and-slices", "title": "Arrays and slices", "minutes": 12 },
+        { "id": "unconstrained-arrays", "title": "Unconstrained arrays", "minutes": 12 },
+        { "id": "records-and-aggregates", "title": "Records and aggregates", "minutes": 10 },
+        { "id": "discriminants-and-variant-records", "title": "Discriminants and variant records", "minutes": 12 },
+        { "id": "three-kinds-of-string", "title": "Three kinds of string", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "packages",
+      "title": "Packages",
+      "summary": "The spec–body split that lets Ada projects scale: interfaces the compiler enforces, private types, child packages, and crates pulled in with Alire.",
+      "lessons": [
+        { "id": "specs-and-bodies", "title": "Specs and bodies", "minutes": 12 },
+        { "id": "private-types", "title": "Private types", "minutes": 12 },
+        { "id": "child-packages", "title": "Child packages", "minutes": 10 },
+        { "id": "with-use-and-use-type", "title": "with, use, and use type", "minutes": 8 },
+        { "id": "crates-with-alire", "title": "Crates with Alire", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "exceptions-access-types-and-containers",
+      "title": "Exceptions, access types, and containers",
+      "summary": "What happens when a check fails at runtime, the access types Ada gives you, and the standard containers that mean you rarely need them.",
+      "lessons": [
+        { "id": "exceptions", "title": "Exceptions", "minutes": 12 },
+        { "id": "access-types", "title": "Access types", "minutes": 12 },
+        { "id": "controlled-types", "title": "Controlled types", "minutes": 12 },
+        { "id": "ada-containers", "title": "Ada.Containers", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "generics-and-tagged-types",
+      "title": "Generics and tagged types",
+      "summary": "Reuse the Ada way — generic units instantiated explicitly, and tagged types where dispatching happens only when you ask for it.",
+      "lessons": [
+        { "id": "generic-units", "title": "Generic units", "minutes": 14 },
+        { "id": "tagged-types", "title": "Tagged types", "minutes": 12 },
+        { "id": "dispatching-and-class-wide-types", "title": "Dispatching and class-wide types", "minutes": 12 },
+        { "id": "interfaces", "title": "Interfaces", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "tasking",
+      "title": "Tasking",
+      "summary": "Concurrency has lived in the language since 1983 — tasks, rendezvous, protected objects, and timed select statements, no library required.",
+      "lessons": [
+        { "id": "tasks", "title": "Tasks", "minutes": 12 },
+        { "id": "rendezvous", "title": "Rendezvous", "minutes": 12 },
+        { "id": "protected-objects", "title": "Protected objects", "minutes": 12 },
+        { "id": "select-statements", "title": "select statements", "minutes": 12 },
+        { "id": "delays-and-real-time", "title": "Delays and real time", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "ada-in-practice",
+      "title": "Ada in practice",
+      "summary": "Preconditions and postconditions written into the code, SPARK proofs where testing is not enough, AUnit, Ravenscar on bare metal, and where the Ada work actually is.",
+      "lessons": [
+        { "id": "contracts", "title": "Contracts", "minutes": 12 },
+        { "id": "spark-and-formal-proof", "title": "SPARK and formal proof", "minutes": 14 },
+        { "id": "testing-with-aunit", "title": "Testing with AUnit", "minutes": 10 },
+        { "id": "embedded-ada-and-ravenscar", "title": "Embedded Ada and Ravenscar", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

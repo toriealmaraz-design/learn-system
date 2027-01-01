@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 55 — Beat Sequencer</title>
+<style>
+
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select{background:rgba(0,0,0,.25);font-weight:700}
+button{cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+
+main{grid-template-columns:1fr 380px}.seq{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:center}.track{display:grid;grid-template-columns:repeat(16,1fr);gap:8px}.step{height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22);cursor:pointer}.step.on{background:rgba(96,165,250,.24);outline:2px solid rgba(96,165,250,.25)}.step.play{outline:2px solid rgba(52,211,153,.55)}.lab{font-weight:1000;color:var(--mut)}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 55 — Beat Sequencer</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Build a looping beat by toggling steps (Web Audio).</p>
+</div></header>
+<main>
+<section class="card"><div class="hd"><strong>Play</strong></div><div class="bd">
+
+<div class="row">
+  <button id="play">Play</button>
+  <button id="stop">Stop</button>
+  <button id="clear">Clear</button>
+  <label class="note">BPM <input id="bpm" value="120" style="width:90px"></label>
+</div>
+<div id="grid" style="margin-top:12px"></div>
+<p id="msg" class="note" aria-live="polite">Click steps to toggle. A simple Web Audio sequencer.</p>
+
+</div></section>
+<aside class="card"><div class="hd"><strong>What you learn</strong></div><div class="bd"><ul><li>Grid UI + toggling state.</li><li>Time-based loops (step index).</li><li>Web Audio basics (oscillator + envelope).</li></ul></div></aside>
+</main>
+<script>
+
+(() => {
+  const grid=document.getElementById('grid');
+  const bpmEl=document.getElementById('bpm');
+  const msg=document.getElementById('msg');
+
+  const tracks=[{name:'Kick',freq:70},{name:'Snare',freq:180},{name:'Hat',freq:420},{name:'Bass',freq:110}];
+  const steps=16;
+  const state={data:tracks.map(()=>Array(steps).fill(false)), playing:false, i:0, timer:null, ctx:null};
+
+  function ensureAudio(){
+    if(state.ctx) return;
+    const C=window.AudioContext||window.webkitAudioContext;
+    state.ctx=new C();
+  }
+  function beep(freq,dur,type){
+    ensureAudio();
+    const ctx=state.ctx;
+    const o=ctx.createOscillator();
+    const g=ctx.createGain();
+    o.type=type||'sine';
+    o.frequency.value=freq;
+    g.gain.value=0.0001;
+    o.connect(g); g.connect(ctx.destination);
+    const t=ctx.currentTime;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.25,t+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.start(); o.stop(t+dur+0.02);
+  }
+  function render(){
+    grid.innerHTML='';
+    tracks.forEach((tr,r)=>{
+      const row=document.createElement('div');
+      row.className='seq';
+      row.innerHTML=`<div class="lab">${tr.name}</div><div class="track"></div>`;
+      const t=row.querySelector('.track');
+      for(let c=0;c<steps;c++){
+        const d=document.createElement('div');
+        d.className='step'+(state.data[r][c]?' on':'')+(state.playing&&c===state.i?' play':'');
+        d.dataset.r=String(r); d.dataset.c=String(c);
+        t.appendChild(d);
+      }
+      grid.appendChild(row);
+    });
+  }
+  function toggle(r,c){ state.data[r][c]=!state.data[r][c]; render(); }
+  function bpmMs(){
+    const bpm=Math.max(60,Math.min(200,Number(bpmEl.value)||120));
+    return Math.floor((60/bpm)*1000/4);
+  }
+  function tick(){
+    for(let r=0;r<tracks.length;r++){
+      if(state.data[r][state.i]){
+        const tr=tracks[r];
+        if(tr.name==='Kick') beep(tr.freq,0.08,'sine');
+        if(tr.name==='Snare') beep(tr.freq,0.06,'triangle');
+        if(tr.name==='Hat') beep(tr.freq,0.03,'square');
+        if(tr.name==='Bass') beep(tr.freq,0.10,'sawtooth');
+      }
+    }
+    state.i=(state.i+1)%steps;
+    render();
+  }
+  function play(){
+    if(state.playing) return;
+    state.playing=true; state.i=0;
+    msg.textContent='Playing…';
+    render();
+    state.timer=setInterval(tick,bpmMs());
+  }
+  function stop(){
+    state.playing=false;
+    if(state.timer) clearInterval(state.timer);
+    state.timer=null;
+    msg.textContent='Stopped.';
+    render();
+  }
+  function clear(){
+    state.data=tracks.map(()=>Array(steps).fill(false));
+    msg.textContent='Cleared.';
+    render();
+  }
+
+  grid.addEventListener('click',(e)=>{
+    const s=e.target.closest('.step'); if(!s) return;
+    toggle(Number(s.dataset.r), Number(s.dataset.c));
+  });
+  bpmEl.addEventListener('change', ()=>{ if(state.playing){ stop(); play(); } });
+  document.getElementById('play').addEventListener('click', play);
+  document.getElementById('stop').addEventListener('click', stop);
+  document.getElementById('clear').addEventListener('click', clear);
+
+  render();
+})();
+
+</script>
+</body></html>

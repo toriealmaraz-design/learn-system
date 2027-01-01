@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 74 — Mini Market Simulator</title>
+<style>
+
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select,textarea{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select,textarea{background:rgba(0,0,0,.25);font-weight:700}
+textarea{width:100%;min-height:120px;resize:vertical}
+button{cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+
+main{grid-template-columns:1fr 380px}
+
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+<h1 style="margin:0;font-size:20px">Game 74 — Mini Market Simulator</h1>
+<p style="margin:6px 0 0;color:var(--mut);font-size:13px">Price ticks up/down. Buy, sell, track profit.</p>
+</div></header>
+<main>
+<section class="card"><div class="hd"><strong>Play</strong></div><div class="bd">
+<div class="row"><button id="start">Start</button><button id="pause">Pause</button><button id="reset">Reset</button><button id="buy">Buy</button><button id="sell">Sell</button><span class="pill">Hold: <span id="hold">0</span></span></div><div class="row" style="margin-top:10px"><span class="pill">Price: <span id="price">$100.00</span></span><span class="pill">Cash: <span id="cash">$1000.00</span></span><span class="pill">P/L: <span id="pl">$0.00</span></span></div><div id="chart" style="margin-top:12px;height:220px;display:flex;align-items:flex-end;gap:4px;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px;background:rgba(0,0,0,.22)"></div>
+<p id="msg" class="note" aria-live="polite"></p>
+</div></section>
+<aside class="card"><div class="hd"><strong>What you learn</strong></div><div class="bd"><ul>
+<li>DOM state + rendering.</li><li>Events + user input.</li><li>Small game loop / rules.</li>
+</ul></div></aside>
+</main>
+<script>
+
+(() => {
+ const priceEl=document.getElementById("price"), cashEl=document.getElementById("cash"), plEl=document.getElementById("pl"), holdEl=document.getElementById("hold");
+ const chart=document.getElementById("chart"), msg=document.getElementById("msg");
+ const fmt=n=>"$"+n.toFixed(2);
+ const st={p:100,h:[100],cash:1000,hold:0,start:1000,t:null};
+ const eq=()=>st.cash+st.hold*st.p;
+ const render=()=>{
+   priceEl.textContent=fmt(st.p);
+   cashEl.textContent=fmt(st.cash);
+   holdEl.textContent=String(st.hold);
+   plEl.textContent=fmt(eq()-st.start);
+   chart.innerHTML="";
+   const h=st.h.slice(-48);
+   const max=Math.max(...h), min=Math.min(...h), rng=Math.max(1e-6,max-min);
+   for(let i=0;i<h.length;i++){
+     const v=h[i], b=document.createElement("div");
+     b.style.flex="1"; b.style.border="1px solid rgba(255,255,255,.10)";
+     b.style.borderRadius="10px 10px 2px 2px";
+     b.style.height=(18+((v-min)/rng)*180)+"px";
+     b.style.background="rgba(96,165,250,.24)";
+     chart.appendChild(b);
+   }
+ };
+ const tick=()=>{
+   const drift=(st.p<90?0.12:st.p>120?-0.10:0.02);
+   const noise=(Math.random()*2-1)*1.35;
+   st.p=Math.max(5, st.p+drift+noise);
+   st.h.push(st.p);
+   render();
+ };
+ const start=()=>{ if(st.t) return; msg.textContent="Running…"; st.t=setInterval(tick, 520); };
+ const pause=()=>{ if(st.t) clearInterval(st.t); st.t=null; msg.textContent="Paused."; };
+ const reset=()=>{ pause(); st.p=100; st.h=[100]; st.cash=1000; st.hold=0; st.start=1000; msg.textContent="Reset."; render(); };
+ const buy=()=>{ if(st.cash<st.p) return (msg.textContent="Not enough cash."); st.cash-=st.p; st.hold++; msg.textContent="Bought 1."; render(); };
+ const sell=()=>{ if(st.hold<=0) return (msg.textContent="No holdings."); st.hold--; st.cash+=st.p; msg.textContent="Sold 1."; render(); };
+ document.getElementById("start").addEventListener("click", start);
+ document.getElementById("pause").addEventListener("click", pause);
+ document.getElementById("reset").addEventListener("click", reset);
+ document.getElementById("buy").addEventListener("click", buy);
+ document.getElementById("sell").addEventListener("click", sell);
+ reset();
+})();
+
+</script></body></html>

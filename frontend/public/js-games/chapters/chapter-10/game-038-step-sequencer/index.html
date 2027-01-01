@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 38 — Step Sequencer</title>
+<style>
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#34d399;--b:#60a5fa;--p:#a78bfa}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(52,211,153,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(96,165,250,.14) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}.bd{padding:14px}
+.grid{display:grid;grid-template-columns:repeat(16,1fr);gap:6px}
+.cell{height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);cursor:pointer}
+.cell.on{background:rgba(52,211,153,.35);outline:2px solid rgba(52,211,153,.18)}
+.cell.play{outline:2px solid rgba(96,165,250,.55)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+button,input{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);
+color:var(--ink);font-weight:900}
+button{cursor:pointer}button:hover{filter:brightness(1.08)}
+input{width:110px;background:rgba(0,0,0,.25)}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+.k{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 38 — Step Sequencer</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Toggle steps, press Play. (Visual sequencer — no audio needed.)</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>Sequence</strong></div>
+    <div class="bd">
+      <div id="grid" class="grid" aria-label="Sequencer grid"></div>
+      <div class="row">
+        <button id="play">Play</button>
+        <button id="stop">Stop</button>
+        <button id="clear">Clear</button>
+        <label class="note">BPM <input id="bpm" type="number" min="60" max="220" value="120"/></label>
+      </div>
+      <p id="msg" class="note" aria-live="polite">Build a pattern, then Play.</p>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>Grids + toggles stored in arrays.</li>
+        <li>Timers based on BPM calculations.</li>
+        <li>Playback cursor + UI highlighting.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const grid=document.getElementById("grid");
+  const bpm=document.getElementById("bpm");
+  const msg=document.getElementById("msg");
+
+  const steps=16;
+  const state={ on:Array(steps).fill(false), i:0, t:null };
+
+  const cells=[];
+  for(let i=0;i<steps;i++){
+    const d=document.createElement("div");
+    d.className="cell";
+    d.dataset.i=String(i);
+    grid.appendChild(d);
+    cells.push(d);
+  }
+
+  function render(){
+    cells.forEach((c,idx)=>{
+      c.classList.toggle("on", state.on[idx]);
+      c.classList.toggle("play", idx===state.i);
+    });
+  }
+
+  function tick(){
+    const hit = state.on[state.i];
+    msg.textContent = hit ? `Step ${state.i+1}: ON` : `Step ${state.i+1}: off`;
+    state.i = (state.i+1)%steps;
+    render();
+  }
+
+  function play(){
+    stop();
+    state.i=0;
+    const bpmVal = Math.max(60, Math.min(220, Number(bpm.value)||120));
+    const ms = Math.floor(60000 / bpmVal / 4); // 16th notes
+    msg.textContent="Playing…";
+    render();
+    state.t=setInterval(tick, ms);
+  }
+  function stop(){
+    clearInterval(state.t); state.t=null;
+    msg.textContent="Stopped.";
+    render();
+  }
+  function clearAll(){
+    state.on.fill(false);
+    state.i=0;
+    render();
+    msg.textContent="Cleared.";
+  }
+
+  grid.addEventListener("click",(e)=>{
+    const c=e.target.closest(".cell"); if(!c) return;
+    const i=Number(c.dataset.i);
+    state.on[i]=!state.on[i];
+    render();
+  });
+  document.getElementById("play").addEventListener("click", play);
+  document.getElementById("stop").addEventListener("click", stop);
+  document.getElementById("clear").addEventListener("click", clearAll);
+
+  render();
+})();
+</script>
+</body></html>

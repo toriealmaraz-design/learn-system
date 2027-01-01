@@ -1,0 +1,108 @@
+{
+  "id": "nim",
+  "name": "Nim",
+  "status": "outline",
+  "tagline": "Python's looks, C's speed, its own mind.",
+  "blurb": "Nim looks like Python and compiles like C — the compiler emits C and hands you a small, fast, dependency-free binary. Under the friendly indentation sits a serious systems language: static types with real inference, deterministic memory management via ARC, and a macro system that rewrites the AST at compile time. It is one of the few languages where scripting-level ergonomics and bare-metal output are not a trade-off, which is exactly what makes it worth studying.",
+  "level": "gentle enough for a first language; quicker after Python",
+  "runner": null,
+  "repl": "https://godbolt.org/",
+  "modules": [
+    {
+      "id": "meeting-nim",
+      "title": "Meeting Nim",
+      "summary": "Install the compiler with choosenim, turn Python-shaped source into a native binary, and learn why let is not var.",
+      "lessons": [
+        { "id": "why-nim", "title": "Why Nim", "minutes": 7 },
+        { "id": "installing-nim-with-choosenim", "title": "Installing Nim with choosenim", "minutes": 10 },
+        { "id": "your-first-compile", "title": "Your first compile", "minutes": 8 },
+        { "id": "var-let-and-const", "title": "var, let, and const", "minutes": 10 },
+        { "id": "types-and-inference", "title": "Types and inference", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "procs-and-control-flow",
+      "title": "Procs and control flow",
+      "summary": "Indentation-delimited blocks, a case statement that insists on covering every branch, procs with an implicit result, and the uniform call syntax that lets any proc pose as a method.",
+      "lessons": [
+        { "id": "if-elif-and-case", "title": "if, elif, and case", "minutes": 10 },
+        { "id": "for-while-and-block", "title": "for, while, and block", "minutes": 10 },
+        { "id": "defining-procs", "title": "Defining procs", "minutes": 12 },
+        { "id": "uniform-function-call-syntax", "title": "Uniform function call syntax", "minutes": 10 },
+        { "id": "overloading-and-operators", "title": "Overloading and operators", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "collections-and-strings",
+      "title": "Collections and strings",
+      "summary": "Fixed arrays you can index from any ordinal, growable seqs, hash tables, bitset-cheap sets, and strings formatted with strformat.",
+      "lessons": [
+        { "id": "arrays-and-sequences", "title": "Arrays and sequences", "minutes": 12 },
+        { "id": "tuples", "title": "Tuples", "minutes": 8 },
+        { "id": "tables", "title": "Tables", "minutes": 10 },
+        { "id": "sets-of-ordinals", "title": "Sets of ordinals", "minutes": 8 },
+        { "id": "strings-and-strformat", "title": "Strings and strformat", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "types-you-design",
+      "title": "Types you design",
+      "summary": "Plain objects on the stack, exhaustively checked enums, variant objects discriminated by a kind field, and distinct types that stop you adding euros to seconds.",
+      "lessons": [
+        { "id": "objects", "title": "Objects", "minutes": 10 },
+        { "id": "enums-and-ordinal-types", "title": "Enums and ordinal types", "minutes": 10 },
+        { "id": "variant-objects", "title": "Variant objects", "minutes": 12 },
+        { "id": "distinct-types", "title": "Distinct types", "minutes": 10 },
+        { "id": "ref-types-inheritance-and-methods", "title": "ref types, inheritance, and methods", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "generics-iterators-and-errors",
+      "title": "Generics, iterators, and errors",
+      "summary": "Write once over many types with generics and concepts, produce values lazily with yield, and handle failure by exception, Option, or a raises pragma that names what can escape.",
+      "lessons": [
+        { "id": "generics", "title": "Generics", "minutes": 12 },
+        { "id": "concepts", "title": "Concepts", "minutes": 10 },
+        { "id": "iterators", "title": "Iterators", "minutes": 12 },
+        { "id": "exceptions-and-defer", "title": "Exceptions and defer", "minutes": 10 },
+        { "id": "options-and-effect-tracking", "title": "Options and effect tracking", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "metaprogramming",
+      "title": "Metaprogramming",
+      "summary": "The feature Nim is famous for: ordinary procs evaluated at compile time, templates that paste code, and macros that receive the AST and hand back whatever they like.",
+      "lessons": [
+        { "id": "compile-time-evaluation", "title": "Compile-time evaluation", "minutes": 12 },
+        { "id": "when-and-pragmas", "title": "when and pragmas", "minutes": 10 },
+        { "id": "templates", "title": "Templates", "minutes": 12 },
+        { "id": "macros-and-the-ast", "title": "Macros and the AST", "minutes": 14 },
+        { "id": "building-a-small-dsl", "title": "Building a small DSL", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "close-to-the-metal",
+      "title": "Close to the metal",
+      "summary": "What the friendly syntax rests on — ARC and ORC memory management, threads with channels, async futures, C libraries a pragma away, and a JavaScript backend in the same compiler.",
+      "lessons": [
+        { "id": "arc-orc-and-move-semantics", "title": "ARC, ORC, and move semantics", "minutes": 12 },
+        { "id": "threads-and-channels", "title": "Threads and channels", "minutes": 12 },
+        { "id": "async-await-and-futures", "title": "async, await, and futures", "minutes": 12 },
+        { "id": "calling-c-with-importc", "title": "Calling C with importc", "minutes": 12 },
+        { "id": "compiling-to-javascript", "title": "Compiling to JavaScript", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "nim-in-practice",
+      "title": "Nim in practice",
+      "summary": "Nimble for dependencies, unittest for proof, Jester for a working web service, and the -d:release flag that shrinks your binary and multiplies its speed.",
+      "lessons": [
+        { "id": "nimble-and-the-package-ecosystem", "title": "Nimble and the package ecosystem", "minutes": 10 },
+        { "id": "testing-with-unittest", "title": "Testing with unittest", "minutes": 10 },
+        { "id": "a-web-service-with-jester", "title": "A web service with Jester", "minutes": 14 },
+        { "id": "release-builds", "title": "Release builds", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

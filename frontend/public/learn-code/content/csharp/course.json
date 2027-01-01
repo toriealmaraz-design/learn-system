@@ -1,0 +1,108 @@
+{
+  "id": "csharp",
+  "name": "C#",
+  "status": "outline",
+  "tagline": "The engine under Windows apps, enterprise back ends, and Unity games.",
+  "blurb": "C# borrowed Java's shape in 2000 and then out-evolved it: generics done right, LINQ, and the async/await pattern the rest of the industry later copied. It is a statically typed, garbage-collected language that stays pleasant at a hundred thousand lines, which is why enterprise back ends and the Unity game engine both run on it. This course teaches modern C# on .NET — records, pattern matching, nullable reference types — not the C# of 2005.",
+  "level": "no experience needed",
+  "runner": null,
+  "repl": "https://onecompiler.com/csharp",
+  "modules": [
+    {
+      "id": "hello-dotnet",
+      "title": "Hello, .NET",
+      "summary": "Meet the language and the .NET runtime it rides on, then build and run your first program with the dotnet CLI.",
+      "lessons": [
+        { "id": "what-csharp-and-dotnet-are", "title": "What C# and .NET are", "minutes": 7 },
+        { "id": "installing-the-sdk", "title": "Installing the SDK", "minutes": 10 },
+        { "id": "hello-world-top-level-statements", "title": "Hello, world with top-level statements", "minutes": 8 },
+        { "id": "variables-types-and-var", "title": "Variables, types, and var", "minutes": 10 },
+        { "id": "strings-and-interpolation", "title": "Strings and interpolation", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "control-flow",
+      "title": "Control flow",
+      "summary": "Branches and loops with C#'s own accents — switch expressions included — ending in a small game you build yourself.",
+      "lessons": [
+        { "id": "operators-and-comparisons", "title": "Operators and comparisons", "minutes": 10 },
+        { "id": "if-and-else", "title": "if and else", "minutes": 10 },
+        { "id": "switch-statements-and-expressions", "title": "switch statements and switch expressions", "minutes": 12 },
+        { "id": "while-and-for-loops", "title": "while and for loops", "minutes": 10 },
+        { "id": "build-a-guessing-game", "title": "Build a guessing game", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "methods-and-structure",
+      "title": "Methods and program structure",
+      "summary": "Methods with ref, out, and params, namespaces to organize them, and the csproj file that tells the dotnet CLI what to build.",
+      "lessons": [
+        { "id": "defining-methods", "title": "Defining methods", "minutes": 10 },
+        { "id": "parameters-ref-out-params", "title": "Parameters, ref, out, and params", "minutes": 12 },
+        { "id": "namespaces-and-using", "title": "Namespaces and using directives", "minutes": 10 },
+        { "id": "projects-solutions-csproj", "title": "Projects, solutions, and the csproj file", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "classes-and-objects",
+      "title": "Classes and objects",
+      "summary": "The object-oriented core: constructors, properties with get, set, and init, inheritance, and the interfaces .NET libraries are made of.",
+      "lessons": [
+        { "id": "classes-and-constructors", "title": "Classes and constructors", "minutes": 12 },
+        { "id": "properties", "title": "Properties", "minutes": 12 },
+        { "id": "static-members", "title": "Static members", "minutes": 8 },
+        { "id": "inheritance-and-polymorphism", "title": "Inheritance, virtual, and override", "minutes": 12 },
+        { "id": "interfaces-and-abstract-classes", "title": "Interfaces and abstract classes", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "values-records-patterns",
+      "title": "Values, records, and patterns",
+      "summary": "Where modern C# earns its keep — value versus reference semantics, structs, records, nullable reference types, and pattern matching.",
+      "lessons": [
+        { "id": "value-types-versus-reference-types", "title": "Value types versus reference types", "minutes": 12 },
+        { "id": "structs-and-enums", "title": "Structs and enums", "minutes": 10 },
+        { "id": "nullable-reference-types", "title": "Nullable reference types", "minutes": 12 },
+        { "id": "records-and-with-expressions", "title": "Records and with expressions", "minutes": 10 },
+        { "id": "pattern-matching", "title": "Pattern matching", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "collections-generics-linq",
+      "title": "Collections, generics, and LINQ",
+      "summary": "From arrays to List<T> and Dictionary<K,V>, through generics and yield return, to LINQ — the feature C# programmers miss in every other language.",
+      "lessons": [
+        { "id": "arrays-and-foreach", "title": "Arrays and foreach", "minutes": 10 },
+        { "id": "lists-and-dictionaries", "title": "Lists and dictionaries", "minutes": 12 },
+        { "id": "generics", "title": "Generics and constraints", "minutes": 12 },
+        { "id": "ienumerable-and-yield", "title": "IEnumerable and yield return", "minutes": 10 },
+        { "id": "delegates-and-lambdas", "title": "Delegates and lambdas", "minutes": 12 },
+        { "id": "linq", "title": "LINQ", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "exceptions-resources-async",
+      "title": "Exceptions, resources, and async",
+      "summary": "Failing and waiting gracefully: exceptions, using and IDisposable, streams and JSON, and the async await machinery C# taught the industry.",
+      "lessons": [
+        { "id": "exceptions", "title": "Exceptions", "minutes": 12 },
+        { "id": "using-idisposable-gc", "title": "using, IDisposable, and the garbage collector", "minutes": 12 },
+        { "id": "files-and-streams", "title": "Files and streams", "minutes": 10 },
+        { "id": "json-with-system-text-json", "title": "JSON with System.Text.Json", "minutes": 10 },
+        { "id": "async-and-await", "title": "async, await, and Task", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "csharp-in-practice",
+      "title": "C# in practice",
+      "summary": "The working ecosystem — NuGet packages, xUnit tests, a minimal ASP.NET Core API, and the C# that scripts Unity games.",
+      "lessons": [
+        { "id": "nuget-and-packages", "title": "NuGet and the package ecosystem", "minutes": 10 },
+        { "id": "testing-with-xunit", "title": "Testing with xUnit", "minutes": 12 },
+        { "id": "minimal-api-with-aspnet-core", "title": "A minimal API with ASP.NET Core", "minutes": 14 },
+        { "id": "csharp-in-unity", "title": "C# in Unity", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "kotlin",
+  "name": "Kotlin",
+  "status": "outline",
+  "tagline": "Java without the ceremony — Android's favorite language.",
+  "blurb": "Kotlin is what Java looks like after twenty years of lessons learned: null lives in the type system, a data class is one line, and a working program is a single fun main. Because it compiles to ordinary JVM bytecode, every Java library ever written works from day one — which is how it conquered Android without asking anyone to throw old code away. This course runs from your first main function to coroutines, sealed hierarchies, and a Jetpack Compose screen.",
+  "level": "no experience needed; Java veterans can skim the early modules",
+  "runner": null,
+  "repl": "https://play.kotlinlang.org/",
+  "modules": [
+    {
+      "id": "meeting-kotlin",
+      "title": "Meeting Kotlin",
+      "summary": "Where JetBrains' language came from, how it rides the JVM, and a first program with no class, no semicolons, and no ceremony.",
+      "lessons": [
+        { "id": "why-kotlin", "title": "Why Kotlin", "minutes": 7 },
+        { "id": "the-jvm-and-the-kotlin-compiler", "title": "The JVM and the Kotlin compiler", "minutes": 10 },
+        { "id": "hello-world", "title": "Hello, world", "minutes": 8 },
+        { "id": "val-var-and-type-inference", "title": "val, var, and type inference", "minutes": 10 },
+        { "id": "string-templates-and-basic-types", "title": "String templates and basic types", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "control-flow",
+      "title": "Control flow",
+      "summary": "Nearly everything in Kotlin returns a value — if is an expression you assign from, and when is the switch Java wishes it had shipped.",
+      "lessons": [
+        { "id": "operators-and-comparisons", "title": "Operators and comparisons", "minutes": 8 },
+        { "id": "if-as-an-expression", "title": "if as an expression", "minutes": 10 },
+        { "id": "when", "title": "when, the switch that grew up", "minutes": 10 },
+        { "id": "ranges-and-for-loops", "title": "Ranges and for loops", "minutes": 10 },
+        { "id": "while-break-and-labels", "title": "while, break, and labels", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "summary": "Default and named arguments end Java's overload forest, trailing lambdas make code read like the language grew a feature, and extension functions add methods to classes you don't own.",
+      "lessons": [
+        { "id": "declaring-functions", "title": "Declaring functions", "minutes": 10 },
+        { "id": "default-and-named-arguments", "title": "Default and named arguments", "minutes": 10 },
+        { "id": "lambdas-and-higher-order-functions", "title": "Lambdas and higher-order functions", "minutes": 12 },
+        { "id": "extension-functions", "title": "Extension functions", "minutes": 12 },
+        { "id": "scope-functions", "title": "let, run, with, apply, and also", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "null-safety",
+      "title": "Null safety",
+      "summary": "The signature feature: null is part of the type, the compiler refuses to dereference a String? unchecked, and NullPointerException becomes something you opt into with !!.",
+      "lessons": [
+        { "id": "the-billion-dollar-mistake", "title": "The billion-dollar mistake", "minutes": 8 },
+        { "id": "nullable-types-and-safe-calls", "title": "Nullable types and safe calls", "minutes": 12 },
+        { "id": "the-elvis-operator-and-not-null-assertions", "title": "The Elvis operator and !!", "minutes": 10 },
+        { "id": "smart-casts", "title": "Smart casts", "minutes": 10 },
+        { "id": "platform-types-at-the-java-border", "title": "Platform types at the Java border", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "classes-and-objects",
+      "title": "Classes without ceremony",
+      "summary": "A primary constructor in the class header, data classes that write equals and copy for you, sealed hierarchies when checks exhaustively, and classes final unless you say open.",
+      "lessons": [
+        { "id": "classes-and-primary-constructors", "title": "Classes, primary constructors, and properties", "minutes": 12 },
+        { "id": "inheritance-final-by-default", "title": "Inheritance, final by default", "minutes": 10 },
+        { "id": "data-classes-and-destructuring", "title": "Data classes and destructuring", "minutes": 10 },
+        { "id": "sealed-classes-and-exhaustive-when", "title": "Sealed classes and exhaustive when", "minutes": 12 },
+        { "id": "object-and-companion-objects", "title": "object declarations and companions", "minutes": 10 },
+        { "id": "delegation-and-lazy-properties", "title": "Delegation and by lazy", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "collections-and-generics",
+      "title": "Collections and generics",
+      "summary": "Read-only List versus MutableList, pipelines of map and filter, Sequences when the list is too big to copy, and declaration-site variance where in and out finally make generics readable.",
+      "lessons": [
+        { "id": "lists-sets-and-maps", "title": "Lists, sets, and maps", "minutes": 10 },
+        { "id": "read-only-versus-mutable", "title": "Read-only versus mutable", "minutes": 8 },
+        { "id": "map-filter-and-fold", "title": "map, filter, and fold", "minutes": 12 },
+        { "id": "sequences-and-laziness", "title": "Sequences and laziness", "minutes": 10 },
+        { "id": "generics-in-and-out", "title": "Generics, in, and out", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "coroutines",
+      "title": "Coroutines",
+      "summary": "Kotlin's flagship answer to concurrency — functions that suspend instead of block, structured concurrency that cannot leak a background job, and Flow for values that arrive over time.",
+      "lessons": [
+        { "id": "suspend-functions", "title": "suspend functions", "minutes": 10 },
+        { "id": "launch-async-and-coroutine-scopes", "title": "launch, async, and coroutine scopes", "minutes": 12 },
+        { "id": "structured-concurrency-and-cancellation", "title": "Structured concurrency and cancellation", "minutes": 12 },
+        { "id": "dispatchers-and-contexts", "title": "Dispatchers and contexts", "minutes": 10 },
+        { "id": "flow", "title": "Flow", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "kotlin-in-practice",
+      "title": "Kotlin in practice",
+      "summary": "Gradle builds written in Kotlin itself, tests with JUnit and kotlin.test, and a first Jetpack Compose screen — the framework that made Google declare Kotlin Android's default.",
+      "lessons": [
+        { "id": "gradle-and-the-kotlin-dsl", "title": "Gradle and the Kotlin DSL", "minutes": 10 },
+        { "id": "testing-with-junit-and-kotlin-test", "title": "Testing with JUnit and kotlin.test", "minutes": 12 },
+        { "id": "a-first-jetpack-compose-screen", "title": "A first Jetpack Compose screen", "minutes": 14 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

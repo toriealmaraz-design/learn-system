@@ -1,0 +1,108 @@
+{
+  "id": "groovy",
+  "name": "Groovy",
+  "status": "outline",
+  "tagline": "The JVM's scripting sidekick — Gradle speaks it fluently.",
+  "blurb": "Groovy is the JVM with the ceremony stripped out: paste in Java and it mostly runs, then watch it shrink as closures, literal lists, and optional typing take over. It is the language of Gradle builds, Jenkins pipelines, and Spock tests, so there is a fair chance your day job already depends on it without you noticing. The deeper reward is metaprogramming — Groovy programs can rewrite their own classes at runtime, and by the end of this course you'll use that to build a small DSL of your own.",
+  "level": "no experience needed; Java hands will move faster",
+  "runner": null,
+  "repl": "https://onecompiler.com/groovy",
+  "modules": [
+    {
+      "id": "meeting-groovy",
+      "title": "Meeting Groovy",
+      "summary": "Where Groovy sits on the JVM, why build tools adopted it, and a first script with no class, no semicolons, and no main.",
+      "lessons": [
+        { "id": "why-groovy", "title": "Why Groovy", "minutes": 7 },
+        { "id": "installing-groovy-with-sdkman", "title": "Installing Groovy with SDKMAN", "minutes": 8 },
+        { "id": "groovyconsole-and-groovysh", "title": "groovyConsole and groovysh", "minutes": 8 },
+        { "id": "scripts-without-ceremony", "title": "Scripts without ceremony", "minutes": 8 },
+        { "id": "def-and-optional-typing", "title": "def and optional typing", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "values-truth-and-flow",
+      "title": "Values, truth, and flow",
+      "summary": "Decimal literals are BigDecimal so money adds up, every value answers to Groovy truth, and switch matches on classes, ranges, and regexes.",
+      "lessons": [
+        { "id": "numbers-and-bigdecimal", "title": "Numbers and BigDecimal by default", "minutes": 10 },
+        { "id": "strings-and-gstrings", "title": "Strings, GStrings, and interpolation", "minutes": 10 },
+        { "id": "groovy-truth", "title": "Groovy truth", "minutes": 8 },
+        { "id": "the-groovy-switch", "title": "The switch that matches anything", "minutes": 10 },
+        { "id": "loops-and-ranges", "title": "Loops and ranges", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "collections",
+      "title": "Collections",
+      "summary": "Lists and maps get literal syntax and a hundred GDK methods — most everyday Groovy is a collection, a closure, and one well-chosen method.",
+      "lessons": [
+        { "id": "lists", "title": "Lists", "minutes": 10 },
+        { "id": "maps", "title": "Maps", "minutes": 10 },
+        { "id": "each-collect-and-find", "title": "each, collect, and find", "minutes": 12 },
+        { "id": "inject-sort-and-the-spaceship", "title": "inject, sort, and the spaceship operator", "minutes": 10 },
+        { "id": "safe-navigation-elvis-and-spread", "title": "Safe navigation, Elvis, and spread", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "closures",
+      "title": "Closures",
+      "summary": "Groovy's signature feature: blocks of code you pass around, with an implicit it, a reassignable delegate, and the delegation strategy every Groovy DSL is built on.",
+      "lessons": [
+        { "id": "closure-basics", "title": "Closure basics", "minutes": 10 },
+        { "id": "the-implicit-it", "title": "The implicit it", "minutes": 8 },
+        { "id": "methods-that-take-closures", "title": "Methods that take closures", "minutes": 10 },
+        { "id": "delegate-owner-and-this", "title": "delegate, owner, and this", "minutes": 12 },
+        { "id": "currying-and-composition", "title": "Currying and composition", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "objects-the-groovy-way",
+      "title": "Objects the Groovy way",
+      "summary": "Properties generate their own getters and setters, named arguments build objects from map literals, and one @Canonical annotation writes the boilerplate Java makes you type.",
+      "lessons": [
+        { "id": "classes-and-properties", "title": "Classes and properties", "minutes": 10 },
+        { "id": "named-and-default-arguments", "title": "Named and default arguments", "minutes": 8 },
+        { "id": "operator-overloading", "title": "Operator overloading", "minutes": 10 },
+        { "id": "tostring-canonical-and-immutable", "title": "@ToString, @Canonical, and @Immutable", "minutes": 10 },
+        { "id": "traits", "title": "Traits", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "living-on-the-jvm",
+      "title": "Living on the JVM",
+      "summary": "Every Java library works unchanged, the GDK quietly upgrades the JDK classes you already know, and @CompileStatic buys back Java's speed when you want it.",
+      "lessons": [
+        { "id": "calling-java-from-groovy", "title": "Calling Java from Groovy", "minutes": 10 },
+        { "id": "the-gdk", "title": "The GDK", "minutes": 10 },
+        { "id": "grab-and-grape", "title": "@Grab and Grape", "minutes": 8 },
+        { "id": "typechecked-and-compilestatic", "title": "@TypeChecked and @CompileStatic", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "scripting-the-everyday",
+      "title": "Scripting the everyday",
+      "summary": "The jobs Groovy scripts actually do: reading a file in one line, matching with slashy-string regexes, slurping JSON and XML, and driving external processes.",
+      "lessons": [
+        { "id": "files-the-gdk-way", "title": "Files the GDK way", "minutes": 10 },
+        { "id": "slashy-strings-and-regex", "title": "Slashy strings and regex", "minutes": 10 },
+        { "id": "jsonslurper-and-jsonbuilder", "title": "JsonSlurper and JsonBuilder", "minutes": 10 },
+        { "id": "xmlslurper-and-markupbuilder", "title": "XmlSlurper and MarkupBuilder", "minutes": 10 },
+        { "id": "running-processes", "title": "Running processes", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "metaprogramming-and-dsls",
+      "title": "Metaprogramming and DSLs",
+      "summary": "Why Groovy runs the JVM's build scripts: the metaclass rewrites classes at runtime, methodMissing answers calls that don't exist, and closures with delegates become Gradle files and Spock specifications.",
+      "lessons": [
+        { "id": "the-metaclass", "title": "The metaclass", "minutes": 12 },
+        { "id": "methodmissing-and-propertymissing", "title": "methodMissing and propertyMissing", "minutes": 10 },
+        { "id": "building-a-dsl", "title": "Building a DSL", "minutes": 14 },
+        { "id": "reading-a-gradle-build", "title": "Reading a Gradle build", "minutes": 12 },
+        { "id": "testing-with-spock", "title": "Testing with Spock", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

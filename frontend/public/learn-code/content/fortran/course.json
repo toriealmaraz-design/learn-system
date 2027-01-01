@@ -1,0 +1,115 @@
+{
+  "id": "fortran",
+  "name": "Fortran",
+  "status": "outline",
+  "tagline": "The oldest language still doing frontier science.",
+  "blurb": "Fortran has been translating formulas into fast machine code since 1957, and it still owns the fields where arithmetic is the whole job: weather models, climate simulation, computational chemistry. Modern Fortran is not the punch-card dialect of legend — it has modules, allocatable arrays, and parallelism built into the language itself. Learn it and you can read the numerical code the rest of scientific computing is built on.",
+  "level": "no experience needed — comfort with math helps",
+  "runner": null,
+  "repl": "https://godbolt.org/",
+  "modules": [
+    {
+      "id": "meeting-fortran",
+      "title": "Meeting Fortran",
+      "summary": "Why a language from 1957 still runs the world's weather models, and how to compile and dissect your first free-form program.",
+      "lessons": [
+        { "id": "why-fortran", "title": "Why Fortran", "minutes": 7 },
+        { "id": "gfortran-and-the-compile-step", "title": "gfortran and the compile step", "minutes": 10 },
+        { "id": "hello-world", "title": "Hello, world", "minutes": 8 },
+        { "id": "implicit-none", "title": "implicit none", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "numbers-and-precision",
+      "title": "Numbers and precision",
+      "summary": "Fortran means formula translation: numeric types, kind parameters that let you choose your precision, and the honest limits of floating point.",
+      "lessons": [
+        { "id": "integers-reals-and-kinds", "title": "Integers, reals, and kinds", "minutes": 12 },
+        { "id": "arithmetic-and-intrinsic-functions", "title": "Arithmetic and intrinsic functions", "minutes": 10 },
+        { "id": "floating-point-precision", "title": "Floating-point precision", "minutes": 12 },
+        { "id": "characters-and-logicals", "title": "Characters and logicals", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "control-flow",
+      "title": "Control flow",
+      "summary": "Branches, counted do loops, and select case — enough control flow to build a real numerical method by hand.",
+      "lessons": [
+        { "id": "if-then-else", "title": "if, then, else", "minutes": 8 },
+        { "id": "do-loops", "title": "do loops", "minutes": 10 },
+        { "id": "exit-cycle-and-named-loops", "title": "exit, cycle, and named loops", "minutes": 8 },
+        { "id": "select-case", "title": "select case", "minutes": 8 },
+        { "id": "a-bisection-root-finder", "title": "A bisection root finder", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "arrays",
+      "title": "Arrays",
+      "summary": "The reason Fortran survives: whole-array arithmetic, sections, allocatables, and the column-major layout that decides whether your loops fly or crawl.",
+      "lessons": [
+        { "id": "declaring-arrays-and-choosing-bounds", "title": "Declaring arrays and choosing bounds", "minutes": 10 },
+        { "id": "whole-array-operations-and-sections", "title": "Whole-array operations and sections", "minutes": 12 },
+        { "id": "allocatable-arrays", "title": "Allocatable arrays", "minutes": 12 },
+        { "id": "matmul-sum-and-the-array-intrinsics", "title": "matmul, sum, and the array intrinsics", "minutes": 10 },
+        { "id": "column-major-order", "title": "Column-major order", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "procedures-and-modules",
+      "title": "Procedures and modules",
+      "summary": "Subroutines and functions with compiler-checked intent, organized into the modules that retired the common block for good.",
+      "lessons": [
+        { "id": "subroutines-and-functions", "title": "Subroutines and functions", "minutes": 10 },
+        { "id": "intent-and-dummy-arguments", "title": "intent and dummy arguments", "minutes": 10 },
+        { "id": "pure-and-elemental-procedures", "title": "Pure and elemental procedures", "minutes": 10 },
+        { "id": "modules-and-use", "title": "Modules and use", "minutes": 12 },
+        { "id": "generic-interfaces-and-operator-overloading", "title": "Generic interfaces and operator overloading", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "input-and-output",
+      "title": "Input and output",
+      "summary": "Formatted I/O is older here than almost anywhere: edit descriptors, unit numbers, and namelist groups that read like config files.",
+      "lessons": [
+        { "id": "print-read-and-write", "title": "print, read, and write", "minutes": 8 },
+        { "id": "format-edit-descriptors", "title": "Format edit descriptors", "minutes": 12 },
+        { "id": "files-and-unit-numbers", "title": "Files and unit numbers", "minutes": 10 },
+        { "id": "namelist-io", "title": "namelist I/O", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "derived-types-and-objects",
+      "title": "Derived types and objects",
+      "summary": "Since 2003 Fortran has had real objects — derived types, type-bound procedures, and inheritance — used sparingly, the way physicists like it.",
+      "lessons": [
+        { "id": "derived-types", "title": "Derived types", "minutes": 10 },
+        { "id": "type-bound-procedures", "title": "Type-bound procedures", "minutes": 12 },
+        { "id": "inheritance-and-select-type", "title": "Inheritance and select type", "minutes": 12 },
+        { "id": "pointers-targets-and-allocatables", "title": "Pointers, targets, and allocatables", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "parallel-fortran",
+      "title": "Parallel Fortran",
+      "summary": "Where Fortran earns its keep today: do concurrent, coarray images, OpenMP directives, and the BLAS and LAPACK bedrock under all of scientific computing.",
+      "lessons": [
+        { "id": "do-concurrent", "title": "do concurrent", "minutes": 10 },
+        { "id": "coarrays-and-images", "title": "Coarrays and images", "minutes": 14 },
+        { "id": "openmp-directives", "title": "OpenMP directives", "minutes": 12 },
+        { "id": "blas-and-lapack", "title": "BLAS and LAPACK", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "fortran-at-work",
+      "title": "Fortran at work",
+      "summary": "The modern toolchain — fpm, test-drive, and interop with C and Python — plus the survival skill of reading fixed-form FORTRAN 77.",
+      "lessons": [
+        { "id": "fpm-the-fortran-package-manager", "title": "fpm, the Fortran package manager", "minutes": 10 },
+        { "id": "testing-with-test-drive", "title": "Testing with test-drive", "minutes": 10 },
+        { "id": "talking-to-c-and-python", "title": "Talking to C and Python", "minutes": 12 },
+        { "id": "reading-legacy-fortran-77", "title": "Reading legacy FORTRAN 77", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

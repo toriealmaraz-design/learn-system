@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 42 — Chessboard Trainer</title>
+<style>
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select{background:rgba(0,0,0,.25);font-weight:700}
+button{cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+
+.board{display:grid;grid-template-columns:repeat(8,1fr);gap:0;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);
+width:min(560px,100%);aspect-ratio:1;background:rgba(0,0,0,.22)}
+.cell{display:grid;place-items:center;font-weight:1000;font-size:18px;cursor:pointer;user-select:none}
+.cell.dark{background:rgba(255,255,255,.04)}
+.cell.light{background:rgba(255,255,255,.08)}
+.cell.hi{outline:2px solid rgba(96,165,250,.55);z-index:2}
+.cell.ok{box-shadow:inset 0 0 0 3px rgba(52,211,153,.55)}
+.cell.bad{box-shadow:inset 0 0 0 3px rgba(251,113,133,.55)}
+.piece{width:42px;height:42px;border-radius:16px;background:rgba(96,165,250,.18);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 42 — Chessboard Trainer</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Train legal moves. This level: Knight moves only (L-shape).</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>Board</strong></div>
+    <div class="bd">
+      <div class="row">
+        <span class="pill">Correct: <span id="good">0</span></span>
+        <span class="pill">Mistakes: <span id="bad">0</span></span>
+        <span class="pill">Streak: <span id="streak">0</span></span>
+      </div>
+      <div id="board" class="board" style="margin-top:12px" aria-label="Chessboard"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="new">New Start</button>
+        <button id="hint">Show Legal Moves</button>
+        <button id="clear">Clear Highlights</button>
+      </div>
+      <p id="msg" class="note" aria-live="polite">Click a target square. Try to choose a legal knight move.</p>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>2D grids with row/col coordinates.</li>
+        <li>Rule validation functions.</li>
+        <li>DOM rendering + CSS highlighting.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const board=document.getElementById("board");
+  const goodEl=document.getElementById("good");
+  const badEl=document.getElementById("bad");
+  const streakEl=document.getElementById("streak");
+  const msg=document.getElementById("msg");
+
+  const cells=[];
+  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+    const d=document.createElement("div");
+    d.className="cell "+(((r+c)%2)?"dark":"light");
+    d.dataset.r=String(r); d.dataset.c=String(c);
+    board.appendChild(d);
+    cells.push(d);
+  }
+
+  const state={r:3,c:3, good:0,bad:0, streak:0, hinted:false };
+  const moves=[[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]];
+
+  function idx(r,c){ return r*8+c; }
+  function inb(r,c){ return r>=0&&r<8&&c>=0&&c<8; }
+  function legalTargets(fromR,fromC){
+    return moves.map(m=>[fromR+m[0],fromC+m[1]]).filter(x=>inb(x[0],x[1]));
+  }
+
+  function clearMarks(){
+    cells.forEach(c=>c.classList.remove("hi","ok","bad"));
+    state.hinted=false;
+  }
+
+  function renderPiece(){
+    cells.forEach(c=>c.innerHTML="");
+    const cell=cells[idx(state.r,state.c)];
+    const p=document.createElement("div");
+    p.className="piece";
+    p.textContent="♞";
+    cell.appendChild(p);
+  }
+
+  function renderHud(){
+    goodEl.textContent=String(state.good);
+    badEl.textContent=String(state.bad);
+    streakEl.textContent=String(state.streak);
+  }
+
+  function hint(){
+    clearMarks();
+    const t=legalTargets(state.r,state.c);
+    t.forEach(rc=>cells[idx(rc[0],rc[1])].classList.add("hi"));
+    state.hinted=true;
+    msg.textContent="Highlighted legal moves. Click one.";
+  }
+
+  function newStart(){
+    clearMarks();
+    state.r=Math.floor(Math.random()*8);
+    state.c=Math.floor(Math.random()*8);
+    renderPiece();
+    msg.textContent="New start. Choose a legal knight move.";
+  }
+
+  function tryMove(r,c){
+    clearMarks();
+    const legal = legalTargets(state.r,state.c).some(rc=>rc[0]===r&&rc[1]===c);
+    const target=cells[idx(r,c)];
+    if(legal){
+      target.classList.add("ok");
+      state.good++; state.streak++;
+      state.r=r; state.c=c;
+      msg.textContent="Correct. Knight moved.";
+    } else {
+      target.classList.add("bad");
+      state.bad++; state.streak=0;
+      msg.textContent="Illegal for a knight. Try again or press Hint.";
+    }
+    renderHud();
+    setTimeout(()=>{ renderPiece(); }, 220);
+  }
+
+  board.addEventListener("click",(e)=>{
+    const c=e.target.closest(".cell"); if(!c) return;
+    tryMove(Number(c.dataset.r), Number(c.dataset.c));
+  });
+
+  document.getElementById("new").addEventListener("click", newStart);
+  document.getElementById("hint").addEventListener("click", hint);
+  document.getElementById("clear").addEventListener("click", ()=>{ clearMarks(); msg.textContent="Highlights cleared."; });
+
+  newStart();
+  renderHud();
+})();
+</script>
+</body></html>

@@ -1,0 +1,108 @@
+{
+  "id": "scala",
+  "name": "Scala",
+  "status": "outline",
+  "tagline": "Functional programming that pays rent on the JVM.",
+  "blurb": "Scala took the world's most battle-tested runtime and gave it immutable data, pattern matching, and a type system strong enough to encode what other languages leave in comments. It holds two paradigms in one language: Java-shaped classes when you need them, pure functional pipelines when you don't, with the compiler keeping both honest. The habits it teaches — algebraic data types, errors as values, type classes — follow you into every language you use afterwards.",
+  "level": "easier after one other language — Java helps but isn't required",
+  "runner": null,
+  "repl": "https://onecompiler.com/scala",
+  "modules": [
+    {
+      "id": "getting-started",
+      "title": "Getting started",
+      "summary": "Install the toolchain with Coursier, meet the REPL and scala-cli, and learn why Scala treats nearly everything as an expression with a value.",
+      "lessons": [
+        { "id": "why-scala", "title": "Why Scala", "minutes": 7 },
+        { "id": "installing-with-coursier", "title": "Installing with Coursier", "minutes": 10 },
+        { "id": "the-repl-and-scala-cli", "title": "The REPL and scala-cli", "minutes": 10 },
+        { "id": "val-var-and-type-inference", "title": "val, var, and type inference", "minutes": 12 },
+        { "id": "everything-is-an-expression", "title": "Everything is an expression", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "functions-as-values",
+      "title": "Functions as values",
+      "summary": "Functions in Scala are things you pass, return, and store — plus @tailrec, which makes the compiler prove your recursion won't blow the stack.",
+      "lessons": [
+        { "id": "defining-methods-and-functions", "title": "Defining methods and functions", "minutes": 10 },
+        { "id": "function-literals-and-lambdas", "title": "Function literals and lambdas", "minutes": 10 },
+        { "id": "higher-order-functions", "title": "Higher-order functions", "minutes": 12 },
+        { "id": "recursion-and-tailrec", "title": "Recursion and @tailrec", "minutes": 12 },
+        { "id": "currying-and-partial-application", "title": "Currying and partial application", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "case-classes-and-pattern-matching",
+      "title": "Case classes and pattern matching",
+      "summary": "The heart of everyday Scala: case classes that model data honestly, sealed hierarchies the compiler checks for exhaustiveness, and Option where other languages put null.",
+      "lessons": [
+        { "id": "case-classes", "title": "Case classes", "minutes": 12 },
+        { "id": "companion-objects-and-apply", "title": "Companion objects and apply", "minutes": 10 },
+        { "id": "pattern-matching", "title": "Pattern matching", "minutes": 12 },
+        { "id": "sealed-traits-enums-and-adts", "title": "Sealed traits, enums, and ADTs", "minutes": 12 },
+        { "id": "option-instead-of-null", "title": "Option instead of null", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "collections",
+      "title": "Collections",
+      "summary": "Scala's immutable collections and the transformation habit — map, filter, and fold instead of loops, with for-comprehensions as the readable face of flatMap.",
+      "lessons": [
+        { "id": "list-vector-map-and-set", "title": "List, Vector, Map, and Set", "minutes": 12 },
+        { "id": "map-filter-and-fold", "title": "map, filter, and fold", "minutes": 12 },
+        { "id": "tuples-and-destructuring", "title": "Tuples and destructuring", "minutes": 8 },
+        { "id": "for-comprehensions", "title": "for-comprehensions", "minutes": 12 },
+        { "id": "lazylist-and-views", "title": "LazyList and views", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "objects-and-traits",
+      "title": "Objects and traits",
+      "summary": "The object-oriented half: classes, traits as stackable mixins, singleton objects instead of statics, and Scala 3 extension methods that add behavior without inheritance.",
+      "lessons": [
+        { "id": "classes-and-constructors", "title": "Classes and constructors", "minutes": 10 },
+        { "id": "traits-and-mixin-composition", "title": "Traits and mixin composition", "minutes": 12 },
+        { "id": "objects-and-top-level-definitions", "title": "Objects and top-level definitions", "minutes": 8 },
+        { "id": "packages-imports-and-exports", "title": "Packages, imports, and exports", "minutes": 8 },
+        { "id": "extension-methods", "title": "Extension methods", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "errors-as-values",
+      "title": "Errors as values",
+      "summary": "Push exceptions to the edges and model failure with Try and Either, so a function's signature tells you exactly what can go wrong.",
+      "lessons": [
+        { "id": "exceptions-at-the-boundary", "title": "Exceptions at the boundary", "minutes": 8 },
+        { "id": "recovering-with-try", "title": "Recovering with Try", "minutes": 10 },
+        { "id": "either-for-expected-failure", "title": "Either for expected failure", "minutes": 12 },
+        { "id": "chaining-fallible-steps", "title": "Chaining fallible steps", "minutes": 10 },
+        { "id": "a-parser-that-fails-politely", "title": "A parser that fails politely", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "the-type-system-at-work",
+      "title": "The type system at work",
+      "summary": "What made Scala famous: generics with variance annotations, given and using clauses in place of old-style implicits, and type classes built from them.",
+      "lessons": [
+        { "id": "generics-and-type-parameters", "title": "Generics and type parameters", "minutes": 12 },
+        { "id": "variance", "title": "Variance", "minutes": 12 },
+        { "id": "given-and-using-clauses", "title": "given and using clauses", "minutes": 12 },
+        { "id": "type-classes", "title": "Type classes", "minutes": 14 },
+        { "id": "opaque-types-and-union-types", "title": "Opaque types and union types", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "scala-in-practice",
+      "title": "Scala in practice",
+      "summary": "How working Scala gets built and shipped: sbt, tests with MUnit and ScalaCheck, Futures for concurrency, and the ecosystem that gave the world Spark and Akka.",
+      "lessons": [
+        { "id": "sbt-and-project-structure", "title": "sbt and project structure", "minutes": 12 },
+        { "id": "testing-with-munit-and-scalacheck", "title": "Testing with MUnit and ScalaCheck", "minutes": 12 },
+        { "id": "futures-and-parallelism", "title": "Futures and parallelism", "minutes": 12 },
+        { "id": "spark-akka-and-the-ecosystem", "title": "Spark, Akka, and the ecosystem", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "cobol",
+  "name": "COBOL",
+  "status": "outline",
+  "tagline": "Sixty years of payroll and banking, still on the clock.",
+  "blurb": "COBOL was designed in 1959 so that business logic could be read like English, and it worked: billions of lines are still clearing card transactions, insurance claims, and payroll runs every night. Learning it teaches what newer languages hide — fixed-point decimal arithmetic, record layouts that map exactly onto bytes on disk, and batch processing at serious scale. It is also one of the few languages where scarcity works in your favor: the people who maintain these systems are retiring faster than they are being replaced.",
+  "level": "no experience needed — COBOL was built to be read",
+  "runner": null,
+  "repl": "https://onecompiler.com/cobol",
+  "modules": [
+    {
+      "id": "meeting-cobol",
+      "title": "Meeting COBOL",
+      "summary": "Why banks still run a 1959 language, how to compile with GnuCOBOL, and a first program built from the four DIVISIONs.",
+      "lessons": [
+        { "id": "why-cobol-still-runs-the-money", "title": "Why COBOL still runs the money", "minutes": 7 },
+        { "id": "installing-gnucobol", "title": "Installing GnuCOBOL", "minutes": 10 },
+        { "id": "the-four-divisions", "title": "The four DIVISIONs", "minutes": 12 },
+        { "id": "columns-and-areas", "title": "Columns, areas, and fixed format", "minutes": 10 },
+        { "id": "reading-cobol-aloud", "title": "Reading COBOL aloud", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "describing-data",
+      "title": "Describing data with PICTURE",
+      "summary": "COBOL declares data by drawing it: level numbers, PIC strings, and group items that mirror record layouts byte for byte.",
+      "lessons": [
+        { "id": "the-data-division", "title": "The DATA DIVISION", "minutes": 10 },
+        { "id": "pic-clauses", "title": "PIC clauses", "minutes": 12 },
+        { "id": "level-numbers-and-group-items", "title": "Level numbers and group items", "minutes": 12 },
+        { "id": "move-display-accept", "title": "MOVE, DISPLAY, and ACCEPT", "minutes": 10 },
+        { "id": "usage-and-packed-decimal", "title": "USAGE, COMP, and packed decimal", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "arithmetic-and-money",
+      "title": "Arithmetic and money",
+      "summary": "Decimal arithmetic that never surprises an auditor — the four verbs, COMPUTE, ROUNDED, and pictures edited for printing.",
+      "lessons": [
+        { "id": "add-subtract-multiply-divide", "title": "ADD, SUBTRACT, MULTIPLY, DIVIDE", "minutes": 10 },
+        { "id": "compute-and-rounded", "title": "COMPUTE and ROUNDED", "minutes": 10 },
+        { "id": "on-size-error", "title": "ON SIZE ERROR", "minutes": 8 },
+        { "id": "edited-pictures", "title": "Edited pictures", "minutes": 12 },
+        { "id": "why-cobol-is-right-about-money", "title": "Why COBOL is right about money", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "flow-of-control",
+      "title": "Flow of control",
+      "summary": "IF sentences, 88-level condition names, EVALUATE, and PERFORM — the one verb that covers loops, subroutines, and most reasons people once reached for GO TO.",
+      "lessons": [
+        { "id": "if-else-end-if", "title": "IF, ELSE, and END-IF", "minutes": 10 },
+        { "id": "condition-names", "title": "88 levels and condition names", "minutes": 10 },
+        { "id": "evaluate", "title": "EVALUATE", "minutes": 10 },
+        { "id": "perform-and-paragraphs", "title": "PERFORM and paragraphs", "minutes": 12 },
+        { "id": "perform-until-and-varying", "title": "PERFORM UNTIL and VARYING", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "tables-and-strings",
+      "title": "Tables and strings",
+      "summary": "OCCURS turns a record into a table; SEARCH, STRING, UNSTRING, and INSPECT handle the rest of the everyday data-shuffling.",
+      "lessons": [
+        { "id": "occurs-and-tables", "title": "OCCURS and tables", "minutes": 12 },
+        { "id": "subscripts-and-indexes", "title": "Subscripts and indexes", "minutes": 10 },
+        { "id": "search-and-search-all", "title": "SEARCH and SEARCH ALL", "minutes": 12 },
+        { "id": "string-and-unstring", "title": "STRING and UNSTRING", "minutes": 12 },
+        { "id": "inspect-and-reference-modification", "title": "INSPECT and reference modification", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "files-are-the-point",
+      "title": "Files are the whole point",
+      "summary": "Batch processing is COBOL's home ground: sequential and indexed files, file status codes, and the classic control-break report.",
+      "lessons": [
+        { "id": "select-assign-fd", "title": "SELECT, ASSIGN, and FD", "minutes": 10 },
+        { "id": "sequential-files", "title": "Reading and writing sequential files", "minutes": 12 },
+        { "id": "file-status-codes", "title": "File status codes", "minutes": 8 },
+        { "id": "indexed-and-relative-files", "title": "Indexed and relative files", "minutes": 12 },
+        { "id": "a-control-break-report", "title": "A control-break report", "minutes": 16 }
+      ]
+    },
+    {
+      "id": "programs-calling-programs",
+      "title": "Programs calling programs",
+      "summary": "How million-line systems stay manageable: CALL with a LINKAGE SECTION, copybooks shared across a whole shop, and the built-in SORT.",
+      "lessons": [
+        { "id": "call-and-linkage", "title": "CALL and the LINKAGE SECTION", "minutes": 12 },
+        { "id": "by-reference-and-by-content", "title": "BY REFERENCE and BY CONTENT", "minutes": 10 },
+        { "id": "copybooks", "title": "Copybooks", "minutes": 10 },
+        { "id": "sort-and-merge", "title": "SORT and MERGE", "minutes": 12 },
+        { "id": "intrinsic-functions", "title": "Intrinsic functions", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "the-mainframe-and-beyond",
+      "title": "The mainframe and beyond",
+      "summary": "Where production COBOL actually lives: JCL batch jobs against VSAM datasets, CICS transactions, DB2 through EXEC SQL, and a testing habit worth keeping.",
+      "lessons": [
+        { "id": "jcl-and-batch-jobs", "title": "JCL and batch jobs", "minutes": 12 },
+        { "id": "cics-transactions", "title": "CICS transactions", "minutes": 12 },
+        { "id": "embedded-sql-and-db2", "title": "Embedded SQL and DB2", "minutes": 12 },
+        { "id": "testing-with-cobol-check", "title": "Testing with COBOL Check", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to Go Next", "minutes": 8 }
+      ]
+    }
+  ]
+}

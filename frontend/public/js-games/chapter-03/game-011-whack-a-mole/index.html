@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 11 — Whack-a-Mole Grid</title>
+<style>
+:root{--bg:#07131b;--ink:#eaffff;--mut:#94a3b8;--bd:rgba(255,255,255,.12);--card:rgba(255,255,255,.06);
+--good:#22c55e;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:
+radial-gradient(900px 520px at 15% 10%, rgba(34,197,94,.18) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(251,191,36,.14) 0%, transparent 55%),
+linear-gradient(180deg,#050b12,var(--bg));color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+.top{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;align-items:center}
+h1{margin:0;font-size:20px}.sub{margin:6px 0 0;color:var(--mut);font-size:13px}
+.hud{display:flex;gap:10px;flex-wrap:wrap}
+.pill{min-width:96px;padding:8px 10px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.05)}
+.lab{display:block;color:var(--mut);font-size:12px}.val{font-weight:900;font-size:18px}
+main{max-width:1000px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 320px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:18px;background:var(--card);box-shadow:0 14px 34px rgba(0,0,0,.4);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}.bd{padding:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hole{height:78px;border-radius:18px;border:1px dashed rgba(255,255,255,.2);background:rgba(255,255,255,.03);display:grid;place-items:center;position:relative}
+.mole{width:54px;height:54px;border-radius:16px;border:1px solid rgba(255,255,255,.14);
+background:linear-gradient(135deg, rgba(34,197,94,1), rgba(34,197,94,.25));display:grid;place-items:center;
+font-weight:1000;cursor:pointer;transform:translateY(18px);opacity:0;transition:transform .12s ease, opacity .12s ease}
+.mole.show{opacity:1;transform:translateY(0)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{appearance:none;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+.k{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+</style></head><body>
+<header><div class="top">
+  <div><h1>Game 11 — Whack-a-Mole Grid</h1><p class="sub">Click the mole before it hides. Speed up as you score.</p></div>
+  <div class="hud">
+    <div class="pill"><span class="lab">Score</span><span id="score" class="val">0</span></div>
+    <div class="pill"><span class="lab">Time</span><span id="time" class="val">30</span></div>
+    <div class="pill"><span class="lab">Best</span><span id="best" class="val">0</span></div>
+  </div>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>Field</strong></div>
+    <div class="bd">
+      <div id="grid" class="grid" aria-label="Whack grid"></div>
+      <div class="btnrow">
+        <button id="start">Start</button>
+        <button id="reset">Reset</button>
+      </div>
+      <p id="msg" class="note" aria-live="polite">Press Start to begin.</p>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>Timers: <span class="k">setInterval</span> for game clock + mole spawns.</li>
+        <li>Random choice + avoiding repeats.</li>
+        <li>DOM classes to show/hide elements.</li>
+        <li>Simple difficulty scaling (spawn rate).</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const grid = document.getElementById("grid");
+  const scoreEl = document.getElementById("score");
+  const timeEl = document.getElementById("time");
+  const bestEl = document.getElementById("best");
+  const msg = document.getElementById("msg");
+  const startBtn = document.getElementById("start");
+  const resetBtn = document.getElementById("reset");
+
+  const state = { score:0, time:30, best:0, running:false, lastHole:-1, spawnMs:750, clockId:null, spawnId:null };
+  const holes = [];
+
+  for (let i=0;i<16;i++){
+    const hole = document.createElement("div");
+    hole.className = "hole";
+    const mole = document.createElement("button");
+    mole.type="button";
+    mole.className = "mole";
+    mole.textContent = "MOLE";
+    mole.addEventListener("click", () => {
+      if (!state.running) return;
+      if (!mole.classList.contains("show")) return;
+      state.score += 1;
+      state.best = Math.max(state.best, state.score);
+      state.spawnMs = Math.max(260, state.spawnMs - 18);
+      render();
+      hideAll();
+      msg.textContent = "Nice! Faster now…";
+    });
+    hole.appendChild(mole);
+    grid.appendChild(hole);
+    holes.push({hole, mole});
+  }
+
+  function render(){
+    scoreEl.textContent = state.score;
+    timeEl.textContent = state.time;
+    bestEl.textContent = state.best;
+  }
+
+  function hideAll(){ holes.forEach(h=>h.mole.classList.remove("show")); }
+
+  function pickHole(){
+    let i = Math.floor(Math.random()*holes.length);
+    if (i === state.lastHole) i = (i+1) % holes.length;
+    state.lastHole = i;
+    return holes[i];
+  }
+
+  function spawn(){
+    hideAll();
+    const h = pickHole();
+    h.mole.classList.add("show");
+  }
+
+  function stop(){
+    state.running=false;
+    clearInterval(state.clockId); clearTimeout(state.spawnId);
+    state.clockId=null; state.spawnId=null;
+    hideAll();
+    msg.textContent = "Round over. Press Start to play again.";
+    render();
+  }
+
+  function tick(){
+    state.time -= 1;
+    render();
+    if (state.time <= 0) stop();
+  }
+
+  function loopSpawn(){
+    if (!state.running) return;
+    spawn();
+    state.spawnId = setTimeout(loopSpawn, state.spawnMs);
+  }
+
+  startBtn.addEventListener("click", () => {
+    if (state.running) return;
+    state.running=true;
+    state.score=0; state.time=30; state.spawnMs=750;
+    msg.textContent = "Go!";
+    render();
+    state.clockId = setInterval(tick, 1000);
+    loopSpawn();
+  });
+
+  resetBtn.addEventListener("click", () => {
+    stop();
+    state.score=0; state.time=30; state.spawnMs=750;
+    msg.textContent = "Reset. Press Start to begin.";
+    render();
+  });
+
+  render();
+})();
+</script>
+</body></html>

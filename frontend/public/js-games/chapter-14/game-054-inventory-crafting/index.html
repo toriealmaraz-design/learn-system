@@ -1,0 +1,192 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 54 — Inventory Crafting</title>
+<style>
+
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select{background:rgba(0,0,0,.25);font-weight:700}
+button{cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+
+main{grid-template-columns:1fr 380px}.wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bag{border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);padding:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.slot{height:78px;border-radius:16px;border:1px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.03);display:grid;place-items:center}.item{width:62px;height:62px;border-radius:18px;border:1px solid rgba(255,255,255,.16);background:rgba(96,165,250,.18);display:grid;place-items:center;font-size:26px;font-weight:1000;cursor:grab;user-select:none}.item.rare{background:rgba(167,139,250,.18)}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 54 — Inventory Crafting</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Drag items into the crafting box to create upgrades.</p>
+</div></header>
+<main>
+<section class="card"><div class="hd"><strong>Play</strong></div><div class="bd">
+
+<div class="row">
+  <button id="reset">Reset</button>
+  <button id="clear">Clear Crafting</button>
+  <span class="pill">Crafted: <span id="crafted">0</span></span>
+</div>
+<div class="wrap" style="margin-top:12px">
+  <div class="bag"><strong>Bag</strong><div id="bag" class="grid" style="margin-top:10px"></div></div>
+  <div class="bag"><strong>Crafting Box</strong><div id="craft" class="grid" style="margin-top:10px"></div><p id="msg" class="note" aria-live="polite">Drop 2 items here to craft.</p></div>
+</div>
+<div class="note" style="margin-top:10px">Recipes: 🪵+🪨→🪓, 🪨+⚙️→🔧, 🪓+🔧→🛡️</div>
+
+</div></section>
+<aside class="card"><div class="hd"><strong>What you learn</strong></div><div class="bd"><ul><li>Drag/drop using pointer events.</li><li>Keeping DOM + data in sync.</li><li>Rule tables (recipes).</li></ul></div></aside>
+</main>
+<script>
+
+(() => {
+  const bagEl=document.getElementById('bag');
+  const craftEl=document.getElementById('craft');
+  const msg=document.getElementById('msg');
+  const craftedEl=document.getElementById('crafted');
+
+  const recipes=new Map([['🪵+🪨','🪓'],['🪨+⚙️','🔧'],['🪓+🔧','🛡️']]);
+  const state={bag:['🪵','🪵','🪨','🪨','⚙️','⚙️',null,null,null,null,null,null,null,null,null,null],
+               craft:Array(16).fill(null), crafted:0, drag:null};
+
+  const getArr=(place)=>place==='bag'?state.bag:state.craft;
+
+  function slot(parent, idx, place){
+    const d=document.createElement('div');
+    d.className='slot';
+    d.dataset.place=place;
+    d.dataset.idx=String(idx);
+    parent.appendChild(d);
+    return d;
+  }
+
+  function makeItem(sym, place, idx){
+    const d=document.createElement('div');
+    d.className='item'+(sym==='🛡️'?' rare':'');
+    d.textContent=sym;
+    d.dataset.sym=sym;
+    d.dataset.place=place;
+    d.dataset.idx=String(idx);
+    d.addEventListener('pointerdown', startDrag);
+    return d;
+  }
+
+  function render(){
+    bagEl.innerHTML=''; craftEl.innerHTML='';
+    for(let i=0;i<16;i++){
+      const s=slot(bagEl,i,'bag');
+      const v=state.bag[i];
+      if(v) s.appendChild(makeItem(v,'bag',i));
+    }
+    for(let i=0;i<16;i++){
+      const s=slot(craftEl,i,'craft');
+      const v=state.craft[i];
+      if(v) s.appendChild(makeItem(v,'craft',i));
+    }
+    craftedEl.textContent=String(state.crafted);
+  }
+
+  function startDrag(e){
+    const it=e.currentTarget;
+    it.setPointerCapture(e.pointerId);
+    state.drag={sym:it.dataset.sym, fromPlace:it.dataset.place, fromIdx:Number(it.dataset.idx), el:it};
+    it.style.position='fixed';
+    it.style.zIndex='9999';
+    it.style.pointerEvents='none';
+    moveDrag(e);
+  }
+
+  function moveDrag(e){
+    if(!state.drag) return;
+    const el=state.drag.el;
+    el.style.left=(e.clientX-31)+'px';
+    el.style.top=(e.clientY-31)+'px';
+  }
+
+  function endDrag(e){
+    if(!state.drag) return;
+    const el=state.drag.el;
+    el.style.pointerEvents='';
+    el.style.position='';
+    el.style.left=''; el.style.top=''; el.style.zIndex='';
+
+    const drop=document.elementFromPoint(e.clientX,e.clientY);
+    const slotEl=drop?drop.closest('.slot'):null;
+
+    if(slotEl){
+      const toPlace=slotEl.dataset.place;
+      const toIdx=Number(slotEl.dataset.idx);
+      const fromArr=getArr(state.drag.fromPlace);
+      const toArr=getArr(toPlace);
+
+      if(toArr[toIdx]==null){
+        fromArr[state.drag.fromIdx]=null;
+        toArr[toIdx]=state.drag.sym;
+        msg.textContent='Dropped.';
+        render();
+        tryCraft();
+      } else {
+        msg.textContent='That slot is occupied.';
+        render();
+      }
+    } else {
+      msg.textContent='Drop cancelled.';
+      render();
+    }
+
+    state.drag=null;
+  }
+
+  function tryCraft(){
+    const items=state.craft.filter(Boolean);
+    if(items.length!==2){ msg.textContent='Crafting: drop exactly 2 items.'; return; }
+    const [a,b]=items;
+    const out=recipes.get(a+'+'+b)||recipes.get(b+'+'+a);
+    if(!out){ msg.textContent='No recipe for that combo.'; return; }
+
+    state.craft=Array(16).fill(null);
+    const open=state.bag.findIndex(x=>x==null);
+    if(open>=0) state.bag[open]=out;
+    state.crafted++;
+    msg.textContent='Crafted '+out+' (added to bag).';
+    render();
+  }
+
+  function clearCraft(){
+    for(const v of state.craft){
+      if(!v) continue;
+      const open=state.bag.findIndex(x=>x==null);
+      if(open>=0) state.bag[open]=v;
+    }
+    state.craft=Array(16).fill(null);
+    msg.textContent='Crafting cleared (items returned).';
+    render();
+  }
+
+  function reset(){
+    state.bag=['🪵','🪵','🪨','🪨','⚙️','⚙️',null,null,null,null,null,null,null,null,null,null];
+    state.craft=Array(16).fill(null);
+    state.crafted=0;
+    msg.textContent='Reset inventory.';
+    render();
+  }
+
+  window.addEventListener('pointermove', moveDrag);
+  window.addEventListener('pointerup', endDrag);
+  document.getElementById('clear').addEventListener('click', clearCraft);
+  document.getElementById('reset').addEventListener('click', reset);
+
+  render();
+})();
+
+</script>
+</body></html>

@@ -1,0 +1,108 @@
+{
+  "id": "racket",
+  "name": "Racket",
+  "status": "outline",
+  "tagline": "The language laboratory — a Scheme for building languages.",
+  "blurb": "Racket is a Scheme that grew into a laboratory for building languages — the #lang line at the top of every file names the language the rest of it is written in, and eventually that language can be yours. On the way there you pick up the habits most curricula skip: recursion as a first instinct, code as data, and macros that rewrite programs before they run. It ships with its own IDE, a graphics library built for teaching, and decades of careful pedagogy behind both.",
+  "level": "no experience needed — Racket was built for teaching",
+  "runner": null,
+  "repl": null,
+  "modules": [
+    {
+      "id": "meeting-racket",
+      "title": "Meeting Racket",
+      "summary": "Get DrRacket running, read your first #lang line, and settle into prefix notation and a numeric tower where one third stays exactly one third.",
+      "lessons": [
+        { "id": "what-racket-is", "title": "What Racket is", "minutes": 7 },
+        { "id": "drracket-and-the-lang-line", "title": "DrRacket and the #lang line", "minutes": 10 },
+        { "id": "everything-is-an-expression", "title": "Everything is an expression", "minutes": 10 },
+        { "id": "definitions-and-the-repl", "title": "Definitions and the REPL", "minutes": 10 },
+        { "id": "the-numeric-tower", "title": "The numeric tower", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "functions-and-choices",
+      "title": "Functions and choices",
+      "summary": "define, lambda, cond, and the design recipe — the discipline of writing the signature and the examples before the code.",
+      "lessons": [
+        { "id": "defining-functions", "title": "Defining functions", "minutes": 10 },
+        { "id": "booleans-and-equality", "title": "Booleans and three kinds of equality", "minutes": 10 },
+        { "id": "cond-if-and-else", "title": "cond, if, and else", "minutes": 10 },
+        { "id": "let-and-scope", "title": "let, let*, and scope", "minutes": 10 },
+        { "id": "the-design-recipe", "title": "The design recipe", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "lists-and-recursion",
+      "title": "Lists and recursion",
+      "summary": "Every Racket list is pairs ending in empty, and recursion — not loops — is how you walk them, up through map, filter, and fold.",
+      "lessons": [
+        { "id": "pairs-cons-and-the-empty-list", "title": "Pairs, cons, and the empty list", "minutes": 12 },
+        { "id": "quoting-and-symbols", "title": "Quoting and symbols", "minutes": 10 },
+        { "id": "recursion-over-lists", "title": "Recursion over lists", "minutes": 12 },
+        { "id": "tail-calls-and-accumulators", "title": "Tail calls and accumulators", "minutes": 12 },
+        { "id": "map-filter-and-fold", "title": "map, filter, and fold", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "pictures-and-worlds",
+      "title": "Pictures and worlds",
+      "summary": "The 2htdp libraries make Racket a beginner's game engine: compose images, then animate a world of your own design with big-bang.",
+      "lessons": [
+        { "id": "the-image-library", "title": "The image library", "minutes": 10 },
+        { "id": "big-bang", "title": "big-bang", "minutes": 12 },
+        { "id": "keyboard-and-mouse-events", "title": "Keyboard and mouse events", "minutes": 10 },
+        { "id": "designing-world-programs", "title": "Designing world programs", "minutes": 12 },
+        { "id": "project-snake", "title": "Project: Snake", "minutes": 16 }
+      ]
+    },
+    {
+      "id": "structs-and-matching",
+      "title": "Structs and matching",
+      "summary": "Make your own data with struct, take it apart with match, and meet the few places Racket tolerates mutation.",
+      "lessons": [
+        { "id": "structs", "title": "Structs", "minutes": 10 },
+        { "id": "pattern-matching-with-match", "title": "Pattern matching with match", "minutes": 12 },
+        { "id": "recursive-data-and-trees", "title": "Recursive data and trees", "minutes": 12 },
+        { "id": "vectors-hash-tables-and-boxes", "title": "Vectors, hash tables, and boxes", "minutes": 10 },
+        { "id": "mutation-and-set", "title": "Mutation and set!", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "programs-that-scale",
+      "title": "Programs that scale",
+      "summary": "Modules with explicit provides, packages through raco, RackUnit tests, contracts that assign blame, and documentation written in Scribble.",
+      "lessons": [
+        { "id": "modules-require-and-provide", "title": "Modules, require, and provide", "minutes": 10 },
+        { "id": "raco-and-the-package-catalog", "title": "raco and the package catalog", "minutes": 10 },
+        { "id": "testing-with-rackunit", "title": "Testing with RackUnit", "minutes": 10 },
+        { "id": "contracts-and-blame", "title": "Contracts and blame", "minutes": 12 },
+        { "id": "documentation-with-scribble", "title": "Documentation with Scribble", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "macros-and-languages",
+      "title": "Macros and languages",
+      "summary": "The reason Racket exists: code is data, macros rewrite it without capturing your variables, and a #lang of your own is a real weekend project.",
+      "lessons": [
+        { "id": "code-as-data", "title": "Code as data", "minutes": 10 },
+        { "id": "syntax-rules", "title": "syntax-rules", "minutes": 12 },
+        { "id": "hygiene", "title": "Hygiene", "minutes": 10 },
+        { "id": "syntax-parse", "title": "syntax-parse", "minutes": 12 },
+        { "id": "building-your-own-lang", "title": "Building your own #lang", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "the-far-side-of-racket",
+      "title": "The far side of Racket",
+      "summary": "Continuations you can capture and resume, types you can add gradually, a web server that suspends computations mid-request, and parallelism with places.",
+      "lessons": [
+        { "id": "continuations", "title": "Continuations", "minutes": 14 },
+        { "id": "typed-racket", "title": "Typed Racket", "minutes": 12 },
+        { "id": "the-web-server", "title": "The web server", "minutes": 12 },
+        { "id": "threads-futures-and-places", "title": "Threads, futures, and places", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

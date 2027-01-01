@@ -1,0 +1,108 @@
+{
+  "id": "elixir",
+  "name": "Elixir",
+  "status": "outline",
+  "tagline": "Ruby's syntax on Erlang's unkillable runtime.",
+  "blurb": "Elixir looks friendly — Ruby-flavored syntax, a helpful shell — but underneath sits the BEAM, the virtual machine that has kept telephone switches running through decades of nine-nines uptime. Learning it means trading old habits for better ones: data never mutates, loops become recursion, and failure is handled by letting a process crash and restart clean. By the end, supervision trees will have changed what you expect reliable software to look like.",
+  "level": "no experience needed, though a first language helps",
+  "runner": null,
+  "repl": "https://onecompiler.com/elixir",
+  "modules": [
+    {
+      "id": "meeting-elixir",
+      "title": "Meeting Elixir",
+      "summary": "What Elixir borrows from Ruby, what it inherits from Erlang, and your first IEx sessions with the types everything else is built from.",
+      "lessons": [
+        { "id": "why-elixir", "title": "Why Elixir", "minutes": 7 },
+        { "id": "installing-elixir", "title": "Installing Elixir", "minutes": 10 },
+        { "id": "the-iex-shell", "title": "The IEx Shell", "minutes": 8 },
+        { "id": "numbers-strings-atoms", "title": "Numbers, Strings, and Atoms", "minutes": 10 },
+        { "id": "tuples-and-lists", "title": "Tuples and Lists", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "pattern-matching",
+      "title": "Pattern Matching",
+      "summary": "In Elixir, = is a match, not an assignment — the single idea that shapes how every function, branch, and message is written.",
+      "lessons": [
+        { "id": "the-match-operator", "title": "The Match Operator", "minutes": 10 },
+        { "id": "destructuring", "title": "Destructuring", "minutes": 10 },
+        { "id": "case-and-cond", "title": "case and cond", "minutes": 10 },
+        { "id": "guards", "title": "Guards", "minutes": 8 },
+        { "id": "the-pin-operator", "title": "The Pin Operator", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "modules-and-functions",
+      "title": "Modules and Functions",
+      "summary": "Named functions live in modules, come in pattern-matched clauses, and chain with |> — the sentence structure of every Elixir program.",
+      "lessons": [
+        { "id": "defmodule-and-def", "title": "defmodule and def", "minutes": 10 },
+        { "id": "function-clauses", "title": "Function Clauses", "minutes": 12 },
+        { "id": "anonymous-functions", "title": "Anonymous Functions and Capture", "minutes": 10 },
+        { "id": "the-pipe-operator", "title": "The Pipe Operator", "minutes": 8 },
+        { "id": "recursion-instead-of-loops", "title": "Recursion Instead of Loops", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "collections-and-enum",
+      "title": "Collections and Enum",
+      "summary": "Keyword lists, maps, and structs for holding data, plus Enum and Stream — the pair of modules that replaces every loop you used to write.",
+      "lessons": [
+        { "id": "keyword-lists-and-maps", "title": "Keyword Lists and Maps", "minutes": 10 },
+        { "id": "structs", "title": "Structs", "minutes": 10 },
+        { "id": "enum", "title": "Enum", "minutes": 12 },
+        { "id": "streams", "title": "Streams", "minutes": 10 },
+        { "id": "comprehensions", "title": "Comprehensions", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "idiomatic-elixir",
+      "title": "Idiomatic Elixir",
+      "summary": "The conventions that mark real Elixir code: binaries beneath the strings, :ok and :error tuples instead of exceptions, with for the happy path, and protocols and behaviours for polymorphism.",
+      "lessons": [
+        { "id": "strings-and-binaries", "title": "Strings and Binaries", "minutes": 10 },
+        { "id": "ok-and-error-tuples", "title": ":ok and :error Tuples", "minutes": 10 },
+        { "id": "with", "title": "with", "minutes": 8 },
+        { "id": "protocols", "title": "Protocols", "minutes": 10 },
+        { "id": "behaviours", "title": "Behaviours", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "processes",
+      "title": "Processes",
+      "summary": "The BEAM's processes are cheap, isolated, and share nothing — spawn them by the thousand, talk only in messages, and let the broken ones die.",
+      "lessons": [
+        { "id": "processes-on-the-beam", "title": "Processes on the BEAM", "minutes": 10 },
+        { "id": "spawn-send-receive", "title": "spawn, send, and receive", "minutes": 12 },
+        { "id": "links-and-monitors", "title": "Links and Monitors", "minutes": 10 },
+        { "id": "tasks-and-agents", "title": "Tasks and Agents", "minutes": 10 },
+        { "id": "let-it-crash", "title": "Let It Crash", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "otp",
+      "title": "OTP",
+      "summary": "Thirty years of Erlang production experience packaged as a library: GenServers hold state, supervisors restart what fails, and applications tie the tree together.",
+      "lessons": [
+        { "id": "genserver", "title": "GenServer", "minutes": 14 },
+        { "id": "supervisors", "title": "Supervisors and Supervision Trees", "minutes": 12 },
+        { "id": "applications", "title": "Applications", "minutes": 10 },
+        { "id": "ets", "title": "ETS", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "elixir-in-practice",
+      "title": "Elixir in Practice",
+      "summary": "Mix projects, Hex packages, ExUnit tests that live in your docs, a taste of macros, and Phoenix — the framework that pays Elixir's bills.",
+      "lessons": [
+        { "id": "mix-and-hex", "title": "Mix and Hex", "minutes": 10 },
+        { "id": "exunit-and-doctests", "title": "ExUnit and Doctests", "minutes": 12 },
+        { "id": "macros-and-metaprogramming", "title": "Macros and Metaprogramming", "minutes": 12 },
+        { "id": "phoenix", "title": "Phoenix", "minutes": 12 },
+        { "id": "liveview", "title": "LiveView", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to Go Next", "minutes": 8 }
+      ]
+    }
+  ]
+}

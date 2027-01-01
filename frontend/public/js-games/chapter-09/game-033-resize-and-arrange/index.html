@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 33 — Resize & Arrange</title>
+<style>
+:root{--bg:#080b16;--ink:#f8fafc;--mut:#a1a1aa;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 16px 40px rgba(0,0,0,.55);--a:#60a5fa;--p:#a78bfa;--g:#34d399}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.16) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(167,139,250,.14) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}.bd{padding:14px}
+.stage{height:560px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);position:relative;overflow:hidden}
+.box{position:absolute;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(96,165,250,.14);color:var(--ink);
+padding:10px;font-weight:1000;cursor:grab;user-select:none;touch-action:none}
+.box:active{cursor:grabbing}
+.handle{position:absolute;right:8px;bottom:8px;width:16px;height:16px;border-radius:6px;border:1px solid rgba(255,255,255,.18);
+background:rgba(167,139,250,.45)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);
+color:var(--ink);font-weight:900;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+.k{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 33 — Resize & Arrange</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Drag panels around and resize them using the corner handle.</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>Workspace</strong></div>
+    <div class="bd">
+      <div id="stage" class="stage"></div>
+      <div class="row">
+        <button id="add">Add Panel</button>
+        <button id="reset">Reset</button>
+      </div>
+      <p id="msg" class="note" aria-live="polite">Tip: drag a panel by the body, resize with the corner square.</p>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>Pointer events for dragging/resizing.</li>
+        <li>Hit-testing: deciding drag vs resize.</li>
+        <li>Keeping elements within bounds.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const stage=document.getElementById("stage");
+  const msg=document.getElementById("msg");
+  let z=1, count=0;
+
+  function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
+
+  function makeBox(x,y,w,h){
+    count++;
+    const d=document.createElement("div");
+    d.className="box";
+    d.style.left=x+"px"; d.style.top=y+"px"; d.style.width=w+"px"; d.style.height=h+"px";
+    d.style.zIndex=String(z++);
+    d.innerHTML = `Panel ${count}<div class="handle" aria-hidden="true"></div>`;
+    stage.appendChild(d);
+    attach(d);
+  }
+
+  function attach(el){
+    let mode=null; // "drag" | "resize"
+    let start=null;
+
+    el.addEventListener("pointerdown",(e)=>{
+      el.setPointerCapture(e.pointerId);
+      el.style.zIndex=String(z++);
+      const rect = el.getBoundingClientRect();
+      const isHandle = e.target.classList.contains("handle");
+      mode = isHandle ? "resize" : "drag";
+      start = {
+        px:e.clientX, py:e.clientY,
+        left: parseFloat(el.style.left), top: parseFloat(el.style.top),
+        w: rect.width, h: rect.height
+      };
+    });
+
+    el.addEventListener("pointermove",(e)=>{
+      if(!start) return;
+      const dx = e.clientX - start.px;
+      const dy = e.clientY - start.py;
+      const sRect = stage.getBoundingClientRect();
+      if(mode==="drag"){
+        let nl = start.left + dx;
+        let nt = start.top + dy;
+        const w = el.getBoundingClientRect().width;
+        const h = el.getBoundingClientRect().height;
+        nl = clamp(nl, 0, sRect.width - w);
+        nt = clamp(nt, 0, sRect.height - h);
+        el.style.left = nl + "px";
+        el.style.top = nt + "px";
+      } else {
+        let nw = clamp(start.w + dx, 120, sRect.width);
+        let nh = clamp(start.h + dy, 90, sRect.height);
+        el.style.width = nw + "px";
+        el.style.height = nh + "px";
+      }
+    });
+
+    el.addEventListener("pointerup",()=>{
+      start=null; mode=null;
+    });
+  }
+
+  function reset(){
+    stage.innerHTML=""; z=1; count=0;
+    makeBox(20,20,240,160);
+    makeBox(290,70,240,180);
+    makeBox(130,280,300,200);
+    msg.textContent="Reset workspace.";
+  }
+
+  document.getElementById("add").addEventListener("click", ()=>{
+    const s=stage.getBoundingClientRect();
+    const w=180+Math.random()*180;
+    const h=120+Math.random()*160;
+    const x=Math.random()*(s.width-w);
+    const y=Math.random()*(s.height-h);
+    makeBox(x,y,w,h);
+    msg.textContent="Added a panel.";
+  });
+  document.getElementById("reset").addEventListener("click", reset);
+
+  reset();
+})();
+</script>
+</body></html>

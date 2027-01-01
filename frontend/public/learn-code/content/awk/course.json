@@ -1,0 +1,110 @@
+{
+  "id": "awk",
+  "name": "AWK",
+  "status": "outline",
+  "tagline": "One-line programs for column-shaped data.",
+  "blurb": "AWK has one big idea: a program is a list of patterns and actions, and the language runs the read-split-match loop for you. That makes it the rare language where a useful program fits on one line and a serious one fits on one screen. This course covers the whole of it — fields, patterns, associative arrays, getline — because AWK is small enough to actually finish, and finishing a language is a pleasure most programmers never get.",
+  "level": "no experience needed; a Unix shell helps",
+  "runner": null,
+  "repl": "https://onecompiler.com/awk",
+  "modules": [
+    {
+      "id": "meeting-awk",
+      "title": "Meeting AWK",
+      "summary": "The pattern-action model, fields and records, and the implicit loop AWK runs over your input so you never have to write it.",
+      "lessons": [
+        { "id": "what-awk-is", "title": "What AWK is", "minutes": 7 },
+        { "id": "running-awk-from-the-shell", "title": "Running AWK from the shell", "minutes": 8 },
+        { "id": "the-pattern-action-model", "title": "The pattern-action model", "minutes": 10 },
+        { "id": "fields-and-dollar-signs", "title": "Fields and dollar signs", "minutes": 10 },
+        { "id": "your-first-one-liners", "title": "Your first one-liners", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "records-and-fields",
+      "title": "Records and fields",
+      "summary": "FS, OFS, RS, NF, and NR — the built-in variables that decide how input is carved into records and fields and how output is stitched back together.",
+      "lessons": [
+        { "id": "how-awk-splits-a-line", "title": "How AWK splits a line", "minutes": 10 },
+        { "id": "choosing-a-field-separator", "title": "Choosing a field separator", "minutes": 10 },
+        { "id": "rebuilding-the-record", "title": "Rebuilding the record", "minutes": 10 },
+        { "id": "nr-fnr-and-many-files", "title": "NR, FNR, and many files", "minutes": 10 },
+        { "id": "changing-the-record-separator", "title": "Changing the record separator", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "patterns",
+      "title": "Patterns",
+      "summary": "Regular expressions, BEGIN and END, and range patterns — everything that decides which lines an action fires on.",
+      "lessons": [
+        { "id": "regular-expressions", "title": "Regular expressions", "minutes": 12 },
+        { "id": "matching-with-tilde", "title": "Matching with ~ and !~", "minutes": 10 },
+        { "id": "begin-and-end", "title": "BEGIN and END", "minutes": 10 },
+        { "id": "range-patterns", "title": "Range patterns", "minutes": 8 },
+        { "id": "combining-patterns", "title": "Combining patterns", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "expressions-and-control-flow",
+      "title": "Expressions and control flow",
+      "summary": "Variables that spring into existence on first use, the string-number duality behind AWK's comparison rules, and the C-flavored statements inside actions.",
+      "lessons": [
+        { "id": "variables-without-declarations", "title": "Variables without declarations", "minutes": 8 },
+        { "id": "strings-numbers-and-strnums", "title": "Strings, numbers, and strnums", "minutes": 10 },
+        { "id": "operators-and-concatenation", "title": "Operators and concatenation", "minutes": 10 },
+        { "id": "if-while-and-for", "title": "if, while, and for", "minutes": 10 },
+        { "id": "passing-values-in-with-v", "title": "Passing values in with -v", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "associative-arrays",
+      "title": "Associative arrays",
+      "summary": "AWK's only data structure — arrays indexed by strings — and why it is enough for counting, deduplicating, and joining two files in one pass.",
+      "lessons": [
+        { "id": "arrays-indexed-by-strings", "title": "Arrays indexed by strings", "minutes": 10 },
+        { "id": "counting-and-summing", "title": "Counting and summing", "minutes": 10 },
+        { "id": "the-in-operator-and-delete", "title": "The in operator and delete", "minutes": 8 },
+        { "id": "looping-with-for-in", "title": "Looping with for-in", "minutes": 10 },
+        { "id": "the-nr-fnr-two-file-idiom", "title": "The NR==FNR two-file idiom", "minutes": 12 },
+        { "id": "multidimensional-arrays-and-subsep", "title": "Multidimensional arrays and SUBSEP", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "summary": "printf, the built-in string functions, and user-defined functions — including AWK's odd but workable extra-parameter trick for local variables.",
+      "lessons": [
+        { "id": "printf-and-sprintf", "title": "printf and sprintf", "minutes": 10 },
+        { "id": "substr-index-and-split", "title": "substr, index, and split", "minutes": 12 },
+        { "id": "sub-gsub-and-match", "title": "sub, gsub, and match", "minutes": 12 },
+        { "id": "numeric-functions-and-rand", "title": "Numeric functions and rand", "minutes": 8 },
+        { "id": "writing-your-own-functions", "title": "Writing your own functions", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "talking-to-the-system",
+      "title": "Talking to the system",
+      "summary": "getline in its many disguises, print redirected to files and pipes, and the shebang line that promotes a one-liner to a program.",
+      "lessons": [
+        { "id": "the-many-faces-of-getline", "title": "The many faces of getline", "minutes": 12 },
+        { "id": "redirecting-print-to-files-and-pipes", "title": "Redirecting print to files and pipes", "minutes": 10 },
+        { "id": "system-and-close", "title": "system and close", "minutes": 8 },
+        { "id": "scripts-with-a-shebang", "title": "Scripts with a shebang", "minutes": 8 },
+        { "id": "argv-argc-and-environ", "title": "ARGV, ARGC, and ENVIRON", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "awk-in-the-wild",
+      "title": "AWK in the wild",
+      "summary": "The gawk, mawk, and one-true-awk family, the gawk extensions worth their portability cost, and the tools that lint, profile, and debug a real AWK program.",
+      "lessons": [
+        { "id": "the-awk-family", "title": "The awk family", "minutes": 10 },
+        { "id": "gawk-extensions-worth-knowing", "title": "gawk extensions worth knowing", "minutes": 12 },
+        { "id": "csv-without-tears", "title": "CSV without tears", "minutes": 10 },
+        { "id": "lint-profile-debug", "title": "Lint, profile, debug", "minutes": 10 },
+        { "id": "awk-among-grep-sed-and-cut", "title": "AWK among grep, sed, and cut", "minutes": 8 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

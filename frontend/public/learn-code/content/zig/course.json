@@ -1,0 +1,108 @@
+{
+  "id": "zig",
+  "name": "Zig",
+  "status": "outline",
+  "tagline": "Manual memory management with modern manners.",
+  "blurb": "Zig takes C's job — small, explicit, no runtime — and rewrites the contract with fifty years of hindsight. There is no hidden control flow and no hidden allocation: any function that needs memory asks for an allocator right in its signature. In place of macros and templates you get comptime, ordinary Zig code that runs during compilation. If you want to know exactly what your program does, this language will tell you.",
+  "level": "easier after one other language — C especially",
+  "runner": null,
+  "repl": "https://godbolt.org/",
+  "modules": [
+    {
+      "id": "meeting-zig",
+      "title": "Meeting Zig",
+      "summary": "What Zig keeps from C, what it refuses to inherit, and one binary that compiles, runs, formats, and tests your code.",
+      "lessons": [
+        { "id": "why-zig", "title": "Why Zig", "minutes": 7 },
+        { "id": "installing-the-toolchain", "title": "Installing the toolchain", "minutes": 10 },
+        { "id": "hello-world-and-zig-run", "title": "Hello world and zig run", "minutes": 8 },
+        { "id": "const-var-and-types", "title": "const, var, and primitive types", "minutes": 12 },
+        { "id": "integers-floats-and-casts", "title": "Integers, floats, and explicit casts", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "control-flow-and-functions",
+      "title": "Control flow and functions",
+      "summary": "if and switch return values, loops capture what they iterate, and defer guarantees cleanup — control flow with nothing hidden.",
+      "lessons": [
+        { "id": "if-and-switch-as-expressions", "title": "if and switch as expressions", "minutes": 10 },
+        { "id": "while-and-for-with-captures", "title": "while and for with captures", "minutes": 12 },
+        { "id": "functions", "title": "Functions", "minutes": 10 },
+        { "id": "defer", "title": "defer", "minutes": 8 },
+        { "id": "a-guessing-game", "title": "A guessing game", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "errors-and-optionals",
+      "title": "Errors and optionals",
+      "summary": "Failure is part of the type: error unions and try make errors impossible to ignore, and optionals make null something you unwrap on purpose.",
+      "lessons": [
+        { "id": "error-sets-and-error-unions", "title": "Error sets and error unions", "minutes": 12 },
+        { "id": "try-and-catch", "title": "try and catch", "minutes": 12 },
+        { "id": "errdefer", "title": "errdefer and cleanup on failure", "minutes": 10 },
+        { "id": "optionals-and-orelse", "title": "Optionals and orelse", "minutes": 10 },
+        { "id": "error-return-traces", "title": "Error return traces", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "arrays-slices-and-pointers",
+      "title": "Arrays, slices, and pointers",
+      "summary": "Contiguous memory the Zig way: arrays know their length at compile time, slices carry theirs at runtime, and pointers state exactly how many items they point at.",
+      "lessons": [
+        { "id": "arrays", "title": "Arrays", "minutes": 10 },
+        { "id": "slices", "title": "Slices", "minutes": 12 },
+        { "id": "single-and-many-item-pointers", "title": "Single-item and many-item pointers", "minutes": 12 },
+        { "id": "strings-are-just-bytes", "title": "Strings are just bytes", "minutes": 12 },
+        { "id": "slice-work-with-std-mem", "title": "Slice work with std.mem", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "structs-enums-and-unions",
+      "title": "Structs, enums, and unions",
+      "summary": "Your own types, a switch that must handle every case of them, and the quiet fact that every Zig source file is itself a struct.",
+      "lessons": [
+        { "id": "structs-and-methods", "title": "Structs and methods", "minutes": 12 },
+        { "id": "enums", "title": "Enums", "minutes": 8 },
+        { "id": "tagged-unions", "title": "Tagged unions", "minutes": 12 },
+        { "id": "every-file-is-a-struct", "title": "Every file is a struct", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "allocators-and-memory",
+      "title": "Allocators and memory",
+      "summary": "No garbage collector and no silent malloc: memory arrives through an Allocator you choose, pass explicitly, and answer to when it leaks.",
+      "lessons": [
+        { "id": "why-allocators-are-explicit", "title": "Why allocators are explicit", "minutes": 10 },
+        { "id": "the-allocator-interface", "title": "The Allocator interface", "minutes": 12 },
+        { "id": "general-purpose-arena-fixed-buffer", "title": "General purpose, arena, and fixed buffer", "minutes": 12 },
+        { "id": "arraylist-and-hashmap", "title": "ArrayList and HashMap", "minutes": 12 },
+        { "id": "leaks-and-safety-checks", "title": "Leaks, double frees, and safety checks", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "comptime",
+      "title": "comptime",
+      "summary": "The feature Zig is famous for: ordinary Zig code that runs during compilation, replacing generics, macros, and most code generation in one move.",
+      "lessons": [
+        { "id": "running-code-at-compile-time", "title": "Running code at compile time", "minutes": 12 },
+        { "id": "types-are-values", "title": "Types are values", "minutes": 12 },
+        { "id": "building-a-generic-data-structure", "title": "Building a generic data structure", "minutes": 14 },
+        { "id": "reflection-with-typeinfo", "title": "Reflection with @typeInfo", "minutes": 12 },
+        { "id": "inline-for-and-comptime-interfaces", "title": "inline for and comptime interfaces", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "zig-in-practice",
+      "title": "Zig in practice",
+      "summary": "Tests that live beside the code they check, a build system written in Zig itself, a package manager, and a compiler that cross-compiles C better than most C compilers.",
+      "lessons": [
+        { "id": "testing-with-zig-test", "title": "Testing with zig test", "minutes": 10 },
+        { "id": "build-zig-and-the-build-system", "title": "build.zig and the build system", "minutes": 12 },
+        { "id": "packages-and-build-zig-zon", "title": "Packages and build.zig.zon", "minutes": 10 },
+        { "id": "calling-c-with-cimport", "title": "Calling C with @cImport", "minutes": 12 },
+        { "id": "cross-compilation-and-release-modes", "title": "Cross-compilation and release modes", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

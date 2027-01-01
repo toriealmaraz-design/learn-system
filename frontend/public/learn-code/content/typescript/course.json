@@ -1,0 +1,108 @@
+{
+  "id": "typescript",
+  "name": "TypeScript",
+  "status": "outline",
+  "tagline": "JavaScript with a seatbelt — types catch the crash before it ships.",
+  "blurb": "TypeScript is JavaScript with a type checker reading over your shoulder — it compiles away entirely, leaving the JavaScript you would have written minus the bugs it caught. The type system is structural and inferential: it deduces most types on its own and reasons about shapes the way working JavaScript always has. This course runs from your first annotation to mapped types, conditional types, and the type-level programming serious libraries are built from.",
+  "level": "know JavaScript first — the types are new, the language isn't",
+  "runner": null,
+  "repl": "https://onecompiler.com/typescript",
+  "modules": [
+    {
+      "id": "from-javascript-to-typescript",
+      "title": "From JavaScript to TypeScript",
+      "summary": "Get tsc installed, see your JavaScript carry over unchanged, and learn how much the compiler infers before you annotate anything.",
+      "lessons": [
+        { "id": "what-typescript-adds", "title": "What TypeScript adds", "minutes": 7 },
+        { "id": "the-toolchain", "title": "The toolchain", "minutes": 10 },
+        { "id": "your-first-compile-error", "title": "Your first compile error", "minutes": 8 },
+        { "id": "annotations-and-inference", "title": "Annotations and inference", "minutes": 10 },
+        { "id": "any-unknown-and-strict-mode", "title": "any, unknown, and strict mode", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "everyday-types",
+      "title": "Everyday types",
+      "summary": "The vocabulary for describing values: arrays, tuples, object shapes, unions, and the two ways to give a type a name.",
+      "lessons": [
+        { "id": "arrays-and-tuples", "title": "Arrays and tuples", "minutes": 10 },
+        { "id": "object-types", "title": "Object types and optional properties", "minutes": 10 },
+        { "id": "union-types", "title": "Union types", "minutes": 10 },
+        { "id": "type-aliases-and-interfaces", "title": "Type aliases and interfaces", "minutes": 12 },
+        { "id": "literal-types-and-enums", "title": "Literal types and enums", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "narrowing",
+      "title": "Narrowing",
+      "summary": "The checker follows your if statements — how typeof checks, type predicates, and discriminated unions turn a broad union into exactly the case in hand.",
+      "lessons": [
+        { "id": "narrowing-with-typeof-in-instanceof", "title": "Narrowing with typeof, in, and instanceof", "minutes": 12 },
+        { "id": "type-predicates", "title": "Type predicates", "minutes": 10 },
+        { "id": "discriminated-unions", "title": "Discriminated unions", "minutes": 12 },
+        { "id": "never-and-exhaustiveness", "title": "never and exhaustiveness checking", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "typing-functions",
+      "title": "Typing functions",
+      "summary": "Parameters, return types, overloads, Promise-typed async, and the contextual typing that keeps callbacks annotation-free.",
+      "lessons": [
+        { "id": "parameters-and-return-types", "title": "Parameters and return types", "minutes": 12 },
+        { "id": "contextual-typing-and-callbacks", "title": "Contextual typing and callbacks", "minutes": 10 },
+        { "id": "function-overloads", "title": "Function overloads", "minutes": 10 },
+        { "id": "void-this-and-async", "title": "void, this, and typing async functions", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "structural-typing",
+      "title": "Objects, classes, and structural typing",
+      "summary": "TypeScript compares shapes, not names — what that means for assignability, intersections, index signatures, and classes.",
+      "lessons": [
+        { "id": "structural-typing", "title": "Structural typing", "minutes": 10 },
+        { "id": "intersections-and-extension", "title": "Intersections and interface extension", "minutes": 10 },
+        { "id": "index-signatures", "title": "Index signatures", "minutes": 8 },
+        { "id": "classes-and-access-modifiers", "title": "Classes and access modifiers", "minutes": 12 },
+        { "id": "abstract-classes-and-implements", "title": "Abstract classes and implements", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "generics",
+      "title": "Generics",
+      "summary": "Types that take parameters, so one function can be safe over many shapes without surrendering to any.",
+      "lessons": [
+        { "id": "generic-functions", "title": "Generic functions", "minutes": 12 },
+        { "id": "generic-constraints", "title": "Generic constraints", "minutes": 10 },
+        { "id": "generic-interfaces-and-classes", "title": "Generic interfaces and classes", "minutes": 10 },
+        { "id": "keyof-and-typeof", "title": "keyof and typeof", "minutes": 10 },
+        { "id": "project-typed-event-emitter", "title": "Project: a typed event emitter", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "the-type-level-toolkit",
+      "title": "The type-level toolkit",
+      "summary": "The machinery libraries are built from: mapped types, conditional types, template literal types, and the utility types the compiler ships with.",
+      "lessons": [
+        { "id": "indexed-access-types", "title": "Indexed access types", "minutes": 8 },
+        { "id": "mapped-types", "title": "Mapped types", "minutes": 12 },
+        { "id": "conditional-types-and-infer", "title": "Conditional types and infer", "minutes": 14 },
+        { "id": "template-literal-types", "title": "Template literal types", "minutes": 10 },
+        { "id": "utility-types", "title": "The built-in utility types", "minutes": 10 },
+        { "id": "const-assertions-and-satisfies", "title": "const assertions and satisfies", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "typescript-in-practice",
+      "title": "TypeScript in practice",
+      "summary": "Working like the ecosystem does: tsconfig, declaration files and DefinitelyTyped, validating where the types run out, tests, and React.",
+      "lessons": [
+        { "id": "configuring-tsconfig", "title": "Configuring tsconfig", "minutes": 10 },
+        { "id": "declaration-files", "title": "Declaration files and DefinitelyTyped", "minutes": 10 },
+        { "id": "validating-at-runtime", "title": "Validating at runtime", "minutes": 10 },
+        { "id": "testing-with-vitest", "title": "Testing with Vitest", "minutes": 10 },
+        { "id": "typescript-with-react", "title": "TypeScript with React", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to Go Next", "minutes": 8 }
+      ]
+    }
+  ]
+}

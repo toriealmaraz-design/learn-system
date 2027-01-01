@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 40 — Chat Quest</title>
+<style>
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.16) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(167,139,250,.14) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:980px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 320px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}.bd{padding:14px}
+.chat{height:520px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);overflow:auto;padding:12px;display:grid;gap:10px}
+.bub{max-width:78%;padding:10px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06)}
+.me{justify-self:end;background:rgba(96,165,250,.14)}
+.bot{justify-self:start;background:rgba(167,139,250,.12)}
+small{display:block;color:var(--mut);margin-top:6px}
+.row{display:flex;gap:10px;margin-top:12px}
+input,button{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);
+color:var(--ink);font-weight:900}
+input{flex:1;background:rgba(0,0,0,.25);font-weight:700}
+button{cursor:pointer}button:hover{filter:brightness(1.08)}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+.k{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+</style></head><body>
+<header><div style="max-width:980px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 40 — Chat Quest</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">A branching-dialog mini game. Choose how to respond to win the quest.</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>Conversation</strong></div>
+    <div class="bd">
+      <div id="chat" class="chat" aria-label="Chat messages"></div>
+      <div class="row">
+        <input id="inp" placeholder="Type: help, map, trade, joke, or goodbye"/>
+        <button id="send">Send</button>
+      </div>
+      <p id="msg" class="note" aria-live="polite">Goal: collect 3 “clues” from the bot.</p>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>Conversation state + branching logic.</li>
+        <li>Rendering messages (append + scroll).</li>
+        <li>Command parsing + game win conditions.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const chat=document.getElementById("chat");
+  const inp=document.getElementById("inp");
+  const msg=document.getElementById("msg");
+
+  const state={ clues:new Set(), ended:false };
+
+  function addBubble(who,text,meta=""){
+    const d=document.createElement("div");
+    d.className="bub "+(who==="me"?"me":"bot");
+    d.textContent=text;
+    if(meta){
+      const s=document.createElement("small");
+      s.textContent=meta;
+      d.appendChild(s);
+    }
+    chat.appendChild(d);
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  function botReply(cmd){
+    if(state.ended) return;
+    const c=cmd.toLowerCase().trim();
+
+    if(c==="help"){
+      state.clues.add("help");
+      addBubble("bot","You can ask about: map, trade, joke, or goodbye.","Clue gained: help");
+    } else if(c==="map"){
+      state.clues.add("map");
+      addBubble("bot","The vault is north of the glowing river. Follow the blue stones.","Clue gained: map");
+    } else if(c==="trade"){
+      state.clues.add("trade");
+      addBubble("bot","Trade rule: offer something specific, then ask one clear question.","Clue gained: trade");
+    } else if(c==="joke"){
+      addBubble("bot","Why did the DOM element break up? Too many changes without commit.");
+    } else if(c==="goodbye"){
+      state.ended=true;
+      addBubble("bot","Safe travels, coder.");
+    } else {
+      addBubble("bot","I didn't recognize that. Try: help, map, trade, joke, goodbye.");
+    }
+
+    const n=state.clues.size;
+    if(n>=3 && !state.ended){
+      msg.textContent="You collected 3 clues — Quest complete! Type goodbye to finish.";
+    } else {
+      msg.textContent=`Clues: ${n}/3`;
+    }
+  }
+
+  function send(){
+    const t=inp.value.trim();
+    if(!t) return;
+    inp.value="";
+    addBubble("me", t);
+    // simulate thinking
+    setTimeout(()=>botReply(t), 260);
+  }
+
+  document.getElementById("send").addEventListener("click", send);
+  inp.addEventListener("keydown",(e)=>{ if(e.key==="Enter") send(); });
+
+  addBubble("bot","Welcome to Chat Quest. Ask for help to begin.","Try: help");
+  msg.textContent="Clues: 0/3";
+})();
+</script>
+</body></html>

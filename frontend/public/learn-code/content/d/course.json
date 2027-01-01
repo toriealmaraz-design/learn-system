@@ -1,0 +1,108 @@
+{
+  "id": "d",
+  "name": "D",
+  "status": "outline",
+  "tagline": "What C++ might look like with a fresh start.",
+  "blurb": "D asks what C++ would look like if it were designed once, on purpose. You keep native compilation and full low-level control, but gain modules instead of headers, garbage collection you can opt out of, unit tests as a language keyword, and templates you can actually read. It never conquered the mainstream, which makes it a quietly excellent teacher: many ideas the big languages adopted later, D tried first.",
+  "level": "easier after one other language, ideally C or C++",
+  "runner": null,
+  "repl": "https://godbolt.org/",
+  "modules": [
+    {
+      "id": "meeting-d",
+      "title": "Meeting D",
+      "summary": "Where D came from, how the dmd and ldc compilers and the dub package manager fit together, and first programs run as scripts with rdmd.",
+      "lessons": [
+        { "id": "why-d", "title": "Why D", "minutes": 7 },
+        { "id": "compilers-and-dub", "title": "Compilers and dub", "minutes": 10 },
+        { "id": "hello-world-with-rdmd", "title": "Hello, World with rdmd", "minutes": 8 },
+        { "id": "variables-types-and-auto", "title": "Variables, Types, and auto", "minutes": 10 },
+        { "id": "writeln-and-formatted-output", "title": "writeln and Formatted Output", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "flow-and-functions",
+      "title": "Flow and Functions",
+      "summary": "The familiar control structures plus D's own touches — final switch that refuses to miss a case, foreach over almost anything, and the uniform function call syntax that turns nested calls into pipelines.",
+      "lessons": [
+        { "id": "operators-and-conditionals", "title": "Operators and Conditionals", "minutes": 10 },
+        { "id": "loops-and-foreach", "title": "Loops and foreach", "minutes": 10 },
+        { "id": "switch-and-final-switch", "title": "switch and final switch", "minutes": 8 },
+        { "id": "functions", "title": "Functions", "minutes": 10 },
+        { "id": "uniform-function-call-syntax", "title": "Uniform Function Call Syntax", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "arrays-slices-and-strings",
+      "title": "Arrays, Slices, and Strings",
+      "summary": "Slices are D's signature data structure — cheap views into memory that make dynamic arrays, strings, and associative arrays feel effortless without hiding what they cost.",
+      "lessons": [
+        { "id": "static-and-dynamic-arrays", "title": "Static and Dynamic Arrays", "minutes": 10 },
+        { "id": "slices", "title": "Slices", "minutes": 12 },
+        { "id": "associative-arrays", "title": "Associative Arrays", "minutes": 10 },
+        { "id": "strings-and-utf", "title": "Strings and UTF", "minutes": 12 },
+        { "id": "array-operations-and-std-array", "title": "Array Operations and std.array", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "structs-classes-and-memory",
+      "title": "Structs, Classes, and Memory",
+      "summary": "Structs are values, classes are references, const is transitive, and the garbage collector is standard but optional — the memory model that most separates D from C++.",
+      "lessons": [
+        { "id": "structs-are-values", "title": "Structs Are Values", "minutes": 10 },
+        { "id": "classes-and-interfaces", "title": "Classes and Interfaces", "minutes": 12 },
+        { "id": "operator-overloading-and-alias-this", "title": "Operator Overloading and alias this", "minutes": 12 },
+        { "id": "const-and-immutable", "title": "const and immutable", "minutes": 12 },
+        { "id": "the-garbage-collector-and-nogc", "title": "The Garbage Collector and @nogc", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "ranges-and-algorithms",
+      "title": "Ranges and Algorithms",
+      "summary": "Phobos is built on ranges — lazy, composable views of sequences that let std.algorithm chain map, filter, and reduce without allocating a single intermediate array.",
+      "lessons": [
+        { "id": "the-range-idea", "title": "The Range Idea", "minutes": 10 },
+        { "id": "pipelines-with-std-algorithm", "title": "Pipelines with std.algorithm", "minutes": 12 },
+        { "id": "lazy-sequences-with-std-range", "title": "Lazy Sequences with std.range", "minutes": 10 },
+        { "id": "writing-your-own-range", "title": "Writing Your Own Range", "minutes": 12 },
+        { "id": "building-a-text-pipeline", "title": "Building a Text Pipeline", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "compile-time-d",
+      "title": "Compile-Time D",
+      "summary": "Templates without the C++ scar tissue, then the parts C++ still can't follow — static if, functions that run at compile time, string mixins that generate code, and introspection with __traits.",
+      "lessons": [
+        { "id": "templates", "title": "Templates", "minutes": 12 },
+        { "id": "static-if-and-template-constraints", "title": "static if and Template Constraints", "minutes": 12 },
+        { "id": "compile-time-function-evaluation", "title": "Compile-Time Function Evaluation", "minutes": 12 },
+        { "id": "string-mixins-and-template-mixins", "title": "String Mixins and Template Mixins", "minutes": 12 },
+        { "id": "introspection-with-traits", "title": "Introspection with __traits", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "correctness-built-in",
+      "title": "Correctness Built In",
+      "summary": "unittest is a keyword, contracts are language syntax, and @safe is checked by the compiler — D ships its testing and safety story in the box rather than in a framework.",
+      "lessons": [
+        { "id": "unittest-blocks", "title": "unittest Blocks", "minutes": 10 },
+        { "id": "contracts-and-invariants", "title": "Contracts and Invariants", "minutes": 12 },
+        { "id": "safe-trusted-system", "title": "@safe, @trusted, @system", "minutes": 12 },
+        { "id": "pure-nothrow-and-friends", "title": "pure, nothrow, and Friends", "minutes": 10 },
+        { "id": "exceptions-and-scope-guards", "title": "Exceptions and Scope Guards", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "d-in-the-world",
+      "title": "D in the World",
+      "summary": "Concurrency by message passing, C libraries called without wrappers, betterC for bare metal, and vibe.d — the async web framework the ecosystem is proudest of.",
+      "lessons": [
+        { "id": "message-passing-with-std-concurrency", "title": "Message Passing with std.concurrency", "minutes": 12 },
+        { "id": "data-parallelism-with-std-parallelism", "title": "Data Parallelism with std.parallelism", "minutes": 10 },
+        { "id": "c-interop-and-betterc", "title": "C Interop and betterC", "minutes": 12 },
+        { "id": "a-web-service-with-vibe-d", "title": "A Web Service with vibe.d", "minutes": 14 },
+        { "id": "where-to-go-next", "title": "Where to Go Next", "minutes": 8 }
+      ]
+    }
+  ]
+}

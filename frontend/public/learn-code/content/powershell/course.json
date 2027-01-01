@@ -1,0 +1,108 @@
+{
+  "id": "powershell",
+  "name": "PowerShell",
+  "status": "outline",
+  "tagline": "A shell where output is objects, not text.",
+  "blurb": "Most shells hand you text and leave you to carve it up with regex. PowerShell hands you objects — processes with properties, services with methods — and a pipeline that composes them, so the skills you learn on one cmdlet work on ten thousand others. Learn it and Windows stops being a wall of dialog boxes and becomes something you can query, script, and automate end to end; since PowerShell 7 the same shell runs on Linux and macOS too.",
+  "level": "no experience needed — comfort with Windows helps",
+  "runner": null,
+  "repl": null,
+  "modules": [
+    {
+      "id": "meeting-the-shell",
+      "title": "Meeting the shell",
+      "summary": "Get PowerShell 7 running, read the verb-noun grammar that makes ten thousand cmdlets guessable, and learn to ask the shell itself what it can do.",
+      "lessons": [
+        { "id": "what-powershell-is", "title": "What PowerShell is", "minutes": 7 },
+        { "id": "installing-powershell-7", "title": "Installing PowerShell 7", "minutes": 8 },
+        { "id": "verbs-nouns-and-cmdlets", "title": "Verbs, nouns, and cmdlets", "minutes": 10 },
+        { "id": "getting-help", "title": "Getting help from the shell", "minutes": 10 },
+        { "id": "aliases-and-native-commands", "title": "Aliases and native commands", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "the-object-pipeline",
+      "title": "The object pipeline",
+      "summary": "The idea the whole language stands on: cmdlets pass .NET objects down the pipeline, and Get-Member tells you exactly what you are holding.",
+      "lessons": [
+        { "id": "everything-is-an-object", "title": "Everything is an object", "minutes": 12 },
+        { "id": "select-object-and-sort-object", "title": "Select-Object and Sort-Object", "minutes": 10 },
+        { "id": "filtering-with-where-object", "title": "Filtering with Where-Object", "minutes": 10 },
+        { "id": "foreach-group-and-measure", "title": "ForEach-Object, Group-Object, Measure-Object", "minutes": 12 },
+        { "id": "filter-left-format-right", "title": "Filter left, format right", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "variables-types-and-operators",
+      "title": "Variables, types, and operators",
+      "summary": "Variables that hold real .NET types, arrays and hashtables for gathering them, the dash-prefixed operators like -match and -contains, and PSCustomObject for shaping output of your own.",
+      "lessons": [
+        { "id": "variables-and-net-types", "title": "Variables and .NET types", "minutes": 10 },
+        { "id": "strings-and-here-strings", "title": "Strings, interpolation, and here-strings", "minutes": 10 },
+        { "id": "arrays-and-hashtables", "title": "Arrays and hashtables", "minutes": 12 },
+        { "id": "operators-with-a-dash", "title": "Operators that start with a dash", "minutes": 10 },
+        { "id": "building-pscustomobjects", "title": "Building objects with PSCustomObject", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "scripts-and-flow-control",
+      "title": "Scripts and flow control",
+      "summary": "From one-liners to .ps1 files: branching, PowerShell's unusually capable switch, the loop keywords, and the execution policy standing between you and your first script.",
+      "lessons": [
+        { "id": "if-elseif-else", "title": "if, elseif, else", "minutes": 8 },
+        { "id": "switch-wildcards-and-regex", "title": "switch, wildcards, and regex", "minutes": 10 },
+        { "id": "loops", "title": "foreach, while, and do loops", "minutes": 10 },
+        { "id": "execution-policy-and-first-script", "title": "Execution policy and your first script", "minutes": 10 },
+        { "id": "your-profile", "title": "Your profile and the prompt", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "providers-files-and-data",
+      "title": "Providers, files, and data",
+      "summary": "One navigation model for many stores — the filesystem, the registry, and environment variables are all just drives — plus CSV, JSON, and REST APIs without writing a parser.",
+      "lessons": [
+        { "id": "psdrives-and-providers", "title": "PSDrives and providers", "minutes": 10 },
+        { "id": "files-and-folders", "title": "Files and folders", "minutes": 10 },
+        { "id": "the-registry-as-a-file-system", "title": "The registry as a file system", "minutes": 10 },
+        { "id": "csv-and-json", "title": "CSV and JSON", "minutes": 12 },
+        { "id": "rest-with-invoke-restmethod", "title": "REST APIs with Invoke-RestMethod", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "functions-and-modules",
+      "title": "Functions and modules",
+      "summary": "Turning one-liners into tools: advanced functions that behave like real cmdlets, parameter validation, pipeline input, splatting, and shipping the result as a module on the PowerShell Gallery.",
+      "lessons": [
+        { "id": "writing-functions", "title": "Writing functions", "minutes": 10 },
+        { "id": "cmdletbinding-and-parameters", "title": "CmdletBinding and parameter attributes", "minutes": 12 },
+        { "id": "accepting-pipeline-input", "title": "Accepting pipeline input", "minutes": 12 },
+        { "id": "splatting", "title": "Splatting", "minutes": 8 },
+        { "id": "whatif-and-shouldprocess", "title": "-WhatIf, -Confirm, and ShouldProcess", "minutes": 10 },
+        { "id": "modules-and-the-gallery", "title": "Modules and the PowerShell Gallery", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "errors-debugging-and-testing",
+      "title": "Errors, debugging, and testing",
+      "summary": "PowerShell's two kinds of errors and how to catch each, the VS Code debugger, and Pester — the framework that made infrastructure code testable.",
+      "lessons": [
+        { "id": "two-kinds-of-errors", "title": "Terminating and non-terminating errors", "minutes": 10 },
+        { "id": "try-catch-finally", "title": "try, catch, finally", "minutes": 10 },
+        { "id": "debugging-in-vs-code", "title": "Debugging in VS Code", "minutes": 10 },
+        { "id": "testing-with-pester", "title": "Testing with Pester", "minutes": 14 },
+        { "id": "psscriptanalyzer-and-style", "title": "PSScriptAnalyzer and community style", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "administering-at-scale",
+      "title": "Administering at scale",
+      "summary": "The payoff: run one Invoke-Command against a hundred machines, query hardware and OS state through CIM, and parallelize the slow parts with jobs.",
+      "lessons": [
+        { "id": "remoting-with-invoke-command", "title": "Remoting with Invoke-Command", "minutes": 12 },
+        { "id": "cim-and-wmi", "title": "CIM, WMI, and the state of a machine", "minutes": 10 },
+        { "id": "jobs-and-parallel-pipelines", "title": "Jobs and parallel pipelines", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

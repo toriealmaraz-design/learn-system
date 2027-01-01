@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Age of Gaia — an Age of Empires demake (one file, offline)</title>
+<meta name="description" content="A tiny one-file real-time strategy game in the spirit of Age of Empires: gather, build, age up (Dark → Feudal → Castle), and survive five waves. No internet, no install.">
+<style>
+  :root{ --ink:#0b0c0e; --paper:#e8e2d2; --dim:#8b8578; --gold:#e3b341; --green:#6fbf5a; --wood:#a9743d; --red:#e05a4f; --blue:#5aa0e0; --line:#2a2c30; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:var(--ink);color:var(--paper);font-family:"SF Mono","JetBrains Mono",ui-monospace,monospace;overflow:hidden}
+  #wrap{position:fixed;inset:0;display:flex;flex-direction:column}
+  #hud{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;background:#0e1014}
+  #hud .res b{color:var(--gold)} #hud .age b{color:var(--green)} #hud .wave b{color:var(--red)} #hud .hp b{color:var(--blue)}
+  #hud .grow{flex:1}
+  #stage{flex:1;position:relative}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:#0c1410}
+  #bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px;background:rgba(10,12,16,.86);border-top:1px solid var(--line)}
+  .btn{cursor:pointer;user-select:none;border:1px solid #3a3c42;color:var(--paper);background:#14161a;padding:7px 11px;border-radius:6px;font:inherit;font-size:12px}
+  .btn:hover{border-color:var(--gold)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn small{color:var(--dim)}
+  #msg{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);text-align:center;font-size:20px;line-height:1.6;pointer-events:none;text-shadow:0 2px 18px #000}
+  #msg b{color:var(--gold)}
+  #sig{position:absolute;right:12px;top:10px;font-size:10.5px;color:#5c5b55;text-align:right;line-height:1.6;pointer-events:none}
+  #sig a{pointer-events:auto}
+  #sig .sga{color:#ff8fc0}
+  a{color:var(--blue)}
+  @media (max-width:640px){ #sig{display:none} #hud{font-size:11px;gap:9px} }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="hud">
+    <span class="res"><span id="l-food">🌾 food</span> <b id="r-food">150</b></span>
+    <span class="res"><span id="l-wood">🪵 wood</span> <b id="r-wood">150</b></span>
+    <span class="res"><span id="l-gold">🪙 gold</span> <b id="r-gold">50</b></span>
+    <span class="age">age <b id="age">Dark</b></span>
+    <span class="wave">wave <b id="wave">0/5</b></span>
+    <span class="hp"><span id="l-town">town</span> <b id="tc">500</b></span>
+    <span class="res">pop <b id="pop">3/10</b></span>
+    <span class="grow"></span>
+    <span style="color:var(--dim)" id="hint">click a tree / berry / gold to send a villager · ♪ for music</span>
+  </div>
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="msg"></div>
+    <div id="sig">Age of Gaia · an Age of Empires demake<br>for <b style="color:#a9987d">David</b> (the Netherlands) — curious mind, thank you<br>soundtrack · King Gizzard — <i>Gaia</i> · Angine de Poitrine (Live on KEXP)<br>more music → <a href="https://music.vaked.dev" target="_blank" rel="noopener">music.vaked.dev</a><br>one file · offline · <span class="sga">fine touch from within</span> · 0 + 1<br><span id="sig-lore" style="color:#c9b06a"></span></div>
+    <div id="bar">
+      <button class="btn" data-a="villager">train villager <small>50🌾</small></button>
+      <button class="btn" data-a="militia">train militia <small>60🌾 20🪙</small></button>
+      <button class="btn" data-a="house">build house <small>30🪵 +5 pop</small></button>
+      <button class="btn" data-a="ageup" id="ageup">age up → Feudal <small>300🌾 100🪵</small></button>
+      <button class="btn" data-a="samurai" id="samurai">⚔ samurai layer: off</button>
+      <button class="btn" data-a="music" id="music">♪ music on</button>
+      <button class="btn" data-a="restart" id="restart" style="display:none">play again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, DPR = 1;
+  let terrain = null, blobSprite = null, stars = [], embers = [], blobs = [];
+
+  function buildTerrain(){
+    terrain = document.createElement('canvas');
+    terrain.width = Math.max(1, Math.round(W * DPR)); terrain.height = Math.max(1, Math.round(H * DPR));
+    const g = terrain.getContext('2d'); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const grd = g.createLinearGradient(0, 0, 0, H);
+    grd.addColorStop(0, '#0f2016'); grd.addColorStop(0.55, '#0d1a12'); grd.addColorStop(1, '#0a140e');
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(120,220,150,.05)'; g.lineWidth = 1;
+    for (let x = 0; x <= W; x += 48){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+    for (let y = 0; y <= H; y += 48){ g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+    for (let i = 0; i < Math.round(W * H / 2600); i++){
+      g.fillStyle = 'rgba(180,240,190,' + (0.02 + Math.random() * 0.05) + ')';
+      g.fillRect(Math.random() * W, Math.random() * H, 1.5, 1.5);
+    }
+    const vg = g.createRadialGradient(W * 0.5, H * 0.42, Math.min(W, H) * 0.2, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.5)');
+    g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  }
+  function buildBlob(){
+    blobSprite = document.createElement('canvas'); blobSprite.width = blobSprite.height = 256;
+    const g = blobSprite.getContext('2d');
+    const rg = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    rg.addColorStop(0, 'rgba(120,255,180,0.55)'); rg.addColorStop(0.4, 'rgba(60,200,160,0.18)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, 256, 256);
+  }
+  function buildParticles(){
+    stars = Array.from({ length: Math.min(160, Math.round(W * H / 9000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, z: 0.2 + Math.random() * 0.8, tw: Math.random() * 6.28 }));
+    embers = Array.from({ length: Math.min(44, Math.round(W / 40)) }, () => ({ x: Math.random() * W, y: Math.random() * H, vy: 6 + Math.random() * 16, r: 0.8 + Math.random() * 1.6, a: 0.1 + Math.random() * 0.28 }));
+    blobs = Array.from({ length: 3 }, (_, i) => ({ x: W * (0.2 + i * 0.3), y: H * (0.3 + (i % 2) * 0.3), r: 150 + Math.random() * 120, vx: 6 + i * 3, vy: 4 - i * 2, a: 0.15 - i * 0.03 }));
+  }
+  function resize(){
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    buildTerrain(); buildBlob(); buildParticles();
+  }
+  addEventListener('resize', resize);
+
+  function bgTick(dt){
+    for (const s of stars){ s.x -= 3 * s.z * dt; if (s.x < 0) s.x += W; }
+    for (const e of embers){ e.y -= e.vy * dt; if (e.y < -2){ e.y = H + 2; e.x = Math.random() * W; } }
+    for (const b of blobs){
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      if (b.x < -b.r) b.x = W + b.r; if (b.x > W + b.r) b.x = -b.r;
+      if (b.y < -b.r) b.y = H + b.r; if (b.y > H + b.r) b.y = -b.r;
+    }
+  }
+
+  const RATE = 4;                 // villager gather / s at base
+  const AGES = ['Dark', 'Feudal', 'Castle'];
+  const NAMES = ['food', 'wood', 'gold'];
+  const $ = id => document.getElementById(id);
+
+  // ---- procedural music (no samples) · starts on first gesture ----
+  let actx = null, master = null, arpTimer = null, musicOn = true;
+  const SCALE = [0, 3, 5, 7, 10, 12, 15, 14];
+  const midi = n => 220 * Math.pow(2, n / 12);
+  function startMusic(){
+    if (actx){ if (actx.state === 'suspended') actx.resume(); return; }
+    try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+    master = actx.createGain(); master.gain.value = musicOn ? 0.15 : 0; master.connect(actx.destination);
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; lp.Q.value = 3; lp.connect(master);
+    [[-7, 'triangle', 0.5, 0.2], [0, 'sawtooth', 1.005, 0.1]].forEach(([semi, type, det, lvl]) => {
+      const o = actx.createOscillator(); o.type = type; o.frequency.value = midi(semi) * det;
+      const g = actx.createGain(); g.gain.value = lvl; o.connect(g); g.connect(lp); o.start();
+    });
+    const lfo = actx.createOscillator(); lfo.frequency.value = 0.07;
+    const lg = actx.createGain(); lg.gain.value = 240; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+    let step = 0;
+    arpTimer = setInterval(() => {
+      if (!musicOn) return;
+      const base = (step % 16 < 8) ? 0 : -3;
+      const note = SCALE[(step * 3) % SCALE.length] + base + 3;
+      const t = actx.currentTime;
+      const o = actx.createOscillator(); o.type = 'triangle'; o.frequency.value = midi(note) * 2;
+      const g = actx.createGain();
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.08, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0006, t + 0.9);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 1.0);
+      step++;
+    }, 300);
+  }
+  function toggleMusic(){
+    musicOn = !musicOn;
+    if (master) master.gain.value = musicOn ? 0.15 : 0;
+    const b = $('music'); if (b) b.innerHTML = musicOn ? '♪ music on' : '♪ music off';
+    startMusic();
+  }
+
+  let S;
+  let SAMURAI = false;
+  const SENGOKU = ['Sengoku', 'Azuchi\u2013Momoyama', 'Edo'];
+  const ageName = i => ((SAMURAI ? SENGOKU : AGES)[i] || '');
+  const th = () => SAMURAI
+    ? { food: '🍚 rice', wood: '🪵 timber', gold: '🪙 koku', villager: 'ashigaru', militia: 'samurai', town: 'castle' }
+    : { food: '🌾 food', wood: '🪵 wood', gold: '🪙 gold', villager: 'villager', militia: 'militia', town: 'town' };
+  function reset(){
+    S = {
+      res: { food: 250, wood: 250, gold: 100 },
+      age: 0, wave: 0, nextWave: 30, over: null,
+      pop: 0, popCap: 12,
+      tc: { x: W * 0.16, y: H * 0.6, hp: 700, max: 700, r: 30 },
+      nodes: [], villagers: [], militia: [], enemies: [],
+      sel: null, toasts: [], t: 0, patience: 0, _zen: false
+    };
+    const kinds = [['food', W*0.42, H*0.28], ['food', W*0.36, H*0.72], ['wood', W*0.62, H*0.25],
+                   ['wood', W*0.70, H*0.58], ['wood', W*0.66, H*0.82], ['gold', W*0.86, H*0.44], ['gold', W*0.30, H*0.16]];
+    S.nodes = kinds.map(([type, x, y]) => ({ type, x, y, amount: 320, r: 14 }));
+    for (let i = 0; i < 3; i++) S.villagers.push(villager(S.tc.x + 46 + i * 18, S.tc.y + 40));
+    recompute();
+  }
+  function villager(x, y){ return { x, y, tx: x, ty: y, node: null, hp: 20, r: 8 }; }
+  function militiaU(x, y){ return { x, y, hp: 55 + S.age * 14, r: 9, atk: 9 + S.age * 2, cool: 0 }; }
+  function enemy(x, y, hp){ return { x, y, hp: hp + S.wave * 2, r: 9, atk: 4 + S.wave * 0.8, cool: 0 }; }
+
+  function recompute(){
+    S.pop = S.villagers.length + S.militia.length;
+    const t = th();
+    $('l-food').textContent = t.food; $('l-wood').textContent = t.wood; $('l-gold').textContent = t.gold;
+    $('r-food').textContent = Math.floor(S.res.food);
+    $('r-wood').textContent = Math.floor(S.res.wood);
+    $('r-gold').textContent = Math.floor(S.res.gold);
+    $('age').textContent = ageName(S.age);
+    $('wave').textContent = S.wave + '/5';
+    $('l-town').textContent = t.town;
+    $('tc').textContent = Math.max(0, Math.round(S.tc.hp));
+    $('pop').textContent = S.pop + '/' + S.popCap;
+    const sl = $('sig-lore');
+    if (sl) sl.textContent = SAMURAI ? '"Life is like unto a long journey with a heavy burden." \u2014 the Great Unifier' : '';
+    const au = $('ageup');
+    if (S.age >= 2) { au.disabled = true; au.innerHTML = 'max age reached'; }
+    else {
+      const need = S.age === 0 ? [300, 100, 0] : [600, 0, 400];
+      au.innerHTML = 'age up → ' + ageName(S.age + 1) + ' <small>' + need[0] + '🌾 ' + (need[2] ? need[2] + '🪙' : need[1] + '🪵') + '</small>';
+      au.disabled = S.res.food < need[0] || S.res.wood < need[1] || S.res.gold < need[2];
+    }
+  }
+  function toast(text){ S.toasts.push({ text, life: 2.2, y: 0 }); }
+
+  function act(a){
+    if (a === 'music'){ toggleMusic(); return; }
+    if (a === 'samurai'){ SAMURAI = !SAMURAI; const sb = $('samurai'); sb.innerHTML = '⚔ samurai layer: ' + (SAMURAI ? 'on' : 'off'); sb.classList.toggle('on', SAMURAI); toast(SAMURAI ? 'the samurai layer \u2014 patience is the root of quietness' : 'the samurai layer, off'); recompute(); return; }
+    if (S.over) { if (a === 'restart'){ reset(); $('restart').style.display = 'none'; $('msg').innerHTML=''; } return; }
+    if (a === 'villager'){
+      if (S.res.food < 50 || S.pop >= S.popCap) return toast('need 50 food & pop room');
+      S.res.food -= 50; S.villagers.push(villager(S.tc.x + 40, S.tc.y + 40));
+    } else if (a === 'militia'){
+      if (S.res.food < 60 || S.res.gold < 20 || S.pop >= S.popCap) return toast('need 60 food, 20 gold & pop room');
+      S.res.food -= 60; S.res.gold -= 20; S.militia.push(militiaU(S.tc.x + 60, S.tc.y - 30));
+    } else if (a === 'house'){
+      if (S.res.wood < 30) return toast('need 30 wood');
+      S.res.wood -= 30; S.popCap += 5;
+    } else if (a === 'ageup'){
+      const need = S.age === 0 ? { food: 300, wood: 100, gold: 0 } : { food: 600, wood: 0, gold: 400 };
+      if (S.res.food < need.food || S.res.wood < need.wood || S.res.gold < need.gold) return toast('not enough resources');
+      S.res.food -= need.food; S.res.wood -= need.wood; S.res.gold -= need.gold; S.age++;
+      toast('welcome to the ' + ageName(S.age) + (SAMURAI ? ' era' : ' age'));
+    }
+    recompute();
+  }
+  document.getElementById('bar').addEventListener('click', e => {
+    const b = e.target.closest('.btn'); if (!b) return; act(b.dataset.a);
+  });
+
+  cv.addEventListener('click', e => {
+    startMusic();
+    const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    // nearest node?
+    let node = null, nd = 24;
+    for (const n of S.nodes){ if (n.amount <= 0) continue; const d = Math.hypot(n.x - mx, n.y - my); if (d < nd){ nd = d; node = n; } }
+    if (node){
+      const idle = S.villagers.filter(v => !v.node).sort((a, b) => Math.hypot(a.x - mx, a.y - my) - Math.hypot(b.x - mx, b.y - my))[0]
+                 || S.villagers.sort((a, b) => Math.hypot(a.x - mx, a.y - my) - Math.hypot(b.x - mx, b.y - my))[0];
+      if (idle){ idle.node = node; toast('→ ' + node.type); }
+      return;
+    }
+    // select a villager?
+    let pick = null, pd = 20;
+    for (const v of S.villagers){ const d = Math.hypot(v.x - mx, v.y - my); if (d < pd){ pd = d; pick = v; } }
+    S.sel = pick;
+  });
+
+  function step(dt){
+    if (S.over) return;
+    S.t += dt;
+    const rateMul = 1 + S.age * 0.25;
+
+    // villagers gather
+    for (const v of S.villagers){
+      if (v.node){
+        const n = v.node;
+        const d = Math.hypot(n.x - v.x, n.y - v.y);
+        if (d > 16){ const s = 70 * dt; v.x += (n.x - v.x) / d * s; v.y += (n.y - v.y) / d * s; }
+        else {
+          const g = RATE * rateMul * dt;
+          const take = Math.min(g, n.amount);
+          n.amount -= take;
+          if (n.type === 'wood') S.res.wood += take;
+          else if (n.type === 'food') S.res.food += take;
+          else S.res.gold += take;
+          if (n.amount <= 0) v.node = null;
+        }
+      }
+    }
+
+    // ally militia seek enemies
+    for (const m of S.militia){
+      m.cool = Math.max(0, m.cool - dt);
+      let tgt = null, td = 1e9;
+      for (const e of S.enemies){ const d = Math.hypot(e.x - m.x, e.y - m.y); if (d < td){ td = d; tgt = e; } }
+      if (tgt){
+        if (td > m.r + tgt.r + 16){ const s = 74 * dt; m.x += (tgt.x - m.x) / td * s; m.y += (tgt.y - m.y) / td * s; }
+        else if (m.cool <= 0){ tgt.hp -= m.atk; m.cool = 0.6; }
+      } else {
+        const d = Math.hypot(S.tc.x - m.x, S.tc.y - m.y);
+        if (d > 60){ const s = 60 * dt; m.x += (S.tc.x - m.x) / d * s; m.y += (S.tc.y - m.y) / d * s; }
+      }
+    }
+    S.enemies = S.enemies.filter(e => e.hp > 0);
+
+    // enemies seek nearest militia else town center
+    for (const e of S.enemies){
+      e.cool = Math.max(0, e.cool - dt);
+      let tgt = null, td = 1e9, isTc = false;
+      for (const m of S.militia){ const d = Math.hypot(m.x - e.x, m.y - e.y); if (d < td){ td = d; tgt = m; } }
+      if (!tgt || Math.hypot(S.tc.x - e.x, S.tc.y - e.y) < td){ tgt = S.tc; td = Math.hypot(S.tc.x - e.x, S.tc.y - e.y); isTc = true; }
+      if (td > (isTc ? S.tc.r + e.r + 4 : e.r + tgt.r + 14)){ const s = 40 * dt; e.x += (tgt.x - e.x) / td * s; e.y += (tgt.y - e.y) / td * s; }
+      else if (e.cool <= 0){
+        const dmg = e.atk * (SAMURAI ? (1 - 0.4 * S.patience) : 1);
+        if (isTc) S.tc.hp -= dmg; else tgt.hp -= dmg;
+        e.cool = 0.8;
+      }
+    }
+    const before = S.militia.length;
+    S.militia = S.militia.filter(m => m.hp > 0);
+    if (S.militia.length < before) toast(SAMURAI ? 'an ashigaru fell' : 'a militia fell');
+    if (SAMURAI){
+      if (S.militia.length < before) S.patience = Math.max(0, S.patience * 0.5);
+      else S.patience = Math.min(1, S.patience + dt * 0.03);
+      if (S.patience >= 1 && !S._zen){ S._zen = true; toast('忍耐 · patience — the root of quietness (+defense)'); }
+    }
+
+    // waves
+    if (S.wave < 5 && S.t >= S.nextWave){
+      S.wave++; S.nextWave = S.t + 38;
+      const n = 1 + S.wave;
+      for (let i = 0; i < n; i++) S.enemies.push(enemy(W + 20 + i * 20, H * (0.25 + Math.random() * 0.5), 24));
+      toast('wave ' + S.wave + ' incoming (' + n + ')');
+    }
+    if (S.wave >= 5 && S.enemies.length === 0){ S.over = 'won'; }
+    if (S.tc.hp <= 0){ S.over = 'lost'; }
+
+    for (const t of S.toasts) t.life -= dt;
+    S.toasts = S.toasts.filter(t => t.life > 0);
+  }
+
+  function draw(){
+    // ultra-perf: pre-rendered terrain + a few cheap animated layers
+    ctx.drawImage(terrain, 0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const b of blobs){ ctx.globalAlpha = b.a; ctx.drawImage(blobSprite, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2); }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    for (const s of stars){ s.tw += 0.03; const a = 0.22 + 0.34 * (0.5 + 0.5 * Math.sin(s.tw)); ctx.fillStyle = 'rgba(200,240,210,' + (a * s.z).toFixed(3) + ')'; ctx.fillRect(s.x, s.y, 1.6, 1.6); }
+    for (const e of embers){ ctx.fillStyle = 'rgba(255,220,150,' + e.a + ')'; ctx.fillRect(e.x, e.y, e.r, e.r); }
+
+    // nodes
+    for (const n of S.nodes){
+      if (n.amount <= 0) continue;
+      const col = n.type === 'wood' ? '#6fbf5a' : n.type === 'food' ? '#e3b341' : '#f0c94a';
+      ctx.fillStyle = n.type === 'gold' ? '#caa23a' : n.type === 'wood' ? '#2f6b34' : '#8a5a2b';
+      if (n.type === 'wood'){ ctx.beginPath(); ctx.moveTo(n.x, n.y - 18); ctx.lineTo(n.x - 12, n.y + 6); ctx.lineTo(n.x + 12, n.y + 6); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#4a3320'; ctx.fillRect(n.x - 3, n.y + 4, 6, 10); }
+      else { ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 7); ctx.fill(); }
+      ctx.fillStyle = col; ctx.font = '10px monospace'; ctx.textAlign = 'center';
+      ctx.fillText((SAMURAI ? { food: 'rice', wood: 'timber', gold: 'koku' }[n.type] : n.type) + ' ' + Math.round(n.amount), n.x, n.y - 20);
+    }
+
+    // town center / castle
+    const tc = S.tc;
+    if (SAMURAI){
+      ctx.fillStyle = '#e8e2d2'; ctx.fillRect(tc.x - 24, tc.y - 16, 48, 34);
+      ctx.fillStyle = '#2b2f36';
+      ctx.beginPath(); ctx.moveTo(tc.x - 34, tc.y - 16); ctx.lineTo(tc.x, tc.y - 30); ctx.lineTo(tc.x + 34, tc.y - 16); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(tc.x - 26, tc.y - 28); ctx.lineTo(tc.x, tc.y - 44); ctx.lineTo(tc.x + 26, tc.y - 28); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#e3b341'; ctx.fillRect(tc.x - 1, tc.y - 52, 2, 8);
+      ctx.fillStyle = '#111'; ctx.font = '13px monospace'; ctx.textAlign = 'center'; ctx.fillText('城', tc.x, tc.y + 8);
+    } else {
+      ctx.fillStyle = '#6b4a2b'; ctx.fillRect(tc.x - 26, tc.y - 22, 52, 44);
+      ctx.fillStyle = '#8a5f36'; ctx.fillRect(tc.x - 30, tc.y - 30, 60, 12);
+      ctx.fillStyle = '#e3b341'; ctx.beginPath(); ctx.moveTo(tc.x - 30, tc.y - 30); ctx.lineTo(tc.x, tc.y - 46); ctx.lineTo(tc.x + 30, tc.y - 30); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#111'; ctx.font = '11px monospace'; ctx.textAlign = 'center'; ctx.fillText('TOWN', tc.x, tc.y + 4);
+    }
+    // tc hp bar
+    ctx.fillStyle = '#3a1010'; ctx.fillRect(tc.x - 30, tc.y + 26, 60, 6);
+    ctx.fillStyle = SAMURAI ? '#e3b341' : '#5aa0e0'; ctx.fillRect(tc.x - 30, tc.y + 26, 60 * Math.max(0, tc.hp / tc.max), 6);
+    if (SAMURAI){
+      ctx.fillStyle = '#241a0a'; ctx.fillRect(tc.x - 30, tc.y + 34, 60, 4);
+      ctx.fillStyle = '#b48bff'; ctx.fillRect(tc.x - 30, tc.y + 34, 60 * S.patience, 4);
+    }
+
+    // villagers
+    for (const v of S.villagers){
+      ctx.fillStyle = '#e8e2d2'; ctx.beginPath(); ctx.arc(v.x, v.y, v.r, 0, 7); ctx.fill();
+      if (SAMURAI){ ctx.fillStyle = '#c9a06a'; ctx.beginPath(); ctx.moveTo(v.x - 7, v.y - 3); ctx.lineTo(v.x, v.y - 11); ctx.lineTo(v.x + 7, v.y - 3); ctx.closePath(); ctx.fill(); }
+      if (v.node){ ctx.strokeStyle = 'rgba(227,179,65,.6)'; ctx.beginPath(); ctx.moveTo(v.x, v.y); ctx.lineTo(v.node.x, v.node.y); ctx.stroke(); }
+      if (S.sel === v){ ctx.strokeStyle = '#5aa0e0'; ctx.beginPath(); ctx.arc(v.x, v.y, v.r + 5, 0, 7); ctx.stroke(); }
+    }
+    // militia
+    for (const m of S.militia){
+      ctx.fillStyle = '#6fbf5a'; ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 7); ctx.fill();
+      ctx.fillStyle = '#0b0c0e'; ctx.fillRect(m.x - 1, m.y - 6, 2, 12);
+      if (SAMURAI){ ctx.fillRect(m.x - 1, m.y - 14, 3, 5); ctx.strokeStyle = '#e8e2d2'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(m.x + 4, m.y - 6); ctx.lineTo(m.x + 12, m.y - 14); ctx.stroke(); ctx.lineWidth = 1; }
+    }
+    // enemies
+    for (const e of S.enemies){
+      ctx.fillStyle = '#e05a4f'; ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, 7); ctx.fill();
+      if (SAMURAI){ ctx.fillStyle = '#7a1f1a'; ctx.fillRect(e.x + 6, e.y - 18, 2, 16); ctx.fillStyle = '#c0392b'; ctx.fillRect(e.x + 8, e.y - 18, 8, 6); }
+      ctx.fillStyle = '#3a1010'; ctx.fillRect(e.x - 10, e.y - e.r - 7, 20, 3);
+      ctx.fillStyle = '#e05a4f'; ctx.fillRect(e.x - 10, e.y - e.r - 7, 20 * Math.max(0, e.hp / (30 + S.wave * 4)), 3);
+    }
+
+    // toasts
+    ctx.textAlign = 'center'; ctx.font = '12px monospace';
+    S.toasts.forEach((t, i) => { ctx.fillStyle = 'rgba(232,226,210,' + Math.min(1, t.life) + ')'; ctx.fillText(t.text, W / 2, 28 + i * 16); });
+
+    if (S.over){
+      const t = th();
+      $('msg').innerHTML = S.over === 'won'
+        ? '<b>victory.</b><br>you reached the ' + ageName(S.age) + (SAMURAI ? ' era' : ' age') + ' and held five waves.<br><span style="color:#8b8578;font-size:13px">the ' + t.villager + 's thank you.</span>'
+        : '<b>the ' + t.town + ' has fallen.</b><br>try more ' + t.militia + ', or a faster age-up.';
+      $('restart').style.display = '';
+    }
+  }
+
+  let last = performance.now(), lastUi = 0;
+  function frame(now){
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    step(dt); bgTick(dt); draw();
+    if (now - lastUi > 100){ recompute(); lastUi = now; }
+    requestAnimationFrame(frame);
+  }
+  addEventListener('error', ev => { $('msg').innerHTML = '<b>error</b><br><span style="font-size:12px">' + (ev.message || '') + '</span>'; });
+  resize(); reset(); recompute();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

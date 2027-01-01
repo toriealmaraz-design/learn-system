@@ -1,0 +1,32 @@
+{
+  "name": "NexusLearn",
+  "assistant": "Nexa",
+  "primary": "#7C3AED",
+  "primaryHover": "#8B5CF6",
+  "accentCyan": "#06B6D4",
+  "darkBg": "#0F172A",
+  "sidebarBg": "#0B1120",
+  "lightBg": "#F8FAFC",
+  "textDark": "#0F172A",
+  "textLight": "#FFFFFF",
+  "fontStack": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  "logoText": "N",
+  "themeClass": "dark",
+  "cssVariables": {
+    "--nl-primary": "#7C3AED",
+    "--nl-primary-hover": "#8B5CF6",
+    "--nl-accent": "#06B6D4",
+    "--nl-bg-dark": "#0F172A",
+    "--nl-sidebar-dark": "#0B1120",
+    "--nl-bg-light": "#F8FAFC"
+  },
+  "replacements": {
+    "names": [
+      { "from": "Nexify", "to": "NexusLearn" },
+      { "from": "freeCodeCamp", "to": "NexusLearn" }
+    ],
+    "colors": [
+      { "from": "#ff0000", "to": "#7C3AED" }
+    ]
+  }
+}

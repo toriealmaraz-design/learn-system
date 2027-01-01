@@ -1,0 +1,108 @@
+{
+  "id": "java",
+  "name": "Java",
+  "status": "outline",
+  "tagline": "Verbose, dependable, and holding up half the world's enterprises.",
+  "blurb": "Java's verbosity is a bargain: you declare what you mean, the compiler holds you to it, and code written twenty years ago still compiles and still runs. Underneath sits the JVM, one of the most heavily engineered runtimes ever built, which is why banks, airlines, and a few billion devices trust it. This course goes from your first public static void main to streams, records, virtual threads, and a working Spring Boot service.",
+  "level": "no experience needed — bring patience for the ceremony",
+  "runner": null,
+  "repl": "https://onecompiler.com/java",
+  "modules": [
+    {
+      "id": "meeting-java",
+      "title": "Meeting Java",
+      "summary": "What the JDK and the JVM actually do, why Hello World takes five lines, and your first programs compiled to bytecode and run.",
+      "lessons": [
+        { "id": "why-java", "title": "Why Java", "minutes": 7 },
+        { "id": "the-jdk-the-jvm-and-bytecode", "title": "The JDK, the JVM, and bytecode", "minutes": 10 },
+        { "id": "hello-world-dissected", "title": "Hello, World, dissected", "minutes": 10 },
+        { "id": "variables-and-primitive-types", "title": "Variables and primitive types", "minutes": 12 },
+        { "id": "input-and-output", "title": "Printing and reading with Scanner", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "control-flow",
+      "title": "Control flow",
+      "summary": "Operators, branches, and loops in a language where the compiler checks every type before anything is allowed to run.",
+      "lessons": [
+        { "id": "operators-and-expressions", "title": "Operators and expressions", "minutes": 10 },
+        { "id": "if-and-else", "title": "if and else", "minutes": 10 },
+        { "id": "loops", "title": "Loops", "minutes": 10 },
+        { "id": "switch-classic-and-modern", "title": "switch, classic and modern", "minutes": 10 },
+        { "id": "building-a-number-game", "title": "Building a number game", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "classes-and-objects",
+      "title": "Classes and objects",
+      "summary": "Java is object-oriented without apology — classes, constructors, static, and the access modifiers that keep large codebases honest.",
+      "lessons": [
+        { "id": "classes-fields-and-methods", "title": "Classes, fields, and methods", "minutes": 12 },
+        { "id": "constructors-and-this", "title": "Constructors and this", "minutes": 10 },
+        { "id": "static-and-instance", "title": "static and instance", "minutes": 10 },
+        { "id": "encapsulation-and-access-modifiers", "title": "Encapsulation and access modifiers", "minutes": 10 },
+        { "id": "packages-and-imports", "title": "Packages and imports", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "inheritance-and-interfaces",
+      "title": "Inheritance and interfaces",
+      "summary": "extends, implements, and dynamic dispatch — plus the three methods from Object that every serious Java class overrides.",
+      "lessons": [
+        { "id": "inheritance-and-super", "title": "Inheritance and super", "minutes": 12 },
+        { "id": "polymorphism", "title": "Polymorphism", "minutes": 12 },
+        { "id": "abstract-classes-and-interfaces", "title": "Abstract classes and interfaces", "minutes": 12 },
+        { "id": "equals-hashcode-and-tostring", "title": "equals, hashCode, and toString", "minutes": 12 },
+        { "id": "enums", "title": "Enums", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "collections-and-generics",
+      "title": "Collections and generics",
+      "summary": "Arrays, ArrayList, HashMap, and the generics that let one collection class hold any type without sacrificing the compiler's protection.",
+      "lessons": [
+        { "id": "arrays", "title": "Arrays", "minutes": 10 },
+        { "id": "strings-and-stringbuilder", "title": "Strings, immutability, and StringBuilder", "minutes": 12 },
+        { "id": "arraylist-and-the-list-interface", "title": "ArrayList and the List interface", "minutes": 10 },
+        { "id": "hashmap-hashset-and-hashing", "title": "HashMap, HashSet, and hashing", "minutes": 12 },
+        { "id": "generics", "title": "Generics", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "exceptions-and-io",
+      "title": "Exceptions and I/O",
+      "summary": "Java's opinion that failure belongs in the type system — checked exceptions, try-with-resources, and files and dates done properly.",
+      "lessons": [
+        { "id": "the-exception-hierarchy", "title": "The exception hierarchy", "minutes": 10 },
+        { "id": "checked-versus-unchecked", "title": "Checked versus unchecked", "minutes": 12 },
+        { "id": "try-with-resources", "title": "try-with-resources", "minutes": 10 },
+        { "id": "files-and-paths", "title": "Files and paths with java.nio", "minutes": 12 },
+        { "id": "dates-and-times", "title": "Dates and times with java.time", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "modern-java",
+      "title": "Modern Java",
+      "summary": "The language since Java 8 — lambdas, streams, Optional, records, and pattern matching that make Java read a generation younger.",
+      "lessons": [
+        { "id": "lambdas-and-functional-interfaces", "title": "Lambdas and functional interfaces", "minutes": 12 },
+        { "id": "the-streams-api", "title": "The Streams API", "minutes": 14 },
+        { "id": "optional", "title": "Optional", "minutes": 8 },
+        { "id": "records", "title": "Records", "minutes": 10 },
+        { "id": "sealed-classes-and-pattern-matching", "title": "Sealed classes and pattern matching", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "java-in-practice",
+      "title": "Java in practice",
+      "summary": "Threads and virtual threads, Maven builds, JUnit tests, and a first Spring Boot service — the ecosystem that keeps Java employed.",
+      "lessons": [
+        { "id": "threads-and-virtual-threads", "title": "Threads and virtual threads", "minutes": 14 },
+        { "id": "maven-and-dependencies", "title": "Maven and dependencies", "minutes": 12 },
+        { "id": "testing-with-junit", "title": "Testing with JUnit", "minutes": 12 },
+        { "id": "a-first-spring-boot-service", "title": "A first Spring Boot service", "minutes": 14 },
+        { "id": "where-to-go-next", "title": "Where to Go Next", "minutes": 8 }
+      ]
+    }
+  ]
+}

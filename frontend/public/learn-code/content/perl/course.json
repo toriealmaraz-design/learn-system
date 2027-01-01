@@ -1,0 +1,108 @@
+{
+  "id": "perl",
+  "name": "Perl",
+  "status": "outline",
+  "tagline": "The original Swiss-army chainsaw of text processing.",
+  "blurb": "Perl invented the regular expressions every other language borrowed, and it is still one of the fastest routes from a gigabyte of messy text to an answer. Learning it teaches sigils, context, and the Unix habit of small tools that read streams and print streams. Its motto — there's more than one way to do it — trains judgment, not just syntax, and the CPAN remains one of the deepest module archives in software.",
+  "level": "no experience needed — a Unix shell nearby helps",
+  "runner": null,
+  "repl": "https://onecompiler.com/perl",
+  "modules": [
+    {
+      "id": "meeting-perl",
+      "title": "Meeting Perl",
+      "summary": "What Perl was built for, how to get a modern perl installed, and the two pragmas — strict and warnings — that every script starts with.",
+      "lessons": [
+        { "id": "what-perl-is", "title": "What Perl is", "minutes": 7 },
+        { "id": "installing-perl", "title": "Installing a modern Perl", "minutes": 10 },
+        { "id": "hello-world", "title": "Hello, world", "minutes": 8 },
+        { "id": "strict-and-warnings", "title": "strict and warnings", "minutes": 10 },
+        { "id": "perldoc", "title": "perldoc and the fine manual", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "scalars-arrays-hashes",
+      "title": "Scalars, arrays, and hashes",
+      "summary": "Perl's three shapes of data, the sigils that mark them, and context — the scalar-versus-list distinction that makes Perl Perl.",
+      "lessons": [
+        { "id": "scalars", "title": "Scalars and the $ sigil", "minutes": 10 },
+        { "id": "strings-and-quoting", "title": "Strings, quoting, and interpolation", "minutes": 12 },
+        { "id": "arrays", "title": "Arrays and the @ sigil", "minutes": 12 },
+        { "id": "hashes", "title": "Hashes and the % sigil", "minutes": 12 },
+        { "id": "context", "title": "Scalar and list context", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "control-flow",
+      "title": "Control flow, Perl style",
+      "summary": "Familiar branching and looping with a Perl accent: statement modifiers, unless and until, and $_ quietly standing in everywhere.",
+      "lessons": [
+        { "id": "conditionals", "title": "if, unless, and statement modifiers", "minutes": 10 },
+        { "id": "loops", "title": "Loops and loop control", "minutes": 12 },
+        { "id": "the-default-variable", "title": "The default variable $_", "minutes": 10 },
+        { "id": "special-variables", "title": "Special variables and @ARGV", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "regular-expressions",
+      "title": "Regular expressions",
+      "summary": "The feature Perl gave every other language, taught properly — matching, capturing, and substituting across a full module.",
+      "lessons": [
+        { "id": "matching", "title": "Matching with m// and =~", "minutes": 12 },
+        { "id": "classes-quantifiers-anchors", "title": "Character classes, quantifiers, and anchors", "minutes": 12 },
+        { "id": "capture-groups", "title": "Capture groups and backreferences", "minutes": 12 },
+        { "id": "substitution", "title": "Substitution with s/// and tr///", "minutes": 12 },
+        { "id": "named-captures-and-modifiers", "title": "Named captures and match modifiers", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "subroutines-and-references",
+      "title": "Subroutines and references",
+      "summary": "Subroutines, @_, lexical scope, and the references that turn three flat data types into any structure you can draw.",
+      "lessons": [
+        { "id": "writing-subroutines", "title": "Writing subroutines", "minutes": 12 },
+        { "id": "subroutine-signatures", "title": "Subroutine signatures", "minutes": 8 },
+        { "id": "my-our-local", "title": "my, our, and local", "minutes": 10 },
+        { "id": "references", "title": "References and dereferencing", "minutes": 12 },
+        { "id": "complex-data-structures", "title": "Hashes of arrays and deeper structures", "minutes": 14 },
+        { "id": "anonymous-subs-and-closures", "title": "Anonymous subs and closures", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "text-and-one-liners",
+      "title": "Text processing and one-liners",
+      "summary": "The Swiss-army-chainsaw work: filehandles, the diamond operator, list pipelines, and command-line switches that turn perl into a better sed and awk.",
+      "lessons": [
+        { "id": "filehandles-and-open", "title": "Filehandles and open", "minutes": 12 },
+        { "id": "the-diamond-operator", "title": "The diamond operator", "minutes": 10 },
+        { "id": "split-join-sort", "title": "split, join, and sort", "minutes": 10 },
+        { "id": "map-and-grep", "title": "map and grep", "minutes": 10 },
+        { "id": "one-liners", "title": "One-liners with -n, -p, and -i", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "modules-cpan-objects",
+      "title": "Modules, the CPAN, and objects",
+      "summary": "How Perl code grows up — packages, thirty years of shared modules on the CPAN, and objects from bare bless to Moo.",
+      "lessons": [
+        { "id": "packages-and-modules", "title": "Packages and modules", "minutes": 12 },
+        { "id": "cpan-and-cpanm", "title": "The CPAN and cpanm", "minutes": 10 },
+        { "id": "objects-with-bless", "title": "Objects with bless", "minutes": 12 },
+        { "id": "modern-objects-with-moo", "title": "Modern objects with Moo", "minutes": 10 },
+        { "id": "documentation-with-pod", "title": "Documentation with POD", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "perl-in-practice",
+      "title": "Perl in practice",
+      "summary": "Working Perl: tests run by prove, databases through DBI, a real web app in Mojolicious, and the path onward.",
+      "lessons": [
+        { "id": "testing", "title": "Testing with Test::More and prove", "minutes": 12 },
+        { "id": "databases-with-dbi", "title": "Databases with DBI", "minutes": 12 },
+        { "id": "web-apps-with-mojolicious", "title": "A web app with Mojolicious", "minutes": 14 },
+        { "id": "tidy-and-critic", "title": "perltidy, Perl::Critic, and house style", "minutes": 8 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

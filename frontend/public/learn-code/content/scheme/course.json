@@ -1,0 +1,108 @@
+{
+  "id": "scheme",
+  "name": "Scheme",
+  "status": "outline",
+  "tagline": "Small enough to hold in your head, deep enough for a career.",
+  "blurb": "Scheme fits on a page: one syntax, a handful of special forms, and the rule that everything is an expression. That small page buys you closures, first-class continuations, and macros that extend the language from within — enough power that the traditional final exercise is writing a Scheme interpreter in Scheme, which this course does. MIT taught its freshmen with Scheme for over two decades, not because it is easy but because it hides nothing.",
+  "level": "no experience needed — an appetite for recursion helps",
+  "runner": null,
+  "repl": null,
+  "modules": [
+    {
+      "id": "meeting-scheme",
+      "title": "Meeting Scheme",
+      "summary": "Where a fifty-year-old Lisp with a hundred-page standard came from, which implementation to install — Chez, Guile, or Chicken — and the REPL where all Scheme happens.",
+      "lessons": [
+        { "id": "what-scheme-is", "title": "What Scheme is", "minutes": 7 },
+        { "id": "choosing-an-implementation", "title": "Choosing an implementation", "minutes": 8 },
+        { "id": "living-in-the-repl", "title": "Living in the REPL", "minutes": 10 },
+        { "id": "parentheses-and-s-expressions", "title": "Parentheses and s-expressions", "minutes": 10 },
+        { "id": "naming-with-define", "title": "Naming things with define", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "expressions-and-values",
+      "title": "Expressions and values",
+      "summary": "Everything returns a value: the numeric tower with its exact rationals and unbounded integers, predicates that end in question marks, cond, and quote — the form that turns code into data.",
+      "lessons": [
+        { "id": "the-numeric-tower", "title": "The numeric tower", "minutes": 10 },
+        { "id": "booleans-and-predicates", "title": "Booleans and predicates", "minutes": 8 },
+        { "id": "if-cond-and-case", "title": "if, cond, and case", "minutes": 10 },
+        { "id": "quote-and-symbols", "title": "quote and symbols", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "pairs-and-lists",
+      "title": "Pairs and lists",
+      "summary": "cons builds nearly everything in Scheme — pairs, proper lists, dotted pairs, and association lists — and three distinct equality predicates tell the results apart.",
+      "lessons": [
+        { "id": "cons-car-and-cdr", "title": "cons, car, and cdr", "minutes": 10 },
+        { "id": "proper-lists-and-dotted-pairs", "title": "Proper lists and dotted pairs", "minutes": 10 },
+        { "id": "building-and-taking-apart-lists", "title": "Building and taking apart lists", "minutes": 10 },
+        { "id": "association-lists", "title": "Association lists", "minutes": 8 },
+        { "id": "eq-eqv-and-equal", "title": "eq?, eqv?, and equal?", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "recursion-is-the-loop",
+      "title": "Recursion is the loop",
+      "summary": "Scheme has no while loop and does not miss it: the standard guarantees proper tail calls, so a recursive procedure in tail position is iteration, cost and all.",
+      "lessons": [
+        { "id": "thinking-recursively", "title": "Thinking recursively", "minutes": 12 },
+        { "id": "recursion-over-lists", "title": "Recursion over lists", "minutes": 12 },
+        { "id": "tail-calls-are-free", "title": "Tail calls are free", "minutes": 12 },
+        { "id": "named-let-and-do", "title": "Named let and do", "minutes": 10 },
+        { "id": "recursion-over-trees", "title": "Recursion over trees", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "procedures-as-values",
+      "title": "Procedures as values",
+      "summary": "lambda is most of the language: procedures passed to procedures, closures that remember where they were born, and a let family that is lambda in disguise.",
+      "lessons": [
+        { "id": "lambda", "title": "lambda", "minutes": 10 },
+        { "id": "map-filter-and-fold", "title": "map, filter, and fold", "minutes": 12 },
+        { "id": "closures", "title": "Closures", "minutes": 12 },
+        { "id": "let-let-star-and-letrec", "title": "let, let*, and letrec", "minutes": 10 },
+        { "id": "apply-and-variadic-procedures", "title": "apply and variadic procedures", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "data-and-abstraction",
+      "title": "Data and abstraction",
+      "summary": "Constructors, selectors, and abstraction barriers in the SICP tradition, then the concrete kit — set!, vectors, records, ports, and the lazy streams you get from delay and force.",
+      "lessons": [
+        { "id": "constructors-and-selectors", "title": "Constructors and selectors", "minutes": 12 },
+        { "id": "set-and-mutable-state", "title": "set! and mutable state", "minutes": 10 },
+        { "id": "vectors-and-strings", "title": "Vectors and strings", "minutes": 10 },
+        { "id": "define-record-type", "title": "define-record-type", "minutes": 10 },
+        { "id": "ports-and-io", "title": "Ports and I/O", "minutes": 10 },
+        { "id": "delay-force-and-streams", "title": "delay, force, and streams", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "continuations-and-macros",
+      "title": "Continuations and macros",
+      "summary": "The two features other languages borrow watered down: call/cc, which hands you the rest of the program as a value, and hygienic syntax-rules macros that grow the language without capturing your variables.",
+      "lessons": [
+        { "id": "what-call-cc-captures", "title": "What call/cc captures", "minutes": 14 },
+        { "id": "escape-procedures-and-early-exit", "title": "Escape procedures and early exit", "minutes": 12 },
+        { "id": "dynamic-wind", "title": "dynamic-wind", "minutes": 10 },
+        { "id": "hygienic-macros-with-syntax-rules", "title": "Hygienic macros with syntax-rules", "minutes": 14 },
+        { "id": "growing-the-language", "title": "Growing the language", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "full-circle",
+      "title": "Full circle",
+      "summary": "The traditional summit — eval and apply written in Scheme itself — followed by the working periphery of SRFIs, R7RS libraries, package repositories, and tests.",
+      "lessons": [
+        { "id": "eval-and-apply", "title": "eval and apply", "minutes": 10 },
+        { "id": "the-metacircular-evaluator", "title": "The metacircular evaluator", "minutes": 16 },
+        { "id": "srfis-and-r7rs-libraries", "title": "SRFIs and R7RS libraries", "minutes": 10 },
+        { "id": "testing-with-srfi-64", "title": "Testing with SRFI 64", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

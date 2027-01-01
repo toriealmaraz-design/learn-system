@@ -1,0 +1,226 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 46 — Match-3 Engine</title>
+<style>
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select{background:rgba(0,0,0,.25);font-weight:700}
+button{cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;width:min(560px,100%);aspect-ratio:1}
+.gem{border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);display:grid;place-items:center;
+font-weight:1000;font-size:22px;cursor:pointer;user-select:none;transition:transform .12s}
+.gem.sel{outline:2px solid rgba(96,165,250,.55);transform:scale(1.04)}
+.gem.boom{outline:2px solid rgba(251,191,36,.55);transform:scale(0.92)}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 46 — Match-3 Engine</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Swap adjacent gems to make 3-in-a-row. Cascades included.</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>Board</strong></div>
+    <div class="bd">
+      <div class="row">
+        <span class="pill">Score: <span id="score">0</span></span>
+        <span class="pill">Moves: <span id="moves">0</span></span>
+      </div>
+      <div id="grid" class="grid" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="new">New Board</button>
+        <button id="hint">Hint</button>
+      </div>
+      <p id="msg" class="note" aria-live="polite">Click two adjacent gems to swap.</p>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>Grid algorithms: scanning rows/cols for matches.</li>
+        <li>Swapping + validation (revert invalid swaps).</li>
+        <li>Cascading: clearing and dropping items.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const gridEl=document.getElementById("grid");
+  const scoreEl=document.getElementById("score");
+  const movesEl=document.getElementById("moves");
+  const msg=document.getElementById("msg");
+
+  const icons=["◆","●","▲","■","✦"];
+  const N=8;
+  const state={grid:[], sel:null, score:0, moves:0, lock:false};
+
+  function randGem(){ return Math.floor(Math.random()*icons.length); }
+
+  function buildRandom(){
+    state.grid = Array.from({length:N},()=>Array.from({length:N}, randGem));
+  }
+
+  function gemEl(r,c){
+    const d=document.createElement("div");
+    d.className="gem";
+    d.dataset.r=String(r);
+    d.dataset.c=String(c);
+    d.textContent=icons[state.grid[r][c]];
+    return d;
+  }
+
+  function render(){
+    gridEl.innerHTML="";
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+      gridEl.appendChild(gemEl(r,c));
+    }
+    scoreEl.textContent=String(state.score);
+    movesEl.textContent=String(state.moves);
+  }
+
+  function findMatches(){
+    const kill=new Set();
+    for(let r=0;r<N;r++){
+      let run=1;
+      for(let c=1;c<=N;c++){
+        const cur = c<N ? state.grid[r][c] : null;
+        const prev= state.grid[r][c-1];
+        if(c<N && cur===prev) run++;
+        else{
+          if(run>=3) for(let k=0;k<run;k++) kill.add(r+","+String(c-1-k));
+          run=1;
+        }
+      }
+    }
+    for(let c=0;c<N;c++){
+      let run=1;
+      for(let r=1;r<=N;r++){
+        const cur = r<N ? state.grid[r][c] : null;
+        const prev= state.grid[r-1][c];
+        if(r<N && cur===prev) run++;
+        else{
+          if(run>=3) for(let k=0;k<run;k++) kill.add(String(r-1-k)+","+String(c));
+          run=1;
+        }
+      }
+    }
+    return kill;
+  }
+
+  function swap(a,b){
+    const t=state.grid[a.r][a.c];
+    state.grid[a.r][a.c]=state.grid[b.r][b.c];
+    state.grid[b.r][b.c]=t;
+  }
+
+  async function clearAndDrop(kill){
+    if(kill.size===0) return false;
+    state.score += kill.size*10;
+
+    for(const key of kill){
+      const parts=key.split(",").map(Number);
+      const r=parts[0], c=parts[1];
+      const el=[...gridEl.children].find(x=>Number(x.dataset.r)===r && Number(x.dataset.c)===c);
+      if(el) el.classList.add("boom");
+    }
+    await new Promise(r=>setTimeout(r,160));
+
+    for(const key of kill){
+      const parts=key.split(",").map(Number);
+      state.grid[parts[0]][parts[1]]=null;
+    }
+
+    for(let c=0;c<N;c++){
+      const col=[];
+      for(let r=N-1;r>=0;r--) if(state.grid[r][c]!=null) col.push(state.grid[r][c]);
+      while(col.length<N) col.push(randGem());
+      for(let r=N-1;r>=0;r--) state.grid[r][c]=col[N-1-r];
+    }
+
+    render();
+    return true;
+  }
+
+  async function resolve(){
+    while(true){
+      const kill=findMatches();
+      const changed = await clearAndDrop(kill);
+      if(!changed) break;
+      await new Promise(r=>setTimeout(r,80));
+    }
+  }
+
+  function adjacent(a,b){
+    return Math.abs(a.r-b.r)+Math.abs(a.c-b.c)===1;
+  }
+
+  async function trySwap(a,b){
+    if(state.lock) return;
+    state.lock=true;
+    swap(a,b);
+    render();
+    const kill=findMatches();
+    if(kill.size===0){
+      await new Promise(r=>setTimeout(r,120));
+      swap(a,b);
+      render();
+      msg.textContent="No match — swap reverted.";
+    } else {
+      state.moves++;
+      msg.textContent="Match! Cascading…";
+      await resolve();
+    }
+    state.sel=null;
+    state.lock=false;
+    scoreEl.textContent=String(state.score);
+    movesEl.textContent=String(state.moves);
+  }
+
+  function pick(r,c){
+    if(state.lock) return;
+    const cur={r:r,c:c};
+    [...gridEl.children].forEach(el=>el.classList.toggle("sel", Number(el.dataset.r)===r && Number(el.dataset.c)===c));
+    if(!state.sel){ state.sel=cur; return; }
+    if(state.sel.r===r && state.sel.c===c){ state.sel=null; render(); return; }
+    if(!adjacent(state.sel, cur)){ state.sel=cur; return; }
+    trySwap(state.sel, cur);
+  }
+
+  function newBoard(){
+    state.score=0; state.moves=0; state.sel=null;
+    buildRandom();
+    render();
+    resolve();
+    msg.textContent="New board ready.";
+  }
+
+  document.getElementById("new").addEventListener("click", newBoard);
+  document.getElementById("hint").addEventListener("click", ()=>{ msg.textContent="Hint: look for a two-in-a-row that can become three with one swap."; });
+  gridEl.addEventListener("click",(e)=>{
+    const g=e.target.closest(".gem"); if(!g) return;
+    pick(Number(g.dataset.r), Number(g.dataset.c));
+  });
+
+  newBoard();
+})();
+</script>
+</body></html>

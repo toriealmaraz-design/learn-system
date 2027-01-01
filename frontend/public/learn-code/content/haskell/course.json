@@ -1,0 +1,108 @@
+{
+  "id": "haskell",
+  "name": "Haskell",
+  "status": "outline",
+  "tagline": "Pure functions, lazy evaluation, and types that do the proving.",
+  "blurb": "Haskell takes away mutation, loops, and unchecked side effects, and gives back programs you can reason about the way you reason about equations. Its type system is expressive enough that whole categories of bugs never survive compilation, and its big ideas — algebraic data types, pattern matching, monads — keep resurfacing in every newer language. Expect to feel like a beginner again for a while. That is where the value is.",
+  "level": "no experience needed — experienced programmers may have more to unlearn",
+  "runner": null,
+  "repl": "https://onecompiler.com/haskell",
+  "modules": [
+    {
+      "id": "meeting-haskell",
+      "title": "Meeting Haskell",
+      "summary": "What purity and laziness actually promise, a working GHC via GHCup, and your first conversation with GHCi.",
+      "lessons": [
+        { "id": "why-haskell", "title": "Why Haskell", "minutes": 7 },
+        { "id": "installing-ghc-with-ghcup", "title": "Installing GHC with GHCup", "minutes": 8 },
+        { "id": "a-conversation-with-ghci", "title": "A conversation with GHCi", "minutes": 10 },
+        { "id": "your-first-functions", "title": "Your first functions", "minutes": 12 },
+        { "id": "reading-type-signatures", "title": "Reading type signatures", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "thinking-in-functions",
+      "title": "Thinking in functions",
+      "summary": "Definition by cases, recursion where other languages loop, and the currying that makes every Haskell function take one argument.",
+      "lessons": [
+        { "id": "pattern-matching", "title": "Pattern matching", "minutes": 12 },
+        { "id": "guards-where-and-let", "title": "Guards, where, and let", "minutes": 10 },
+        { "id": "recursion-instead-of-loops", "title": "Recursion instead of loops", "minutes": 12 },
+        { "id": "currying-and-partial-application", "title": "Currying and partial application", "minutes": 12 },
+        { "id": "composition-and-point-free-style", "title": "Composition and point-free style", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "lists-and-laziness",
+      "title": "Lists and laziness",
+      "summary": "The workhorse data structure, the fold family, and the lazy evaluation that makes taking five elements of an infinite list perfectly ordinary.",
+      "lessons": [
+        { "id": "lists-and-ranges", "title": "Lists and ranges", "minutes": 10 },
+        { "id": "map-filter-and-the-folds", "title": "map, filter, and the folds", "minutes": 12 },
+        { "id": "list-comprehensions", "title": "List comprehensions", "minutes": 8 },
+        { "id": "lazy-evaluation-and-thunks", "title": "Lazy evaluation and thunks", "minutes": 12 },
+        { "id": "infinite-lists", "title": "Infinite lists", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "types-of-your-own",
+      "title": "Types of your own",
+      "summary": "Algebraic data types for modeling exactly what can happen, Maybe and Either in place of null and exceptions, and type classes in place of interfaces.",
+      "lessons": [
+        { "id": "algebraic-data-types", "title": "Algebraic data types", "minutes": 12 },
+        { "id": "maybe-and-either", "title": "Maybe and Either", "minutes": 12 },
+        { "id": "records-and-newtype", "title": "Records and newtype", "minutes": 10 },
+        { "id": "recursive-types-and-a-binary-tree", "title": "Recursive types and a binary tree", "minutes": 12 },
+        { "id": "type-classes-and-deriving", "title": "Type classes and deriving", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "the-famous-type-classes",
+      "title": "The famous type classes",
+      "summary": "Semigroup to Monad, one honest step at a time — the abstraction ladder that scares people off and shouldn't.",
+      "lessons": [
+        { "id": "semigroup-and-monoid", "title": "Semigroup and Monoid", "minutes": 10 },
+        { "id": "functor", "title": "Functor", "minutes": 10 },
+        { "id": "applicative", "title": "Applicative", "minutes": 12 },
+        { "id": "monad", "title": "Monad", "minutes": 14 },
+        { "id": "do-notation", "title": "do notation", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "io-and-real-programs",
+      "title": "IO and real programs",
+      "summary": "How a language with no side effects prints, reads files, and takes arguments — by keeping IO visible in the types and out of the pure core.",
+      "lessons": [
+        { "id": "io-actions", "title": "IO actions", "minutes": 12 },
+        { "id": "keeping-the-pure-core-pure", "title": "Keeping the pure core pure", "minutes": 10 },
+        { "id": "reading-and-writing-files", "title": "Reading and writing files", "minutes": 10 },
+        { "id": "string-text-and-bytestring", "title": "String, Text, and ByteString", "minutes": 10 },
+        { "id": "modules-and-project-layout", "title": "Modules and project layout", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "tools-and-tests",
+      "title": "Tools and tests",
+      "summary": "Cabal and Stack for building, Hackage and Stackage for libraries, the extensions every codebase enables, and the community that made property-based testing famous.",
+      "lessons": [
+        { "id": "cabal-and-stack", "title": "Cabal and Stack", "minutes": 10 },
+        { "id": "hackage-and-stackage", "title": "Hackage and Stackage", "minutes": 8 },
+        { "id": "language-extensions", "title": "Language extensions", "minutes": 10 },
+        { "id": "testing-with-hspec", "title": "Testing with Hspec", "minutes": 10 },
+        { "id": "property-testing-with-quickcheck", "title": "Property testing with QuickCheck", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "advanced-haskell",
+      "title": "Advanced Haskell",
+      "summary": "Monad transformers for stacking effects, a real parser with Megaparsec, a typed web API with Servant, and the space leaks every Haskeller eventually debugs.",
+      "lessons": [
+        { "id": "monad-transformers", "title": "Monad transformers", "minutes": 14 },
+        { "id": "parsing-with-megaparsec", "title": "Parsing with Megaparsec", "minutes": 14 },
+        { "id": "a-web-api-with-servant", "title": "A web API with Servant", "minutes": 14 },
+        { "id": "strictness-and-space-leaks", "title": "Strictness and space leaks", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

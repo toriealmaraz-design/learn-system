@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 37 — Drone Dispatcher</title>
+<style>
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.16) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(167,139,250,.14) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}.bd{padding:14px}
+.map{height:560px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);position:relative;overflow:hidden}
+.node{position:absolute;width:18px;height:18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08)}
+.node.pick{background:rgba(52,211,153,.85)}
+.node.drop{background:rgba(167,139,250,.85)}
+.drone{position:absolute;width:28px;height:28px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(96,165,250,.85);
+display:grid;place-items:center;font-weight:1000}
+svg{position:absolute;inset:0;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);
+color:var(--ink);font-weight:900;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 37 — Drone Dispatcher</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Click to set Pickup and Dropoff points. Drone flies the route.</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>Dispatch Map</strong></div>
+    <div class="bd">
+      <div id="map" class="map" aria-label="Map">
+        <svg id="svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path id="path" d="" fill="none" stroke="rgba(96,165,250,.6)" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </div>
+      <div class="row">
+        <button id="clear">Clear</button>
+        <button id="random">Random Route</button>
+      </div>
+      <p class="note">Status: <span id="st" class="pill">Pick a pickup point</span></p>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>Coordinate transforms (client → local → %).</li>
+        <li>Animating an element along a path.</li>
+        <li>SVG path generation from points.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const map=document.getElementById("map");
+  const svg=document.getElementById("svg");
+  const path=document.getElementById("path");
+  const st=document.getElementById("st");
+
+  let pickup=null, drop=null, drone=null;
+  let anim=null;
+
+  function pctFromEvent(e){
+    const r=map.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width*100;
+    const y=(e.clientY-r.top)/r.height*100;
+    return {x:Math.max(0,Math.min(100,x)), y:Math.max(0,Math.min(100,y))};
+  }
+
+  function makeNode(cls,p){
+    const d=document.createElement("div");
+    d.className="node "+cls;
+    d.style.left=`calc(${p.x}% - 9px)`;
+    d.style.top =`calc(${p.y}% - 9px)`;
+    map.appendChild(d);
+    return d;
+  }
+
+  function makeDrone(p){
+    const d=document.createElement("div");
+    d.className="drone";
+    d.textContent="D";
+    map.appendChild(d);
+    setDronePos(d,p);
+    return d;
+  }
+
+  function setDronePos(el,p){
+    el.style.left=`calc(${p.x}% - 14px)`;
+    el.style.top =`calc(${p.y}% - 14px)`;
+  }
+
+  function setPath(a,b){
+    const d = `M ${a.x} ${a.y} L ${b.x} ${b.y}`;
+    path.setAttribute("d", d);
+  }
+
+  function fly(a,b){
+    if(anim) cancelAnimationFrame(anim);
+    const start=performance.now();
+    const dur=1200;
+    const step=(t)=>{
+      const k=Math.min(1,(t-start)/dur);
+      const ease = 1 - Math.pow(1-k,3);
+      const p={x:a.x+(b.x-a.x)*ease, y:a.y+(b.y-a.y)*ease};
+      setDronePos(drone,p);
+      if(k<1) anim=requestAnimationFrame(step);
+      else st.textContent="Delivered. Click to plan a new route.";
+    };
+    anim=requestAnimationFrame(step);
+  }
+
+  function clearAll(){
+    map.querySelectorAll(".node,.drone").forEach(x=>x.remove());
+    pickup=drop=null; drone=null;
+    path.setAttribute("d","");
+    st.textContent="Pick a pickup point";
+  }
+
+  map.addEventListener("click",(e)=>{
+    const p=pctFromEvent(e);
+    if(!pickup){
+      pickup=p;
+      makeNode("pick",p);
+      drone=makeDrone(p);
+      st.textContent="Now pick a dropoff point";
+      return;
+    }
+    if(!drop){
+      drop=p;
+      makeNode("drop",p);
+      setPath(pickup,drop);
+      st.textContent="Flying…";
+      fly(pickup,drop);
+      return;
+    }
+    // third click starts over
+    clearAll();
+  });
+
+  document.getElementById("clear").addEventListener("click", clearAll);
+  document.getElementById("random").addEventListener("click", ()=>{
+    clearAll();
+    const a={x:10+Math.random()*30,y:20+Math.random()*60};
+    const b={x:60+Math.random()*30,y:20+Math.random()*60};
+    pickup=a; drop=b;
+    makeNode("pick",a); makeNode("drop",b);
+    drone=makeDrone(a);
+    setPath(a,b);
+    st.textContent="Flying…";
+    fly(a,b);
+  });
+
+  clearAll();
+})();
+</script>
+</body></html>

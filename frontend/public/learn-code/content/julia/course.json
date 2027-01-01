@@ -1,0 +1,118 @@
+{
+  "id": "julia",
+  "name": "Julia",
+  "status": "outline",
+  "tagline": "Loops as fast as Fortran, syntax as friendly as Python.",
+  "blurb": "Julia exists to end the two-language problem — prototype in a friendly language, then rewrite in a fast one. Your plain for loop compiles to machine code the first time it runs, and multiple dispatch, the idea at the language's core, is a genuinely different way to organize programs than classes and methods. This course runs from the REPL's extra modes to type-stable, benchmarked, tested code and the scientific stack Julia was built to carry.",
+  "level": "no experience needed, though a taste for math helps",
+  "runner": null,
+  "repl": "https://onecompiler.com/julia",
+  "modules": [
+    {
+      "id": "first-steps",
+      "title": "First steps",
+      "summary": "Install Julia with juliaup, meet the REPL's help, shell, and package modes, and compute with everything from machine integers to exact rationals.",
+      "lessons": [
+        { "id": "why-julia-exists", "title": "Why Julia exists", "minutes": 7 },
+        { "id": "installing-julia-with-juliaup", "title": "Installing Julia with juliaup", "minutes": 9 },
+        { "id": "the-repl-and-its-modes", "title": "The REPL and its modes", "minutes": 10 },
+        { "id": "variables-and-unicode-names", "title": "Variables and Unicode names", "minutes": 8 },
+        { "id": "numbers-from-int64-to-bigfloat", "title": "Numbers from Int64 to BigFloat", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "control-flow-and-functions",
+      "title": "Control flow and functions",
+      "summary": "Branches, ranges, and the several ways Julia lets you define a function — including the one-liners and do blocks you will meet everywhere.",
+      "lessons": [
+        { "id": "conditionals-and-short-circuit-logic", "title": "Conditionals and short-circuit logic", "minutes": 10 },
+        { "id": "loops-and-ranges", "title": "Loops and ranges", "minutes": 10 },
+        { "id": "functions-in-one-line-or-many", "title": "Functions in one line or many", "minutes": 10 },
+        { "id": "anonymous-functions-and-do-blocks", "title": "Anonymous functions and do blocks", "minutes": 10 },
+        { "id": "keyword-arguments-splatting-and-pipes", "title": "Keyword arguments, splatting, and pipes", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "arrays-and-broadcasting",
+      "title": "Arrays and broadcasting",
+      "summary": "One-based, column-major arrays and the dot syntax that turns any function into a whole-array operation without writing the loop yourself.",
+      "lessons": [
+        { "id": "vectors-and-matrices", "title": "Vectors and matrices", "minutes": 12 },
+        { "id": "indexing-slices-and-views", "title": "Indexing, slices, and views", "minutes": 12 },
+        { "id": "broadcasting-with-the-dot", "title": "Broadcasting with the dot", "minutes": 12 },
+        { "id": "comprehensions-and-generators", "title": "Comprehensions and generators", "minutes": 10 },
+        { "id": "column-major-order-and-fast-loops", "title": "Column-major order and fast loops", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "everyday-data",
+      "title": "Everyday data",
+      "summary": "Strings, tuples, and dictionaries, plus Julia's three distinct flavors of absence — missing, nothing, and NaN — and moving data in and out of files.",
+      "lessons": [
+        { "id": "strings-and-interpolation", "title": "Strings and interpolation", "minutes": 10 },
+        { "id": "tuples-dictionaries-and-sets", "title": "Tuples, dictionaries, and sets", "minutes": 12 },
+        { "id": "missing-nothing-and-nan", "title": "missing, nothing, and NaN", "minutes": 10 },
+        { "id": "errors-and-exceptions", "title": "Errors and exceptions", "minutes": 10 },
+        { "id": "reading-and-writing-files", "title": "Reading and writing files", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "types-and-multiple-dispatch",
+      "title": "Types and multiple dispatch",
+      "summary": "The heart of the language: an abstract type tree, structs that are immutable by default, and functions that pick a method by the types of every argument.",
+      "lessons": [
+        { "id": "the-type-tree", "title": "The type tree", "minutes": 10 },
+        { "id": "defining-structs", "title": "Defining structs", "minutes": 10 },
+        { "id": "parametric-types", "title": "Parametric types", "minutes": 12 },
+        { "id": "multiple-dispatch", "title": "Multiple dispatch", "minutes": 14 },
+        { "id": "extending-base-and-informal-interfaces", "title": "Extending Base and informal interfaces", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "projects-packages-and-tests",
+      "title": "Projects, packages, and tests",
+      "summary": "Project.toml, Manifest.toml, and the Pkg REPL make environments reproducible; @testset makes them trustworthy.",
+      "lessons": [
+        { "id": "pkg-and-environments", "title": "Pkg and environments", "minutes": 12 },
+        { "id": "modules-using-and-import", "title": "Modules, using, and import", "minutes": 10 },
+        { "id": "testing-with-test-and-testset", "title": "Testing with @test and @testset", "minutes": 10 },
+        { "id": "building-a-package", "title": "Building a package", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "metaprogramming-and-interop",
+      "title": "Metaprogramming and interop",
+      "summary": "Julia code is data you can inspect and rewrite — that is what macros are — and when you need C or Python, calling out costs almost nothing.",
+      "lessons": [
+        { "id": "the-macros-you-already-use", "title": "The macros you already use", "minutes": 8 },
+        { "id": "code-as-data", "title": "Code as data", "minutes": 10 },
+        { "id": "writing-a-macro", "title": "Writing a macro", "minutes": 12 },
+        { "id": "calling-c-and-python", "title": "Calling C and Python", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "going-fast",
+      "title": "Going fast",
+      "summary": "The gap between fast Julia and slow Julia is measurable: type stability, allocation counts, honest benchmarks, and threads when one core is not enough.",
+      "lessons": [
+        { "id": "how-julia-gets-fast", "title": "How Julia gets fast", "minutes": 10 },
+        { "id": "type-stability", "title": "Type stability", "minutes": 12 },
+        { "id": "benchmarking-with-benchmarktools", "title": "Benchmarking with BenchmarkTools", "minutes": 10 },
+        { "id": "allocations-globals-and-in-place-operations", "title": "Allocations, globals, and in-place operations", "minutes": 12 },
+        { "id": "threads-tasks-and-distributed", "title": "Threads, tasks, and Distributed", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "the-scientific-stack",
+      "title": "The scientific stack",
+      "summary": "The packages Julia is known for — Plots and Makie, DataFrames, and the SciML ecosystem that made differential equations the language's killer app — plus Pluto's reactive notebooks.",
+      "lessons": [
+        { "id": "plotting-with-plots-and-makie", "title": "Plotting with Plots and Makie", "minutes": 12 },
+        { "id": "dataframes-and-csv", "title": "DataFrames and CSV", "minutes": 12 },
+        { "id": "differential-equations-and-sciml", "title": "Differential equations and SciML", "minutes": 12 },
+        { "id": "pluto-notebooks", "title": "Pluto notebooks", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

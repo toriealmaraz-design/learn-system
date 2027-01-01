@@ -1,0 +1,108 @@
+{
+  "id": "prolog",
+  "name": "Prolog",
+  "status": "outline",
+  "tagline": "Describe the problem; let unification find the answer.",
+  "blurb": "Prolog inverts the usual arrangement: you state what is true, and the engine searches for what follows. One mechanism — unification plus backtracking — does the work that other languages spread across loops, assignments, and conditionals. Learning it is the cheapest way to acquire a genuinely different model of computation, and its ideas keep resurfacing in type checkers, query planners, and rule engines.",
+  "level": "no experience needed — imperative habits may even slow you down",
+  "runner": null,
+  "repl": "https://onecompiler.com/prolog",
+  "modules": [
+    {
+      "id": "thinking-in-logic",
+      "title": "Thinking in logic",
+      "summary": "A Prolog program is a database of facts and rules; install SWI-Prolog and put questions to a knowledge base you wrote yourself.",
+      "lessons": [
+        { "id": "what-prolog-is", "title": "What Prolog is", "minutes": 7 },
+        { "id": "installing-swi-prolog", "title": "Installing SWI-Prolog", "minutes": 8 },
+        { "id": "facts-and-queries", "title": "Facts and queries", "minutes": 10 },
+        { "id": "rules", "title": "Rules", "minutes": 12 },
+        { "id": "a-family-tree", "title": "A family tree", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "unification-and-search",
+      "title": "Unification and search",
+      "summary": "The single mechanism under everything: how Prolog matches terms, resolves goals, and backtracks through alternatives — watched live in the tracer.",
+      "lessons": [
+        { "id": "terms-atoms-and-variables", "title": "Terms, atoms, and variables", "minutes": 10 },
+        { "id": "unification", "title": "Unification", "minutes": 12 },
+        { "id": "how-a-query-runs", "title": "How a query runs", "minutes": 12 },
+        { "id": "backtracking", "title": "Backtracking", "minutes": 12 },
+        { "id": "tracing-with-the-box-model", "title": "Tracing with the box model", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "lists-and-recursion",
+      "title": "Lists and recursion",
+      "summary": "Head–tail patterns and recursion are Prolog's only loop; build the classic list predicates by hand until they feel inevitable.",
+      "lessons": [
+        { "id": "lists-heads-and-tails", "title": "Lists, heads, and tails", "minutes": 10 },
+        { "id": "recursive-predicates", "title": "Recursive predicates", "minutes": 12 },
+        { "id": "member-append-and-friends", "title": "member, append, and friends", "minutes": 10 },
+        { "id": "accumulators", "title": "Accumulators", "minutes": 12 },
+        { "id": "building-a-list-toolkit", "title": "Building a list toolkit", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "arithmetic-and-control",
+      "title": "Arithmetic and control",
+      "summary": "Where declarative purity meets practice: is for arithmetic, the cut for pruning search, negation as failure, and predicates that gather every solution at once.",
+      "lessons": [
+        { "id": "arithmetic-with-is", "title": "Arithmetic with is", "minutes": 10 },
+        { "id": "comparing-numbers-and-terms", "title": "Comparing numbers and terms", "minutes": 8 },
+        { "id": "the-cut", "title": "The cut", "minutes": 12 },
+        { "id": "negation-as-failure", "title": "Negation as failure", "minutes": 10 },
+        { "id": "findall-bagof-and-setof", "title": "findall, bagof, and setof", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "terms-as-data",
+      "title": "Terms as data",
+      "summary": "Prolog code is made of the same terms it computes with, so programs can inspect, build, and even extend themselves at runtime.",
+      "lessons": [
+        { "id": "the-dynamic-database", "title": "The dynamic database", "minutes": 10 },
+        { "id": "functor-arg-and-univ", "title": "Taking terms apart with functor, arg, and univ", "minutes": 10 },
+        { "id": "call-maplist-and-foldl", "title": "call, maplist, and foldl", "minutes": 12 },
+        { "id": "defining-your-own-operators", "title": "Defining your own operators", "minutes": 10 },
+        { "id": "reading-writing-and-format", "title": "Reading, writing, and format", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "definite-clause-grammars",
+      "title": "Definite clause grammars",
+      "summary": "DCGs turn grammar rules into parsers almost for free — and, being Prolog, the same grammar runs backwards to generate.",
+      "lessons": [
+        { "id": "dcg-rules", "title": "DCG rules", "minutes": 12 },
+        { "id": "difference-lists", "title": "Difference lists", "minutes": 12 },
+        { "id": "parsing-with-dcgs", "title": "Parsing with DCGs", "minutes": 12 },
+        { "id": "grammars-that-run-backwards", "title": "Grammars that run backwards", "minutes": 10 },
+        { "id": "parsing-arithmetic-expressions", "title": "Parsing arithmetic expressions", "minutes": 14 }
+      ]
+    },
+    {
+      "id": "constraints-and-puzzles",
+      "title": "Constraints and puzzles",
+      "summary": "CLP(FD) replaces one-directional arithmetic with true relations over integers — and solves the puzzles Prolog is famous for.",
+      "lessons": [
+        { "id": "the-limits-of-is", "title": "The limits of is", "minutes": 8 },
+        { "id": "clpfd-basics", "title": "CLP(FD) basics", "minutes": 12 },
+        { "id": "labeling-and-search-strategies", "title": "Labeling and search strategies", "minutes": 12 },
+        { "id": "a-sudoku-solver", "title": "A Sudoku solver", "minutes": 14 },
+        { "id": "the-zebra-puzzle", "title": "The zebra puzzle", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "prolog-in-practice",
+      "title": "Prolog in practice",
+      "summary": "The working SWI-Prolog ecosystem — modules, packs, plunit tests, tabling — capped with a meta-interpreter: Prolog written in Prolog.",
+      "lessons": [
+        { "id": "modules-and-packs", "title": "Modules and packs", "minutes": 10 },
+        { "id": "testing-with-plunit", "title": "Testing with plunit", "minutes": 10 },
+        { "id": "tabling", "title": "Tabling", "minutes": 10 },
+        { "id": "a-meta-interpreter", "title": "A meta-interpreter", "minutes": 14 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

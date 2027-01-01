@@ -1,0 +1,108 @@
+{
+  "id": "erlang",
+  "name": "Erlang",
+  "status": "outline",
+  "tagline": "Built for telephone switches; now it runs your chat apps.",
+  "blurb": "Erlang was designed at Ericsson for systems that are never allowed to stop, and every strange thing about it follows from that one requirement. Processes cost almost nothing, share no memory, and talk only by message passing — so when one crashes, a supervisor restarts it and the calls keep flowing. The syntax feels foreign for about a week; the ideas — pattern matching, immutability, let it crash — will follow you into every language you use afterwards.",
+  "level": "easier after one other language",
+  "runner": null,
+  "repl": "https://onecompiler.com/erlang",
+  "modules": [
+    {
+      "id": "meeting-erlang",
+      "title": "Meeting Erlang",
+      "summary": "Where Erlang came from — telephone switches that could never stop — plus the erl shell and the terms every Erlang value is built from.",
+      "lessons": [
+        { "id": "what-erlang-is", "title": "What Erlang is", "minutes": 7 },
+        { "id": "installing-erlang-otp", "title": "Installing Erlang/OTP", "minutes": 10 },
+        { "id": "the-erl-shell", "title": "The erl shell", "minutes": 9 },
+        { "id": "atoms-numbers-and-terms", "title": "Atoms, numbers, and terms", "minutes": 10 },
+        { "id": "variables-bind-once", "title": "Variables bind once", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "pattern-matching-and-data",
+      "title": "Pattern matching and data",
+      "summary": "The = sign is a pattern match, not an assignment, and tuples, lists, and maps do the work that objects do elsewhere.",
+      "lessons": [
+        { "id": "the-match-operator", "title": "The match operator", "minutes": 12 },
+        { "id": "tuples", "title": "Tuples", "minutes": 8 },
+        { "id": "lists-heads-and-tails", "title": "Lists, heads, and tails", "minutes": 12 },
+        { "id": "strings-are-lists", "title": "Strings are lists", "minutes": 10 },
+        { "id": "maps", "title": "Maps", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "modules-and-functions",
+      "title": "Modules and functions",
+      "summary": "Compiled modules, functions written as clauses, guards, and funs — an Erlang program is pattern matching all the way down.",
+      "lessons": [
+        { "id": "your-first-module", "title": "Your first module", "minutes": 10 },
+        { "id": "function-clauses", "title": "Function clauses", "minutes": 12 },
+        { "id": "guards", "title": "Guards", "minutes": 10 },
+        { "id": "case-and-if", "title": "case and if", "minutes": 10 },
+        { "id": "funs-and-higher-order-functions", "title": "Funs and higher-order functions", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "recursion-instead-of-loops",
+      "title": "Recursion instead of loops",
+      "summary": "Erlang has no for or while — recursion, tail calls with accumulators, and the lists module cover everything loops do.",
+      "lessons": [
+        { "id": "thinking-recursively", "title": "Thinking recursively", "minutes": 12 },
+        { "id": "tail-calls-and-accumulators", "title": "Tail calls and accumulators", "minutes": 12 },
+        { "id": "the-lists-module", "title": "The lists module", "minutes": 10 },
+        { "id": "list-comprehensions", "title": "List comprehensions", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "processes",
+      "title": "Processes",
+      "summary": "The heart of the language: BEAM processes that share nothing, mailboxes and selective receive, links and monitors, and why let it crash is a design principle rather than negligence.",
+      "lessons": [
+        { "id": "spawn-and-self", "title": "spawn and self", "minutes": 10 },
+        { "id": "sending-and-receiving-messages", "title": "Sending and receiving messages", "minutes": 12 },
+        { "id": "state-in-a-receive-loop", "title": "State in a receive loop", "minutes": 12 },
+        { "id": "links-and-monitors", "title": "Links and monitors", "minutes": 12 },
+        { "id": "let-it-crash", "title": "Let it crash", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "otp",
+      "title": "OTP",
+      "summary": "gen_server, supervisors, supervision trees, and applications — the behaviours that turn raw processes into the battle-tested skeleton of every serious Erlang system.",
+      "lessons": [
+        { "id": "what-otp-is", "title": "What OTP is", "minutes": 8 },
+        { "id": "gen-server", "title": "gen_server", "minutes": 14 },
+        { "id": "supervisors", "title": "Supervisors", "minutes": 12 },
+        { "id": "applications-and-supervision-trees", "title": "Applications and supervision trees", "minutes": 12 },
+        { "id": "gen-statem-and-other-behaviours", "title": "gen_statem and other behaviours", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "binaries-errors-and-storage",
+      "title": "Binaries, errors, and storage",
+      "summary": "The bit syntax that made Erlang famous for parsing network protocols, plus records, exceptions, and the ETS and Mnesia storage built into the runtime.",
+      "lessons": [
+        { "id": "binaries-and-the-bit-syntax", "title": "Binaries and the bit syntax", "minutes": 12 },
+        { "id": "records", "title": "Records", "minutes": 10 },
+        { "id": "try-catch-and-throw", "title": "try, catch, and throw", "minutes": 12 },
+        { "id": "ets-tables", "title": "ETS tables", "minutes": 12 },
+        { "id": "mnesia", "title": "Mnesia", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "erlang-in-practice",
+      "title": "Erlang in practice",
+      "summary": "rebar3 and hex, EUnit and Common Test, Dialyzer's success typing, clustered nodes, and releases you can upgrade without stopping — running Erlang the way Ericsson does.",
+      "lessons": [
+        { "id": "rebar3-and-hex", "title": "rebar3 and hex", "minutes": 10 },
+        { "id": "testing-with-eunit-and-common-test", "title": "Testing with EUnit and Common Test", "minutes": 12 },
+        { "id": "dialyzer-and-typespecs", "title": "Dialyzer and typespecs", "minutes": 10 },
+        { "id": "distributed-erlang", "title": "Distributed Erlang", "minutes": 12 },
+        { "id": "releases-and-hot-code-loading", "title": "Releases and hot code loading", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

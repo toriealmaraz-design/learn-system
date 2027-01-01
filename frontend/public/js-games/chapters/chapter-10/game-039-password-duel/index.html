@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 39 — Password Duel</title>
+<style>
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--g:#34d399;--y:#fbbf24;--bad:#fb7185;--b:#60a5fa}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(251,191,36,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(96,165,250,.14) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:980px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 320px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}.bd{padding:14px}
+input,button{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);
+color:var(--ink);font-weight:900}
+input{width:100%;background:rgba(0,0,0,.25);font-weight:700}
+button{cursor:pointer}button:hover{filter:brightness(1.08)}
+.bar{height:14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22);overflow:hidden}
+.fill{height:100%;width:0%;background:rgba(251,191,36,.8)}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+</style></head><body>
+<header><div style="max-width:980px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 39 — Password Duel</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Create strong passwords. Beat the “bot score”.</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>Duel</strong></div>
+    <div class="bd">
+      <label class="note">Your password</label>
+      <input id="p1" type="password" placeholder="Type here"/>
+      <p class="note">Strength: <span id="s1" class="badge">0</span></p>
+      <div class="bar"><div id="f1" class="fill"></div></div>
+
+      <div style="height:12px"></div>
+
+      <label class="note">Bot password (random)</label>
+      <input id="p2" type="text" readonly/>
+      <p class="note">Bot strength: <span id="s2" class="badge">0</span></p>
+      <div class="bar"><div id="f2" class="fill"></div></div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button id="new">New Bot</button>
+      </div>
+
+      <p id="msg" class="note" aria-live="polite">Try to beat the bot score.</p>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>Real-time input events.</li>
+        <li>Regex checks + scoring rules.</li>
+        <li>Updating progress bars from state.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const p1=document.getElementById("p1");
+  const p2=document.getElementById("p2");
+  const s1=document.getElementById("s1");
+  const s2=document.getElementById("s2");
+  const f1=document.getElementById("f1");
+  const f2=document.getElementById("f2");
+  const msg=document.getElementById("msg");
+
+  function score(p){
+    let sc=0;
+    const len=p.length;
+    sc += Math.min(40, len*4);
+    if(/[a-z]/.test(p)) sc+=10;
+    if(/[A-Z]/.test(p)) sc+=10;
+    if(/[0-9]/.test(p)) sc+=10;
+    if(/[^A-Za-z0-9]/.test(p)) sc+=15;
+    if(len>=12) sc+=10;
+    // penalties
+    if(/(.)\1\1/.test(p)) sc-=10; // repeated chars
+    if(/password|1234|qwer|admin/i.test(p)) sc-=25;
+    return Math.max(0, Math.min(100, sc));
+  }
+
+  function setBar(fill, val){
+    fill.style.width = val + "%";
+    fill.style.background = val<40 ? "rgba(251,113,133,.8)" : val<70 ? "rgba(251,191,36,.85)" : "rgba(52,211,153,.85)";
+  }
+
+  function update(){
+    const a=score(p1.value);
+    const b=score(p2.value);
+    s1.textContent=String(a); s2.textContent=String(b);
+    setBar(f1,a); setBar(f2,b);
+    msg.textContent = a>b ? "You’re winning. Can you reach 90+?" : a===b ? "Tie. Add length or symbols." : "Bot is ahead. Improve your password.";
+  }
+
+  function randBot(){
+    const chars="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
+    const len=8+Math.floor(Math.random()*8);
+    let s="";
+    for(let i=0;i<len;i++) s+=chars[Math.floor(Math.random()*chars.length)];
+    p2.value=s;
+    update();
+  }
+
+  p1.addEventListener("input", update);
+  document.getElementById("new").addEventListener("click", randBot);
+
+  randBot(); update();
+})();
+</script>
+</body></html>

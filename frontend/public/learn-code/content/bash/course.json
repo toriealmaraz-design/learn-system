@@ -1,0 +1,108 @@
+{
+  "id": "bash",
+  "name": "Bash",
+  "status": "outline",
+  "tagline": "Glue for everything on a Unix box — pipes, files, and processes.",
+  "blurb": "Bash is the language you are already standing in every time a terminal opens — fifty years of Unix philosophy exposed one line at a time. It teaches a skill most languages don't: composition, where small programs that each do one thing well get piped together into tools nobody planned. Ten lines of Bash routinely replace an afternoon of clicking, which is why every deploy script, CI pipeline, and Dockerfile still speaks it.",
+  "level": "no experience needed — just a terminal",
+  "runner": null,
+  "repl": "https://onecompiler.com/bash",
+  "modules": [
+    {
+      "id": "meeting-the-shell",
+      "title": "Meeting the shell",
+      "summary": "What a shell actually is, where to get Bash on your machine, and the handful of commands that make a terminal feel like home.",
+      "lessons": [
+        { "id": "what-a-shell-is", "title": "What a shell is", "minutes": 7 },
+        { "id": "getting-bash", "title": "Getting Bash on your machine", "minutes": 10 },
+        { "id": "moving-around", "title": "Moving around the filesystem", "minutes": 10 },
+        { "id": "anatomy-of-a-command", "title": "Anatomy of a command", "minutes": 8 },
+        { "id": "man-pages-and-help", "title": "man pages and getting help", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "files-globs-permissions",
+      "title": "Files, globs, and permissions",
+      "summary": "Creating, copying, and deleting files with no undo button, plus the glob patterns and permission bits that govern every one of them.",
+      "lessons": [
+        { "id": "making-and-moving-files", "title": "Making, copying, and removing files", "minutes": 10 },
+        { "id": "globbing", "title": "Globbing", "minutes": 10 },
+        { "id": "permissions-and-chmod", "title": "Permissions and chmod", "minutes": 12 },
+        { "id": "finding-files-with-find", "title": "Finding files with find", "minutes": 12 },
+        { "id": "reading-files", "title": "cat, less, head, and tail", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "pipes-and-redirection",
+      "title": "Pipes and redirection",
+      "summary": "The Unix idea itself: every program reads a stream and writes a stream, and Bash lets you plug them into each other.",
+      "lessons": [
+        { "id": "the-three-streams", "title": "stdin, stdout, and stderr", "minutes": 10 },
+        { "id": "redirection-and-heredocs", "title": "Redirection and here documents", "minutes": 14 },
+        { "id": "pipes", "title": "Pipes", "minutes": 10 },
+        { "id": "grep", "title": "Searching text with grep", "minutes": 12 },
+        { "id": "building-pipelines", "title": "Building pipelines with sort, uniq, cut, and wc", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "first-scripts",
+      "title": "First scripts",
+      "summary": "From typed commands to a runnable file — the shebang, variables, and the quoting rules behind most Bash bugs ever written.",
+      "lessons": [
+        { "id": "shebang-and-executable-bit", "title": "The shebang line and the executable bit", "minutes": 8 },
+        { "id": "variables-and-quoting", "title": "Variables, word splitting, and why you always quote", "minutes": 14 },
+        { "id": "command-substitution", "title": "Command substitution", "minutes": 10 },
+        { "id": "exit-codes", "title": "Exit codes, && and ||", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "conditionals-and-loops",
+      "title": "Conditionals and loops",
+      "summary": "Bash branches by running commands and checking their exit codes — test and [[ for the checks, case for pattern matching, and the while read idiom for line-by-line work.",
+      "lessons": [
+        { "id": "test-and-brackets", "title": "test, [ and [[", "minutes": 12 },
+        { "id": "if-elif-else", "title": "if, elif, and else", "minutes": 10 },
+        { "id": "case-statements", "title": "case statements", "minutes": 8 },
+        { "id": "for-loops", "title": "for loops over globs and sequences", "minutes": 10 },
+        { "id": "while-read", "title": "while loops and reading lines", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "functions-and-arguments",
+      "title": "Functions and arguments",
+      "summary": "Turning scripts into tools that take input: functions, positional parameters, the crucial difference between $@ and $*, and real flag parsing with getopts.",
+      "lessons": [
+        { "id": "functions", "title": "Functions", "minutes": 10 },
+        { "id": "positional-parameters", "title": "Positional parameters and $@", "minutes": 12 },
+        { "id": "shift-and-getopts", "title": "shift and getopts", "minutes": 12 },
+        { "id": "arrays", "title": "Arrays", "minutes": 10 },
+        { "id": "associative-arrays", "title": "Associative arrays", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "the-machinery-underneath",
+      "title": "The machinery underneath",
+      "summary": "Where Bash stops being a command runner: parameter expansion that edits strings in place, environment inheritance, subshells versus sourcing, and traps for cleaning up when scripts die.",
+      "lessons": [
+        { "id": "parameter-expansion", "title": "Parameter expansion", "minutes": 14 },
+        { "id": "environment-and-startup-files", "title": "Environment variables and startup files", "minutes": 10 },
+        { "id": "subshells-sourcing-process-substitution", "title": "Subshells, sourcing, and process substitution", "minutes": 12 },
+        { "id": "job-control", "title": "Job control and background processes", "minutes": 10 },
+        { "id": "signals-and-trap", "title": "Signals and trap", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "bash-in-practice",
+      "title": "Bash in practice",
+      "summary": "The working scripter's kit: the strict-mode incantation, ShellCheck on every save, sed and awk as neighbors, tests with Bats, and cron to run it all while you sleep.",
+      "lessons": [
+        { "id": "safer-scripts", "title": "Safer scripts with set -euo pipefail", "minutes": 10 },
+        { "id": "shellcheck-and-set-x", "title": "Debugging with set -x and ShellCheck", "minutes": 10 },
+        { "id": "sed-awk-xargs", "title": "sed, awk, and xargs", "minutes": 14 },
+        { "id": "testing-with-bats", "title": "Testing scripts with Bats", "minutes": 10 },
+        { "id": "cron", "title": "Scheduling with cron", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "gdscript",
+  "name": "GDScript",
+  "status": "outline",
+  "tagline": "Godot's built-in language — game scripting without friction.",
+  "blurb": "GDScript is the rare language designed alongside its only habitat: it exists to make Godot do things, and almost nothing stands between an idea and a running scene. It reads like Python but thinks in nodes, scenes, and signals, so learning the language and learning game architecture are the same activity. By the end you'll know why delta time rules every frame, how nodes cooperate without holding references to each other, and how a project grows from one moving sprite into something you can ship.",
+  "level": "no experience needed — bring a copy of Godot",
+  "runner": null,
+  "repl": null,
+  "modules": [
+    {
+      "id": "hello-godot",
+      "title": "Hello, Godot",
+      "summary": "Install the engine, meet the scene-and-node model everything in Godot hangs on, and attach your first script to something on screen.",
+      "lessons": [
+        { "id": "why-godot-has-its-own-language", "title": "Why Godot has its own language", "minutes": 7 },
+        { "id": "installing-godot", "title": "Installing Godot", "minutes": 8 },
+        { "id": "nodes-and-scenes", "title": "Nodes and scenes", "minutes": 10 },
+        { "id": "your-first-script", "title": "Your first script", "minutes": 10 },
+        { "id": "variables", "title": "Variables", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "speaking-gdscript",
+      "title": "Speaking GDScript",
+      "summary": "The Python-flavored core — control flow, arrays, dictionaries, functions, and Vector2, the type games are actually made of.",
+      "lessons": [
+        { "id": "numbers-strings-and-vectors", "title": "Numbers, strings, and vectors", "minutes": 10 },
+        { "id": "if-elif-and-match", "title": "if, elif, and match", "minutes": 10 },
+        { "id": "loops", "title": "Loops", "minutes": 8 },
+        { "id": "arrays-and-dictionaries", "title": "Arrays and dictionaries", "minutes": 12 },
+        { "id": "functions", "title": "Functions", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "living-in-the-scene-tree",
+      "title": "Living in the scene tree",
+      "summary": "Scripts live on nodes: the frame-by-frame game loop, finding neighbors with $ and %, and stamping out copies of scenes at runtime.",
+      "lessons": [
+        { "id": "the-game-loop-and-delta", "title": "The game loop, _process, and delta", "minutes": 12 },
+        { "id": "node-paths-and-unique-names", "title": "Node paths, $, and unique names", "minutes": 10 },
+        { "id": "onready-and-export", "title": "@onready and @export", "minutes": 10 },
+        { "id": "instancing-scenes", "title": "Instancing scenes at runtime", "minutes": 12 },
+        { "id": "groups-and-the-scene-tree", "title": "Groups and the scene tree", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "signals",
+      "title": "Signals",
+      "summary": "Godot's answer to spaghetti — nodes announce what happened and let anyone listening react, with no hard references between them.",
+      "lessons": [
+        { "id": "what-signals-are-for", "title": "What signals are for", "minutes": 8 },
+        { "id": "connecting-signals", "title": "Connecting signals", "minutes": 12 },
+        { "id": "declaring-your-own-signals", "title": "Declaring your own signals", "minutes": 10 },
+        { "id": "callables-and-lambdas", "title": "Callables and lambdas", "minutes": 10 },
+        { "id": "await-coroutines-and-timers", "title": "await, coroutines, and timers", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "making-things-move",
+      "title": "Making things move",
+      "summary": "Input actions, physics bodies, and collision layers, plus the tweens and animations that make motion feel like a game instead of a slideshow.",
+      "lessons": [
+        { "id": "input-actions-and-the-inputmap", "title": "Input actions and the InputMap", "minutes": 10 },
+        { "id": "physics-process-and-characterbody2d", "title": "_physics_process and CharacterBody2D", "minutes": 12 },
+        { "id": "collision-layers-masks-and-area2d", "title": "Collision layers, masks, and Area2D", "minutes": 12 },
+        { "id": "a-player-that-runs-and-jumps", "title": "A player that runs and jumps", "minutes": 14 },
+        { "id": "tweens-and-animationplayer", "title": "Tweens and AnimationPlayer", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "classes-and-resources",
+      "title": "Classes, resources, and typed GDScript",
+      "summary": "Every script is a class and every .tres file is data — class_name, inheritance, custom Resources, and the type hints that catch bugs before runtime.",
+      "lessons": [
+        { "id": "every-script-is-a-class", "title": "Every script is a class", "minutes": 10 },
+        { "id": "inheritance-and-composition", "title": "Inheritance and composition", "minutes": 12 },
+        { "id": "properties-with-setters-and-getters", "title": "Properties with setters and getters", "minutes": 10 },
+        { "id": "custom-resources-and-tres-files", "title": "Custom resources and .tres files", "minutes": 12 },
+        { "id": "typed-gdscript", "title": "Typed GDScript", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "project-architecture",
+      "title": "Project architecture",
+      "summary": "How real Godot projects stay sane: autoloads for global state, the call-down-signal-up discipline, saving progress to disk, and the Asset Library.",
+      "lessons": [
+        { "id": "autoloads-and-singletons", "title": "Autoloads and singletons", "minutes": 10 },
+        { "id": "call-down-signal-up", "title": "Call down, signal up", "minutes": 10 },
+        { "id": "saving-games-with-fileaccess-and-json", "title": "Saving games with FileAccess and JSON", "minutes": 12 },
+        { "id": "tool-scripts", "title": "@tool scripts", "minutes": 10 },
+        { "id": "the-asset-library-and-plugins", "title": "The Asset Library and plugins", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "shipping-and-beyond",
+      "title": "Shipping and beyond",
+      "summary": "The debugger, the profiler, tests with GUT, and the export templates that turn your project into something friends can actually play.",
+      "lessons": [
+        { "id": "the-debugger-and-the-remote-tree", "title": "The debugger and the remote tree", "minutes": 10 },
+        { "id": "testing-with-gut", "title": "Testing with GUT", "minutes": 12 },
+        { "id": "the-profiler-and-performance", "title": "The profiler and performance", "minutes": 10 },
+        { "id": "exporting-your-game", "title": "Exporting your game", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

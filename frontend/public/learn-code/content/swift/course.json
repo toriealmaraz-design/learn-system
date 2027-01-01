@@ -1,0 +1,115 @@
+{
+  "id": "swift",
+  "name": "Swift",
+  "status": "outline",
+  "tagline": "Apple's answer to what comes after Objective-C.",
+  "blurb": "Swift was designed so the safe thing is also the easy thing: nil lives in the type system, collections copy instead of silently sharing, and whole categories of crashes get caught at compile time. It is also the road into the Apple ecosystem — every iPhone, iPad, Mac, and Watch app you might ever ship starts here. This course runs from playground experiments to protocols, generics, actors, and your first SwiftUI view.",
+  "level": "no experience needed",
+  "runner": null,
+  "repl": "https://onecompiler.com/swift",
+  "modules": [
+    {
+      "id": "meeting-swift",
+      "title": "Meeting Swift",
+      "summary": "Where Swift came from, how to run it with or without a Mac, and first programs built on let, var, and inferred types.",
+      "lessons": [
+        { "id": "why-swift", "title": "Why Swift", "minutes": 7 },
+        { "id": "playgrounds-xcode-and-the-repl", "title": "Playgrounds, Xcode, and the REPL", "minutes": 10 },
+        { "id": "hello-world", "title": "Hello, world", "minutes": 8 },
+        { "id": "let-var-and-type-inference", "title": "let, var, and type inference", "minutes": 10 },
+        { "id": "numbers-strings-and-interpolation", "title": "Numbers, strings, and interpolation", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "control-flow",
+      "title": "Control flow",
+      "summary": "Branches and loops with Swift's accent — exhaustive switch statements, half-open ranges, and strings that count real characters, not bytes.",
+      "lessons": [
+        { "id": "booleans-and-conditions", "title": "Booleans and conditions", "minutes": 10 },
+        { "id": "switch-and-pattern-matching", "title": "switch and pattern matching", "minutes": 12 },
+        { "id": "ranges-and-loops", "title": "Ranges and loops", "minutes": 10 },
+        { "id": "strings-and-characters", "title": "Strings and characters", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "optionals",
+      "title": "Optionals",
+      "summary": "Swift's signature idea: nil is a fact the type system records, and the compiler refuses to let you touch a value that might not be there.",
+      "lessons": [
+        { "id": "the-problem-optionals-solve", "title": "The problem optionals solve", "minutes": 8 },
+        { "id": "if-let-and-guard-let", "title": "if let and guard let", "minutes": 12 },
+        { "id": "optional-chaining-and-nil-coalescing", "title": "Optional chaining and nil coalescing", "minutes": 10 },
+        { "id": "force-unwrapping", "title": "Force unwrapping and its few excuses", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "collections",
+      "title": "Collections",
+      "summary": "Arrays, dictionaries, and sets — typed to their contents, copied on assignment, and handing back optionals whenever a lookup can miss.",
+      "lessons": [
+        { "id": "arrays", "title": "Arrays", "minutes": 12 },
+        { "id": "dictionaries", "title": "Dictionaries", "minutes": 10 },
+        { "id": "sets-and-tuples", "title": "Sets and tuples", "minutes": 10 },
+        { "id": "value-semantics", "title": "Collections that copy", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "functions-and-closures",
+      "title": "Functions and closures",
+      "summary": "Functions whose argument labels read like sentences, and the closures every Swift API from sorted to SwiftUI is built around.",
+      "lessons": [
+        { "id": "defining-functions", "title": "Defining functions", "minutes": 10 },
+        { "id": "argument-labels", "title": "Argument labels", "minutes": 10 },
+        { "id": "closures", "title": "Closures", "minutes": 12 },
+        { "id": "trailing-closures-and-shorthand", "title": "Trailing closures and shorthand arguments", "minutes": 10 },
+        { "id": "map-filter-and-reduce", "title": "map, filter, and reduce", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "structs-classes-and-enums",
+      "title": "Structs, classes, and enums",
+      "summary": "Swift's modeling toolkit — structs that copy, classes that share, and enums whose cases carry associated data you unpack with switch.",
+      "lessons": [
+        { "id": "structs-and-value-types", "title": "Structs and value types", "minutes": 12 },
+        { "id": "classes-and-reference-types", "title": "Classes and reference types", "minutes": 12 },
+        { "id": "computed-properties-and-observers", "title": "Computed properties and property observers", "minutes": 10 },
+        { "id": "enums-with-associated-values", "title": "Enums with associated values", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "protocols-and-generics",
+      "title": "Protocols and generics",
+      "summary": "The protocol-oriented heart of Swift: contracts, retroactive extensions, generic code, and the some keyword you will meet again in SwiftUI.",
+      "lessons": [
+        { "id": "protocols", "title": "Protocols", "minutes": 12 },
+        { "id": "extensions", "title": "Extensions", "minutes": 10 },
+        { "id": "protocol-extensions", "title": "Protocol extensions and protocol-oriented programming", "minutes": 12 },
+        { "id": "generics", "title": "Generics", "minutes": 12 },
+        { "id": "associated-types-and-opaque-types", "title": "Associated types and opaque types", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "errors-memory-and-concurrency",
+      "title": "Errors, memory, and concurrency",
+      "summary": "What production Swift stands on: thrown errors, ARC's reference counting and the cycles that leak, and concurrency checked for data races at compile time.",
+      "lessons": [
+        { "id": "throw-try-and-catch", "title": "Errors with throw, try, and catch", "minutes": 12 },
+        { "id": "arc-weak-and-unowned", "title": "ARC, weak, and unowned", "minutes": 12 },
+        { "id": "async-and-await", "title": "async and await", "minutes": 12 },
+        { "id": "structured-concurrency-and-actors", "title": "Structured concurrency and actors", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "swift-in-practice",
+      "title": "Swift in practice",
+      "summary": "The working ecosystem — Swift Package Manager, Codable for JSON, tests with XCTest and Swift Testing, and a first declarative screen in SwiftUI.",
+      "lessons": [
+        { "id": "swift-package-manager", "title": "Swift Package Manager", "minutes": 10 },
+        { "id": "codable-and-json", "title": "Codable and JSON", "minutes": 12 },
+        { "id": "writing-tests", "title": "Writing tests", "minutes": 12 },
+        { "id": "a-first-swiftui-view", "title": "A first SwiftUI view", "minutes": 14 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

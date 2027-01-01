@@ -1,0 +1,120 @@
+{
+  "id": "clojure",
+  "name": "Clojure",
+  "status": "outline",
+  "tagline": "A modern Lisp that took the JVM as its host.",
+  "blurb": "Clojure bets that most of programming's pain comes from mutable state and ceremony, and removes both: a handful of immutable data structures, a few hundred functions that work on all of them, and syntax so regular that code is just data you can transform. The REPL turns programming into a conversation with a live, running system instead of an edit-compile-hope loop. And because it lives on the JVM, four decades of Java libraries are one interop form away.",
+  "level": "easier after one other language — the parentheses stop being strange within a week",
+  "runner": null,
+  "repl": "https://onecompiler.com/clojure",
+  "modules": [
+    {
+      "id": "meeting-clojure",
+      "title": "Meeting Clojure",
+      "summary": "What a Lisp is, why Clojure chose the JVM as its host, and a REPL workflow where you build programs by talking to them.",
+      "lessons": [
+        { "id": "why-a-lisp", "title": "Why a Lisp", "minutes": 7 },
+        { "id": "installing-clojure", "title": "Installing Clojure", "minutes": 10 },
+        { "id": "the-repl", "title": "The REPL", "minutes": 10 },
+        { "id": "expressions-and-evaluation", "title": "Expressions and evaluation", "minutes": 10 },
+        { "id": "def-symbols-and-vars", "title": "def, symbols, and vars", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "data-that-does-not-change",
+      "title": "Data that doesn't change",
+      "summary": "Vectors, maps, sets, and lists — all immutable, all persistent, and far cheaper than your intuition says thanks to structural sharing.",
+      "lessons": [
+        { "id": "numbers-strings-and-keywords", "title": "Numbers, strings, and keywords", "minutes": 10 },
+        { "id": "vectors-and-lists", "title": "Vectors and lists", "minutes": 10 },
+        { "id": "maps", "title": "Maps", "minutes": 12 },
+        { "id": "sets", "title": "Sets", "minutes": 8 },
+        { "id": "persistence-and-structural-sharing", "title": "Persistence and structural sharing", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "functions-and-flow",
+      "title": "Functions and flow",
+      "summary": "defn, destructuring, and loop/recur — the small set of forms a language needs when almost everything is an expression that returns a value.",
+      "lessons": [
+        { "id": "defn-and-anonymous-functions", "title": "defn and anonymous functions", "minutes": 10 },
+        { "id": "truthiness-and-conditionals", "title": "Truthiness, if, when, and cond", "minutes": 10 },
+        { "id": "let-and-locals", "title": "let and locals", "minutes": 8 },
+        { "id": "destructuring", "title": "Destructuring", "minutes": 12 },
+        { "id": "recursion-with-loop-and-recur", "title": "Recursion with loop and recur", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "the-sequence-library",
+      "title": "The sequence library",
+      "summary": "One abstraction — the seq — lets the same hundred functions work on vectors, maps, strings, and infinite lazy streams alike.",
+      "lessons": [
+        { "id": "the-seq-abstraction", "title": "The seq abstraction", "minutes": 10 },
+        { "id": "map-filter-and-reduce", "title": "map, filter, and reduce", "minutes": 12 },
+        { "id": "lazy-sequences", "title": "Lazy sequences", "minutes": 12 },
+        { "id": "threading-macros", "title": "Threading macros", "minutes": 10 },
+        { "id": "transducers", "title": "Transducers", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "namespaces-and-the-host",
+      "title": "Namespaces and the Java host",
+      "summary": "Namespaces keep code findable, interop keeps Java's entire library ecosystem reachable, and deps.edn plus a REPL-connected editor is the whole toolchain.",
+      "lessons": [
+        { "id": "namespaces", "title": "Namespaces", "minutes": 10 },
+        { "id": "calling-java", "title": "Calling Java", "minutes": 12 },
+        { "id": "exceptions", "title": "Exceptions", "minutes": 8 },
+        { "id": "deps-edn-and-the-clojure-cli", "title": "deps.edn and the Clojure CLI", "minutes": 12 },
+        { "id": "repl-driven-development", "title": "REPL-driven development", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "state-and-identity",
+      "title": "State and identity",
+      "summary": "Clojure splits value from identity: state becomes a succession of immutable values, and atoms, refs, and agents manage the succession without locks.",
+      "lessons": [
+        { "id": "values-identity-and-time", "title": "Values, identity, and time", "minutes": 8 },
+        { "id": "atoms", "title": "Atoms", "minutes": 10 },
+        { "id": "refs-and-software-transactional-memory", "title": "Refs and software transactional memory", "minutes": 12 },
+        { "id": "agents", "title": "Agents", "minutes": 8 },
+        { "id": "vars-and-dynamic-binding", "title": "Vars and dynamic binding", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "polymorphism-a-la-carte",
+      "title": "Polymorphism a la carte",
+      "summary": "Multimethods dispatch on anything you can compute, protocols dispatch fast on type, records give your data a name — no class hierarchy required.",
+      "lessons": [
+        { "id": "multimethods", "title": "Multimethods", "minutes": 12 },
+        { "id": "protocols", "title": "Protocols", "minutes": 12 },
+        { "id": "records-and-deftype", "title": "Records and deftype", "minutes": 10 },
+        { "id": "data-oriented-design", "title": "Data-oriented design", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "code-as-data",
+      "title": "Code as data",
+      "summary": "Homoiconicity cashed in: because programs are made of lists and vectors, macros can rewrite code before it runs — a power worth learning and then rationing.",
+      "lessons": [
+        { "id": "quote-and-eval", "title": "Quote and eval", "minutes": 10 },
+        { "id": "your-first-macro", "title": "Your first macro", "minutes": 12 },
+        { "id": "syntax-quote-and-unquote", "title": "Syntax-quote and unquote", "minutes": 12 },
+        { "id": "hygiene-and-gensym", "title": "Hygiene and gensym", "minutes": 10 },
+        { "id": "when-not-to-write-a-macro", "title": "When not to write a macro", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "clojure-in-practice",
+      "title": "Clojure in practice",
+      "summary": "The working ecosystem: clojure.test, spec for describing data, core.async channels, a Ring web service, and ClojureScript reaching the browser.",
+      "lessons": [
+        { "id": "testing-with-clojure-test", "title": "Testing with clojure.test", "minutes": 12 },
+        { "id": "describing-data-with-spec", "title": "Describing data with spec", "minutes": 12 },
+        { "id": "channels-with-core-async", "title": "Channels and go blocks with core.async", "minutes": 14 },
+        { "id": "a-web-service-with-ring", "title": "A web service with Ring", "minutes": 14 },
+        { "id": "clojurescript-and-re-frame", "title": "ClojureScript and re-frame", "minutes": 12 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

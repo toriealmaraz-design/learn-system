@@ -1,0 +1,120 @@
+{
+  "id": "common-lisp",
+  "name": "Common Lisp",
+  "status": "outline",
+  "tagline": "The programmable programming language.",
+  "blurb": "Lisp discovered most of what programming languages now take for granted — garbage collection, conditionals as expressions, the REPL — and Common Lisp is the industrial-strength survivor of that line. Its programs are made of the same lists they manipulate, so you can write code that writes code, and you develop inside a live image where functions are redefined while the program runs. This course goes from your first s-expression to CLOS, macros, and a condition system other languages are still catching up to.",
+  "level": "easier after one other language; the parentheses fade fast",
+  "runner": null,
+  "repl": "https://onecompiler.com/commonlisp",
+  "modules": [
+    {
+      "id": "meeting-common-lisp",
+      "title": "Meeting Common Lisp",
+      "summary": "Get SBCL installed, meet the REPL, and learn to read s-expressions — which turn out to be the entire syntax.",
+      "lessons": [
+        { "id": "why-common-lisp", "title": "Why Common Lisp", "minutes": 7 },
+        { "id": "installing-sbcl", "title": "Installing SBCL", "minutes": 10 },
+        { "id": "the-read-eval-print-loop", "title": "The read-eval-print loop", "minutes": 8 },
+        { "id": "s-expressions", "title": "S-expressions", "minutes": 10 },
+        { "id": "symbols-defvar-defparameter", "title": "Symbols, defvar, and defparameter", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "functions-and-flow",
+      "title": "Functions and flow",
+      "summary": "defun, the evaluation rule and how quote suspends it, and Lisp's generous idea of truth where everything but nil counts as true.",
+      "lessons": [
+        { "id": "defining-functions", "title": "Defining functions with defun", "minutes": 10 },
+        { "id": "quote-and-evaluation", "title": "Quote and the evaluation rule", "minutes": 10 },
+        { "id": "nil-t-and-truth", "title": "nil, t, and generalized truth", "minutes": 8 },
+        { "id": "conditionals", "title": "if, when, unless, and cond", "minutes": 10 },
+        { "id": "let-and-lexical-scope", "title": "let, let*, and lexical scope", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "lists",
+      "title": "The list at the heart of Lisp",
+      "summary": "Cons cells, recursion, and the higher-order functions that make lists — and the code built out of them — pliable.",
+      "lessons": [
+        { "id": "cons-cells", "title": "Cons cells, car, and cdr", "minutes": 12 },
+        { "id": "building-lists", "title": "Building and taking apart lists", "minutes": 10 },
+        { "id": "recursion-on-lists", "title": "Recursion on lists", "minutes": 12 },
+        { "id": "mapcar-reduce-remove-if", "title": "mapcar, reduce, and remove-if", "minutes": 12 },
+        { "id": "lambda-and-closures", "title": "lambda and closures", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "more-than-lists",
+      "title": "More than lists",
+      "summary": "A numeric tower that keeps rationals exact and integers unbounded, vectors and strings, generic sequence functions, and three ways to map keys to values.",
+      "lessons": [
+        { "id": "the-numeric-tower", "title": "The numeric tower", "minutes": 10 },
+        { "id": "strings-characters-vectors", "title": "Strings, characters, and vectors", "minutes": 10 },
+        { "id": "sequence-functions", "title": "Sequence functions", "minutes": 10 },
+        { "id": "hash-tables-alists-plists", "title": "Hash tables, alists, and plists", "minutes": 12 },
+        { "id": "structures-with-defstruct", "title": "Structures with defstruct", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "iteration-and-output",
+      "title": "Iteration and output",
+      "summary": "From dotimes to the infamous loop macro, returning more than one value at a time, and format — a printing language dense enough to have its own folklore.",
+      "lessons": [
+        { "id": "dolist-dotimes-do", "title": "dolist, dotimes, and do", "minutes": 10 },
+        { "id": "the-loop-macro", "title": "The loop macro", "minutes": 12 },
+        { "id": "multiple-values", "title": "Multiple values", "minutes": 8 },
+        { "id": "format-and-its-directives", "title": "format and its directives", "minutes": 12 },
+        { "id": "files-and-with-open-file", "title": "Files and with-open-file", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "the-living-image",
+      "title": "The living image",
+      "summary": "Development as a conversation with a running Lisp: SLIME, the debugger, packages, and a condition system whose restarts resume where other languages crash.",
+      "lessons": [
+        { "id": "slime-and-friends", "title": "SLIME and friends", "minutes": 12 },
+        { "id": "redefining-a-running-program", "title": "Redefining a running program", "minutes": 10 },
+        { "id": "the-debugger-and-the-inspector", "title": "The debugger and the inspector", "minutes": 10 },
+        { "id": "conditions-and-restarts", "title": "Conditions and restarts", "minutes": 14 },
+        { "id": "packages", "title": "Packages", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "clos",
+      "title": "CLOS",
+      "summary": "The Common Lisp Object System puts methods in generic functions rather than classes, dispatches on every argument, and lets you redefine a class while its instances live.",
+      "lessons": [
+        { "id": "classes-with-defclass", "title": "Classes with defclass", "minutes": 12 },
+        { "id": "generic-functions-and-multiple-dispatch", "title": "Generic functions and multiple dispatch", "minutes": 14 },
+        { "id": "before-after-and-around-methods", "title": "before, after, and around methods", "minutes": 12 },
+        { "id": "redefining-classes", "title": "Redefining classes in a live image", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "macros",
+      "title": "Macros",
+      "summary": "The feature the tagline promises: functions that run at compile time and return code, built from backquote templates and kept honest by gensym.",
+      "lessons": [
+        { "id": "code-as-data", "title": "Code as data and macroexpand", "minutes": 10 },
+        { "id": "your-first-defmacro", "title": "Your first defmacro", "minutes": 12 },
+        { "id": "backquote-comma-and-splicing", "title": "Backquote, comma, and splicing", "minutes": 12 },
+        { "id": "variable-capture-and-gensym", "title": "Variable capture and gensym", "minutes": 12 },
+        { "id": "the-with-and-def-idioms", "title": "The with- and def- idioms", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "common-lisp-in-practice",
+      "title": "Common Lisp in practice",
+      "summary": "Quicklisp for libraries, ASDF for systems, FiveAM for tests, Hunchentoot for the web, and save-lisp-and-die to ship the image.",
+      "lessons": [
+        { "id": "quicklisp", "title": "Quicklisp", "minutes": 10 },
+        { "id": "systems-with-asdf", "title": "Systems with ASDF", "minutes": 12 },
+        { "id": "testing-with-fiveam", "title": "Testing with FiveAM", "minutes": 12 },
+        { "id": "a-web-service-with-hunchentoot", "title": "A web service with Hunchentoot", "minutes": 14 },
+        { "id": "save-lisp-and-die", "title": "save-lisp-and-die", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to go next", "minutes": 8 }
+      ]
+    }
+  ]
+}

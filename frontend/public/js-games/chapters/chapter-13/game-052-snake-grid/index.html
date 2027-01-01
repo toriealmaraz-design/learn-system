@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 52 — Snake Grid</title>
+<style>
+
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select{background:rgba(0,0,0,.25);font-weight:700}
+button{cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+
+main{grid-template-columns:1fr 380px}.grid{display:grid;grid-template-columns:repeat(20,1fr);gap:6px;width:min(560px,100%);aspect-ratio:1}.cell{border-radius:10px;border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.22)}.cell.s{background:rgba(96,165,250,.55)}.cell.h{background:rgba(52,211,153,.85)}.cell.f{background:rgba(251,191,36,.85)}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 52 — Snake Grid</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Eat food, grow longer. Use arrow keys or WASD.</p>
+</div></header>
+<main>
+<section class="card"><div class="hd"><strong>Play</strong></div><div class="bd">
+
+<div class="row">
+  <span class="pill">Score: <span id="score">0</span></span>
+  <span class="pill">Speed: <span id="spd">6</span>/s</span>
+  <button id="new">New</button>
+  <button id="pause">Pause</button>
+</div>
+<div id="grid" class="grid" style="margin-top:12px" tabindex="0"></div>
+<p id="msg" class="note" aria-live="polite">Arrow keys or WASD. Space toggles pause.</p>
+
+</div></section>
+<aside class="card"><div class="hd"><strong>What you learn</strong></div><div class="bd"><ul><li>Grid coordinate math.</li><li>Game loop with setInterval.</li><li>Keyboard input + direction constraints.</li></ul></div></aside>
+</main>
+<script>
+
+(() => {
+  const N=20;
+  const gridEl=document.getElementById('grid');
+  const scoreEl=document.getElementById('score');
+  const spdEl=document.getElementById('spd');
+  const msg=document.getElementById('msg');
+
+  const cells=[];
+  for(let i=0;i<N*N;i++){
+    const d=document.createElement('div');
+    d.className='cell';
+    gridEl.appendChild(d);
+    cells.push(d);
+  }
+
+  const state={ snake:[], dir:1, nextDir:1, food:0, score:0, tick:null, paused:false, speed:6, over:false };
+
+  const idx=(r,c)=>r*N+c;
+  const rc=(i)=>[Math.floor(i/N), i%N];
+  const inb=(r,c)=>r>=0&&r<N&&c>=0&&c<N;
+
+  function placeFood(){
+    const used=new Set(state.snake);
+    let pick;
+    do { pick=Math.floor(Math.random()*N*N); } while(used.has(pick));
+    state.food=pick;
+  }
+
+  function render(){
+    for(const c of cells) c.className='cell';
+    state.snake.forEach((i,k)=>cells[i].classList.add(k===0?'h':'s'));
+    cells[state.food].classList.add('f');
+    scoreEl.textContent=String(state.score);
+    spdEl.textContent=String(state.speed);
+  }
+
+  function restartTimer(){
+    if(state.tick) clearInterval(state.tick);
+    state.tick=setInterval(step, Math.floor(1000/state.speed));
+  }
+
+  function gameOver(reason){
+    state.over=true;
+    msg.textContent=`Game Over — ${reason} Score: ${state.score}. Press New.`;
+  }
+
+  function step(){
+    if(state.paused || state.over) return;
+    state.dir=state.nextDir;
+
+    const head=state.snake[0];
+    const [r,c]=rc(head);
+    let nr=r, nc=c;
+    if(state.dir===0) nr--;
+    if(state.dir===1) nc++;
+    if(state.dir===2) nr++;
+    if(state.dir===3) nc--;
+
+    if(!inb(nr,nc)){ gameOver('Hit a wall'); return; }
+    const ni=idx(nr,nc);
+
+    const body=new Set(state.snake.slice(0,-1));
+    if(body.has(ni)){ gameOver('Hit yourself'); return; }
+
+    state.snake.unshift(ni);
+
+    if(ni===state.food){
+      state.score++;
+      state.speed=Math.min(14, 6+Math.floor(state.score/4));
+      restartTimer();
+      placeFood();
+      msg.textContent='Yum. Keep going.';
+    } else {
+      state.snake.pop();
+    }
+    render();
+  }
+
+  function setDir(d){
+    const opp={0:2,2:0,1:3,3:1};
+    if(opp[state.dir]===d) return;
+    state.nextDir=d;
+  }
+
+  function togglePause(){
+    if(state.over) return;
+    state.paused=!state.paused;
+    msg.textContent=state.paused?'Paused.':'Running…';
+  }
+
+  function newGame(){
+    state.over=false; state.paused=false; state.score=0; state.speed=6;
+    state.dir=1; state.nextDir=1;
+    const start=idx(10,6);
+    state.snake=[start,start-1,start-2,start-3];
+    placeFood();
+    render();
+    msg.textContent='Arrow keys / WASD. Space to pause.';
+    restartTimer();
+    gridEl.focus();
+  }
+
+  window.addEventListener('keydown',(e)=>{
+    const k=e.key.toLowerCase();
+    if(k==='arrowup'||k==='w') setDir(0);
+    if(k==='arrowright'||k==='d') setDir(1);
+    if(k==='arrowdown'||k==='s') setDir(2);
+    if(k==='arrowleft'||k==='a') setDir(3);
+    if(k===' ') togglePause();
+  });
+  document.getElementById('new').addEventListener('click', newGame);
+  document.getElementById('pause').addEventListener('click', togglePause);
+
+  newGame();
+})();
+
+</script>
+</body></html>

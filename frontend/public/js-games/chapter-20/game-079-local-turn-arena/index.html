@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 79 — Local Multiplayer Turn Arena</title>
+<style>
+
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select,textarea{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select,textarea{background:rgba(0,0,0,.25);font-weight:700}
+textarea{width:100%;min-height:120px;resize:vertical}
+button{cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+
+main{grid-template-columns:1fr 380px}
+
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+<h1 style="margin:0;font-size:20px">Game 79 — Local Multiplayer Turn Arena</h1>
+<p style="margin:6px 0 0;color:var(--mut);font-size:13px">2–4 players claim tiles for points.</p>
+</div></header>
+<main>
+<section class="card"><div class="hd"><strong>Play</strong></div><div class="bd">
+<div class="row"><label class="note">Players <select id="players"><option>2</option><option>3</option><option>4</option></select></label><button id="new">New</button><span class="pill">Turn: <span id="turn">P1</span></span></div><div id="board" style="margin-top:12px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px"></div><div class="row" style="margin-top:10px"><span class="pill">P1 <span id="s1">0</span></span><span class="pill">P2 <span id="s2">0</span></span><span class="pill">P3 <span id="s3">0</span></span><span class="pill">P4 <span id="s4">0</span></span></div>
+<p id="msg" class="note" aria-live="polite"></p>
+</div></section>
+<aside class="card"><div class="hd"><strong>What you learn</strong></div><div class="bd"><ul>
+<li>DOM state + rendering.</li><li>Events + user input.</li><li>Small game loop / rules.</li>
+</ul></div></aside>
+</main>
+<script>
+
+(() => {
+ const board=document.getElementById("board"), players=document.getElementById("players"), turnEl=document.getElementById("turn");
+ const msg=document.getElementById("msg");
+ const s=[null,document.getElementById("s1"),document.getElementById("s2"),document.getElementById("s3"),document.getElementById("s4")];
+ let n=2, turn=1, scores=[0,0,0,0,0], cells=[];
+ const rand=()=>{ const r=Math.random(); return r<.7?1:r<.88?2:r<.96?3:r<.99?5:8; };
+ const hud=()=>{ turnEl.textContent="P"+turn; for(let p=1;p<=4;p++){ s[p].textContent=scores[p]; s[p].parentElement.style.opacity=(p<=n)?1:.35; } };
+ const render=()=>{
+   board.innerHTML="";
+   cells.forEach((c,i)=>{
+     const d=document.createElement("div");
+     d.dataset.i=i;
+     d.style.aspectRatio="1";
+     d.style.borderRadius="16px";
+     d.style.border="1px solid rgba(255,255,255,.14)";
+     d.style.background=c.owner?`rgba(${c.owner==1?96: c.owner==2?251: c.owner==3?167:52},${c.owner==2?191:165},${c.owner==4?153:250},.18)`:"rgba(0,0,0,.22)";
+     d.style.display="grid"; d.style.placeItems="center";
+     d.style.fontWeight="1000"; d.style.fontSize="22px"; d.style.cursor="pointer";
+     d.textContent=c.val;
+     board.appendChild(d);
+   });
+ };
+ const next=()=>{ turn=(turn%n)+1; hud(); };
+ const claim=i=>{
+   const c=cells[i];
+   if(c.owner) return (msg.textContent="Already claimed.");
+   c.owner=turn; scores[turn]+=c.val;
+   msg.textContent=`P${turn} +${c.val}`;
+   render();
+   if(cells.every(x=>x.owner)){
+     const best=Math.max(...scores.slice(1,n+1));
+     const winners=[]; for(let p=1;p<=n;p++) if(scores[p]===best) winners.push("P"+p);
+     msg.textContent="Round over! Winner: "+winners.join(", ");
+     return;
+   }
+   next();
+ };
+ const newGame=()=>{
+   n=Number(players.value)||2; turn=1; scores=[0,0,0,0,0];
+   cells=Array.from({length:24},()=>({val:rand(),owner:0}));
+   msg.textContent="Claim tiles for points."; hud(); render();
+ };
+ board.addEventListener("click",(e)=>{ const d=e.target.closest("div"); if(d) claim(Number(d.dataset.i)); });
+ document.getElementById("new").addEventListener("click", newGame);
+ players.addEventListener("change", newGame);
+ newGame();
+})();
+
+</script></body></html>

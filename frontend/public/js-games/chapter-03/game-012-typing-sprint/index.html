@@ -1,0 +1,197 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 12 — Typing Sprint</title>
+<style>
+:root{--bg:#0a0a0f;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--card:rgba(255,255,255,.06);
+--a:#a78bfa;--b:#22d3ee;--good:#34d399;--bad:#fb7185}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;background:
+radial-gradient(900px 520px at 20% 10%, rgba(167,139,250,.18) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 20%, rgba(34,211,238,.16) 0%, transparent 55%),
+linear-gradient(180deg,#06060a,var(--bg));
+color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+.top{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;align-items:center}
+h1{margin:0;font-size:20px}.sub{margin:6px 0 0;color:var(--mut);font-size:13px}
+main{max-width:980px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 320px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:18px;background:var(--card);box-shadow:0 14px 34px rgba(0,0,0,.4);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}.bd{padding:14px}
+.target{font-size:22px;font-weight:1000;letter-spacing:.4px;line-height:1.2}
+.target span{padding:2px 1px;border-radius:6px}
+.target .done{background:rgba(52,211,153,.18);color:var(--good)}
+.target .next{background:rgba(34,211,238,.16);border:1px solid rgba(34,211,238,.25)}
+.target .bad{background:rgba(251,113,133,.18);color:var(--bad)}
+input{width:100%;padding:12px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.16);
+background:rgba(0,0,0,.25);color:var(--ink);font-size:16px;outline:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{appearance:none;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pill{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px;background:rgba(255,255,255,.05)}
+.lab{display:block;color:var(--mut);font-size:12px}.val{font-weight:1000;font-size:18px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+</style></head><body>
+<header><div class="top">
+  <div><h1>Game 12 — Typing Sprint</h1><p class="sub">Type the phrase as fast as you can. Track WPM and accuracy.</p></div>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>Type Zone</strong></div>
+    <div class="bd">
+      <div class="kpi">
+        <div class="pill"><span class="lab">Time</span><span id="time" class="val">30</span></div>
+        <div class="pill"><span class="lab">WPM</span><span id="wpm" class="val">0</span></div>
+        <div class="pill"><span class="lab">Accuracy</span><span id="acc" class="val">100%</span></div>
+        <div class="pill"><span class="lab">Progress</span><span id="prog" class="val">0/0</span></div>
+      </div>
+
+      <p class="note" style="margin-top:12px">Target:</p>
+      <div id="target" class="target"></div>
+
+      <p class="note" style="margin-top:12px">Your input:</p>
+      <input id="inp" type="text" autocomplete="off" spellcheck="false" placeholder="Start typing…"/>
+
+      <div class="row">
+        <button id="start">Start</button>
+        <button id="new">New Phrase</button>
+        <button id="reset">Reset</button>
+      </div>
+
+      <p id="msg" class="note" aria-live="polite">Press Start to begin (30 seconds).</p>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>Keyboard input events + live DOM rendering.</li>
+        <li>Comparing strings character-by-character.</li>
+        <li>Metrics: accuracy, speed, progress.</li>
+        <li>State: running vs paused.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const targetEl = document.getElementById("target");
+  const inp = document.getElementById("inp");
+  const timeEl = document.getElementById("time");
+  const wpmEl = document.getElementById("wpm");
+  const accEl = document.getElementById("acc");
+  const progEl = document.getElementById("prog");
+  const msg = document.getElementById("msg");
+
+  const phrases = [
+    "javascript dom makes pages interactive",
+    "small steps build big skills",
+    "type smoothly and stay accurate",
+    "practice beats perfection every time",
+    "events update the interface instantly"
+  ];
+
+  const state = { text:"", startAt:0, time:30, running:false, timer:null, correct:0, totalTyped:0 };
+
+  function pickPhrase(){
+    state.text = phrases[Math.floor(Math.random()*phrases.length)];
+    renderTarget("");
+  }
+
+  function renderTarget(value){
+    const t = state.text;
+    const v = value;
+    let html = "";
+    let correct = 0;
+    for (let i=0;i<t.length;i++){
+      const ch = t[i];
+      const typed = v[i];
+      let cls = "";
+      if (typed == null){
+        cls = (i === v.length) ? "next" : "";
+      } else if (typed === ch){
+        cls = "done";
+        correct++;
+      } else {
+        cls = "bad";
+      }
+      html += `<span class="${cls}">${escapeHtml(ch)}</span>`;
+    }
+    targetEl.innerHTML = html;
+    state.correct = correct;
+    progEl.textContent = `${Math.min(v.length, t.length)}/${t.length}`;
+    const acc = v.length ? Math.round((correct / v.length) * 100) : 100;
+    accEl.textContent = acc + "%";
+
+    // WPM approx: (chars/5) per minute
+    const elapsed = state.running ? (Date.now()-state.startAt)/1000 : 0.001;
+    const words = v.length / 5;
+    const wpm = Math.max(0, Math.round((words / elapsed) * 60));
+    wpmEl.textContent = state.running ? wpm : 0;
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  function tick(){
+    if (!state.running) return;
+    state.time -= 1;
+    timeEl.textContent = state.time;
+    if (state.time <= 0){
+      stop();
+      msg.textContent = "Time! Press Start to try again or New Phrase.";
+      inp.blur();
+    }
+  }
+
+  function start(){
+    if (state.running) return;
+    state.running = true;
+    state.time = 30;
+    state.startAt = Date.now();
+    timeEl.textContent = state.time;
+    inp.value = "";
+    inp.focus();
+    renderTarget("");
+    msg.textContent = "Go!";
+    clearInterval(state.timer);
+    state.timer = setInterval(tick, 1000);
+  }
+
+  function stop(){
+    state.running = false;
+    clearInterval(state.timer);
+    state.timer = null;
+  }
+
+  document.getElementById("start").addEventListener("click", start);
+  document.getElementById("new").addEventListener("click", () => {
+    pickPhrase();
+    inp.value = "";
+    renderTarget("");
+    msg.textContent = "New phrase loaded.";
+  });
+  document.getElementById("reset").addEventListener("click", () => {
+    stop();
+    state.time = 30;
+    timeEl.textContent = state.time;
+    inp.value = "";
+    renderTarget("");
+    msg.textContent = "Reset. Press Start.";
+  });
+
+  inp.addEventListener("input", () => {
+    renderTarget(inp.value);
+    if (state.running && inp.value === state.text){
+      msg.textContent = "Perfect! You completed the phrase.";
+    }
+  });
+
+  pickPhrase();
+  timeEl.textContent = state.time;
+})();
+</script>
+</body></html>

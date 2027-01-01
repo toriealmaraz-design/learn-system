@@ -1,0 +1,108 @@
+{
+  "id": "javascript",
+  "name": "JavaScript",
+  "status": "course",
+  "tagline": "The one language every browser on earth agrees to run.",
+  "blurb": "JavaScript is the language your browser is executing right now, which means every lesson here can hand you working code and let you push the buttons. We start from zero, build up through functions, arrays, and objects, then spend serious time on the parts that make JavaScript strange and powerful: closures, prototypes, and the event loop.",
+  "level": "no experience needed",
+  "runner": "javascript",
+  "repl": null,
+  "modules": [
+    {
+      "id": "starting-out",
+      "title": "Starting Out",
+      "summary": "What JavaScript is, where it runs, and your first programs — every example in this course runs right on the page.",
+      "lessons": [
+        { "id": "what-javascript-is", "title": "What JavaScript Is", "minutes": 7 },
+        { "id": "running-javascript", "title": "Running JavaScript", "minutes": 8 },
+        { "id": "values-and-variables", "title": "Values and Variables", "minutes": 10 },
+        { "id": "numbers", "title": "Numbers", "minutes": 10 },
+        { "id": "strings", "title": "Strings", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "logic-and-loops",
+      "title": "Logic and Loops",
+      "summary": "Making decisions and repeating work — plus truthiness, the first genuinely JavaScript-shaped idea you'll meet.",
+      "lessons": [
+        { "id": "comparisons-and-truthiness", "title": "Comparisons and Truthiness", "minutes": 12 },
+        { "id": "conditionals", "title": "Conditionals", "minutes": 10 },
+        { "id": "while-and-do-while", "title": "while and do…while", "minutes": 8 },
+        { "id": "for-loops", "title": "for Loops", "minutes": 10 },
+        { "id": "putting-it-together", "title": "Putting It Together", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "summary": "Functions are JavaScript's load-bearing wall. Declarations, arrows, closures, and functions that take functions.",
+      "lessons": [
+        { "id": "declaring-functions", "title": "Declaring Functions", "minutes": 10 },
+        { "id": "arrow-functions", "title": "Arrow Functions", "minutes": 8 },
+        { "id": "scope-and-closures", "title": "Scope and Closures", "minutes": 14 },
+        { "id": "higher-order-functions", "title": "Higher-Order Functions", "minutes": 12 },
+        { "id": "recursion", "title": "Recursion", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "arrays-and-objects",
+      "title": "Arrays and Objects",
+      "summary": "The two data shapes you'll use every day, the methods that make them sing, and JSON — the format they travel in.",
+      "lessons": [
+        { "id": "arrays", "title": "Arrays", "minutes": 10 },
+        { "id": "map-filter-reduce", "title": "map, filter, reduce", "minutes": 14 },
+        { "id": "objects", "title": "Objects", "minutes": 10 },
+        { "id": "destructuring-and-spread", "title": "Destructuring and Spread", "minutes": 10 },
+        { "id": "json", "title": "JSON", "minutes": 8 }
+      ]
+    },
+    {
+      "id": "the-browser",
+      "title": "JavaScript in the Browser",
+      "summary": "The document is an object; go change it. DOM queries, events, and a working widget built from scratch.",
+      "lessons": [
+        { "id": "the-dom", "title": "The DOM", "minutes": 10 },
+        { "id": "finding-and-changing-elements", "title": "Finding and Changing Elements", "minutes": 12 },
+        { "id": "events", "title": "Events", "minutes": 12 },
+        { "id": "building-a-widget", "title": "Building a Widget", "minutes": 16 },
+        { "id": "local-storage", "title": "localStorage", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "async",
+      "title": "Asynchronous JavaScript",
+      "summary": "One thread, no waiting. The event loop, promises, async/await, and fetching data over the network.",
+      "lessons": [
+        { "id": "the-event-loop", "title": "The Event Loop", "minutes": 12 },
+        { "id": "callbacks-and-timers", "title": "Callbacks and Timers", "minutes": 10 },
+        { "id": "promises", "title": "Promises", "minutes": 14 },
+        { "id": "async-await", "title": "async and await", "minutes": 12 },
+        { "id": "fetch", "title": "fetch", "minutes": 12 }
+      ]
+    },
+    {
+      "id": "modern-javascript",
+      "title": "Modern JavaScript",
+      "summary": "The features that turned JavaScript into a language people choose on purpose: modules, classes, iterators, and richer collections.",
+      "lessons": [
+        { "id": "modules", "title": "Modules", "minutes": 10 },
+        { "id": "classes", "title": "Classes", "minutes": 12 },
+        { "id": "maps-and-sets", "title": "Maps and Sets", "minutes": 8 },
+        { "id": "iterators-and-generators", "title": "Iterators and Generators", "minutes": 12 },
+        { "id": "error-handling", "title": "Error Handling", "minutes": 10 }
+      ]
+    },
+    {
+      "id": "under-the-hood",
+      "title": "Under the Hood",
+      "summary": "The last ten percent that explains the other ninety: prototypes, this, coercion, and the toolchain around the language.",
+      "lessons": [
+        { "id": "prototypes", "title": "Prototypes", "minutes": 14 },
+        { "id": "this", "title": "this", "minutes": 14 },
+        { "id": "coercion-in-depth", "title": "Coercion in Depth", "minutes": 12 },
+        { "id": "the-toolchain", "title": "The Toolchain", "minutes": 10 },
+        { "id": "where-to-go-next", "title": "Where to Go Next", "minutes": 8 }
+      ]
+    }
+  ]
+}

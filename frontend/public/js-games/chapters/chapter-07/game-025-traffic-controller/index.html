@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 25 — Traffic Controller</title>
+<style>
+:root{--bg:#07101a;--ink:#eaffff;--mut:#9fb4d4;--bd:rgba(255,255,255,.12);--panel:rgba(255,255,255,.06);
+--shadow:0 14px 34px rgba(0,0,0,.4);--r:18px;--red:#fb7185;--yel:#fbbf24;--grn:#34d399}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(251,113,133,.16) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.14) 0%, transparent 55%),
+linear-gradient(180deg,#050a12,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:980px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 320px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}.bd{padding:14px}
+.intersection{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.light{border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(0,0,0,.25);padding:12px;display:grid;gap:10px;place-items:center}
+.bulb{width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);opacity:.25}
+.bulb.on{opacity:1;box-shadow:0 0 20px rgba(255,255,255,.12)}
+.bulb.red.on{background:rgba(251,113,133,.95);box-shadow:0 0 24px rgba(251,113,133,.25)}
+.bulb.yel.on{background:rgba(251,191,36,.95);box-shadow:0 0 24px rgba(251,191,36,.20)}
+.bulb.grn.on{background:rgba(52,211,153,.95);box-shadow:0 0 24px rgba(52,211,153,.20)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);
+color:var(--ink);font-weight:900;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+.k{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+</style></head><body>
+<header><div style="max-width:980px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 25 — Traffic Controller</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Run the light cycle. Switch to manual mode and control safely.</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>Intersection</strong></div>
+    <div class="bd">
+      <div class="intersection">
+        <div class="light" id="ns">
+          <strong>North–South</strong>
+          <div class="bulb red" data-b="r"></div>
+          <div class="bulb yel" data-b="y"></div>
+          <div class="bulb grn" data-b="g"></div>
+        </div>
+        <div class="light" id="ew">
+          <strong>East–West</strong>
+          <div class="bulb red" data-b="r"></div>
+          <div class="bulb yel" data-b="y"></div>
+          <div class="bulb grn" data-b="g"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="auto">Auto</button>
+        <button id="manual">Manual</button>
+        <button id="nsGo">NS Go</button>
+        <button id="ewGo">EW Go</button>
+        <button id="stop">Stop</button>
+      </div>
+
+      <p id="msg" class="note" aria-live="polite">Auto mode runs a safe cycle.</p>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>State machines: phases (NS green → yellow → red).</li>
+        <li>Async timing with <span class="k">setTimeout</span>.</li>
+        <li>Guard rules (never both directions green).</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const ns = document.getElementById("ns");
+  const ew = document.getElementById("ew");
+  const msg = document.getElementById("msg");
+
+  const state = { mode:"auto", phase:"", t:null };
+
+  function setLight(node, r,y,g){
+    node.querySelector('.bulb.red').classList.toggle("on", r);
+    node.querySelector('.bulb.yel').classList.toggle("on", y);
+    node.querySelector('.bulb.grn').classList.toggle("on", g);
+  }
+
+  function allRed(){
+    setLight(ns,true,false,false);
+    setLight(ew,true,false,false);
+  }
+
+  function nsGreen(){ setLight(ns,false,false,true); setLight(ew,true,false,false); }
+  function ewGreen(){ setLight(ns,true,false,false); setLight(ew,false,false,true); }
+  function nsYellow(){ setLight(ns,false,true,false); setLight(ew,true,false,false); }
+  function ewYellow(){ setLight(ns,true,false,false); setLight(ew,false,true,false); }
+
+  function stop(){
+    clearTimeout(state.t);
+    state.t=null;
+    allRed();
+    msg.textContent="Stopped (all red).";
+  }
+
+  function runAuto(){
+    stop();
+    state.mode="auto";
+    msg.textContent="Auto running…";
+    const seq = [
+      { fn: nsGreen, ms: 1400, name:"NS green" },
+      { fn: nsYellow, ms: 600, name:"NS yellow" },
+      { fn: allRed, ms: 450, name:"All red" },
+      { fn: ewGreen, ms: 1400, name:"EW green" },
+      { fn: ewYellow, ms: 600, name:"EW yellow" },
+      { fn: allRed, ms: 450, name:"All red" },
+    ];
+    let i=0;
+    const step=()=>{
+      if (state.mode!=="auto") return;
+      const s = seq[i];
+      s.fn();
+      state.phase=s.name;
+      msg.textContent = "Auto: " + s.name;
+      i = (i+1) % seq.length;
+      state.t = setTimeout(step, s.ms);
+    };
+    step();
+  }
+
+  function manual(){
+    stop();
+    state.mode="manual";
+    msg.textContent="Manual mode. Use NS Go / EW Go. Safe guards apply.";
+  }
+
+  function manualNS(){
+    if (state.mode!=="manual") return;
+    nsGreen();
+    msg.textContent="Manual: NS Go (EW red).";
+  }
+  function manualEW(){
+    if (state.mode!=="manual") return;
+    ewGreen();
+    msg.textContent="Manual: EW Go (NS red).";
+  }
+
+  document.getElementById("auto").addEventListener("click", runAuto);
+  document.getElementById("manual").addEventListener("click", manual);
+  document.getElementById("stop").addEventListener("click", stop);
+  document.getElementById("nsGo").addEventListener("click", manualNS);
+  document.getElementById("ewGo").addEventListener("click", manualEW);
+
+  runAuto();
+})();
+</script>
+</body></html>

@@ -1,0 +1,285 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Game 44 — City Traffic Simulator</title>
+<style>
+:root{--bg:#070a14;--ink:#f8fafc;--mut:#94a3b8;--bd:rgba(255,255,255,.14);--panel:rgba(255,255,255,.06);
+--r:18px;--shadow:0 14px 34px rgba(0,0,0,.45);--a:#60a5fa;--g:#34d399;--p:#a78bfa;--bad:#fb7185;--y:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial;
+background:radial-gradient(900px 520px at 20% 10%, rgba(96,165,250,.14) 0%, transparent 55%),
+radial-gradient(900px 520px at 85% 15%, rgba(52,211,153,.12) 0%, transparent 55%),
+linear-gradient(180deg,#05060a,var(--bg))}
+header{padding:16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03);backdrop-filter:blur(10px)}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.card{border:1px solid var(--bd);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+.hd{padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.bd{padding:14px}
+.note{color:var(--mut);font-size:13px;margin:10px 0 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,input,select{appearance:none;border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.06);color:var(--ink);font-weight:900}
+input,select{background:rgba(0,0,0,.25);font-weight:700}
+button{cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-weight:900}
+ul{margin:0;padding-left:18px;color:var(--mut)}
+
+.city{height:560px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);position:relative;overflow:hidden}
+.road{position:absolute;background:rgba(255,255,255,.04)}
+.lane{position:absolute;background:rgba(255,255,255,.05)}
+.light{position:absolute;width:18px;height:18px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(251,113,133,.85);box-shadow:0 0 18px rgba(251,113,133,.18)}
+.light.go{background:rgba(52,211,153,.85);box-shadow:0 0 18px rgba(52,211,153,.18)}
+.car{position:absolute;width:26px;height:16px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(96,165,250,.65);box-shadow:0 0 18px rgba(96,165,250,.16)}
+.car.alt{background:rgba(167,139,250,.65);box-shadow:0 0 18px rgba(167,139,250,.16)}
+</style></head><body>
+<header><div style="max-width:1100px;margin:0 auto">
+  <h1 style="margin:0;font-size:20px">Game 44 — City Traffic Simulator</h1>
+  <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Manage intersections. Toggle lights to prevent jams.</p>
+</div></header>
+
+<main>
+  <section class="card">
+    <div class="hd"><strong>City</strong></div>
+    <div class="bd">
+      <div class="row">
+        <span class="pill">Flow: <span id="flow">0</span></span>
+        <span class="pill">Near-misses: <span id="miss">0</span></span>
+        <span class="pill">Jams: <span id="jam">0</span></span>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button id="spawn">Spawn Car</button>
+        <button id="auto">Auto Lights</button>
+        <button id="reset">Reset</button>
+        <span class="note">Click a light to toggle.</span>
+      </div>
+      <div id="city" class="city" style="margin-top:12px" aria-label="Traffic city"></div>
+      <p id="msg" class="note" aria-live="polite">Keep traffic moving. Too many cars stopped = jam.</p>
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="hd"><strong>What you learn</strong></div>
+    <div class="bd">
+      <ul>
+        <li>Multiple agents with simple rules.</li>
+        <li>State machines (traffic lights).</li>
+        <li>Collision avoidance via distance checks.</li>
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<script>
+(() => {
+  const city=document.getElementById("city");
+  const flowEl=document.getElementById("flow");
+  const missEl=document.getElementById("miss");
+  const jamEl=document.getElementById("jam");
+  const msg=document.getElementById("msg");
+
+  const state={cars:[], lights:[], running:true, auto:false, flow:0, miss:0, jam:0, last:0, t:0};
+  const lanes = [
+    {dir:"E", y:160},{dir:"E", y:230},
+    {dir:"W", y:330},{dir:"W", y:400},
+    {dir:"S", x:360},{dir:"S", x:430},
+    {dir:"N", x:530},{dir:"N", x:600},
+  ];
+
+  function rr(){ return city.getBoundingClientRect(); }
+
+  function makeRoads(){
+    const r=rr();
+    const h=document.createElement("div");
+    h.className="road";
+    h.style.left="0px"; h.style.top="140px"; h.style.width=r.width+"px"; h.style.height="290px";
+    city.appendChild(h);
+    const v=document.createElement("div");
+    v.className="road";
+    v.style.left="340px"; v.style.top="0px"; v.style.width="290px"; v.style.height=r.height+"px";
+    city.appendChild(v);
+
+    for(const y of [160,230,330,400]){
+      const ln=document.createElement("div");
+      ln.className="lane";
+      ln.style.left="0px"; ln.style.top=(y+7)+"px"; ln.style.height="2px"; ln.style.width=r.width+"px";
+      city.appendChild(ln);
+    }
+    for(const x of [360,430,530,600]){
+      const ln=document.createElement("div");
+      ln.className="lane";
+      ln.style.top="0px"; ln.style.left=(x+7)+"px"; ln.style.width="2px"; ln.style.height=r.height+"px";
+      city.appendChild(ln);
+    }
+  }
+
+  function makeLights(){
+    const lights=[
+      {id:"H", x:480, y:265, green:true},
+      {id:"V", x:455, y:290, green:false}
+    ];
+    lights.forEach(L=>{
+      const el=document.createElement("div");
+      el.className="light"+(L.green?" go":"");
+      el.dataset.id=L.id;
+      el.style.left=(L.x-9)+"px";
+      el.style.top =(L.y-9)+"px";
+      city.appendChild(el);
+      state.lights.push(Object.assign({el:el}, L));
+    });
+  }
+
+  function toggle(id){
+    const L=state.lights.find(x=>x.id===id);
+    if(!L) return;
+    const H=state.lights.find(x=>x.id==="H");
+    const V=state.lights.find(x=>x.id==="V");
+    if(id==="H"){
+      H.green=!H.green;
+      V.green=!H.green;
+    } else {
+      V.green=!V.green;
+      H.green=!V.green;
+    }
+    state.lights.forEach(x=>x.el.classList.toggle("go", x.green));
+    msg.textContent="Lights toggled.";
+  }
+
+  function spawnCar(){
+    const r=rr();
+    const lane=lanes[Math.floor(Math.random()*lanes.length)];
+    const el=document.createElement("div");
+    el.className="car"+(Math.random()<0.5?" alt":"");
+    city.appendChild(el);
+
+    const c={el:el, lane:lane, x:0,y:0, v:90+Math.random()*80, stopped:false};
+    if(lane.dir==="E"){ c.x=-30; c.y=lane.y; el.style.transform="rotate(0deg)"; }
+    if(lane.dir==="W"){ c.x=r.width+30; c.y=lane.y; el.style.transform="rotate(180deg)"; }
+    if(lane.dir==="S"){ c.x=lane.x; c.y=-30; el.style.transform="rotate(90deg)"; }
+    if(lane.dir==="N"){ c.x=lane.x; c.y=r.height+30; el.style.transform="rotate(-90deg)"; }
+    state.cars.push(c);
+    setCar(c);
+  }
+
+  function setCar(c){
+    c.el.style.left=(c.x-13)+"px";
+    c.el.style.top =(c.y-8)+"px";
+  }
+
+  function lightForCar(c){
+    const H=state.lights.find(x=>x.id==="H");
+    const V=state.lights.find(x=>x.id==="V");
+    if(c.lane.dir==="E"||c.lane.dir==="W") return H;
+    return V;
+  }
+
+  function nearIntersection(c){
+    const cx=490, cy=285;
+    return Math.hypot(c.x-cx, c.y-cy) < 140;
+  }
+
+  function aheadStopDistance(c){
+    let min=1e9;
+    for(const o of state.cars){
+      if(o===c) continue;
+      if(o.lane.dir!==c.lane.dir) continue;
+      if(c.lane.dir==="E" && o.y===c.y && o.x>c.x) min=Math.min(min, o.x-c.x);
+      if(c.lane.dir==="W" && o.y===c.y && o.x<c.x) min=Math.min(min, c.x-o.x);
+      if(c.lane.dir==="S" && o.x===c.x && o.y>c.y) min=Math.min(min, o.y-c.y);
+      if(c.lane.dir==="N" && o.x===c.x && o.y<c.y) min=Math.min(min, c.y-o.y);
+    }
+    return min;
+  }
+
+  function step(dt){
+    const r=rr();
+    state.t += dt;
+
+    if(state.auto && state.t>2400){ state.t=0; toggle("H"); }
+
+    let stoppedCount=0;
+    for(const c of state.cars){
+      let stop=false;
+      const ahead=aheadStopDistance(c);
+      if(ahead<36) stop=true;
+
+      const L=lightForCar(c);
+      if(L && !L.green && nearIntersection(c)){
+        if(c.lane.dir==="E" && c.x<470) stop=true;
+        if(c.lane.dir==="W" && c.x>510) stop=true;
+        if(c.lane.dir==="S" && c.y<270) stop=true;
+        if(c.lane.dir==="N" && c.y>300) stop=true;
+      }
+
+      c.stopped=stop;
+      if(stop) stoppedCount++;
+
+      const v = stop ? 0 : c.v;
+      const s = v * dt/1000;
+
+      if(c.lane.dir==="E") c.x += s;
+      if(c.lane.dir==="W") c.x -= s;
+      if(c.lane.dir==="S") c.y += s;
+      if(c.lane.dir==="N") c.y -= s;
+
+      setCar(c);
+
+      if(!stop && nearIntersection(c) && Math.random()<0.0012) state.flow++;
+    }
+
+    for(const a of state.cars) for(const b of state.cars){
+      if(a===b) continue;
+      const ah = (a.lane.dir==="E"||a.lane.dir==="W");
+      const bv = (b.lane.dir==="N"||b.lane.dir==="S");
+      if(ah && bv){
+        if(Math.hypot(a.x-b.x,a.y-b.y) < 22) state.miss++;
+      }
+    }
+
+    state.cars = state.cars.filter(c=>{
+      const off = c.x<-80||c.x>r.width+80||c.y<-80||c.y>r.height+80;
+      if(off) c.el.remove();
+      return !off;
+    });
+
+    if(state.cars.length>=12 && stoppedCount/state.cars.length > 0.65){
+      state.jam++;
+      msg.textContent="Traffic jam forming — toggle lights or reduce cars.";
+    }
+
+    flowEl.textContent=String(state.flow);
+    missEl.textContent=String(state.miss);
+    jamEl.textContent=String(state.jam);
+  }
+
+  function loop(now){
+    if(!state.running) return;
+    const dt = Math.min(40, now-(state.last||now));
+    state.last=now;
+    step(dt);
+    requestAnimationFrame(loop);
+  }
+
+  function reset(){
+    state.cars.forEach(c=>c.el.remove());
+    state.lights.forEach(l=>l.el.remove());
+    city.innerHTML="";
+    state.cars=[]; state.lights=[];
+    state.flow=0; state.miss=0; state.jam=0;
+    state.auto=false; state.t=0;
+    flowEl.textContent="0"; missEl.textContent="0"; jamEl.textContent="0";
+    makeRoads(); makeLights();
+    msg.textContent="Reset city. Click a light or spawn cars.";
+  }
+
+  city.addEventListener("click",(e)=>{
+    const L=e.target.closest(".light"); if(!L) return;
+    toggle(L.dataset.id);
+  });
+  document.getElementById("spawn").addEventListener("click", ()=>{ spawnCar(); spawnCar(); });
+  document.getElementById("auto").addEventListener("click", ()=>{ state.auto=!state.auto; msg.textContent=state.auto?"Auto lights enabled.":"Auto lights off."; });
+  document.getElementById("reset").addEventListener("click", reset);
+
+  reset();
+  for(let i=0;i<5;i++) spawnCar();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body></html>
