@@ -6,7 +6,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation, Link } from 'react
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { CartProvider } from './context/CartContext';
-import { Layout, ClipboardList, BarChart3, Users, FolderOpen, LogOut, Link2, BookOpen, PlusCircle, DollarSign, ShoppingBag, User, Brain, Trophy, ShoppingCart, Sun, Moon, Search, Gamepad2 } from 'lucide-react';
+import { Layout, ClipboardList, BarChart3, Users, FolderOpen, LogOut, Link2, BookOpen, PlusCircle, DollarSign, ShoppingBag, User, Brain, Trophy, ShoppingCart, Sun, Moon } from 'lucide-react';
 import { ToastProvider } from './components/common/Toast';
 import NexaWidget from './components/NexaWidget';
 import OnboardingTour from './components/tour/OnboardingTour';
@@ -33,13 +33,11 @@ const AdminUsers = lazy(() => import('./pages/admin/UserGrid'));
 const AdminAssets = lazy(() => import('./pages/admin/AssetsManager'));
 const AdminNexaSettings = lazy(() => import('./pages/admin/NexaSettings'));
 const AdminAds = lazy(() => import('./pages/admin/AdManager'));
-const AdminGitHubSearch = lazy(() => import('./pages/admin/AdminGitHubSearch'));
 const CartPage = lazy(() => import('./pages/public/Cart'));
 const CheckoutPage = lazy(() => import('./pages/public/Checkout'));
 const StudentCertificate = lazy(() => import('./pages/student/Certificate'));
 const StudentReviews = lazy(() => import('./pages/student/CourseReviews'));
 const StudentNexaHistory = lazy(() => import('./pages/student/NexaChatHistory'));
-const StudentGameGallery = lazy(() => import('./pages/student/GameGallery'));
 
 // ─── Loading fallback ────────────────────────────────────────
 function PageLoader() {
@@ -109,7 +107,6 @@ function StudentLayout({ children }) {
   const navItems = [
     { href: '/student', icon: Layout, label: 'Dashboard' },
     { href: '/student/orders', icon: ShoppingBag, label: 'Orders' },
-    { href: '/student/games', icon: Gamepad2, label: 'Games' },
     { href: '/student/profile', icon: User, label: 'Profile' },
     { href: '/nexa', icon: Brain, label: 'Nexa AI' },
   ];
@@ -197,7 +194,6 @@ function AdminLayout({ children }) {
     { href: '/admin/assets', icon: FolderOpen, label: 'Assets' },
     { href: '/admin/nexa-settings', icon: Brain, label: 'Nexa' },
     { href: '/admin/ads', icon: ShoppingBag, label: 'Ads' },
-    { href: '/admin/github-search', icon: Search, label: 'GitHub Finder' },
     { href: '/profile', icon: User, label: 'Profile' },
   ];
   return (
@@ -293,7 +289,6 @@ export default function App() {
                 <Route path="/checkout" element={<Suspense fallback={<PageLoader />}><CheckoutPage /></Suspense>} />
                 <Route path="/nexa" element={<Suspense fallback={<PageLoader />}><PublicRoute><Nexa /></PublicRoute></Suspense>} />
                 <Route path="/profile" element={<Suspense fallback={<PageLoader />}><ProtectedRoute><Profile /></ProtectedRoute></Suspense>} />
-                <Route path="/student/games" element={<Suspense fallback={<PageLoader />}><ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentGameGallery /></StudentLayout></ProtectedRoute></Suspense>} />
                 <Route path="/student/profile" element={<Suspense fallback={<PageLoader />}><ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentProfile /></StudentLayout></ProtectedRoute></Suspense>} />
                 <Route path="/admin" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminDashboard /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/staging" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminStaging /></AdminLayout></ProtectedRoute>} />
@@ -303,7 +298,6 @@ export default function App() {
                 <Route path="/admin/assets" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminAssets /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/nexa-settings" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminNexaSettings /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/ads" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminAds /></AdminLayout></ProtectedRoute>} />
-                <Route path="/admin/github-search" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminGitHubSearch /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/course/new" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><CourseBuilder /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/course/:courseId/edit" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><CourseBuilder /></AdminLayout></ProtectedRoute>} />
                 <Route path="/student" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentDashboard /></StudentLayout></ProtectedRoute>} />

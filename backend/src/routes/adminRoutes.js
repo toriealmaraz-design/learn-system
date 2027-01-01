@@ -21,9 +21,5 @@ router.delete('/users/:userId', authenticate, requireRole('ADMIN'), adminControl
 router.get('/assets', authenticate, requireRole('ADMIN'), adminController.getSystemAssets);
 router.post('/assets', authenticate, requireRole('ADMIN'), adminController.updateSystemAsset);
 router.post('/courses/:courseId/swipes', authenticate, requireRole('ADMIN'), adminController.createSwipeAsset);
-router.post('/github-search', authenticate, requireRole('ADMIN'), adminController.githubSearch);
-router.post('/catalog/save', authenticate, requireRole('ADMIN'), adminController.saveCatalogItem);
-router.get('/catalog', authenticate, requireRole('ADMIN'), adminController.listSavedCatalog);
-router.put('/catalog/:id/status', authenticate, requireRole('ADMIN'), adminController.updateCatalogStatus);
 
 module.exports = router;

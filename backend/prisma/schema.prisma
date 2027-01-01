@@ -44,7 +44,6 @@ model User {
   nexaConversations NexaConversation[]
 
   waitlists Waitlist[] @relation("WaitlistUser")
-  gameAttempts  GameAttempt[]
 
   @@map("users")
 }
@@ -132,7 +131,6 @@ model Lesson {
 
   module     Module     @relation(fields: [moduleId], references: [id], onDelete: Cascade)
   questions  Question[]
-  gameLinks  Game[]
 
   @@map("lessons")
 }
@@ -575,101 +573,4 @@ model Advertisement {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   @@map("advertisements")
-}
-
-// ─── Games & leveled content ───────────────────────────────
-// A game (e.g. "Word Builder") exists per subject. Each band (EP/UP/JHS/NSHS)
-// gets its own ladder of 20 levels, escalating in complication.
-enum Band {
-  EP      // Early Primary
-  UP      // Upper Primary
-  JHS     // Junior High School
-  NSHS    // National/Secondary High School (SHS)
-}
-
-enum GameSubject {
-  ENGLISH
-  MATH
-  SCIENCE
-  COMPUTER_SKILLS
-  DIGITAL_LITERACY
-  ARTIFICIAL_INTELLIGENCE
-  CODING
-}
-
-model Game {
-  id          String      @id @default(uuid())
-  slug        String      @unique
-  title       String
-  description String?
-  subject     GameSubject
-  // Optional: tie the game to a specific lesson/course.
-  lessonId    String?
-  lesson      Lesson?     @relation(fields: [lessonId], references: [id], onDelete: SetNull)
-  isActive    Boolean     @default(true)
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
-
-  levels      GameLevel[]
-  catalogItems SavedCatalogItem[]
-
-  @@map("games")
-}
-
-model GameLevel {
-  id         String   @id @default(uuid())
-  gameId     String
-  game       Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
-  band       Band
-  level      Int      // 1..20 within the band
-  // Difficulty/complication descriptor: easy | medium | hard
-  difficulty String  @default("easy")
-  // Extra structured config (word list, params, timers, etc.) as JSON string.
-  config     String   @default("{}")
-  // Human-readable goal/prompt for the level.
-  prompt     String?
-  orderIndex Int      @default(0)
-  isActive   Boolean  @default(true)
-  createdAt  DateTime @default(now())
-
-  attempts GameAttempt[]
-
-  @@unique([gameId, band, level])
-  @@map("game_levels")
-}
-
-model GameAttempt {
-  id        String    @id @default(uuid())
-  levelId   String
-  level     GameLevel @relation(fields: [levelId], references: [id], onDelete: Cascade)
-  userId    String?
-  score     Int       @default(0)
-  accuracy  Float?
-  completed Boolean   @default(false)
-  meta      String?   // JSON
-  createdAt DateTime  @default(now())
-
-  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
-
-  @@map("game_attempts")
-}
-
-// Catalog entries saved from the admin GitHub finder (review queue).
-model SavedCatalogItem {
-  id          String   @id @default(uuid())
-  source      String   // e.g. "github"
-  kind        String   // game | course
-  fullName    String
-  url         String
-  description String?
-  subjects    String?  // comma-separated
-  stars       Int      @default(0)
-  status      String   @default("PENDING") // PENDING | ACCEPTED | REJECTED
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  game Game? @relation(fields: [gameId], references: [id], onDelete: SetNull)
-  gameId String?
-
-  @@map("saved_catalog_items")
 }
