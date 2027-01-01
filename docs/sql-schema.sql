@@ -2,8 +2,7 @@
 -- NexusLearn - Full PostgreSQL Schema (Neon)
 -- Generated from prisma/schema.prisma
 -- Run this in the Neon SQL Editor to create all tables.
--- Seed data: run 'npm run prisma:seed' against your Neon DATABASE_URL
--- (set datasource provider back to postgresql first).
+-- Seed data: run 'npm run prisma:seed' against your Neon DATABASE_URL.
 -- ============================================================
 
 -- CreateTable
