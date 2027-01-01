@@ -40,10 +40,19 @@ export default function StudentProfile() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.get('/orders/my-orders')
+    const token = localStorage.getItem('nexuslearn_token');
+    axios.get('/enrollments', { headers: token ? { Authorization: `Bearer ${token}` } : {} })
       .then(res => {
-        const purchased = (res.data.data || []).filter(o => o.paymentStatus === 'SUCCESSFUL');
-        setEnrollments(purchased.map(o => ({ ...o.course, courseId: o.courseId, paymentStatus: o.paymentStatus, completedLessons: o.completedLessons || 0, totalLessons: o.course?.modules?.reduce((s, m) => s + (m.lessons?.length || 0), 0) || 0 })));
+        const list = res.data.data || [];
+        setEnrollments(list.map(e => ({
+          id: e.id,
+          courseId: e.courseId,
+          course: e.course,
+          progress: e.progress || 0,
+          completedLessons: e.completedLessons || 0,
+          totalLessons: e.course?.modules?.reduce((s, m) => s + (m.lessons?.length || 0), 0) || 0,
+          paymentStatus: 'ENROLLED',
+        })));
       })
       .catch(() => {})
       .finally(() => setLoading(false));
@@ -68,6 +77,20 @@ export default function StudentProfile() {
         >
           <RotateCw className="w-3.5 h-3.5" /> Restart Tour
         </button>
+      </div>
+
+      {/* Identity card */}
+      <div className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-5 mb-6 flex flex-col sm:flex-row items-center gap-4">
+        <div className="w-16 h-16 rounded-full bg-[#7C3AED] flex items-center justify-center flex-shrink-0 text-white font-bold text-xl">
+          {(user?.fullName || 'Learner').split(' ').map(w => w[0]).slice(0,2).join('')}
+        </div>
+        <div className="flex-1 text-center sm:text-left">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">{user?.fullName || 'Learner'}</h2>
+          <p className="text-sm text-slate-400 dark:text-white/40">{user?.email}</p>
+        </div>
+        <Link to="/profile" className="text-sm text-purple-400 hover:text-purple-300 border border-purple-500/30 px-3 py-1.5 rounded-lg">
+          Account settings
+        </Link>
       </div>
 
       {/* Stats row */}

@@ -6,7 +6,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation, Link, useNavigate 
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { CartProvider } from './context/CartContext';
-import { Layout, ClipboardList, BarChart3, Users, FolderOpen, LogOut, Link2, BookOpen, PlusCircle, DollarSign, ShoppingBag, User, Brain, Trophy, ShoppingCart, Sun, Moon, Gamepad2 } from 'lucide-react';
+import { Layout, ClipboardList, BarChart3, Users, FolderOpen, LogOut, Link2, BookOpen, PlusCircle, DollarSign, ShoppingBag, User, Brain, Trophy, ShoppingCart, Sun, Moon, Gamepad2, RotateCw } from 'lucide-react';
 import { ToastProvider } from './components/common/Toast';
 import NexaWidget from './components/NexaWidget';
 import StudentShell from './components/StudentShell';
@@ -174,6 +174,9 @@ function AdminLayout({ children }) {
             <button onClick={(e) => morphThemeToggle(e, toggle, 1000)} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
               {dark ? <Sun className="w-4 h-4 flex-shrink-0" /> : <Moon className="w-4 h-4 flex-shrink-0" />}
               <span>{dark ? 'Light mode' : 'Dark mode'}</span>
+            </button>
+            <button onClick={() => window.dispatchEvent(new CustomEvent('nexa:restart-tour'))} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
+              <RotateCw className="w-4 h-4 flex-shrink-0" /><span>Restart Tour</span>
             </button>
             <button onClick={logout} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
               <LogOut className="w-4 h-4 flex-shrink-0" /><span>Logout</span>

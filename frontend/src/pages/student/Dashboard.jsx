@@ -184,7 +184,7 @@ function DashboardView({ name = 'Ama', enrollments = [], freeCourses = [], loadi
         </div>
       </section>
 
-      <div className="sd-stats">
+      <div className="sd-stats" data-tour="student-stats-grid">
         <div><em>🔥</em><b>{streak}</b>day streak</div>
         <div><em>📚</em><b>{enrollments.length - done}</b>in progress</div>
         <div><em>🏆</em><b>{done}</b>finished</div>
