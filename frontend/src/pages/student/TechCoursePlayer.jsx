@@ -7,6 +7,14 @@ import React, { useState, useCallback, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { BookOpen, CheckCircle2, Circle, ChevronLeft, ChevronRight, PlayCircle } from 'lucide-react';
 
+function interactiveAppUrl(course) {
+  if (!course) return null;
+  const slug = (course.slug || '').toLowerCase();
+  const m = slug.match(/^platform-zero-(.+)$/);
+  if (m) return `/courses/platform-zero/index.html#/learn/${m[1]}`;
+  return null;
+}
+
 function getProgressKey(courseId) { return `nexuslearn_progress_${courseId}`; }
 function loadProgress(courseId) { try { return JSON.parse(localStorage.getItem(getProgressKey(courseId)) || '[]'); } catch { return []; } }
 function saveProgress(courseId, ids) { localStorage.setItem(getProgressKey(courseId), JSON.stringify(ids)); }
@@ -26,6 +34,27 @@ export default function TechCoursePlayer({ course: courseProp }) {
   }, []);
 
   if (!course) return null;
+
+  const pzUrl = interactiveAppUrl(course);
+  if (pzUrl) {
+    return (
+      <div className="max-w-6xl mx-auto px-4 md:px-6 py-6">
+        <nav className="text-xs text-slate-400 dark:text-white/40 mb-4 flex items-center gap-2">
+          <Link to="/student/dashboard" className="hover:text-slate-900 dark:hover:text-white">Courses</Link>
+          <span>/</span>
+          <span className="text-slate-700 dark:text-white/70">{course.title}</span>
+        </nav>
+        <header className="mb-4">
+          <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-2">{course.title}</h1>
+          <p className="text-sm text-slate-500 dark:text-white/50 mb-2">{course.level || 'Beginner'} · Platform Zero interactive course</p>
+          <p className="text-sm text-slate-600 dark:text-white/60 max-w-3xl">{course.description}</p>
+        </header>
+        <div className="h-[75vh] bg-black rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10">
+          <iframe src={pzUrl} title={course.title} className="w-full h-full" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" />
+        </div>
+      </div>
+    );
+  }
 
   const idx = current ? allLessons.findIndex(l => l.id === current.id) : -1;
   const prev = idx > 0 ? allLessons[idx - 1] : null;

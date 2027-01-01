@@ -235,6 +235,57 @@ async function main() {
     console.log('[SEED] Web Development for Beginners course: 24 lessons');
   }
 
+  // ── Platform Zero courses (interactive code school) ──
+  const platformZeroCourses = [
+    { title: 'Platform Zero: Python', slug: 'platform-zero-py', desc: 'Your first language, from the first line to a small database. Most other courses lean on this one.', subject: 'Programming Languages', level: 'Beginner' },
+    { title: 'Platform Zero: JavaScript', slug: 'platform-zero-js', desc: 'Start from nothing and end up reading any line of JavaScript with its reasons: values, functions, objects, and everything that takes time.', subject: 'Programming Languages', level: 'Beginner' },
+    { title: 'Platform Zero: TypeScript', slug: 'platform-zero-ts', desc: 'Types that catch mistakes while you type, from the first error to types that work things out.', subject: 'Programming Languages', level: 'Intermediate' },
+    { title: 'Platform Zero: SQL', slug: 'platform-zero-sql', desc: 'Ask questions of real tables, starting with what a table is, and learn why some answers are slow.', subject: 'Programming Languages', level: 'Beginner' },
+    { title: 'Platform Zero: Go', slug: 'platform-zero-go', desc: 'A small language for servers and tools, with concurrency built in and explained step by step.', subject: 'Programming Languages', level: 'Intermediate' },
+    { title: 'Platform Zero: C++', slug: 'platform-zero-cpp', desc: 'Memory, ownership and speed, drawn and explained. The language of trading systems, games and engines.', subject: 'Programming Languages', level: 'Advanced' },
+    { title: 'Platform Zero: HTML and CSS', slug: 'platform-zero-web', desc: 'Pages that mean something, look right on every screen, and work for everyone.', subject: 'Web Development', level: 'Beginner' },
+    { title: 'Platform Zero: The browser', slug: 'platform-zero-dom', desc: 'What a page can do once it loads: events, the network, storage, speed and safety.', subject: 'Web Development', level: 'Intermediate' },
+    { title: 'Platform Zero: React', slug: 'platform-zero-react', desc: 'Components, state and effects, up to forms, data and tests, and how React works inside.', subject: 'Web Development', level: 'Intermediate' },
+    { title: 'Platform Zero: Next.js', slug: 'platform-zero-next', desc: 'Pages on the server and the client: routing, streaming, caching and server functions.', subject: 'Web Development', level: 'Advanced' },
+    { title: 'Platform Zero: Frameworks', slug: 'platform-zero-frame', desc: 'Vue, Svelte and Angular next to React, and the ideas they all share.', subject: 'Web Development', level: 'Intermediate' },
+    { title: 'Platform Zero: Backend', slug: 'platform-zero-api', desc: 'Servers, databases, sign-in and security, with real Node code and a real database in the page.', subject: 'Web Development', level: 'Intermediate' },
+    { title: 'Platform Zero: Interface design', slug: 'platform-zero-ux', desc: 'From nothing to a portfolio: how people see, layout, type and colour, Figma, whole flows, research, testing, and getting hired.', subject: 'Software Engineering', level: 'Beginner' },
+    { title: 'Platform Zero: From idea to release', slug: 'platform-zero-ship', desc: 'How software gets planned, started, built, released and looked after.', subject: 'Software Engineering', level: 'Intermediate' },
+    { title: 'Platform Zero: Security', slug: 'platform-zero-sec', desc: 'How attacks work, why they work, and how to write software that holds. Defence only, from the basics to hard cases.', subject: 'Software Engineering', level: 'Intermediate' },
+    { title: 'Platform Zero: Tools and teamwork', slug: 'platform-zero-work', desc: 'Your computer, the terminal, git, debugging, testing and review: the parts of the job nobody examines you on.', subject: 'Software Engineering', level: 'Beginner' },
+    { title: 'Platform Zero: Working with AI', slug: 'platform-zero-pair', desc: 'Get good work out of AI assistants, check what comes back, and keep learning yourself.', subject: 'Software Engineering', level: 'Beginner' },
+    { title: 'Platform Zero: Senior work', slug: 'platform-zero-lead', desc: 'Decide what to build, choose between designs, lead a piece of work and make others better.', subject: 'Software Engineering', level: 'Advanced' },
+    { title: 'Platform Zero: Algorithms', slug: 'platform-zero-dsa', desc: 'Every pattern coding interviews use, found from the slow answer up, with pictures you can step through.', subject: 'Interview Preparation', level: 'Intermediate' },
+    { title: 'Platform Zero: System design', slug: 'platform-zero-sys', desc: 'How services stay up and stay fast, then nine full designs worked through as in an interview.', subject: 'Interview Preparation', level: 'Advanced' },
+    { title: 'Platform Zero: Interviews', slug: 'platform-zero-hire', desc: 'Every round of a web developer\'s interviews, with the coding in JavaScript.', subject: 'Interview Preparation', level: 'Intermediate' },
+    { title: 'Platform Zero: AI engineering', slug: 'platform-zero-ai', desc: 'From tokens to retrieval, evals and agents you can trust with real work.', subject: 'Special Topics', level: 'Intermediate' },
+    { title: 'Platform Zero: Machine learning', slug: 'platform-zero-ml', desc: 'How machines learn from data, built by hand from a straight line to a small transformer.', subject: 'Special Topics', level: 'Intermediate' },
+    { title: 'Platform Zero: Forward deployed', slug: 'platform-zero-fde', desc: 'Engineering inside a customer\'s world: discovery, messy data, brittle integrations and adoption.', subject: 'Special Topics', level: 'Intermediate' },
+    { title: 'Platform Zero: Quant', slug: 'platform-zero-quant', desc: 'Probability, statistics, markets and risk, worked by hand and proved by simulation.', subject: 'Special Topics', level: 'Advanced' },
+  ];
+
+  for (const subj of platformZeroCourses) {
+    await prisma.course.upsert({
+      where: { slug: subj.slug },
+      update: {},
+      create: {
+        id: crypto.randomUUID(),
+        creatorId: creator.id,
+        title: subj.title,
+        slug: subj.slug,
+        description: subj.desc,
+        type: 'DIGITAL',
+        status: 'PUBLISHED',
+        priceGhs: 0,
+        isBasic: false,
+        level: subj.level,
+        subject: subj.subject,
+        teaserUrl: 'https://www.youtube.com/watch?v=Fxj0qydni_E',
+      },
+    });
+    console.log(`[SEED] Platform Zero course: ${subj.title}`);
+  }
+
   // ── Enroll all existing students in basic courses ──
   const allStudents = await prisma.user.findMany({ where: { role: 'STUDENT' }, select: { id: true } });
   const allBasicCourses = await prisma.course.findMany({ where: { isBasic: true, status: 'PUBLISHED' }, select: { id: true } });
