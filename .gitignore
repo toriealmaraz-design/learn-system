@@ -42,3 +42,9 @@ external/
 frontend/dist/
 backend/prisma/*.db
 backend/prisma/*.db-journal
+
+# Game preview build artifacts (dev harness, not deployed)
+frontend/dist-game/
+frontend/game-preview.html
+frontend/src/demo/
+frontend/vite.game.config.js
