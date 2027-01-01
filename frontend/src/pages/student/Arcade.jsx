@@ -71,10 +71,6 @@ export default function Arcade() {
             <h3 className="font-semibold text-slate-900 dark:text-white">Learn to Code</h3>
             <p className="text-xs text-slate-500 dark:text-white/50 mt-1">50+ programming languages, interactive lessons, in-browser practice.</p>
           </a>
-          <a href="/js-games/index.html" target="_blank" rel="noopener noreferrer" className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl p-4 hover:border-[#7C3AED]">
-            <h3 className="font-semibold text-slate-900 dark:text-white">JavaScript DOM Games</h3>
-            <p className="text-xs text-slate-500 dark:text-white/50 mt-1">100+ mini-games and DOM exercises.</p>
-          </a>
           <a href="/reading-course/course/level-0/start-here.md" target="_blank" rel="noopener noreferrer" className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl p-4 hover:border-[#7C3AED]">
             <h3 className="font-semibold text-slate-900 dark:text-white">English Reading Course</h3>
             <p className="text-xs text-slate-500 dark:text-white/50 mt-1">Research-backed English reading, levels 0-7.</p>
