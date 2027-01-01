@@ -18,7 +18,7 @@ cannot be taken off their host.
 |---|------|-------|------|---------|-------------|-----------|---------------------------|
 | 1 | The Lost Storm | Isometric action RPG | Three.js, TypeScript, Vite | MIT | https://github.com/marginsystems/the-lost-storm | https://theloststorm.com | Build with Vite, copy dist to public/games/the-lost-storm |
 | 2 | Sky Isles | Floating-islands 3D adventure | Three.js, Vite, vanilla JS | MIT | https://github.com/stas4000/sky-isles | https://sky-isles.bles-software.com | Single folder src/, no build magic; serve static |
-| 3 | Apophenoth | Cosmic evolution / tower defense | Three.js, single HTML file | MIT | https://github.com/IzzoSol/Apophenoth | https://izzoizzoizzo.github.io/Apophenoth | One index.html, no build step — easiest to integrate |
+| 3 | Apophenoth | Cosmic evolution / tower defense | Three.js, single HTML file | MIT | (unavailable — repo removed) | — | Repo deleted; substituted with Abyssal Garden (#27) in NexusLearn |
 | 4 | Orbe3D | 3D endless runner | Three.js, TypeScript | MIT | https://github.com/Nain9Dev/Orbe3D | https://orbe.naindev.com | Zero assets, synthesized audio; static deploy |
 | 5 | Island (StarKnightt) | Open-world tropical island | Three.js, WebGPU | MIT | https://github.com/StarKnightt/island | — | Vite + pnpm; heavy, WebGPU only |
 | 6 | TinyWorld | 3-island exploration | React 19, R3F, Three.js, Vite | MIT | https://github.com/zann06/TinyWorld | https://zann06.github.io/TinyWorld | React stack matches NexusLearn frontend |
@@ -29,6 +29,7 @@ cannot be taken off their host.
 | 11 | Solar | Space sandbox | Three.js 0.186.1, Vite | MIT | https://patch.gg/games/blendi/solar/source | browsergaming.com | Vite build |
 | 12 | Siege Wing | Helicopter action | Three.js r170, no build | (no license stated) | https://github.com/wjw12/siege-wing | browsergaming.com | Modules + small server |
 | 13 | Cayley | Flight simulator | Three.js r184, no build | MIT | https://github.com/lauramionel/cayley-flight-simulator | browsergaming.com | python3 -m http.server |
+| 13b | ex-baron (Baron Flight) | Biplane flying | Three.js, Vite, TypeScript | BSD-2 | https://github.com/dai-studio/ex-baron | — | Vite build; copy dist to public/games/ex-baron |
 | 14 | Hollowmere | PS1-style adventure | Three.js 0.180 + Rapier, CDN | (no license stated) | https://github.com/icurtis1/dark-fantasy | browsergaming.com | No build step |
 | 15 | Quarantine | Co-op horror shooter | Three.js 0.186.1, Rapier, Vite | MIT (code), CC0 (art) | https://patch.gg/games/blendi/quarantine/source | browsergaming.com | Vite build; assets CC0 |
 | 16 | Petalwake | Broom flight over island | Three.js r187, no build | MIT | https://github.com/jjcm/petalwake | browsergaming.com | python3 tools/serve.py |
@@ -113,15 +114,23 @@ These match the "learn-code" style: a full in-browser code school with editor, r
 
 - english-reading-course (CC BY 4.0 content / MIT tools): frontend/public/reading-course
 
-## Recommended next integration picks
+## Integrated into NexusLearn (7 picks)
 
-1. Apophenoth (single HTML, MIT) — easiest 3D game to drop in.
-2. TinyWorld (React 19 + R3F, MIT) — matches our React stack.
-3. The Lost Storm (Three.js + TS + Vite, MIT) — full RPG.
-4. Sky Isles (Three.js, MIT) — full playable game, AI-built.
-5. Cayley (flight sim, MIT) — good for a "Flight" category.
-6. Platform Zero (multi-language code school, MIT) — broadens beyond JS/Python.
-7. PyQuest (colingng, single HTML, MIT) — Python course in one file.
+These are now live under `frontend/public/` and linked from `frontend/src/pages/student/Arcade.jsx`.
+
+1. Abyssal Garden (MIT, WebGPU) — substituted for the unavailable Apophenoth. Path: `/games/abyssal-garden/`
+2. TinyWorld (React 19 + R3F, MIT). Path: `/games/tinyworld/`
+3. Sky Isles (Three.js, MIT) — substituted for the too-large The Lost Storm. Path: `/games/sky-isles/`
+4. ex-baron / Baron Flight (BSD-2, Vite). Path: `/games/ex-baron/`
+5. Cayley / Cayley Flight (MIT, no build). Path: `/games/cayley/`
+6. Platform Zero (multi-language code school, MIT). Path: `/courses/platform-zero/`
+7. PyQuest (colingng, single HTML, MIT). Path: `/courses/pyquest/`
+
+### Not integrated
+
+- Apophenoth: repository removed from GitHub; use Abyssal Garden instead.
+- The Lost Storm: repository is very large (slow clone); use Sky Isles instead.
+- slowroads.io and other "all rights reserved" / Patch-licensed games: link out only, never re-host.
 
 ## Notes on licensing and branding
 
