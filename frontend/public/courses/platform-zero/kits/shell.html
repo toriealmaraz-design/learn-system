@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>Preview</title><style>html,body,iframe{margin:0;border:0;width:100%;height:100%;display:block}</style><script>
+const inner = document.createElement('iframe'); inner.setAttribute('sandbox', 'allow-scripts allow-forms'); inner.srcdoc = "<!doctype html><meta charset=\"utf-8\"><title>Preview<\/title><script>addEventListener('message',function f(e){if(e.source!==parent||!e.data||e.data.pz!=='boot')return;removeEventListener('message',f);window.__pzBoot=e.data.boot;document.open();document.write(e.data.boot.html);document.close()});parent.postMessage({pz:'hello'},'*')<\/script>";
+addEventListener('message', (e) => { if (e.source === inner.contentWindow) parent.postMessage(e.data, location.origin); else if (e.source === parent && e.origin === location.origin) inner.contentWindow.postMessage(e.data, '*'); });
+addEventListener('DOMContentLoaded', () => document.body.append(inner));
+</script><body></body>

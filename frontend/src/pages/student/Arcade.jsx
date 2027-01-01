@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 
-const OFFLINE_GAMES = [
-  { slug: 'guess-the-number', title: 'Guess the Number', desc: 'Loops, if/else, binary search.' },
-  { slug: 'rock-paper-scissors', title: 'Rock Paper Scissors', desc: 'Random, conditionals.' },
-  { slug: 'memory-match', title: 'Memory Match', desc: 'Arrays, state, timing.' },
-  { slug: 'tic-tac-toe', title: 'Tic-Tac-Toe', desc: 'Grids, win checks.' },
-  { slug: 'mastermind', title: 'Mastermind', desc: 'Logic, feedback.' },
-  { slug: 'snake', title: 'Snake', desc: 'Loops, coordinates.' },
-  { slug: 'age-of-gaia', title: 'Age of Gaia', desc: 'Strategy, resources.' },
+const GAMES_3D = [
+  { slug: 'abyssal-garden', title: 'Abyssal Garden', desc: 'WebGPU underwater world (MIT).', path: '/games/abyssal-garden/index.html' },
+  { slug: 'sky-isles', title: 'Sky Isles', desc: 'Floating-islands 3D adventure (MIT).', path: '/games/sky-isles/index.html' },
+  { slug: 'tinyworld', title: 'TinyWorld', desc: 'Three-island exploration, React + Three.js (MIT).', path: '/games/tinyworld/index.html' },
+  { slug: 'ex-baron', title: 'Baron Flight', desc: 'Biplane flying game (BSD-2).', path: '/games/ex-baron/index.html' },
+  { slug: 'cayley', title: 'Cayley Flight', desc: 'Browser flight simulator (MIT).', path: '/games/cayley/index.html' },
+];
+
+const COURSES = [
+  { title: 'Learn to Code', desc: '50+ languages, interactive lessons (MIT).', path: '/learn-code/index.html' },
+  { title: 'PyQuest', desc: 'Python in 14 days, 215 exercises (MIT).', path: '/courses/pyquest/index.html' },
+  { title: 'Platform Zero', desc: 'Multi-language code school (MIT).', path: '/courses/platform-zero/index.html' },
+  { title: 'English Reading Course', desc: 'Research-backed English reading, levels 0-7 (CC BY 4.0).', path: '/reading-course/course/level-0/start-here.md' },
 ];
 
 export default function Arcade() {
@@ -19,27 +23,26 @@ export default function Arcade() {
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Practice & Games</h1>
         <p className="text-sm text-slate-500 dark:text-white/50 mt-1">
-          Hands-on mini-games and interactive courses, branded for NexusLearn. Progress saves in your browser.
+          3D games and interactive courses, branded for NexusLearn. Progress saves in your browser.
         </p>
       </div>
 
-      {/* Offline game school games */}
       <section>
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">Logic Games</h2>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">3D Games</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {OFFLINE_GAMES.map((g) => (
+          {GAMES_3D.map((g) => (
             <div key={g.slug} className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl p-4">
               <h3 className="font-semibold text-slate-900 dark:text-white">{g.title}</h3>
               <p className="text-xs text-slate-500 dark:text-white/50 mt-1">{g.desc}</p>
               <div className="mt-3 flex gap-2">
                 <button
-                  onClick={() => setActive(`/games/offline-school/${g.slug}.html`)}
+                  onClick={() => setActive(g.path)}
                   className="px-3 py-1.5 text-xs bg-[#7C3AED] text-white rounded-lg hover:bg-[#8B5CF6]"
                 >
                   Play
                 </button>
                 <a
-                  href={`/games/offline-school/${g.slug}.html`}
+                  href={g.path}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-3 py-1.5 text-xs border border-slate-200 dark:border-white/10 rounded-lg text-slate-700 dark:text-white/70"
@@ -52,7 +55,6 @@ export default function Arcade() {
         </div>
       </section>
 
-      {/* Embedded player */}
       {active && (
         <section className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden">
           <div className="flex items-center justify-between px-4 py-2 border-b border-slate-200 dark:border-white/10">
@@ -63,18 +65,15 @@ export default function Arcade() {
         </section>
       )}
 
-      {/* Other imported apps */}
       <section>
         <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">Interactive Courses</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <a href="/learn-code/index.html" target="_blank" rel="noopener noreferrer" className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl p-4 hover:border-[#7C3AED]">
-            <h3 className="font-semibold text-slate-900 dark:text-white">Learn to Code</h3>
-            <p className="text-xs text-slate-500 dark:text-white/50 mt-1">50+ programming languages, interactive lessons, in-browser practice.</p>
-          </a>
-          <a href="/reading-course/course/level-0/start-here.md" target="_blank" rel="noopener noreferrer" className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl p-4 hover:border-[#7C3AED]">
-            <h3 className="font-semibold text-slate-900 dark:text-white">English Reading Course</h3>
-            <p className="text-xs text-slate-500 dark:text-white/50 mt-1">Research-backed English reading, levels 0-7.</p>
-          </a>
+          {COURSES.map((c) => (
+            <a key={c.title} href={c.path} target="_blank" rel="noopener noreferrer" className="bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl p-4 hover:border-[#7C3AED]">
+              <h3 className="font-semibold text-slate-900 dark:text-white">{c.title}</h3>
+              <p className="text-xs text-slate-500 dark:text-white/50 mt-1">{c.desc}</p>
+            </a>
+          ))}
         </div>
       </section>
     </div>

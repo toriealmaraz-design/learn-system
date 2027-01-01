@@ -1,0 +1,1207 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PyQuest — Zero to LeetCode in 14 Days</title>
+<style>
+:root{
+  --bg:#0a0d14; --bg2:#0e131d; --panel:#141a27; --panel2:#1b2333; --line:#26304a;
+  --txt:#e8ecf5; --mut:#8d97b0; --dim:#5d6782;
+  --acc:#7c5cff; --acc2:#a48bff; --ok:#25d07d; --bad:#ff5d6c; --gold:#ffc53d; --cyan:#38d6ff;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1100px 600px at 15% -10%, #1a1440 0%, transparent 60%),
+    radial-gradient(900px 500px at 95% 0%, #06283a 0%, transparent 55%),
+    var(--bg);
+  color:var(--txt); font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  min-height:100vh;
+}
+a{color:var(--acc2)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 80px}
+.mono,code,pre,textarea{font-family:var(--mono)}
+
+/* ---------- boot ---------- */
+#boot{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+#boot .logo{font:800 54px/1 var(--mono);letter-spacing:-2px;
+  background:linear-gradient(100deg,var(--acc2),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+#boot .sub{color:var(--mut);margin:10px 0 28px}
+.spin{width:34px;height:34px;margin:0 auto 14px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#bootmsg{color:var(--mut);font-size:14px;min-height:22px}
+#booterr{display:none;max-width:560px;margin:18px auto 0;text-align:left;background:#2a1420;border:1px solid #5b2434;border-radius:12px;padding:16px 18px;font-size:14px}
+#booterr h3{margin:0 0 8px;color:var(--bad);font-size:15px}
+#booterr code{background:#00000055;padding:2px 6px;border-radius:5px;font-size:13px}
+
+/* ---------- hud ---------- */
+#hud{position:sticky;top:0;z-index:50;background:rgba(10,13,20,.86);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)}
+.hudin{max-width:980px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font:800 19px/1 var(--mono);letter-spacing:-1px;background:linear-gradient(100deg,var(--acc2),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;cursor:pointer}
+.lvl{display:flex;align-items:center;gap:9px;min-width:0}
+.lvlbadge{background:linear-gradient(145deg,var(--acc),#4c2fd6);width:30px;height:30px;border-radius:9px;
+  display:grid;place-items:center;font:800 14px var(--mono);flex:none;box-shadow:0 0 16px #7c5cff55}
+.lvlname{font-size:12px;color:var(--mut);white-space:nowrap}
+.lvlxp{font:600 12px var(--mono);color:var(--txt)}
+.xpbar{width:132px;height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;margin-top:3px}
+.xpbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--cyan));border-radius:99px;transition:width .5s}
+.flame{display:flex;align-items:center;gap:5px;font:700 14px var(--mono);color:var(--gold)}
+.spacer{flex:1}
+.tbtn{background:var(--panel2);border:1px solid var(--line);color:var(--mut);border-radius:8px;
+  padding:6px 11px;font-size:12.5px;cursor:pointer}
+.tbtn:hover{color:var(--txt);border-color:var(--acc)}
+
+/* ---------- generic ---------- */
+h1{font-size:27px;margin:26px 0 6px;letter-spacing:-.5px}
+h2{font-size:19px;margin:30px 0 12px;letter-spacing:-.3px}
+h3{font-size:15px;margin:20px 0 8px}
+p{margin:9px 0}
+.mut{color:var(--mut)}.dim{color:var(--dim)}.small{font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.btn{background:linear-gradient(145deg,var(--acc),#5a37e0);border:0;color:#fff;padding:11px 20px;border-radius:10px;
+  font:600 14px system-ui;cursor:pointer;box-shadow:0 4px 18px #7c5cff33}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line);box-shadow:none;color:var(--txt)}
+.btn.ghost:hover{border-color:var(--acc)}
+.btn.sm{padding:7px 13px;font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+pre{background:#070a11;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;
+  font-size:13.5px;line-height:1.6;margin:10px 0}
+code{background:#ffffff10;padding:1.5px 5px;border-radius:5px;font-size:.92em}
+pre code{background:none;padding:0;font-size:inherit}
+.kw{color:#c792ea}.st{color:#c3e88d}.nu{color:#f78c6c}.cm{color:#5d6782;font-style:italic}.bi{color:#82aaff}
+.out{border-left:3px solid var(--ok);background:#0c1a14;color:#b7f5d6}
+
+/* ---------- dashboard ---------- */
+.daygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:14px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 14px;cursor:pointer;
+  position:relative;transition:.15s;overflow:hidden}
+.day:hover{border-color:var(--acc);transform:translateY(-2px)}
+.day.lock{opacity:.42;cursor:not-allowed}.day.lock:hover{border-color:var(--line);transform:none}
+.day.done{border-color:#1d6b48}
+.day .n{font:800 11px var(--mono);color:var(--dim);letter-spacing:1px}
+.day .t{font-weight:650;font-size:14.5px;margin:3px 0 9px;line-height:1.3}
+.day .bar{height:5px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.day .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--cyan))}
+.day.done .bar>i{background:linear-gradient(90deg,var(--ok),#7ee8b0)}
+.day .meta{font:600 11px var(--mono);color:var(--mut);margin-top:6px;display:flex;justify-content:space-between}
+.day .tick{position:absolute;top:10px;right:11px;color:var(--ok);font-size:15px}
+.day .lk{position:absolute;top:10px;right:11px;font-size:13px;opacity:.7}
+
+.mast{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px}
+.mrow{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.mrow .top{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;margin-bottom:7px}
+.mrow .pc{font:700 12.5px var(--mono)}
+.mbar{height:7px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.mbar>i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.badge{font:700 9.5px var(--mono);letter-spacing:.6px;padding:2.5px 6px;border-radius:5px;margin-left:6px;vertical-align:1px}
+.badge.rev{background:#3a2010;color:var(--gold);border:1px solid #6b431a}
+.badge.ok{background:#0d2a1d;color:var(--ok);border:1px solid #1d6b48}
+
+/* ---------- lesson ---------- */
+.lsec{margin:18px 0 22px}
+.lsec h3{color:var(--acc2);margin-top:0}
+
+/* ---------- exercise ---------- */
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 4px;flex-wrap:wrap}
+.pill{font:700 10.5px var(--mono);letter-spacing:.8px;padding:4px 9px;border-radius:6px;
+  background:var(--panel2);border:1px solid var(--line);color:var(--mut);text-transform:uppercase}
+.pill.xp{color:var(--gold);border-color:#5a4415}
+.pill.rev{color:var(--cyan);border-color:#1c4d63}
+.prog{height:4px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:8px 0 0}
+.prog>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--cyan));transition:width .35s}
+.q{font-size:16px;margin:14px 0 4px;line-height:1.5}
+
+.opt{display:block;width:100%;text-align:left;background:var(--panel);border:1.5px solid var(--line);
+  color:var(--txt);border-radius:11px;padding:12px 14px;margin:9px 0;cursor:pointer;font-family:var(--mono);
+  font-size:13.5px;white-space:pre-wrap;transition:.12s;position:relative;line-height:1.55}
+.opt:hover:not(:disabled){border-color:var(--acc);background:var(--panel2)}
+.opt:disabled{cursor:default}
+.opt .k{position:absolute;right:12px;top:11px;font:700 10px var(--mono);color:var(--dim)}
+.opt.right{border-color:var(--ok);background:#0d2119}
+.opt.wrong{border-color:var(--bad);background:#26121a}
+
+input.ta{width:100%;background:#070a11;border:1.5px solid var(--line);color:var(--txt);border-radius:10px;
+  padding:11px 13px;font-family:var(--mono);font-size:14px}
+input.ta:focus{outline:0;border-color:var(--acc)}
+textarea.ta{width:100%;background:#070a11;border:1.5px solid var(--line);color:var(--txt);border-radius:10px;
+  padding:11px 13px;font-family:var(--mono);font-size:13.5px;line-height:1.6;resize:vertical;min-height:90px;
+  white-space:pre;overflow-wrap:normal;overflow-x:auto;tab-size:4}
+textarea.ta:focus{outline:0;border-color:var(--acc)}
+
+.ed{display:flex;background:#070a11;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.ed:focus-within{border-color:var(--acc)}
+/* gutter and textarea MUST share font-size and line-height or the numbers drift
+   out of step with the code. white-space:pre is what keeps them stacked. */
+.ed .gut{padding:11px 0 11px 11px;color:var(--dim);font:13.5px/1.6 var(--mono);text-align:right;
+  white-space:pre;user-select:none;background:#050710;min-width:34px;flex:none}
+.ed textarea{flex:1;min-width:0;background:none;border:0;border-radius:0;padding:11px 13px;
+  color:var(--txt);font:13.5px/1.6 var(--mono);resize:vertical;white-space:pre;
+  overflow-wrap:normal;overflow-x:auto;tab-size:4}
+.ed textarea:focus{outline:0}
+.ed textarea::placeholder{color:var(--dim)}
+
+.fb{border-radius:11px;padding:13px 15px;margin:14px 0;border:1px solid;font-size:14px;line-height:1.6}
+.fb.ok{background:#0c1c15;border-color:#1d6b48}
+.fb.bad{background:#22111a;border-color:#5b2434}
+.fb.info{background:#101a2b;border-color:#26426b}
+.fb h4{margin:0 0 6px;font-size:14px}
+.fb.ok h4{color:var(--ok)}.fb.bad h4{color:var(--bad)}.fb.info h4{color:var(--cyan)}
+
+.tests{margin:12px 0}
+.tc{display:flex;gap:9px;align-items:flex-start;padding:8px 11px;border-radius:8px;background:#070a11;
+  border:1px solid var(--line);margin:6px 0;font:12.8px/1.55 var(--mono);overflow-x:auto}
+.tc.p{border-color:#1d6b48}.tc.f{border-color:#5b2434}
+.tc .m{flex:none;font-weight:700}
+.tc.p .m{color:var(--ok)}.tc.f .m{color:var(--bad)}
+.tc .d{white-space:pre-wrap;word-break:break-word;min-width:0}
+
+.xpfly{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font:800 44px var(--mono);color:var(--gold);
+  text-shadow:0 0 30px #ffc53d88;pointer-events:none;z-index:99;animation:fly 1.05s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}
+  25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}
+  100%{opacity:0;transform:translate(-50%,-120%) scale(1)}}
+
+.timer{font:700 15px var(--mono);color:var(--gold)}
+.share{background:#070a11;border:1px solid var(--line);border-radius:10px;padding:14px;font:13px/1.7 var(--mono);
+  white-space:pre-wrap}
+.trophy{font-size:64px;text-align:center;margin:10px 0}
+.hidden{display:none!important}
+kbd{font:600 11px var(--mono);background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;
+  border-radius:5px;padding:1px 5px;color:var(--mut)}
+</style>
+
+<div id="boot">
+  <div>
+    <div class="logo">PyQuest</div>
+    <div class="sub">Zero Python → LeetCode ready. 14 days.</div>
+    <div class="spin" id="bootspin"></div>
+    <div id="bootmsg">Starting Python engine…</div>
+    <div id="booterr">
+      <h3>Couldn't load the Python engine</h3>
+      <p class="mut" id="booterrmsg"></p>
+      <p class="mut">PyQuest needs the internet <b>once per session</b> to download Python (Pyodide) from a CDN. After that everything runs offline in your browser.</p>
+      <p class="mut">Things to try, in order:</p>
+      <ol class="mut" style="margin:6px 0 0 -12px;line-height:1.8">
+        <li>Check your internet connection and <b>reload the page</b>.</li>
+        <li>Disable ad-blockers / strict privacy blocking for this page.</li>
+        <li>Serve the folder locally instead of double-clicking:<br>
+            <code>cd</code> into the PyQuest folder, run <code>python3 -m http.server 8000</code>,
+            then open <code>http://localhost:8000</code></li>
+      </ol>
+      <p style="margin-top:14px"><button class="btn sm" onclick="location.reload()">Reload</button></p>
+    </div>
+  </div>
+</div>
+
+<header id="hud" hidden><div class="hudin">
+  <div class="brand" onclick="go('dash')">PyQuest</div>
+  <div class="lvl">
+    <div class="lvlbadge" id="hLvl">1</div>
+    <div>
+      <div class="lvlname" id="hName">Novice</div>
+      <div class="lvlxp" id="hXp">0 XP</div>
+      <div class="xpbar"><i id="hBar" style="width:0"></i></div>
+    </div>
+  </div>
+  <div class="flame" id="hStreak" title="Daily streak"></div>
+  <div class="spacer"></div>
+  <button class="tbtn" onclick="go('dash')">Dashboard</button>
+  <button class="tbtn" onclick="doExport()">Export</button>
+  <button class="tbtn" onclick="document.getElementById('impf').click()">Import</button>
+  <input type="file" id="impf" accept=".json,application/json" class="hidden" onchange="doImport(this)">
+</div></header>
+
+<main id="view" class="wrap"></main>
+
+<script type="application/json" id="curriculum-data">__CURRICULUM_JSON__</script>
+
+<script>
+"use strict";
+
+/* =======================================================================
+   PyQuest engine.  All exercise content lives in the JSON block above.
+   ======================================================================= */
+
+const PYODIDE_VER = "0.28.3";
+const CDN = "https://cdn.jsdelivr.net/pyodide/v" + PYODIDE_VER + "/full/";
+const SKEY = "pyquest.v1";
+const RUN_TIMEOUT = 5.0;                       // seconds of Python before we bail
+const TOPICS = ["variables","strings","conditionals","loops","lists","dicts","sets","functions","patterns","problems"];
+const TOPIC_LABEL = {variables:"Variables & Types",strings:"Strings",conditionals:"Conditionals",loops:"Loops",
+  lists:"Lists",dicts:"Dictionaries",sets:"Sets & Tuples",functions:"Functions",patterns:"Core Patterns",problems:"Real Problems"};
+const XP_BY_TYPE = {predict:10, typeout:10, blank:10, bug:20, code:30};
+const HINT_COST = 5;
+/* A flawless run earns about 5,400 XP; a realistic one lands around 4,000.
+   Thresholds are set so "LeetCode Ready" arrives around Day 11-12, which is
+   exactly when the exercises become real interview problems. */
+const LEVELS = [0,100,250,450,700,1000,1350,1750,2200,2700,3250,3850,4500,5200];
+const LEVEL_NAMES = ["Novice","Novice","Apprentice","Apprentice","Coder","Coder","Coder",
+  "Problem Solver","Problem Solver","Problem Solver",
+  "LeetCode Ready","LeetCode Ready","LeetCode Ready","LeetCode Ready"];
+
+let DATA = null, pyodide = null, S = null;
+
+/* ---------------- state ---------------- */
+function blankState(){
+  return { v:1, xp:0, ex:{}, queue:[], streak:0, lastDay:null, dayCounts:{}, created:todayStr(), gauntletTime:null };
+}
+function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function daysBetween(a,b){ return Math.round((new Date(b+"T00:00:00") - new Date(a+"T00:00:00"))/864e5); }
+
+function load(){
+  try{
+    const raw = localStorage.getItem(SKEY);
+    if(raw){ const p = JSON.parse(raw); if(p && typeof p==="object" && p.ex) return Object.assign(blankState(), p); }
+  }catch(e){ console.warn("Could not read saved progress:", e); }
+  return blankState();
+}
+function save(){
+  try{ localStorage.setItem(SKEY, JSON.stringify(S)); }
+  catch(e){ console.warn("Could not save progress:", e); toast("⚠️ Progress could not be saved to this browser. Use Export to keep a backup."); }
+}
+/* record of one exercise */
+function rec(id){
+  if(!S.ex[id]) S.ex[id] = {passed:false, firstTry:false, sol:false, hint:false, tries:0, rq:0};
+  return S.ex[id];
+}
+
+function doExport(){
+  const blob = new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "pyquest-progress-" + todayStr() + ".json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  toast("💾 Progress exported");
+}
+function doImport(inp){
+  const f = inp.files && inp.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const p = JSON.parse(r.result);
+      if(!p || typeof p!=="object" || !p.ex) throw new Error("That file doesn't look like a PyQuest backup.");
+      if(!confirm("Import this backup? It replaces your current progress ("+S.xp+" XP → "+(p.xp||0)+" XP).")) return;
+      S = Object.assign(blankState(), p); save(); hud(); go("dash"); toast("✅ Progress imported");
+    }catch(e){ alert("Import failed: " + e.message); }
+  };
+  r.readAsText(f); inp.value = "";
+}
+
+/* ---------------- levels / xp / streak ---------------- */
+function levelOf(xp){ let l=1; for(let i=1;i<LEVELS.length;i++) if(xp>=LEVELS[i]) l=i+1; return l; }
+function levelName(l){ return LEVEL_NAMES[Math.min(l,LEVEL_NAMES.length)-1]; }
+function addXp(n){
+  if(n<=0) return;
+  const before = levelOf(S.xp); S.xp += n; const after = levelOf(S.xp);
+  fly("+" + n + " XP");
+  if(after>before) setTimeout(()=>toast("🎉 Level " + after + " — " + levelName(after) + "!"), 900);
+  hud();
+}
+function touchStreak(){
+  const t = todayStr();
+  if(S.lastDay === t) return;
+  if(S.lastDay === null) S.streak = 1;
+  else { const gap = daysBetween(S.lastDay, t); S.streak = (gap===1) ? S.streak+1 : 1; }
+  S.lastDay = t; hud();
+}
+function countToday(){
+  const t = todayStr();
+  S.dayCounts[t] = (S.dayCounts[t]||0) + 1;
+  if(S.dayCounts[t] === 10) setTimeout(()=>toast("🔥 10 exercises today — day complete!"), 1100);
+}
+function flameFor(n){ return n>=30?"🔥🔥🔥": n>=14?"🔥🔥": n>=1?"🔥":"·"; }
+
+function hud(){
+  document.getElementById("hud").hidden = false;
+  const l = levelOf(S.xp), lo = LEVELS[l-1], hi = LEVELS[l] ?? (lo+800);
+  document.getElementById("hLvl").textContent = l;
+  document.getElementById("hName").textContent = levelName(l);
+  document.getElementById("hXp").textContent = S.xp + " XP";
+  document.getElementById("hBar").style.width = Math.min(100,(S.xp-lo)/(hi-lo)*100) + "%";
+  const f = document.getElementById("hStreak");
+  f.innerHTML = '<span style="font-size:' + (14 + Math.min(S.streak,20)*0.45) + 'px">' + flameFor(S.streak) + "</span>" + (S.streak||0);
+  f.title = S.streak + " day streak" + (S.dayCounts[todayStr()] ? " · " + S.dayCounts[todayStr()] + " exercises today" : "");
+}
+
+/* ---------------- tiny helpers ---------------- */
+const $ = s => document.querySelector(s);
+function esc(s){ return String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+/* very small inline markup: **bold** and `code` */
+function md(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>"); }
+/* naive python highlighter — cosmetic only, never used for logic */
+const PYKW = /\b(and|as|break|class|continue|def|del|elif|else|except|False|finally|for|from|global|if|import|in|is|lambda|None|not|or|pass|raise|return|True|try|while|with|yield)\b/g;
+const PYBI = /\b(print|len|range|str|int|float|bool|list|dict|set|tuple|sum|min|max|sorted|abs|enumerate|zip|type|input|round|reversed|isinstance)\b/g;
+function hl(code){
+  let h = String(code).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  const holes = [];
+  const stash = t => { holes.push(t); return String.fromCharCode(0xE000 + holes.length - 1); };
+  h = h.replace(/#[^\n]*/g, m => stash('<span class="cm">' + m + "</span>"));
+  h = h.replace(/'[^'\n]*'|"[^"\n]*"/g, m => stash('<span class="st">' + m + "</span>"));
+  h = h.replace(PYKW, '<span class="kw">$1</span>');
+  h = h.replace(PYBI, '<span class="bi">$1</span>');
+  h = h.replace(/\b\d+\.?\d*\b/g, m => '<span class="nu">' + m + "</span>");
+  h = h.replace(/[\uE000-\uF8FF]/g, m => holes[m.charCodeAt(0) - 0xE000]);
+  return h;
+}
+function codeBlock(code, cls){ return '<pre class="'+(cls||"")+'"><code>' + hl(code) + "</code></pre>"; }
+function fly(t){ const d=document.createElement("div"); d.className="xpfly"; d.textContent=t;
+  document.body.appendChild(d); setTimeout(()=>d.remove(),1100); }
+function toast(t){
+  const d = document.createElement("div"); d.textContent = t;
+  d.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--panel2);"+
+    "border:1px solid var(--line);padding:11px 18px;border-radius:11px;z-index:99;font-size:14px;box-shadow:0 8px 30px #0009";
+  document.body.appendChild(d);
+  setTimeout(()=>{ d.style.transition="opacity .4s"; d.style.opacity="0"; setTimeout(()=>d.remove(),420); }, 2600);
+}
+/* output comparison: ignore trailing spaces per line + trailing blank lines */
+function norm(s){ return String(s??"").replace(/\r\n?/g,"\n").split("\n").map(l=>l.replace(/[ \t]+$/,"")).join("\n").replace(/\n+$/,""); }
+
+/* ---------------- curriculum access ---------------- */
+function allEx(){ const a=[]; DATA.days.forEach(d=>d.exercises.forEach(e=>a.push(e))); return a; }
+function exById(id){ return allEx().find(e=>e.id===id); }
+function dayOf(n){ return DATA.days.find(d=>d.day===n); }
+function dayStats(n){
+  const d = dayOf(n), tot = d.exercises.length;
+  const done = d.exercises.filter(e=>rec(e.id).passed).length;
+  return {tot, done, pct: tot? done/tot : 0};
+}
+function credit(e){ const r=rec(e.id); return r.passed ? (r.sol ? 0.4 : 1) : 0; }
+function mastery(topic){
+  const list = allEx().filter(e=>e.topic===topic);
+  if(!list.length) return 1;
+  return list.reduce((s,e)=>s+credit(e),0) / list.length;
+}
+function allMasteryOk(){ return TOPICS.every(t => mastery(t) >= 0.7); }
+function unlocked(n){
+  if(n===1) return true;
+  if(n===14) return dayStats(13).pct>=0.8 && allMasteryOk();
+  return dayStats(n-1).pct >= 0.8;
+}
+
+/* ---------------- python runtime ---------------- */
+/* Harness lives in Python so that user code is always sandboxed the same way,
+   and so an infinite loop can be stopped by a trace-function deadline. */
+const HARNESS = String.raw`
+import sys, io, json, time, traceback
+
+class _PQTimeout(Exception): pass
+
+def _blocked_input(*a, **k):
+    raise RuntimeError("input() is not available in PyQuest - work with the values given to you instead.")
+
+def _guard_factory(deadline):
+    n = [0]
+    def guard(frame, event, arg):
+        n[0] += 1
+        if not (n[0] & 1023):
+            if time.time() > deadline:
+                raise _PQTimeout()
+        return guard
+    return guard
+
+def _fmt_exc(e, filename):
+    tb = e.__traceback__
+    line = None
+    while tb is not None:
+        if tb.tb_frame.f_code.co_filename == filename:
+            line = tb.tb_lineno
+        tb = tb.tb_next
+    name = type(e).__name__
+    msg = str(e)
+    head = name + (": " + msg if msg else "")
+    return {"type": name, "msg": msg, "line": line, "text": (("Line %d: " % line) if line else "") + head}
+
+def _exec(src, timeout):
+    """Run src, capture stdout. Returns dict."""
+    fn = "<your code>"
+    buf = io.StringIO()
+    old = sys.stdout
+    ns = {"__name__": "__main__", "input": _blocked_input}
+    err = None
+    try:
+        code = compile(src, fn, "exec")
+    except SyntaxError as e:
+        return {"ok": False, "out": "", "err": {"type": "SyntaxError", "msg": e.msg,
+                "line": e.lineno, "text": "Line %s: SyntaxError: %s" % (e.lineno, e.msg)}}
+    except Exception as e:
+        return {"ok": False, "out": "", "err": {"type": type(e).__name__, "msg": str(e), "line": None,
+                "text": type(e).__name__ + ": " + str(e)}}
+    sys.stdout = buf
+    guard = _guard_factory(time.time() + timeout)
+    try:
+        sys.settrace(guard)
+        exec(code, ns)
+    except _PQTimeout:
+        err = {"type": "Timeout", "msg": "", "line": None, "text": "timeout"}
+    except SystemExit:
+        pass
+    except BaseException as e:
+        err = _fmt_exc(e, fn)
+    finally:
+        sys.settrace(None)
+        sys.stdout = old
+    return {"ok": err is None, "out": buf.getvalue(), "err": err, "ns": ns}
+
+def _norm(v):
+    """tuples -> lists so a returned tuple still matches a JSON list"""
+    if isinstance(v, tuple):
+        return [_norm(x) for x in v]
+    if isinstance(v, list):
+        return [_norm(x) for x in v]
+    if isinstance(v, dict):
+        return {k: _norm(x) for k, x in v.items()}
+    return v
+
+def _eq(a, b):
+    a, b = _norm(a), _norm(b)
+    if isinstance(a, bool) or isinstance(b, bool):
+        return isinstance(a, bool) and isinstance(b, bool) and a == b
+    if isinstance(a, float) or isinstance(b, float):
+        if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+            return False
+        return abs(a - b) < 1e-9
+    # "5" must not count as 5, and [1] must not count as "1"
+    if isinstance(a, str) != isinstance(b, str):
+        return False
+    if isinstance(a, list) != isinstance(b, list):
+        return False
+    return a == b
+
+def _show(v):
+    try:
+        return repr(v)
+    except Exception:
+        return "<unprintable>"
+
+def pq_run(src, timeout):
+    """Plain run: just execute and report stdout."""
+    r = _exec(src, timeout)
+    return json.dumps({"ok": r["ok"], "out": r["out"], "err": r["err"]})
+
+def pq_tests(src, fname, tests_json, timeout):
+    """Function mode: exec src, then call fname(*args) for each test."""
+    r = _exec(src, timeout)
+    if not r["ok"]:
+        return json.dumps({"ok": False, "out": r["out"], "err": r["err"], "cases": []})
+    ns = r["ns"]
+    fn = ns.get(fname)
+    if fn is None:
+        return json.dumps({"ok": False, "out": r["out"], "cases": [],
+            "err": {"type": "MissingFunction", "msg": fname,
+                    "text": "I couldn't find a function called %s(). Keep the 'def %s(...)' line." % (fname, fname)}})
+    if not callable(fn):
+        return json.dumps({"ok": False, "out": r["out"], "cases": [],
+            "err": {"type": "MissingFunction", "msg": fname,
+                    "text": "%s exists but is not a function. It needs to be defined with 'def'." % fname}})
+    tests = json.loads(tests_json)
+    cases = []
+    allok = True
+    deadline = time.time() + timeout
+    guard = _guard_factory(deadline)
+    for t in tests:
+        args = t["args"]
+        call = "%s(%s)" % (fname, ", ".join(_show(a) for a in args))
+        buf = io.StringIO(); old = sys.stdout; sys.stdout = buf
+        try:
+            sys.settrace(guard)
+            got = fn(*[json.loads(json.dumps(a)) for a in args])
+            sys.settrace(None)
+            ok = _eq(got, t["expect"])
+            cases.append({"ok": ok, "call": call, "want": _show(t["expect"]), "got": _show(got),
+                          "hidden": t.get("hidden", False)})
+            if not ok: allok = False
+        except _PQTimeout:
+            sys.settrace(None)
+            cases.append({"ok": False, "call": call, "want": _show(t["expect"]),
+                          "got": "(never finished - infinite loop?)", "hidden": t.get("hidden", False),
+                          "timeout": True})
+            allok = False
+            break
+        except BaseException as e:
+            sys.settrace(None)
+            info = _fmt_exc(e, "<your code>")
+            cases.append({"ok": False, "call": call, "want": _show(t["expect"]),
+                          "got": "crashed - " + info["text"], "hidden": t.get("hidden", False)})
+            allok = False
+        finally:
+            sys.settrace(None)
+            sys.stdout = old
+    return json.dumps({"ok": allok, "out": r["out"], "err": None, "cases": cases})
+`;
+
+async function bootPython(){
+  const msg = document.getElementById("bootmsg");
+  const fail = (m) => {
+    document.getElementById("bootspin").style.display = "none";
+    msg.style.display = "none";
+    document.getElementById("booterrmsg").textContent = m;
+    document.getElementById("booterr").style.display = "block";
+  };
+  if(!navigator.onLine){ fail("Your browser reports that you are offline."); return false; }
+  msg.textContent = "Downloading Python (about 10 MB, first time only)…";
+  try{
+    await new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = CDN + "pyodide.js";
+      s.onload = res;
+      s.onerror = () => rej(new Error("The Pyodide script could not be downloaded from the CDN."));
+      document.head.appendChild(s);
+      setTimeout(()=>rej(new Error("Timed out waiting for the CDN (60s).")), 60000);
+    });
+    msg.textContent = "Booting the Python interpreter…";
+    pyodide = await loadPyodide({ indexURL: CDN });
+    msg.textContent = "Warming up…";
+    pyodide.runPython(HARNESS);
+    /* smoke test — never ship an engine we haven't proved works */
+    const t = JSON.parse(pyodide.globals.get("pq_run")("print(1+1)", 5));
+    if(norm(t.out) !== "2") throw new Error("Python self-test failed.");
+    return true;
+  }catch(e){
+    console.error(e); fail(e.message || String(e)); return false;
+  }
+}
+/* Give the browser a moment to paint "Running…" before we block the main thread.
+   Deliberately NOT requestAnimationFrame: rAF is paused in a background tab, so a
+   learner who clicked Run and switched tabs would wait forever. A timer always fires. */
+const paint = () => new Promise(r => setTimeout(r, 16));
+
+async function pyRun(src){
+  await paint();
+  try{ return JSON.parse(pyodide.globals.get("pq_run")(src, RUN_TIMEOUT)); }
+  catch(e){ return {ok:false, out:"", err:{type:"Internal", text:String(e)}}; }
+}
+async function pyTests(src, fname, tests){
+  await paint();
+  try{ return JSON.parse(pyodide.globals.get("pq_tests")(src, fname, JSON.stringify(tests), RUN_TIMEOUT)); }
+  catch(e){ return {ok:false, out:"", cases:[], err:{type:"Internal", text:String(e)}}; }
+}
+
+/* ---------------- router ---------------- */
+let ctx = null;   // active session: {list, i, dayNum, mode, t0}
+function go(where, arg){
+  window.scrollTo(0,0);
+  if(where==="dash") renderDash();
+  else if(where==="day") renderDayIntro(arg);
+  else if(where==="ex") renderEx();
+  else if(where==="done") renderSessionEnd();
+  else if(where==="final") renderFinal();
+}
+
+/* ---------------- dashboard ---------------- */
+function renderDash(){
+  ctx = null;
+  const qn = S.queue.length;
+  const weak = TOPICS.filter(t=>mastery(t)<0.7);
+  let h = "<h1>Your quest</h1>";
+  h += '<p class="mut">' + DATA.days.reduce((s,d)=>s+d.exercises.length,0) + " exercises. Type code every day. "
+     + "Day 14 unlocks when every mastery bar hits 70%.</p>";
+
+  if(qn){
+    h += '<div class="card" style="border-color:#1c4d63;margin-top:16px"><div class="row">'
+      + '<div style="flex:1"><b style="color:var(--cyan)">🔁 Review queue: ' + qn + " exercise" + (qn>1?"s":"") + "</b>"
+      + '<div class="small mut">Things you got wrong. Answer each correctly twice to clear it.</div></div>'
+      + '<button class="btn sm" onclick="startReview()">Review now</button></div></div>';
+  }
+
+  h += "<h2>The 14 days</h2><div class=daygrid>";
+  DATA.days.forEach(d => {
+    const st = dayStats(d.day), un = unlocked(d.day), done = st.pct>=0.8;
+    h += '<div class="day' + (un?"":" lock") + (done?" done":"") + '" '
+       + (un ? 'onclick="go(\'day\',' + d.day + ')"' : 'title="Locked"') + ">"
+       + (done ? '<div class="tick">✓</div>' : (un?"":'<div class="lk">🔒</div>'))
+       + '<div class="n">DAY ' + d.day + "</div>"
+       + '<div class="t">' + esc(d.title) + "</div>"
+       + '<div class="bar"><i style="width:' + (st.pct*100).toFixed(0) + '%"></i></div>'
+       + '<div class="meta"><span>' + st.done + "/" + st.tot + "</span><span>"
+       + (un ? (st.pct*100).toFixed(0)+"%" : (d.day===14?"needs 70%":"finish day "+(d.day-1))) + "</span></div></div>";
+  });
+  h += "</div>";
+
+  h += "<h2>Mastery</h2>";
+  if(weak.length) h += '<p class="small mut">Below 70%: ' + weak.map(t=>TOPIC_LABEL[t]).join(", ")
+    + ". Click <b>Practice</b> to re-drill the ones you missed or solved by peeking.</p>";
+  h += "<div class=mast>";
+  TOPICS.forEach(t => {
+    const m = mastery(t), pc = Math.round(m*100), col = m>=0.7 ? "var(--ok)" : m>=0.4 ? "var(--gold)" : "var(--bad)";
+    const weakEx = practiceList(t).length;
+    h += '<div class="mrow"><div class="top"><span>' + TOPIC_LABEL[t]
+      + (m>=0.7 ? '<span class="badge ok">SOLID</span>' : '<span class="badge rev">NEEDS REVIEW</span>')
+      + '</span><span class="pc" style="color:' + col + '">' + pc + "%</span></div>"
+      + '<div class="mbar"><i style="width:' + pc + "%;background:" + col + '"></i></div>'
+      + (weakEx ? '<div style="margin-top:8px"><button class="tbtn" onclick="startPractice(\''+t+'\')">Practice '+weakEx+'</button></div>' : "")
+      + "</div>";
+  });
+  h += "</div>";
+
+  h += '<div class="card" style="margin-top:26px"><div class="row"><div style="flex:1">'
+    + "<b>Back up your progress</b><div class=\"small mut\">Progress lives in this browser only. "
+    + "Export writes a JSON file you can re-import anywhere.</div></div>"
+    + '<button class="btn ghost sm" onclick="doExport()">Export</button>'
+    + '<button class="btn ghost sm" onclick="document.getElementById(\'impf\').click()">Import</button>'
+    + '<button class="btn ghost sm" onclick="wipe()">Reset</button></div></div>';
+
+  $("#view").innerHTML = h;
+}
+function wipe(){
+  if(!confirm("Erase ALL progress (" + S.xp + " XP)? Export a backup first if you're not sure.")) return;
+  S = blankState(); save(); hud(); go("dash"); toast("Progress reset");
+}
+
+/* exercises worth re-drilling for a topic: failed, unattempted, or solved by peeking */
+function practiceList(topic){
+  return allEx().filter(e => e.topic===topic && credit(e) < 1);
+}
+function startPractice(topic){
+  const list = practiceList(topic);
+  if(!list.length) return;
+  ctx = {list: list.slice(0,12), i:0, dayNum:null, mode:"practice", label:"Practice · "+TOPIC_LABEL[topic]};
+  go("ex");
+}
+function startReview(){
+  const list = S.queue.map(exById).filter(Boolean);
+  if(!list.length){ S.queue=[]; save(); return go("dash"); }
+  ctx = {list, i:0, dayNum:null, mode:"review", label:"Review queue"};
+  go("ex");
+}
+
+/* ---------------- day intro (lesson) ---------------- */
+function renderDayIntro(n){
+  const d = dayOf(n);
+  if(!unlocked(n)) return go("dash");
+  if(d.gauntlet) return renderGauntletIntro(d);
+  const st = dayStats(n);
+  let h = '<p class="small dim" style="margin-top:22px">DAY ' + n + " · " + TOPIC_LABEL[d.topic] + "</p>";
+  h += "<h1>" + esc(d.title) + "</h1>";
+  h += '<p class="mut">' + md(d.lesson.blurb) + "</p>";
+  h += '<div class="card" style="margin-top:18px">';
+  d.lesson.sections.forEach(s => {
+    h += '<div class="lsec"><h3>' + esc(s.h) + "</h3>";
+    if(s.body) h += "<p>" + md(s.body) + "</p>";
+    if(s.code){
+      h += codeBlock(s.code);
+      if(s.out !== undefined && s.out !== null) h += '<pre class="out"><code>' + esc(s.out) + "</code></pre>";
+    }
+    if(s.body2) h += "<p>" + md(s.body2) + "</p>";
+    h += "</div>";
+  });
+  h += "</div>";
+
+  const qn = Math.min(S.queue.length, 5);
+  h += '<div class="row" style="margin-top:22px">'
+    + '<button class="btn" onclick="startDay(' + n + ')">'
+    + (st.done ? "Continue drilling" : "Start drilling") + " → " + st.tot + " exercises</button>"
+    + '<button class="btn ghost" onclick="go(\'dash\')">Dashboard</button>'
+    + (st.done ? '<span class="small mut">' + st.done + "/" + st.tot + " done</span>" : "")
+    + "</div>";
+  if(qn) h += '<p class="small mut">' + qn + " review question" + (qn>1?"s":"") + " from earlier will come first.</p>";
+  $("#view").innerHTML = h;
+}
+
+function startDay(n){
+  const d = dayOf(n);
+  const rest = d.exercises.filter(e => !rec(e.id).passed);
+  const todo = rest.length ? rest : d.exercises;           // all done? let them re-drill
+  const rev  = S.queue.map(exById).filter(Boolean).filter(e => e.day !== n).slice(0,5);
+  ctx = {list: rev.concat(todo), i:0, dayNum:n, mode:"day", label:"Day "+n+" · "+d.title, revCount:rev.length};
+  go("ex");
+}
+
+/* ---------------- gauntlet (day 14) ---------------- */
+function renderGauntletIntro(d){
+  const weak = TOPICS.filter(t=>mastery(t)<0.85).sort((a,b)=>mastery(a)-mastery(b)).slice(0,3);
+  let h = '<p class="small dim" style="margin-top:22px">DAY 14 · FINAL GAUNTLET</p><h1>' + esc(d.title) + "</h1>";
+  h += '<p class="mut">' + md(d.lesson.blurb) + "</p>";
+  h += '<div class="card"><div class="lsec"><h3>How this works</h3><p>'
+    + "8 problems, no lesson, timer running. Mixed strings, lists and dictionaries — the same shapes you'll meet on "
+    + "NeetCode's Arrays &amp; Hashing list. Hints and solutions still exist; using them just costs XP.</p>"
+    + "<p>There is no failing. Finish all 8 and the app tells you where to go next.</p></div>";
+  if(weak.length) h += '<div class="lsec"><h3>Your softest topics right now</h3><p class="mut">'
+    + weak.map(t => TOPIC_LABEL[t] + " (" + Math.round(mastery(t)*100) + "%)").join(" · ")
+    + "</p><p class=small>Worth a Practice round on the dashboard before you start the clock.</p></div>";
+  h += "</div>";
+  h += '<div class="row" style="margin-top:22px"><button class="btn" onclick="startGauntlet()">Start the clock →</button>'
+    + '<button class="btn ghost" onclick="go(\'dash\')">Not yet</button></div>';
+  $("#view").innerHTML = h;
+}
+function startGauntlet(){
+  const d = dayOf(14);
+  ctx = {list: d.exercises.slice(), i:0, dayNum:14, mode:"gauntlet", label:"Final Gauntlet", t0:Date.now()};
+  go("ex");
+}
+function fmtDur(ms){
+  const s = Math.floor(ms/1000);
+  return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+}
+
+/* ---------------- exercise renderer ---------------- */
+let live = null;   // per-exercise UI state
+
+function renderEx(){
+  document.removeEventListener("keydown", enterNext);
+  if(!ctx || ctx.i >= ctx.list.length) return go("done");
+  const e = ctx.list[ctx.i];
+  const r = rec(e.id);
+  live = {e, r, answered:false, hinted:false, solShown:false, firstTry:(r.tries===0)};
+
+  const isRev = ctx.mode==="day" && ctx.i < (ctx.revCount||0);
+  let h = '<div class="exhead"><div class="row">'
+    + '<span class="pill">' + esc(ctx.label) + "</span>"
+    + '<span class="pill">' + (ctx.i+1) + " / " + ctx.list.length + "</span>"
+    + '<span class="pill xp">' + XP_BY_TYPE[e.type] + " XP</span>"
+    + (isRev || ctx.mode==="review" ? '<span class="pill rev">🔁 review</span>' : "")
+    + "</div>"
+    + (ctx.mode==="gauntlet" ? '<span class="timer" id="clk">00:00</span>' : "")
+    + "</div>";
+  h += '<div class="prog"><i style="width:' + (ctx.i/ctx.list.length*100) + '%"></i></div>';
+  h += '<div id="exbody"></div>';
+  $("#view").innerHTML = h;
+  if(ctx.mode==="gauntlet") tickClock();
+
+  const b = document.getElementById("exbody");
+  if(e.type==="predict")      renderPredict(b,e);
+  else if(e.type==="typeout") renderTypeout(b,e);
+  else if(e.type==="blank")   renderBlank(b,e);
+  else                        renderCoding(b,e);   // bug + code share one UI
+}
+function tickClock(){
+  const el = document.getElementById("clk"); if(!el || !ctx || !ctx.t0) return;
+  el.textContent = fmtDur(Date.now()-ctx.t0);
+  setTimeout(tickClock, 500);
+}
+
+/* --- shared: after-answer panel --- */
+function afterPanel(good, title, bodyHtml, e){
+  const d = document.createElement("div");
+  d.innerHTML = '<div class="fb ' + (good?"ok":"bad") + '"><h4>' + title + "</h4>" + bodyHtml + "</div>"
+    + '<div class="fb info"><h4>Why</h4>' + md(e.explain) + "</div>"
+    + '<div class="row" style="margin-top:14px"><button class="btn" id="nextb">Next →</button>'
+    + '<span class="small dim">or press <kbd>Enter</kbd></span></div>';
+  document.getElementById("exbody").appendChild(d);
+  const nb = document.getElementById("nextb");
+  nb.onclick = advance; nb.focus();
+  document.addEventListener("keydown", enterNext);
+  d.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function enterNext(ev){
+  if(ev.key==="Enter" && !ev.shiftKey && document.getElementById("nextb")){
+    const tag = (document.activeElement||{}).tagName;
+    if(tag==="TEXTAREA") return;
+    ev.preventDefault(); advance();
+  }
+}
+function advance(){
+  document.removeEventListener("keydown", enterNext);
+  ctx.i++; go("ex");
+}
+
+/* --- scoring --- */
+function score(e, correct){
+  const r = rec(e.id);
+  r.tries++;
+  if(!correct){
+    r.rq = 0;
+    if(!S.queue.includes(e.id)) S.queue.push(e.id);
+    save(); return 0;
+  }
+  const wasNew = !r.passed;
+  const first = live.firstTry && !live.hinted && !live.solShown;
+  if(!r.passed){ r.passed = true; r.firstTry = first; }
+  if(live.solShown) r.sol = true;
+  else if(r.sol && !live.hinted) r.sol = false;      // re-earned it cleanly
+  if(live.hinted) r.hint = true;
+
+  /* clear from review queue after two clean corrects */
+  if(S.queue.includes(e.id)){
+    r.rq = (r.rq||0) + 1;
+    if(r.rq >= 2){ S.queue = S.queue.filter(x=>x!==e.id); toast("✅ Cleared from review queue"); }
+  }
+
+  let xp = 0;
+  if(!live.solShown){
+    const base = XP_BY_TYPE[e.type];
+    xp = wasNew ? base : Math.round(base*0.25);       // re-drills give a trickle
+    if(first) xp = Math.round(xp*1.5);
+    if(live.hinted) xp = Math.max(0, xp - HINT_COST);
+  }
+  if(wasNew){ touchStreak(); countToday(); }
+  save();
+  if(xp) addXp(xp);
+  return xp;
+}
+
+/* --- type: predict (multiple choice) --- */
+function renderPredict(b, e){
+  let h = '<p class="q">' + md(e.prompt || "What does this print?") + "</p>" + codeBlock(e.code);
+  h += "<div id=opts>";
+  e.options.forEach((o,i) => {
+    h += '<button class="opt" data-i="' + i + '">' + esc(o) + '<span class="k">' + (i+1) + "</span></button>";
+  });
+  h += "</div>";
+  b.innerHTML = h;
+  const btns = [...b.querySelectorAll(".opt")];
+  const pick = i => {
+    if(live.answered) return;
+    live.answered = true;
+    const ok = i === e.answer;
+    btns.forEach((x,j)=>{ x.disabled = true;
+      if(j===e.answer) x.classList.add("right");
+      else if(j===i) x.classList.add("wrong"); });
+    score(e, ok);
+    afterPanel(ok, ok ? "Correct" : "Not quite",
+      ok ? "" : '<div class="small">You picked <code>' + esc(e.options[i]).replace(/\n/g,"⏎") + "</code> — "
+              + "the answer is <code>" + esc(e.options[e.answer]).replace(/\n/g,"⏎") + "</code>.</div>", e);
+  };
+  const keyPick = ev => {
+    if(live.answered){ document.removeEventListener("keydown", keyPick); return; }
+    const k = parseInt(ev.key,10);
+    if(k>=1 && k<=e.options.length){ ev.preventDefault(); pick(k-1); }
+  };
+  btns.forEach(x => x.onclick = () => { pick(+x.dataset.i); document.removeEventListener("keydown", keyPick); });
+  document.addEventListener("keydown", keyPick);
+}
+
+/* --- type: typeout (type the exact output) --- */
+function renderTypeout(b, e){
+  const multi = e.expect.includes("\n");
+  b.innerHTML = '<p class="q">' + md(e.prompt || "Type exactly what this prints.") + "</p>" + codeBlock(e.code)
+    + (multi ? '<textarea class="ta" id="ans" rows="' + (e.expect.split("\n").length+1) + '" spellcheck=false placeholder="one line per printed line"></textarea>'
+             : '<input class="ta" id="ans" spellcheck=false autocomplete=off placeholder="type the output…">')
+    + '<div class="row" style="margin-top:12px"><button class="btn" id="chk">Check</button>'
+    + '<span class="small dim">Whitespace at the end of lines is ignored.</span></div>';
+  const inp = document.getElementById("ans"); inp.focus();
+  const check = () => {
+    if(live.answered) return;
+    const ok = norm(inp.value) === norm(e.expect);
+    live.answered = true; inp.disabled = true; document.getElementById("chk").disabled = true;
+    score(e, ok);
+    afterPanel(ok, ok ? "Exactly right" : "Not the output",
+      ok ? "" : '<div class="small">You typed:</div><pre>' + esc(inp.value || "(nothing)")
+              + '</pre><div class="small">Real output:</div><pre class="out">' + esc(e.expect) + "</pre>", e);
+  };
+  document.getElementById("chk").onclick = check;
+  inp.addEventListener("keydown", ev => {
+    if(ev.key==="Enter" && (!multi || ev.metaKey || ev.ctrlKey)){ ev.preventDefault(); check(); }
+  });
+}
+
+/* --- type: blank (fill in the ____) --- */
+function renderBlank(b, e){
+  const parts = e.code.split("____");
+  b.innerHTML = '<p class="q">' + md(e.prompt) + "</p>"
+    + codeBlock(e.code)
+    + '<p class="small mut">Type just the missing piece (what replaces <code>____</code>).</p>'
+    + '<input class="ta" id="ans" spellcheck=false autocomplete=off placeholder="the missing code…">'
+    + '<div class="row" style="margin-top:12px"><button class="btn" id="chk">Check</button></div>';
+  const inp = document.getElementById("ans"); inp.focus();
+  const check = () => {
+    if(live.answered) return;
+    const v = inp.value.trim();
+    const ok = e.accept.some(a => a.trim() === v || a.trim().replace(/\s+/g,"") === v.replace(/\s+/g,""));
+    live.answered = true; inp.disabled = true; document.getElementById("chk").disabled = true;
+    score(e, ok);
+    const filled = parts.join(e.accept[0]);
+    afterPanel(ok, ok ? "Correct" : "Not quite",
+      '<div class="small">' + (ok ? "" : "You wrote <code>" + esc(v||"(nothing)") + "</code>. ")
+      + "Working code:</div>" + codeBlock(filled)
+      + (e.result!==undefined ? '<div class="small">prints:</div><pre class="out">' + esc(e.result) + "</pre>" : "")
+      + (e.accept.length>1 ? '<div class="small mut">Also accepted: ' + e.accept.slice(1).map(a=>"<code>"+esc(a)+"</code>").join(", ") + "</div>" : ""), e);
+  };
+  document.getElementById("chk").onclick = check;
+  inp.addEventListener("keydown", ev => { if(ev.key==="Enter"){ ev.preventDefault(); check(); } });
+}
+
+/* --- types: code + bug (share the editor UI) --- */
+function renderCoding(b, e){
+  const isBug = e.type==="bug";
+  const start = isBug ? e.broken : (e.starter||"");
+  let h = '<p class="q">' + md(e.prompt) + "</p>";
+  if(isBug) h += '<p class="small mut">This code is buggy. Edit it until every test passes.</p>';
+
+  if(e.mode==="function"){
+    const vis = e.tests;
+    h += '<div class="small mut" style="margin-top:14px">Your function must return these:</div><div class="tests">';
+    vis.forEach(t => {
+      h += '<div class="tc"><span class="m">·</span><span class="d">' + esc(e.fn||"solution") + "("
+        + t.args.map(a=>esc(JSON.stringify(a))).join(", ") + ")  →  " + esc(JSON.stringify(t.expect)) + "</span></div>";
+    });
+    h += "</div>";
+    if(e.hidden && e.hidden.length)
+      h += '<p class="small dim">+ ' + e.hidden.length + " hidden test" + (e.hidden.length>1?"s":"")
+         + " (edge cases) run when you submit.</p>";
+  }else{
+    h += '<div class="small mut" style="margin-top:14px">Your code must print exactly:</div>'
+       + '<pre class="out"><code>' + esc(e.expectOutput) + "</code></pre>";
+  }
+
+  h += '<div class="ed" style="margin-top:12px"><div class="gut" id="gut">1</div>'
+     + '<textarea id="code" spellcheck="false" rows="' + Math.max(6, start.split("\n").length+3) + '"></textarea></div>';
+  h += '<div class="row" style="margin-top:12px">'
+     + '<button class="btn" id="run">Run tests <kbd style="margin-left:4px">⌘⏎</kbd></button>'
+     + '<button class="btn ghost sm" id="reset">Reset code</button>'
+     + (e.hint ? '<button class="btn ghost sm" id="hintb">💡 Hint (−' + HINT_COST + ' XP)</button>' : "")
+     + '<button class="btn ghost sm" id="solb">👁 Show solution (0 XP)</button></div>';
+  h += '<div id="runout"></div>';
+  b.innerHTML = h;
+
+  const ta = document.getElementById("code");
+  ta.value = start;
+  wireEditor(ta, () => run());
+  ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+
+  document.getElementById("reset").onclick = () => { ta.value = start; syncGut(ta); ta.focus(); };
+  if(e.hint) document.getElementById("hintb").onclick = ev => {
+    live.hinted = true; ev.target.disabled = true;
+    const d = document.createElement("div");
+    d.className = "fb info"; d.innerHTML = "<h4>💡 Hint</h4>" + md(e.hint);
+    document.getElementById("runout").before(d);
+  };
+  document.getElementById("solb").onclick = ev => {
+    if(!confirm("Show the solution? This exercise will award 0 XP and count for less mastery.\n\nYou'll still need to run it to move on.")) return;
+    live.solShown = true; ev.target.disabled = true;
+    const d = document.createElement("div");
+    d.className = "fb info";
+    d.innerHTML = "<h4>👁 One working solution</h4>" + codeBlock(isBug ? e.fixed : e.solution)
+      + '<button class="btn ghost sm" id="copysol">Copy into the editor</button>';
+    document.getElementById("runout").before(d);
+    document.getElementById("copysol").onclick = () => {
+      ta.value = isBug ? e.fixed : e.solution; syncGut(ta); ta.focus();
+    };
+  };
+  document.getElementById("run").onclick = () => run();
+
+  async function run(){
+    const btn = document.getElementById("run");
+    if(btn.disabled) return;
+    btn.disabled = true; btn.textContent = "Running…";
+    const out = document.getElementById("runout");
+    out.innerHTML = '<div class="fb info"><h4>Running your code…</h4></div>';
+    const src = ta.value;
+
+    let res, passed = false, body = "";
+
+    if(e.mode==="function"){
+      const tests = e.tests.map(t=>({args:t.args, expect:t.expect}))
+        .concat((e.hidden||[]).map(t=>({args:t.args, expect:t.expect, hidden:true})));
+      res = await pyTests(src, e.fn||"solution", tests);
+    }else{
+      res = await pyRun(src);
+    }
+
+    btn.disabled = false; btn.innerHTML = 'Run tests <kbd style="margin-left:4px">⌘⏎</kbd>';
+
+    /* hard errors first */
+    if(res.err){
+      body = errHtml(res.err);
+    }else if(e.mode==="function"){
+      const bad = res.cases.filter(c=>!c.ok);
+      const short = missingTokens(e, src);
+      passed = bad.length===0 && short.length===0;
+      body = casesHtml(res.cases) + (res.out ? '<div class="small mut">Your prints:</div><pre>'+esc(res.out)+"</pre>" : "");
+      if(!bad.length && short.length)
+        body = '<div class="small">All tests pass — but this exercise is about the technique. Your code has to use '
+          + short.map(w=>"<code>"+esc(w)+"</code>").join(" and ") + ".</div>" + body;
+      if(!passed && bad[0] && bad[0].timeout) body = '<div class="small">Your function never finished — that\'s an infinite loop. '
+        + "Something inside a <code>while</code> has to change, or an index has to move.</div>" + body;
+    }else{
+      const missing = missingTokens(e, src);
+      const outOk = norm(res.out) === norm(e.expectOutput);
+      passed = outOk && missing.length === 0;
+      body = '<div class="small">Your output:</div><pre>' + esc(res.out || "(nothing printed)") + "</pre>"
+        + (outOk ? "" : '<div class="small">Expected:</div><pre class="out">' + esc(e.expectOutput) + "</pre>");
+      if(outOk && missing.length)
+        body = '<div class="small">Right answer — but this exercise is about the technique. Your code has to use '
+          + missing.map(w=>"<code>"+esc(w)+"</code>").join(" and ") + ", not a value you worked out by hand.</div>" + body;
+    }
+
+    if(!passed){
+      out.innerHTML = '<div class="fb bad"><h4>Not passing yet</h4>' + body + "</div>";
+      rec(e.id).tries++;
+      if(!S.queue.includes(e.id) && !rec(e.id).passed) S.queue.push(e.id);
+      save();
+      live.firstTry = false;
+      return;
+    }
+    if(live.answered) return;
+    live.answered = true;
+    document.getElementById("run").disabled = true;
+    document.getElementById("solb").disabled = true;
+    if(document.getElementById("hintb")) document.getElementById("hintb").disabled = true;
+    score(e, true);
+    out.innerHTML = "";
+    afterPanel(true, "✅ All tests passed", body, e);
+  }
+}
+
+/* tokens an exercise insists on seeing in the learner's own source */
+function missingTokens(e, src){
+  return (e.requires||[]).filter(w =>
+    !new RegExp("(^|[^A-Za-z0-9_])" + w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + "([^A-Za-z0-9_]|$)").test(src));
+}
+function errHtml(err){
+  if(err.type==="Timeout"){
+    return '<div class="small"><b>Your code never stopped.</b> I killed it after ' + RUN_TIMEOUT + " seconds.</div>"
+      + '<div class="small mut" style="margin-top:6px">This is an <b>infinite loop</b>. A <code>while</code> loop only ends '
+      + "when its condition becomes false — so something inside the loop must move toward that. The three classic causes:</div>"
+      + '<pre><code>' + hl("i = 0\nwhile i < 5:\n    print(i)      # i never changes -> forever\n\n"
+        + "while True:\n    print('hi')   # no break -> forever\n\n"
+        + "i = 0\nwhile i < 5:\n    i = i - 1     # moving the wrong way -> forever") + "</code></pre>";
+  }
+  const hints = {
+    NameError: "Python doesn't know that name. Either it's a typo, or you used a variable before creating it. "
+      + "Remember: creating a variable has to happen on a line **above** the line that uses it.",
+    TypeError: "You mixed two types that don't go together — often a string and a number. "
+      + "`\"5\" + 1` is a TypeError; `int(\"5\") + 1` is 6.",
+    IndexError: "You asked for a position that doesn't exist. A list of 3 things has positions 0, 1, 2 — **not** 3.",
+    KeyError: "That key isn't in the dictionary. Use `d.get(key, default)` when a key might be missing.",
+    SyntaxError: "Python couldn't even read the code. Check for a missing `:` at the end of an `if`/`for`/`while`/`def` line, "
+      + "an unclosed quote, or an unclosed bracket.",
+    IndentationError: "Indentation is part of Python's grammar. Everything inside an `if`/`for`/`while`/`def` must be "
+      + "indented by the same amount (4 spaces is standard).",
+    ZeroDivisionError: "Something divided by zero. Check the value you're dividing by — often a count that's still 0.",
+    ValueError: "The value had the right type but the wrong content — like `int(\"hello\")`.",
+    AttributeError: "That method doesn't exist for this type. Lists don't have `.upper()`; strings don't have `.append()`.",
+    MissingFunction: ""
+  };
+  const tip = hints[err.type];
+  return '<pre style="border-color:#5b2434;color:#ffb3bb">' + esc(err.text) + "</pre>"
+    + (tip ? '<div class="small">' + md(tip) + "</div>" : "");
+}
+function casesHtml(cases){
+  let h = '<div class="tests">';
+  cases.forEach(c => {
+    h += '<div class="tc ' + (c.ok?"p":"f") + '"><span class="m">' + (c.ok?"✓":"✗") + '</span><span class="d">'
+      + (c.hidden ? "(hidden) " : "") + esc(c.call) + "\n   returned " + esc(c.got)
+      + (c.ok ? "" : "\n   expected " + esc(c.want)) + "</span></div>";
+  });
+  return h + "</div>";
+}
+
+/* editor behaviour: tab indent, shift-tab dedent, auto-indent, cmd/ctrl+enter */
+function syncGut(ta){
+  const g = document.getElementById("gut"); if(!g) return;
+  const n = ta.value.split("\n").length;
+  g.textContent = Array.from({length:n}, (_,i)=>i+1).join("\n");
+}
+function wireEditor(ta, onRun){
+  syncGut(ta);
+  ta.addEventListener("input", ()=>syncGut(ta));
+  ta.addEventListener("scroll", ()=>{ const g=document.getElementById("gut"); if(g) g.style.marginTop = (-ta.scrollTop)+"px"; });
+  ta.addEventListener("keydown", ev => {
+    if(ev.key==="Enter" && (ev.metaKey||ev.ctrlKey)){ ev.preventDefault(); onRun(); return; }
+    const v = ta.value, s = ta.selectionStart, en = ta.selectionEnd;
+    if(ev.key==="Tab"){
+      ev.preventDefault();
+      if(s !== en || ev.shiftKey){
+        const a = v.lastIndexOf("\n", s-1)+1;
+        const b = en + (v.indexOf("\n", en)<0 ? v.length-en : 0);
+        const endIdx = v.indexOf("\n", en)<0 ? v.length : v.indexOf("\n", en);
+        const block = v.slice(a, endIdx);
+        const nb = ev.shiftKey ? block.split("\n").map(l=>l.replace(/^ {1,4}/,"")).join("\n")
+                               : block.split("\n").map(l=>"    "+l).join("\n");
+        ta.value = v.slice(0,a) + nb + v.slice(endIdx);
+        ta.setSelectionRange(a, a+nb.length);
+      }else{
+        ta.value = v.slice(0,s) + "    " + v.slice(en);
+        ta.setSelectionRange(s+4, s+4);
+      }
+      syncGut(ta); return;
+    }
+    if(ev.key==="Enter" && !ev.shiftKey){
+      ev.preventDefault();
+      const ls = v.lastIndexOf("\n", s-1)+1;
+      const line = v.slice(ls, s);
+      let ind = (line.match(/^[ \t]*/)||[""])[0];
+      if(/:\s*$/.test(line)) ind += "    ";
+      const ins = "\n" + ind;
+      ta.value = v.slice(0,s) + ins + v.slice(en);
+      ta.setSelectionRange(s+ins.length, s+ins.length);
+      syncGut(ta); return;
+    }
+    if(ev.key==="Backspace" && s===en){
+      const ls = v.lastIndexOf("\n", s-1)+1;
+      const before = v.slice(ls, s);
+      if(before.length>=4 && /^ +$/.test(before) && before.length%4===0){
+        ev.preventDefault();
+        ta.value = v.slice(0,s-4) + v.slice(s);
+        ta.setSelectionRange(s-4, s-4); syncGut(ta);
+      }
+    }
+  });
+}
+
+/* ---------------- end of a session ---------------- */
+function renderSessionEnd(){
+  if(ctx && ctx.mode==="gauntlet"){
+    const elapsed = Date.now() - ctx.t0;
+    if(!S.gauntletTime || elapsed < S.gauntletTime) S.gauntletTime = elapsed;
+    save();
+    if(dayStats(14).pct >= 1) return go("final");
+  }
+  const n = ctx ? ctx.dayNum : null;
+  let h = '<div style="text-align:center;margin-top:60px">';
+  h += '<div class="trophy">⚡</div><h1 style="margin-top:0">Session complete</h1>';
+  if(n){
+    const st = dayStats(n);
+    h += '<p class="mut">Day ' + n + ": " + st.done + "/" + st.tot + " (" + Math.round(st.pct*100) + "%)</p>";
+    if(st.pct>=0.8 && n<14) h += '<p style="color:var(--ok)">✅ Day ' + (n+1) + " unlocked</p>";
+    else if(n<14) h += '<p class="mut">Day ' + (n+1) + " unlocks at 80% — " + (Math.ceil(st.tot*0.8)-st.done) + " to go.</p>";
+  }
+  h += '<p class="mut">' + S.xp + " XP · Level " + levelOf(S.xp) + " " + levelName(levelOf(S.xp))
+     + " · " + flameFor(S.streak) + S.streak + " day streak</p>";
+  if(S.queue.length) h += '<p class="small mut">' + S.queue.length + " in the review queue for next time.</p>";
+  h += '<div class="row" style="justify-content:center;margin-top:22px">'
+    + (n && n<14 && dayStats(n).pct>=0.8 && unlocked(n+1) ? '<button class="btn" onclick="go(\'day\','+(n+1)+')">Start day '+(n+1)+' →</button>' : "")
+    + (n && dayStats(n).pct<1 ? '<button class="btn" onclick="startDay('+n+')">Keep drilling day '+n+'</button>' : "")
+    + '<button class="btn ghost" onclick="go(\'dash\')">Dashboard</button></div></div>';
+  $("#view").innerHTML = h;
+  ctx = null;
+}
+
+/* ---------------- day 14 pass screen ---------------- */
+function renderFinal(){
+  const totalEx = allEx().length, doneEx = allEx().filter(e=>rec(e.id).passed).length;
+  const snap = TOPICS.map(t => TOPIC_LABEL[t] + ": " + Math.round(mastery(t)*100) + "%").join("\n");
+  const share = "PyQuest complete 🐍\n"
+    + "Level " + levelOf(S.xp) + " " + levelName(levelOf(S.xp)) + " · " + S.xp + " XP\n"
+    + "Streak: " + S.streak + " days 🔥\n"
+    + "Exercises passed: " + doneEx + "/" + totalEx + "\n"
+    + "Final gauntlet: " + (S.gauntletTime ? fmtDur(S.gauntletTime) : "-") + "\n\n"
+    + snap + "\n\nNext: NeetCode Arrays & Hashing.";
+  let h = '<div style="text-align:center;margin-top:44px"><div class="trophy">🏆</div>'
+    + '<h1 style="margin:0;font-size:34px">You\'re ready.</h1>'
+    + '<p style="font-size:17px;margin-top:14px">Go start NeetCode\'s Arrays &amp; Hashing:<br>'
+    + '<a href="https://neetcode.io/roadmap" target="_blank" rel="noopener" style="font-size:19px">https://neetcode.io/roadmap</a></p>'
+    + '<p class="mut" style="max-width:620px;margin:18px auto">Two weeks ago you couldn\'t write a for loop by hand. '
+    + "You just solved " + doneEx + " exercises in real Python — frequency counting, seen-sets, two pointers, running best. "
+    + "Those four patterns cover most of Arrays &amp; Hashing. Start with <b>Contains Duplicate</b>; you\'ve already written it.</p>"
+    + "</div>";
+  h += "<h2>Your run</h2><div class=share>" + esc(share) + "</div>"
+    + '<div class="row" style="margin-top:12px">'
+    + '<button class="btn" onclick="navigator.clipboard.writeText(' + JSON.stringify(JSON.stringify(share)) + ').then(()=>toast(\'📋 Copied\'))">Copy summary</button>'
+    + '<button class="btn ghost" onclick="doExport()">Export progress</button>'
+    + '<button class="btn ghost" onclick="go(\'dash\')">Dashboard</button></div>';
+  $("#view").innerHTML = h;
+  ctx = null;
+}
+
+/* ---------------- boot ---------------- */
+(async function main(){
+  try{
+    DATA = JSON.parse(document.getElementById("curriculum-data").textContent);
+  }catch(e){
+    document.getElementById("bootmsg").textContent = "Curriculum data is corrupted: " + e.message;
+    return;
+  }
+  S = load();
+  const ok = await bootPython();
+  if(!ok) return;
+  document.getElementById("boot").style.display = "none";
+  hud();
+  go("dash");
+})();
+</script>

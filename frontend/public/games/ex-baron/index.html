@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <title>NexusLearn — Baron Flight</title>
+    <meta
+      name="description"
+      content="A free cartoon flying game in your browser. Build your plane in the hangar, take off, explore a procedurally generated world and land it in one piece. Built with DAI Studio."
+    />
+    <link rel="canonical" href="https://baron.by.dai.studio/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="application-name" content="Baron" />
+    <meta name="apple-mobile-web-app-title" content="Baron" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#9fd3ef" />
+
+    <meta property="og:type"         content="website" />
+    <meta property="og:site_name"    content="Baron" />
+    <meta property="og:title"        content="Baron — A biplane in every browser" />
+    <meta property="og:description"  content="Take off, explore a procedurally generated world and land it in one piece. Pick a biplane, turboprop or jet in the hangar. Free, built with DAI Studio." />
+    <meta property="og:url"          content="https://baron.by.dai.studio/" />
+    <meta property="og:image"        content="https://baron.by.dai.studio/og-image.png" />
+    <meta property="og:image:width"  content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt"    content="Baron: a red cartoon biplane banking over green hills, mountains and an airfield runway. A biplane in every browser, built with DAI Studio." />
+    <meta property="og:locale"       content="en_US" />
+
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:creator"     content="@thedaistudio" />
+    <meta name="twitter:site"        content="@thedaistudio" />
+    <meta name="twitter:title"       content="Baron — A biplane in every browser" />
+    <meta name="twitter:description" content="Take off, explore a procedurally generated world and land it in one piece. Pick a biplane, turboprop or jet in the hangar. Free, built with DAI Studio." />
+    <meta name="twitter:image"       content="https://baron.by.dai.studio/og-image.png" />
+    <meta name="twitter:image:alt"   content="Baron: a red cartoon biplane banking over green hills, mountains and an airfield runway. A biplane in every browser, built with DAI Studio." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Luckiest+Guy&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/assets/index-BDVfHAqn.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BJhQj-F6.css">
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="whiteout"></div>
+    <canvas id="hud"></canvas>
+    <div id="hurt"></div>
+    <!-- in-flight key list (desktop only): collapsed by default; the table is copied from the main menu's Controls -->
+    <details id="flight-keys" class="controls desktop-only hidden">
+      <summary>Keys <kbd>K</kbd></summary>
+    </details>
+    <div id="toast"></div>
+    <div id="hint"></div>
+    <a id="built-with" href="https://dai.studio" target="_blank" rel="noopener">Built with <b>DAI Studio</b></a>
+
+    <!-- Main menu over the terrain flyover -->
+    <section id="title" class="screen">
+      <div class="panel title-panel">
+        <h1 class="logo">BARON</h1>
+        <p class="tagline">Take off. Explore. Land it in one piece.</p>
+
+        <div class="row">
+          <label>Mission</label>
+          <div class="seg" id="mode-seg">
+            <button data-v="free">Free flight</button>
+            <button data-v="route">Cross-country</button>
+            <button data-v="sky">Skywriting</button>
+          </div>
+        </div>
+        <div class="row">
+          <label>Flying</label>
+          <div class="seg" id="assist-seg">
+            <button data-v="arcade">Arcade</button>
+            <button data-v="normal">Normal</button>
+            <button data-v="expert">Expert</button>
+          </div>
+        </div>
+        <div class="row">
+          <label>World seed</label>
+          <div class="seed">
+            <input id="seed-input" type="text" inputmode="numeric" maxlength="10" />
+            <button id="seed-roll" title="New random world">🎲</button>
+          </div>
+        </div>
+        <div class="row">
+          <label>Graphics</label>
+          <div class="seg" id="quality-seg">
+            <button data-v="auto">Auto</button>
+            <button data-v="low">Low</button>
+            <button data-v="medium">Med</button>
+            <button data-v="high">High</button>
+          </div>
+        </div>
+        <div class="row">
+          <label>Units</label>
+          <div class="seg" id="units-seg-menu">
+            <button data-v="metric">Metric</button>
+            <button data-v="imperial">Imperial</button>
+          </div>
+        </div>
+        <div class="row aircraft">
+          <label>Aircraft</label>
+          <button id="open-hangar" title="Customize your plane (H)">🛠️ Hangar</button>
+        </div>
+        <div class="row aircraft-name" id="aircraft-name"></div>
+        <div class="row best" id="best-line"></div>
+        <!-- installable app (design §10): shown only when there is something to offer -->
+        <div class="app-row hidden" id="app-row">
+          <button id="update-btn" class="hidden">✨ New version ready — Restart</button>
+          <button id="install-btn" class="hidden">📲 Install app</button>
+          <p id="ios-tip" class="hidden">Install: tap <b>Share</b> then <b>Add to Home Screen</b> <button id="ios-tip-x" title="Hide">✕</button></p>
+        </div>
+        <button id="fly-btn" class="big">FLY!</button>
+        <details class="controls">
+          <summary>Controls</summary>
+          <table class="touch-only">
+            <tr><td>Fly</td><td>Left thumb: drag anywhere on the left half (drag down to climb)</td></tr>
+            <tr><td>Throttle</td><td>Lever on the right edge (double-tap = idle)</td></tr>
+            <tr><td>Flaps</td><td>FLAP + / FLAP − (UP, T/O, LAND)</td></tr>
+            <tr><td>Brakes</td><td>Hold BRAKE</td></tr>
+            <tr><td>Rudder</td><td>Automatic (the stick steers on the ground)</td></tr>
+            <tr><td>Camera</td><td>CAM (chase / cockpit)</td></tr>
+            <tr><td>Bail out</td><td>Hold BAIL for a second</td></tr>
+            <tr><td>Smoke</td><td>Hold SMOKE (Skywriting)</td></tr>
+            <tr><td>Pause</td><td>❚❚ top-left</td></tr>
+            <tr><td>Tilt</td><td>Pause → Steer by tilting</td></tr>
+          </table>
+          <table class="desktop-only">
+            <tr><td>Pitch</td><td>W / S or ↑ / ↓ (S pulls up)</td></tr>
+            <tr><td>Roll</td><td>A / D or ← / →</td></tr>
+            <tr><td>Rudder</td><td>Q / E</td></tr>
+            <tr><td>Throttle</td><td>1 (idle) … 9, 0 (full)</td></tr>
+            <tr><td>Flaps</td><td>F more / V less (UP, T/O, LAND)</td></tr>
+            <tr><td>Trim</td><td>[ nose down / ] nose up, mouse wheel; T trims for the speed you are flying</td></tr>
+            <tr><td>Brakes</td><td>B</td></tr>
+            <tr><td>Camera</td><td>C (chase / cockpit)</td></tr>
+            <tr><td>Mouse stick</td><td>M toggles</td></tr>
+            <tr><td>Bail out</td><td>X</td></tr>
+            <tr><td>Smoke</td><td>Hold Space (Skywriting)</td></tr>
+            <tr><td>Destination</td><td>← / → on the menu (Cross-country)</td></tr>
+            <tr><td>Pause</td><td>Esc</td></tr>
+            <tr><td>Key list in flight</td><td>K (top-left)</td></tr>
+            <tr><td>Gamepad</td><td>L-stick fly, R-stick X rudder / Y throttle, LB / RB trim, hold A smoke</td></tr>
+          </table>
+        </details>
+      </div>
+
+      <!-- Cross-country flight plan: destination picker and route map (plan step 22) -->
+      <div class="panel route-panel hidden" id="route-panel">
+        <h2>Flight plan</h2>
+        <div class="dest-pick">
+          <button id="dest-prev" title="Previous destination (←)">◀</button>
+          <div class="dest-name"><span id="dest-from">Home Field</span> → <b id="dest-name"></b></div>
+          <button id="dest-next" title="Next destination (→)">▶</button>
+        </div>
+        <canvas id="route-map" width="720" height="540"></canvas>
+        <div class="route-info" id="route-info"></div>
+        <p class="route-note">Follow the white arrows from take-off to touchdown.</p>
+      </div>
+
+      <!-- Skywriting: the message and a preview of the letters and the flight path (plan step 52) -->
+      <div class="panel route-panel sky-panel hidden" id="sky-panel">
+        <h2>Skywriting</h2>
+        <div class="sky-pick">
+          <input id="sky-input" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Your message" />
+        </div>
+        <canvas id="sky-map" width="720" height="540"></canvas>
+        <div class="route-info" id="sky-info"></div>
+        <p class="route-note">Two words, up to 12 letters. Fly the arrows and hold <b class="desktop-only">Space</b><b class="touch-only">SMOKE</b> on the orange ones.</p>
+      </div>
+    </section>
+
+    <!-- Hangar: aircraft customization (design §8.1) -->
+    <section id="hangar-screen" class="screen hidden">
+      <div class="panel hangar-panel" id="hangar">
+        <h2>Hangar</h2>
+        <div class="tabs" id="hangar-tabs"></div>
+        <div id="hangar-cards" class="cards"></div>
+        <div id="hangar-name" class="hangar-name"></div>
+        <div id="hangar-stats" class="stats"></div>
+        <button id="close-hangar" class="big">Back to menu</button>
+        <p class="hangar-keys desktop-only">← → category · ↑ ↓ choose · drag to look around · Esc back</p>
+        <p class="hangar-keys touch-only">Tap a tab and a card · drag the plane to look around</p>
+      </div>
+    </section>
+
+    <section id="loading" class="screen hidden">
+      <div class="panel small">
+        <h2>Warming up the engine…</h2>
+        <div class="bar"><div id="load-bar"></div></div>
+      </div>
+    </section>
+
+    <section id="pause" class="screen hidden">
+      <div class="panel small">
+        <h2>Paused</h2>
+        <button id="resume-btn" class="big">Resume</button>
+        <button id="restart-btn">Restart sortie</button>
+        <button id="quit-btn">Main menu</button>
+        <div class="row">
+          <label>Volume</label>
+          <input id="volume" type="range" min="0" max="1" step="0.05" />
+        </div>
+        <div class="row">
+          <label>Units</label>
+          <div class="seg" id="units-seg">
+            <button data-v="metric">Metric</button>
+            <button data-v="imperial">Imperial</button>
+          </div>
+        </div>
+        <div class="row">
+          <label><input id="shake" type="checkbox" /> Camera shake</label>
+        </div>
+        <div class="row">
+          <label><input id="invert" type="checkbox" /> Invert pitch</label>
+        </div>
+        <div class="row touch-only tilt-row">
+          <label><input id="tilt" type="checkbox" /> Steer by tilting</label>
+          <span id="tilt-note" class="note"></span>
+        </div>
+        <button id="recentre-btn" class="touch-only hidden">Re-centre tilt</button>
+      </div>
+    </section>
+
+    <section id="debrief" class="screen hidden">
+      <div class="panel">
+        <h2 id="debrief-title">Debrief</h2>
+        <div id="medal"></div>
+        <canvas id="debrief-sky" class="hidden"></canvas>
+        <table id="debrief-stats"></table>
+        <div class="buttons">
+          <button id="again-btn" class="big">Fly again</button>
+          <button id="newworld-btn">New world</button>
+          <button id="hangar-btn">Main menu</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="nogl" class="screen hidden">
+      <div class="panel small">
+        <h2>Baron needs WebGL 2</h2>
+        <p>Your browser or graphics driver doesn't support WebGL 2. Try the latest Chrome, Edge, Firefox or Safari, and make sure hardware acceleration is turned on.</p>
+      </div>
+    </section>
+
+    <section id="ctxlost" class="screen hidden">
+      <div class="panel small">
+        <h2>Graphics hiccup</h2>
+        <p>The browser reset the graphics context. Hang on, restoring…</p>
+      </div>
+    </section>
+
+  </body>
+</html>
