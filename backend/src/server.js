@@ -94,7 +94,7 @@ if (require.main === module) {
 ║   NEXUSLEARN PLATFORM BACKEND                  ║
 ║   Running on http://localhost:${config.port}            ║
 ║   Environment: ${config.nodeEnv.padEnd(18)}║
-║   Database: SQLite (dev.db)                ║
+║   Database: ${process.env.DATABASE_PROVIDER || 'sqlite'}          ║
 ║                                            ║
 ╚══════════════════════════════════════════════╝
   `);
