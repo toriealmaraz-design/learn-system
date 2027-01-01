@@ -134,8 +134,9 @@ const CSS = `
 function DashboardView({ name = 'Ama', enrollments = [], freeCourses = [], loading = false, error = '', busyId = null, reply = '', asking = false, onEnroll = () => {}, onAsk = () => {}, onOpen = null }) {
   const [question, setQuestion] = useState('');
   const [taps, setTaps] = useState(0);
-  const unfinished = enrollments.filter((e) => (e.progress || 0) < 100);
-  const next = [...unfinished].sort((a, b) => (b.progress || 0) - (a.progress || 0))[0];
+  const inProgress = enrollments.filter((e) => (e.progress || 0) > 0 && (e.progress || 0) < 100);
+  const next = [...inProgress].sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0))[0] || null;
+  const firstTime = enrollments.length === 0 || !enrollments.some((e) => (e.progress || 0) > 0);
   const streak = Math.max(0, ...enrollments.map((e) => e.streakCount || 0));
   const link = (href) => ({
     href,
@@ -162,10 +163,10 @@ function DashboardView({ name = 'Ama', enrollments = [], freeCourses = [], loadi
           ))}
         </div>
         <div>
-          <span>{next ? 'Pick up where you stopped' : 'Ready for something new?'}</span>
-          <h2>{next ? next.course?.title : 'Choose a course'}</h2>
-          <a className="sd-go" {...link(next ? `/student/course/${next.courseId}` : '/courses')}>
-            {next ? 'Continue lesson' : 'Browse courses'}
+          <span>{firstTime ? 'Welcome! Let\'s get started' : next ? 'Pick up where you stopped' : 'Ready for something new?'}</span>
+          <h2>{firstTime ? 'Choose your first course' : next ? next.course?.title : 'Choose a course'}</h2>
+          <a className="sd-go" {...link(firstTime || !next ? '/courses' : `/student/course/${next.courseId}`)}>
+            {firstTime || !next ? 'Browse courses' : 'Continue lesson'}
           </a>
           {next && (
             <div className="sd-meter" role="img" aria-label={`${pct}% done`}>
@@ -174,7 +175,7 @@ function DashboardView({ name = 'Ama', enrollments = [], freeCourses = [], loadi
           )}
         </div>
         <div className="sd-buddy">
-          <p className="sd-say" role="status" key={taps}>{taps ? ['Tweet! You can do it!', 'Every try makes you smarter.', 'High five!', 'I believe in you.'][(taps - 1) % 4] : !next ? 'Pick a course and let’s begin.' : pct >= 60 ? 'You are close to finishing!' : pct > 0 ? 'Good work. One more lesson?' : 'Your first lesson is waiting.'}</p>
+          <p className="sd-say" role="status" key={taps}>{taps ? ['Tweet! You can do it!', 'Every try makes you smarter.', 'High five!', 'I believe in you.'][(taps - 1) % 4] : firstTime ? 'Welcome! Pick a course to begin.' : !next ? 'Pick a course and let’s begin.' : pct >= 60 ? 'You are close to finishing!' : pct > 0 ? 'Good work. One more lesson?' : 'Your first lesson is waiting.'}</p>
           <button type="button" className="sd-tap" onClick={() => setTaps(taps + 1)} aria-label="Say hello to your study buddy">
             <span key={taps} className={taps ? 'sd-hop' : 'sd-float'}><Weaver /></span>
             {taps > 0 && Array.from({ length: 14 }, (_, i) => (

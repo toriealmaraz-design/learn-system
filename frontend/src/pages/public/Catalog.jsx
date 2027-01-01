@@ -292,13 +292,13 @@ export default function Catalog() {
         <div className="max-w-7xl mx-auto px-6 pt-12 pb-8">
           {/* Back nav */}
           <Link
-            to="/"
+            to={localStorage.getItem('nexuslearn_token') ? '/student' : '/'}
             className="inline-flex items-center gap-2 text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white text-sm mb-8 transition-colors"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" />
             </svg>
-            Back to home
+            {localStorage.getItem('nexuslearn_token') ? 'Back to dashboard' : 'Back to home'}
           </Link>
 
           <h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-2">Explore Courses</h1>
