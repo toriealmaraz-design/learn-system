@@ -125,6 +125,9 @@ These are now live under `frontend/public/` and linked from `frontend/src/pages/
 5. Cayley / Cayley Flight (MIT, no build). Path: `/games/cayley/`
 6. Platform Zero (multi-language code school, MIT). Path: `/courses/platform-zero/`
 7. PyQuest (colingng, single HTML, MIT). Path: `/courses/pyquest/`
+8. PhET Simulations (CC BY 4.0, embedded). Path: `/games/phet/`
+9. Blockly Games (Apache 2.0, hosted). Path: external link `https://blockly.games`
+10. Web-Dev-For-Beginners (MIT, hosted). Path: external link `https://microsoft.github.io/Web-Dev-For-Beginners/`
 
 ### Not integrated
 
