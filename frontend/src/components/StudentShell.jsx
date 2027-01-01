@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { LayoutDashboard, BookOpen, Gamepad2, ShoppingBag, User, Brain, Sun, Moon, LogOut, Menu } from 'lucide-react';
+import { morphThemeToggle } from '../utils/themeMorph';
 
 const GROUPS = [
   { title: 'Learn', items: [['/student', 'Dashboard', LayoutDashboard], ['/courses', 'Courses', BookOpen], ['/student/games', 'Games', Gamepad2], ['/nexa', 'Nexa AI', Brain]] },
@@ -56,23 +57,7 @@ export default function StudentShell({ children, name = 'Ama Mensah', path = '/s
       <span className="sh-who"><b>{name}</b><small>View profile</small></span>
     </a>
   );
-  const morph = (e) => {
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!document.startViewTransition || calm) return onToggle();
-    const box = e.currentTarget.getBoundingClientRect();
-    const x = box.left + box.width / 2, y = box.top + box.height / 2;
-    const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-    const vt = document.startViewTransition(() => new Promise((done) => { onToggle(); setTimeout(done, 60); }));
-    vt.ready.then(() => {
-      const opts = (pseudoElement) => ({ duration: 850, easing: 'cubic-bezier(.65,0,.25,1)', pseudoElement });
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`], filter: ['blur(10px)', 'blur(0px)'] },
-        opts('::view-transition-new(root)'));
-      document.documentElement.animate(
-        { transform: ['scale(1)', 'scale(1.04)'], filter: ['blur(0px)', 'blur(8px)'] },
-        opts('::view-transition-old(root)'));
-    });
-  };
+  const morph = (e) => morphThemeToggle(e, onToggle, 1000);
 
   const tools = (
     <>

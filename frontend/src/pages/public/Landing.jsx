@@ -164,6 +164,8 @@ export default function Landing() {
             {/* Desktop nav */}
             <nav className="hidden md:flex items-center gap-1">
               <Link to="/about" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors">About</Link>
+              <Link to="/courses" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors">Courses</Link>
+              <Link to="/faq" className="px-3 py-2 text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 rounded-lg transition-colors">FAQ</Link>
             </nav>
 
             {/* Right actions */}
@@ -202,6 +204,8 @@ export default function Landing() {
         {menuOpen && (
           <div className="md:hidden bg-slate-50 dark:bg-[#0F172A] border-t border-slate-200 dark:border-white/5 px-4 py-4 space-y-1 max-w-7xl mx-auto">
             <Link to="/about" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">About</Link>
+            <Link to="/courses" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Courses</Link>
+            <Link to="/faq" className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">FAQ</Link>
             <div className="pt-3 border-t border-slate-200 dark:border-white/5 flex gap-2">
               <Link to="/login" className="flex-1 text-center text-sm text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white py-2 rounded-lg transition-colors">Sign In</Link>
               <Link to="/register" className="flex-1 text-center text-sm bg-[#7C3AED] text-white py-2 rounded-lg hover:bg-[#6D28D9] transition-colors">Get Started</Link>
@@ -334,10 +338,10 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 dark:text-white/40">
           <p>&copy; 2026 NexusLearn. Built for learners.</p>
           <div className="flex items-center gap-4">
-            <a href="#" className="hover:text-slate-700 dark:text-white/70 transition-colors">Privacy</a>
-            <a href="#" className="hover:text-slate-700 dark:text-white/70 transition-colors">Terms</a>
-            <a href="#" className="hover:text-slate-700 dark:text-white/70 transition-colors">Support</a>
-            <a href="#" className="hover:text-slate-700 dark:text-white/70 transition-colors">GitHub</a>
+            <Link to="/privacy" className="hover:text-slate-700 dark:text-white/70 transition-colors">Privacy</Link>
+            <Link to="/terms" className="hover:text-slate-700 dark:text-white/70 transition-colors">Terms</Link>
+            <Link to="/faq" className="hover:text-slate-700 dark:text-white/70 transition-colors">FAQ</Link>
+            <a href="https://github.com/toriealmaraz-design/learn-system" className="hover:text-slate-700 dark:text-white/70 transition-colors">GitHub</a>
           </div>
         </div>
       </footer>

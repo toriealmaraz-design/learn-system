@@ -10,6 +10,7 @@ import { Layout, ClipboardList, BarChart3, Users, FolderOpen, LogOut, Link2, Boo
 import { ToastProvider } from './components/common/Toast';
 import NexaWidget from './components/NexaWidget';
 import StudentShell from './components/StudentShell';
+import { morphThemeToggle } from './utils/themeMorph';
 import OnboardingTour from './components/tour/OnboardingTour';
 
 // ─── Page components ─────────────────────────────────────────
@@ -19,6 +20,11 @@ const RegisterPage = lazy(() => import('./pages/public/Register'));
 const ForgotPasswordPage = lazy(() => import('./pages/public/ForgotPassword'));
 const ResetPasswordPage = lazy(() => import('./pages/public/ResetPassword'));
 const Catalog = lazy(() => import('./pages/public/Catalog'));
+const About = lazy(() => import('./pages/public/About'));
+const FAQ = lazy(() => import('./pages/public/FAQ'));
+const Privacy = lazy(() => import('./pages/public/Privacy'));
+const Terms = lazy(() => import('./pages/public/Terms'));
+
 const CourseDetail = lazy(() => import('./pages/public/CourseDetail'));
 const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
 const StudentDashboard = lazy(() => import('./pages/student/Dashboard'));
@@ -165,7 +171,7 @@ function AdminLayout({ children }) {
             {navItems.map((n) => <NavItem key={n.href} href={n.href} icon={n.icon} label={n.label} />)}
           </nav>
           <div className="p-3 border-t border-slate-200 dark:border-white/5 space-y-1">
-            <button onClick={toggle} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
+            <button onClick={(e) => morphThemeToggle(e, toggle, 1000)} className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-slate-600 dark:text-white/60 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all w-full">
               {dark ? <Sun className="w-4 h-4 flex-shrink-0" /> : <Moon className="w-4 h-4 flex-shrink-0" />}
               <span>{dark ? 'Light mode' : 'Dark mode'}</span>
             </button>
@@ -179,7 +185,7 @@ function AdminLayout({ children }) {
       <header className="md:hidden sticky top-0 z-30 bg-slate-100 dark:bg-[#0B1120] border-b border-slate-200 dark:border-white/5 px-4 py-3 flex items-center justify-between">
         <PortalLogo portal="Admin" />
         <div className="flex items-center gap-2">
-          <button onClick={toggle} className="p-2 rounded-lg text-slate-600 dark:text-white/60">
+          <button onClick={(e) => morphThemeToggle(e, toggle, 1000)} className="p-2 rounded-lg text-slate-600 dark:text-white/60">
             {dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
           </button>
           <button onClick={logout} className="p-2 rounded-lg text-slate-600 dark:text-white/60">
@@ -242,6 +248,10 @@ export default function App() {
                 <Route path="/reset-password" element={<Suspense fallback={<PageLoader />}><PublicRoute><ResetPasswordPage /></PublicRoute></Suspense>} />
                 <Route path="/course/:courseId" element={<Suspense fallback={<PageLoader />}><CourseDetail /></Suspense>} />
                 <Route path="/courses" element={<Suspense fallback={<PageLoader />}><Catalog /></Suspense>} />
+                <Route path="/about" element={<Suspense fallback={<PageLoader />}><About /></Suspense>} />
+                <Route path="/faq" element={<Suspense fallback={<PageLoader />}><FAQ /></Suspense>} />
+                <Route path="/privacy" element={<Suspense fallback={<PageLoader />}><Privacy /></Suspense>} />
+                <Route path="/terms" element={<Suspense fallback={<PageLoader />}><Terms /></Suspense>} />
                 <Route path="/cart" element={<Suspense fallback={<PageLoader />}><CartPage /></Suspense>} />
                 <Route path="/checkout" element={<Suspense fallback={<PageLoader />}><CheckoutPage /></Suspense>} />
                 <Route path="/nexa" element={<Suspense fallback={<PageLoader />}><PublicRoute><Nexa /></PublicRoute></Suspense>} />
