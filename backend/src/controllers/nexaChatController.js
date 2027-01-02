@@ -22,9 +22,10 @@ async function buildSystemContext(userId, role) {
       ]);
       lines.push(`[PLATFORM] Total users: ${userCount}, Total courses: ${courseCount}, Successful orders: ${orderCount}.`);
     } else if (role === 'STUDENT') {
+      const user = await prisma.user.findUnique({ where: { id: userId }, select: { classLevel: true } });
       const enrollments = await prisma.enrollment.findMany({ where: { studentId: userId }, include: { course: { select: { title: true } } } });
       const completed = enrollments.filter(e => e.progress >= 100).length;
-      lines.push(`[STUDENT] ${enrollments.length} enrolled course(s), ${completed} completed.`);
+      lines.push(`[STUDENT] ${enrollments.length} enrolled course(s), ${completed} completed. Class level: ${user?.classLevel || 'not set'}.`);
     }
   } catch { /* non-fatal */ }
 

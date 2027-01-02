@@ -7,6 +7,7 @@ export default function AdminLatexLessons() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [title, setTitle] = useState('');
+  const [classLevel, setClassLevel] = useState('');
   const [latexSource, setLatexSource] = useState('');
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
@@ -31,7 +32,7 @@ export default function AdminLatexLessons() {
     setSaving(true);
     setMessage('');
     try {
-      const r = await api.post('/latex-lessons', { title: title.trim(), latexSource });
+      const r = await api.post('/latex-lessons', { title: title.trim(), latexSource, classLevel: classLevel || null });
       setMessage(r.data?.message || 'Saved.');
       setTitle('');
       setLatexSource('');
@@ -68,6 +69,16 @@ export default function AdminLatexLessons() {
           className="w-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm"
           required
         />
+        <select
+          value={classLevel}
+          onChange={e => setClassLevel(e.target.value)}
+          className="w-full bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-white/10 rounded-lg px-3 py-2 text-sm"
+        >
+          <option value="">No class level</option>
+          {[1,2,3,4,5,6,7,8,9,10,11,12].map(n => (
+            <option key={n} value={`Class ${n}`}>Class {n}</option>
+          ))}
+        </select>
         <textarea
           value={latexSource}
           onChange={e => setLatexSource(e.target.value)}

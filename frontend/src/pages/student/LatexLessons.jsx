@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BookOpen, CheckCircle, XCircle } from 'lucide-react';
+import { BookOpen, CheckCircle, XCircle, Volume2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 export default function LatexLessons() {
@@ -50,7 +50,20 @@ export default function LatexLessons() {
     return (
       <div className="max-w-4xl">
         <button onClick={() => { setSelected(null); setDetail(null); setResult(null); }} className="text-sm text-purple-400 mb-4">← Back to lessons</button>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{detail.title}</h1>
+        <div className="flex items-center justify-between mb-2">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{detail.title}</h1>
+          <button
+            onClick={() => {
+              if (!('speechSynthesis' in window)) { alert('Text-to-speech is not available on this device.'); return; }
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(detail.latexSource);
+              window.speechSynthesis.speak(u);
+            }}
+            className="flex items-center gap-2 px-3 py-1.5 bg-purple-600 text-white rounded-lg text-sm"
+          >
+            <Volume2 className="w-4 h-4" /> Play audio
+          </button>
+        </div>
         <div className="bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-white/10 rounded-xl p-4 mb-6">
           <pre className="text-xs whitespace-pre-wrap text-slate-700 dark:text-white/70">{detail.latexSource}</pre>
         </div>

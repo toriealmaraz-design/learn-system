@@ -29,7 +29,7 @@ function generateToken(userId, email, role) {
 // ─── REGISTER ──────────────────────────────────────────────
 async function register(req, res) {
   try {
-    const { email, password, fullName, role = 'STUDENT', phone, passwordHash, provider, providerId, avatarUrl } = req.body;
+    const { email, password, fullName, role = 'STUDENT', phone, passwordHash, provider, providerId, avatarUrl, classLevel } = req.body;
 
     // Validate
     if (!email || !fullName) {
@@ -90,6 +90,7 @@ async function register(req, res) {
         fullName,
         role: userRole,
         phone: phone || null,
+        classLevel: classLevel || null,
         provider: provider || null,
         providerId: providerId || null,
         avatarUrl: avatarUrl || null,
@@ -101,6 +102,7 @@ async function register(req, res) {
         fullName: true,
         role: true,
         phone: true,
+        classLevel: true,
         provider: true,
         avatarUrl: true,
         createdAt: true,
@@ -225,6 +227,7 @@ async function getMe(req, res) {
         fullName: true,
         role: true,
         phone: true,
+        classLevel: true,
         createdAt: true,
         updatedAt: true,
       },

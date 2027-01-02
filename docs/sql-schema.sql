@@ -9,6 +9,7 @@ CREATE TABLE "users" (
     "provider" TEXT,
     "providerId" TEXT,
     "avatarUrl" TEXT,
+    "classLevel" TEXT,
     "emailVerified" BOOLEAN NOT NULL DEFAULT false,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,

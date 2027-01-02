@@ -15,6 +15,7 @@ export default function Register() {
     fullName: '',
     role: searchParams.get('role') || 'STUDENT',
     phone: '',
+    classLevel: '',
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -129,6 +130,20 @@ export default function Register() {
                 className="w-full px-4 py-2.5 border border-slate-200 rounded-nexuslearn text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
                 placeholder="+233..."
               />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Class level</label>
+              <select
+                value={form.classLevel}
+                onChange={e => setForm(f => ({ ...f, classLevel: e.target.value }))}
+                className="w-full px-4 py-2.5 border border-slate-200 rounded-nexuslearn text-sm focus:outline-none focus:ring-2 focus:ring-[#7C3AED] focus:border-transparent"
+              >
+                <option value="">Select class</option>
+                {[1,2,3,4,5,6,7,8,9,10,11,12].map(n => (
+                  <option key={n} value={`Class ${n}`}>Class {n}</option>
+                ))}
+              </select>
             </div>
 
             <div>

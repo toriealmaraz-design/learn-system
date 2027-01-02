@@ -45,12 +45,13 @@ function parseQuestions(text) {
   }));
 }
 
-async function generateQuestions(latexSource) {
+async function generateQuestions(latexSource, classLevel) {
+  const levelNote = classLevel ? `Adjust language and difficulty to suit class level: ${classLevel}.` : '';
   const config = await prisma.nexaAIConfig.findFirst({ where: { enabled: true } });
   if (!config?.enabled || !config.model) {
     throw new Error('No enabled AI model configured. Enable one in Nexa Settings.');
   }
-  const prompt = `You are a teacher. Read the following LaTeX document and create 5 multiple-choice questions for students. Return ONLY a valid JSON array. Each item must have: "question" (string), "options" (array of 4 strings), "correctAnswer" (one of the options), "explanation" (string).\n\nDocument:\n${latexSource}`;
+  const prompt = `You are a teacher. Read the following LaTeX document and create 5 multiple-choice questions for students. ${levelNote} Return ONLY a valid JSON array. Each item must have: "question" (string), "options" (array of 4 strings), "correctAnswer" (one of the options), "explanation" (string).\n\nDocument:\n${latexSource}`;
   const reply = await callLLM(config, prompt);
   return parseQuestions(reply);
 }
@@ -101,7 +102,7 @@ async function getLesson(req, res) {
 // ─── CREATE (admin) ─────────────────────────────────────────
 async function createLesson(req, res) {
   try {
-    const { title, latexSource } = req.body;
+    const { title, latexSource, classLevel } = req.body;
     if (!title || !latexSource) {
       return res.status(400).json({ success: false, statusCode: 400, message: 'title and latexSource are required.' });
     }
@@ -111,7 +112,7 @@ async function createLesson(req, res) {
     let questions = [];
     let warning = null;
     try {
-      questions = await generateQuestions(latexSource);
+      questions = await generateQuestions(latexSource, classLevel);
       await prisma.quizQuestion.createMany({
         data: questions.map(q => ({
           latexLessonId: lesson.id,
