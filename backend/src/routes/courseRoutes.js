@@ -19,6 +19,7 @@ router.post('/:id/enroll', authenticate, courseController.enrollInCourse);
 // Authenticated: Course CRUD
 router.post('/', authenticate, requirePermission('course:create'), courseController.createCourse);
 router.put('/:id', authenticate, requirePermission('course:read_own'), courseController.updateCourse);
+router.delete('/:id', authenticate, courseController.deleteCourse);
 
 // Modules & Lessons (nested under courses)
 router.post('/:courseId/modules', authenticate, requirePermission('course:create'), courseController.createModule);

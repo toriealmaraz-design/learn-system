@@ -19,21 +19,9 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import axios from 'axios';
+import { fetchEnrollmentsPage, hasMoreEnrollments } from '../../utils/enrollments';
 
 const API = '/api/v1';
-
-async function fetchAllEnrollments() {
-  const all = [];
-  let page = 1;
-  let totalPages = 1;
-  do {
-    const res = await axios.get('/enrollments', { params: { page, limit: 100 } });
-    all.push(...(res.data?.data || []));
-    totalPages = res.data?.meta?.totalPages || 1;
-    page += 1;
-  } while (page <= totalPages);
-  return all;
-}
 
 const TABS = [
   { id: 'enrollments', label: 'My Courses' },
@@ -49,17 +37,19 @@ export default function StudentProfile() {
   const { user, api } = useAuth();
   const [activeTab, setActiveTab] = useState('enrollments');
   const [enrollments, setEnrollments] = useState([]);
+  const [enrollmentMeta, setEnrollmentMeta] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMoreEnrollments, setLoadingMoreEnrollments] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
       setLoading(true);
       try {
-        const all = await fetchAllEnrollments();
+        const { data, meta } = await fetchEnrollmentsPage(1, 50);
         if (cancelled) return;
-        setEnrollments(all.map(e => ({
+        setEnrollments(data.map(e => ({
           id: e.id,
           courseId: e.courseId,
           course: e.course,
@@ -68,8 +58,12 @@ export default function StudentProfile() {
           totalLessons: e.totalLessons || e.course?.modules?.reduce((s, m) => s + (m.lessons?.length || 0), 0) || 0,
           paymentStatus: 'ENROLLED',
         })));
+        setEnrollmentMeta(meta);
       } catch {
-        if (!cancelled) setEnrollments([]);
+        if (!cancelled) {
+          setEnrollments([]);
+          setEnrollmentMeta(null);
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -80,6 +74,29 @@ export default function StudentProfile() {
 
   const purchasedCourseIds = enrollments.map(e => e.courseId);
   const totalLearning = enrollments.length;
+  const hasMore = hasMoreEnrollments(enrollmentMeta);
+  const handleLoadMoreEnrollments = async () => {
+    if (!hasMore || loadingMoreEnrollments) return;
+    const nextPage = (enrollmentMeta?.currentPage || 1) + 1;
+    setLoadingMoreEnrollments(true);
+    try {
+      const { data, meta } = await fetchEnrollmentsPage(nextPage, enrollmentMeta?.itemsPerPage || 50);
+      setEnrollments(prev => [...prev, ...data.map(e => ({
+        id: e.id,
+        courseId: e.courseId,
+        course: e.course,
+        progress: e.progress || 0,
+        completedLessons: e.completedLessons || 0,
+        totalLessons: e.totalLessons || e.course?.modules?.reduce((s, m) => s + (m.lessons?.length || 0), 0) || 0,
+        paymentStatus: 'ENROLLED',
+      }))]);
+      setEnrollmentMeta(meta);
+    } catch (e) {
+      alert(e.response?.data?.message || 'Failed to load more enrollments');
+    } finally {
+      setLoadingMoreEnrollments(false);
+    }
+  };
   const inProgressCount = enrollments.filter(e => e.completedLessons < e.totalLessons).length;
 
   return (
@@ -168,7 +185,21 @@ export default function StudentProfile() {
           {[1,2,3].map(i => <Skeleton key={i} className="h-20 w-full" />)}
         </div>
       ) : activeTab === 'enrollments' ? (
-        <EnrollmentsTab enrollments={enrollments} />
+        <>
+          <EnrollmentsTab enrollments={enrollments} />
+          {hasMore && (
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={handleLoadMoreEnrollments}
+                disabled={loadingMoreEnrollments}
+                className="px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 disabled:opacity-60"
+              >
+                {loadingMoreEnrollments ? 'Loading…' : 'Load more enrollments'}
+              </button>
+            </div>
+          )}
+        </>
       ) : activeTab === 'reviews' ? (
         <ReviewsTab reviews={reviews} />
       ) : (

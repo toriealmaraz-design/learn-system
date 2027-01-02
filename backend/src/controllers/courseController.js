@@ -561,11 +561,30 @@ async function enrollInCourse(req, res) {
   }
 }
 
+async function deleteCourse(req, res) {
+  try {
+    const { id } = req.params;
+    const course = await prisma.course.findUnique({ where: { id } });
+    if (!course) {
+      return res.status(404).json({ success: false, statusCode: 404, error: 'NOT_FOUND', message: 'Course not found.' });
+    }
+    if (course.creatorId !== req.user.userId && req.user.role !== 'ADMIN') {
+      return res.status(403).json({ success: false, statusCode: 403, error: 'FORBIDDEN', message: 'You can only delete your own courses.' });
+    }
+    await prisma.course.delete({ where: { id } });
+    return res.status(200).json({ success: true, statusCode: 200, message: 'Course deleted.' });
+  } catch (error) {
+    console.error('[DELETE COURSE ERROR]', error.message);
+    return res.status(500).json({ success: false, statusCode: 500, error: 'INTERNAL_SERVER_ERROR', message: 'Failed to delete course.' });
+  }
+}
+
 module.exports = {
   listCourses,
   getCourse,
   createCourse,
   updateCourse,
+  deleteCourse,
   createModule,
   createLesson,
   getCreatorCourseStats,

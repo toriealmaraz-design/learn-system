@@ -18,6 +18,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { Skeleton } from '../../components/Skeleton';
+import { fetchEnrollmentsPage, hasMoreEnrollments } from '../../utils/enrollments';
 
 // ─── API base ───────────────────────────────────────────────────
 const API = '/api/v1';
@@ -25,19 +26,6 @@ const API = '/api/v1';
 function getAuthHeaders() {
   const token = localStorage.getItem('nexuslearn_token');
   return token ? { Authorization: `Bearer ${token}` } : {};
-}
-
-async function fetchAllEnrollments() {
-  const all = [];
-  let page = 1;
-  let totalPages = 1;
-  do {
-    const res = await axios.get('/enrollments', { params: { page, limit: 100 } });
-    all.push(...(res.data?.data || []));
-    totalPages = res.data?.meta?.totalPages || 1;
-    page += 1;
-  } while (page <= totalPages);
-  return all;
 }
 
 // ─── Skeleton card ──────────────────────────────────────────────
@@ -297,7 +285,9 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
 
   const [allCourses, setAllCourses] = useState([]);
   const [myOrders, setMyOrders] = useState([]);
+  const [enrollmentMeta, setEnrollmentMeta] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadingMoreEnrollments, setLoadingMoreEnrollments] = useState(false);
 
   const isStudent = role === 'STUDENT';
 
@@ -310,9 +300,10 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
         if (cancelled) return;
         setAllCourses(allRes.data?.data || []);
         if (isStudent) {
-          const allMine = await fetchAllEnrollments();
-          if (cancelled) return;
-          setMyOrders(allMine.map(e => ({
+        const { data: firstPage, meta } = await fetchEnrollmentsPage(1, 50);
+        if (cancelled) return;
+        setEnrollmentMeta(meta);
+        setMyOrders(firstPage.map(e => ({
             id: e.id,
             paymentStatus: 'SUCCESSFUL',
             course: e.course,
@@ -321,7 +312,7 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
             updatedAt: e.lastAccessedAt || e.createdAt,
             totalLessons: e.totalLessons,
           })));
-        } else {
+      } else {
           setMyOrders([]);
         }
       } catch (err) {
@@ -395,6 +386,29 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
 
   const showProgress = tab === 'my';
   const courseCount = filteredCourses.length;
+  const hasMore = hasMoreEnrollments(enrollmentMeta) && tab === 'my';
+  const handleLoadMoreEnrollments = async () => {
+    if (!hasMoreEnrollments(enrollmentMeta) || loadingMoreEnrollments) return;
+    const nextPage = (enrollmentMeta?.currentPage || 1) + 1;
+    setLoadingMoreEnrollments(true);
+    try {
+      const { data, meta } = await fetchEnrollmentsPage(nextPage, enrollmentMeta?.itemsPerPage || 50);
+      setMyOrders(prev => [...prev, ...data.map(e => ({
+        id: e.id,
+        paymentStatus: 'SUCCESSFUL',
+        course: e.course,
+        progress: e.progress || 0,
+        lastActivityAt: e.lastAccessedAt || e.createdAt,
+        updatedAt: e.lastAccessedAt || e.createdAt,
+        totalLessons: e.totalLessons,
+      }))]);
+      setEnrollmentMeta(meta);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setLoadingMoreEnrollments(false);
+    }
+  };
 
   return (
     <div className="max-w-6xl mx-auto">
@@ -523,6 +537,18 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
               showProgress={showProgress}
             />
           ))}
+        </div>
+      )}
+      {hasMore && (
+        <div className="mt-6 text-center">
+          <button
+            type="button"
+            onClick={handleLoadMoreEnrollments}
+            disabled={loadingMoreEnrollments}
+            className="px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 disabled:opacity-60"
+          >
+            {loadingMoreEnrollments ? 'Loading…' : 'Load more enrollments'}
+          </button>
         </div>
       )}
     </div>

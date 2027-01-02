@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import axios from 'axios';
+import { fetchEnrollmentsPage, hasMoreEnrollments } from '../../utils/enrollments';
 
 /* The mascot: a weaver bird, drawn for this app. */
 function Weaver() {
@@ -131,7 +132,7 @@ const CSS = `
 .sd :focus-visible { outline:3px solid #22d3ee; outline-offset:2px; }
 `;
 
-function DashboardView({ name = 'Ama', enrollments = [], freeCourses = [], loading = false, error = '', busyId = null, reply = '', asking = false, onEnroll = () => {}, onAsk = () => {}, onOpen = null }) {
+function DashboardView({ name = 'Ama', enrollments = [], freeCourses = [], loading = false, error = '', busyId = null, reply = '', asking = false, onEnroll = () => {}, onAsk = () => {}, onOpen = null, hasMoreEnrollments = false, loadingMoreEnrollments = false, onLoadMoreEnrollments = null }) {
   const [question, setQuestion] = useState('');
   const [taps, setTaps] = useState(0);
   const accessedUnfinished = enrollments.filter((e) => e.lastAccessedAt && (e.progress || 0) < 100);
@@ -206,6 +207,13 @@ function DashboardView({ name = 'Ama', enrollments = [], freeCourses = [], loadi
               </a>
             ))}
           </div>
+          {hasMoreEnrollments && (
+            <div style={{ marginTop: '1rem' }}>
+              <button type="button" className="sd-go" disabled={loadingMoreEnrollments} onClick={onLoadMoreEnrollments}>
+                {loadingMoreEnrollments ? 'Loading…' : 'Load more courses'}
+              </button>
+            </div>
+          )}
         </section>
       )}
 
@@ -251,26 +259,15 @@ function DashboardView({ name = 'Ama', enrollments = [], freeCourses = [], loadi
   );
 }
 
-async function fetchAllEnrollments() {
-  const all = [];
-  let page = 1;
-  let totalPages = 1;
-  do {
-    const res = await axios.get('/enrollments', { params: { page, limit: 100 } });
-    all.push(...(res.data?.data || []));
-    totalPages = res.data?.meta?.totalPages || 1;
-    page += 1;
-  } while (page <= totalPages);
-  return all;
-}
-
 export default function StudentDashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
 
   const [courses, setCourses] = useState([]);
   const [enrollments, setEnrollments] = useState([]);
+  const [enrollmentMeta, setEnrollmentMeta] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [loadingMoreEnrollments, setLoadingMoreEnrollments] = useState(false);
   const [busyId, setBusyId] = useState(null);
   const [nexaReply, setNexaReply] = useState('');
   const [nexaLoading, setNexaLoading] = useState(false);
@@ -289,10 +286,16 @@ export default function StudentDashboard() {
       const token = localStorage.getItem('nexuslearn_token');
       if (token) {
         try {
-          const all = await fetchAllEnrollments();
-          if (!cancelled) setEnrollments(all);
+          const { data, meta } = await fetchEnrollmentsPage(1, 50);
+          if (!cancelled) {
+            setEnrollments(data);
+            setEnrollmentMeta(meta);
+          }
         } catch {
-          if (!cancelled) setEnrollments([]);
+          if (!cancelled) {
+            setEnrollments([]);
+            setEnrollmentMeta(null);
+          }
         }
       }
       if (!cancelled) setLoading(false);
@@ -300,6 +303,22 @@ export default function StudentDashboard() {
     load();
     return () => { cancelled = true; };
   }, []);
+
+  const hasMore = hasMoreEnrollments(enrollmentMeta);
+  const handleLoadMoreEnrollments = async () => {
+    if (!hasMore || loadingMoreEnrollments) return;
+    const nextPage = (enrollmentMeta?.currentPage || 1) + 1;
+    setLoadingMoreEnrollments(true);
+    try {
+      const { data, meta } = await fetchEnrollmentsPage(nextPage, enrollmentMeta?.itemsPerPage || 50);
+      setEnrollments(prev => [...prev, ...data]);
+      setEnrollmentMeta(meta);
+    } catch (e) {
+      alert(e.response?.data?.message || 'Failed to load more enrollments');
+    } finally {
+      setLoadingMoreEnrollments(false);
+    }
+  };
 
   const enrolledIds = new Set(enrollments.map(e => e.courseId));
   const freeCourses = courses.filter(c => !enrolledIds.has(c.id));
@@ -312,8 +331,9 @@ export default function StudentDashboard() {
       await axios.post(`/courses/${courseId}/enroll`, {}, { headers: { Authorization: `Bearer ${token}` } });
       const cRes = await axios.get('/courses');
       setCourses(cRes.data?.data || []);
-      const all = await fetchAllEnrollments();
-      setEnrollments(all);
+      const { data, meta } = await fetchEnrollmentsPage(1, 50);
+      setEnrollments(data);
+      setEnrollmentMeta(meta);
     } catch (e) {
       alert(e.response?.data?.message || 'Enrollment failed');
     } finally {
@@ -353,6 +373,9 @@ export default function StudentDashboard() {
       onEnroll={handleEnroll}
       onAsk={handleAsk}
       onOpen={(href) => navigate(href)}
+      hasMoreEnrollments={hasMore}
+      loadingMoreEnrollments={loadingMoreEnrollments}
+      onLoadMoreEnrollments={handleLoadMoreEnrollments}
     />
   );
 }
