@@ -126,6 +126,14 @@ async function getCourse(req, res) {
       });
     }
 
+    // Track last access for enrolled students
+    if (req.user?.userId) {
+      prisma.enrollment.updateMany({
+        where: { studentId: req.user.userId, courseId: course.id },
+        data: { lastAccessedAt: new Date() },
+      }).catch(() => {});
+    }
+
     return res.status(200).json({
       success: true,
       statusCode: 200,

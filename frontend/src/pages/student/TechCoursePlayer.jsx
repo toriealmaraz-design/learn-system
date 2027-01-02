@@ -40,7 +40,7 @@ export default function TechCoursePlayer({ course: courseProp }) {
     return (
       <div className="max-w-6xl mx-auto px-4 md:px-6 py-6">
         <nav className="text-xs text-slate-400 dark:text-white/40 mb-4 flex items-center gap-2">
-          <Link to="/student/dashboard" className="hover:text-slate-900 dark:hover:text-white">Courses</Link>
+          <Link to="/student" className="hover:text-slate-900 dark:hover:text-white">Courses</Link>
           <span>/</span>
           <span className="text-slate-700 dark:text-white/70">{course.title}</span>
         </nav>
@@ -68,7 +68,7 @@ export default function TechCoursePlayer({ course: courseProp }) {
     <div className="max-w-6xl mx-auto px-4 md:px-6 py-6">
       {/* Breadcrumb */}
       <nav className="text-xs text-slate-400 dark:text-white/40 mb-4 flex items-center gap-2">
-        <Link to="/student/dashboard" className="hover:text-slate-900 dark:hover:text-white">Courses</Link>
+        <Link to="/student" className="hover:text-slate-900 dark:hover:text-white">Courses</Link>
         <span>/</span>
         <span className="text-slate-700 dark:text-white/70">{course.title}</span>
       </nav>

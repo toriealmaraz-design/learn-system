@@ -1,10 +1,3 @@
--- ============================================================
--- NexusLearn - Full PostgreSQL Schema (Neon)
--- Generated from prisma/schema.prisma
--- Run this in the Neon SQL Editor to create all tables.
--- Seed data: run 'npm run prisma:seed' against your Neon DATABASE_URL.
--- ============================================================
-
 -- CreateTable
 CREATE TABLE "users" (
     "id" TEXT NOT NULL,
@@ -248,6 +241,7 @@ CREATE TABLE "enrollments" (
     "accessGranted" BOOLEAN NOT NULL DEFAULT false,
     "progress" INTEGER NOT NULL DEFAULT 0,
     "streakCount" INTEGER NOT NULL DEFAULT 0,
+    "lastAccessedAt" TIMESTAMP(3),
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
     "orderId" TEXT,

@@ -134,9 +134,9 @@ const CSS = `
 function DashboardView({ name = 'Ama', enrollments = [], freeCourses = [], loading = false, error = '', busyId = null, reply = '', asking = false, onEnroll = () => {}, onAsk = () => {}, onOpen = null }) {
   const [question, setQuestion] = useState('');
   const [taps, setTaps] = useState(0);
-  const inProgress = enrollments.filter((e) => (e.progress || 0) > 0 && (e.progress || 0) < 100);
-  const next = [...inProgress].sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0))[0] || null;
-  const firstTime = enrollments.length === 0 || !enrollments.some((e) => (e.progress || 0) > 0);
+  const accessedUnfinished = enrollments.filter((e) => e.lastAccessedAt && (e.progress || 0) < 100);
+  const next = [...accessedUnfinished].sort((a, b) => new Date(b.lastAccessedAt || 0) - new Date(a.lastAccessedAt || 0))[0] || null;
+  const firstTime = enrollments.length === 0 || !enrollments.some((e) => (e.progress || 0) > 0 || e.lastAccessedAt);
   const streak = Math.max(0, ...enrollments.map((e) => e.streakCount || 0));
   const link = (href) => ({
     href,
@@ -251,6 +251,19 @@ function DashboardView({ name = 'Ama', enrollments = [], freeCourses = [], loadi
   );
 }
 
+async function fetchAllEnrollments() {
+  const all = [];
+  let page = 1;
+  let totalPages = 1;
+  do {
+    const res = await axios.get('/enrollments', { params: { page, limit: 100 } });
+    all.push(...(res.data?.data || []));
+    totalPages = res.data?.meta?.totalPages || 1;
+    page += 1;
+  } while (page <= totalPages);
+  return all;
+}
+
 export default function StudentDashboard() {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -264,11 +277,28 @@ export default function StudentDashboard() {
   const [conversationId, setConversationId] = useState(null);
 
   useEffect(() => {
-    const token = localStorage.getItem('nexuslearn_token');
-    Promise.all([
-      axios.get('/courses').then(r => setCourses(r.data.data || [])).catch(() => {}),
-      token ? axios.get('/enrollments', { headers: { Authorization: `Bearer ${token}` } }).then(r => setEnrollments(r.data.data || [])).catch(() => {}) : Promise.resolve(),
-    ]).finally(() => setLoading(false));
+    let cancelled = false;
+    const load = async () => {
+      setLoading(true);
+      try {
+        const cRes = await axios.get('/courses');
+        if (!cancelled) setCourses(cRes.data?.data || []);
+      } catch {
+        if (!cancelled) setCourses([]);
+      }
+      const token = localStorage.getItem('nexuslearn_token');
+      if (token) {
+        try {
+          const all = await fetchAllEnrollments();
+          if (!cancelled) setEnrollments(all);
+        } catch {
+          if (!cancelled) setEnrollments([]);
+        }
+      }
+      if (!cancelled) setLoading(false);
+    };
+    load();
+    return () => { cancelled = true; };
   }, []);
 
   const enrolledIds = new Set(enrollments.map(e => e.courseId));
@@ -280,12 +310,10 @@ export default function StudentDashboard() {
     setBusyId(courseId);
     try {
       await axios.post(`/courses/${courseId}/enroll`, {}, { headers: { Authorization: `Bearer ${token}` } });
-      const [cRes, eRes] = await Promise.all([
-        axios.get('/courses'),
-        axios.get('/enrollments', { headers: { Authorization: `Bearer ${token}` } }),
-      ]);
-      setCourses(cRes.data.data || []);
-      setEnrollments(eRes.data.data || []);
+      const cRes = await axios.get('/courses');
+      setCourses(cRes.data?.data || []);
+      const all = await fetchAllEnrollments();
+      setEnrollments(all);
     } catch (e) {
       alert(e.response?.data?.message || 'Enrollment failed');
     } finally {

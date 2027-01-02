@@ -27,6 +27,19 @@ function getAuthHeaders() {
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
+async function fetchAllEnrollments() {
+  const all = [];
+  let page = 1;
+  let totalPages = 1;
+  do {
+    const res = await axios.get('/enrollments', { params: { page, limit: 100 } });
+    all.push(...(res.data?.data || []));
+    totalPages = res.data?.meta?.totalPages || 1;
+    page += 1;
+  } while (page <= totalPages);
+  return all;
+}
+
 // ─── Skeleton card ──────────────────────────────────────────────
 function CourseCardSkeleton() {
   return (
@@ -289,36 +302,36 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
   const isStudent = role === 'STUDENT';
 
   useEffect(() => {
-    const headers = getAuthHeaders();
-    const cancel = axios.CancelToken.source();
-
-    setLoading(true);
-
-    const fetchAll = axios.get(`/courses`, {
-      cancelToken: cancel.token,
-    });
-
-    const fetchMine = isStudent
-      ? axios.get(`/orders/my-orders`, {
-          headers,
-          cancelToken: cancel.token,
-        })
-      : Promise.resolve({ data: { data: [] } });
-
-    axios
-      .all([fetchAll, fetchMine])
-      .then(
-        axios.spread((allRes, mineRes) => {
-          setAllCourses(allRes.data.data || []);
-          setMyOrders(mineRes.data.data || []);
-        })
-      )
-      .catch(err => {
-        if (!axios.isCancel(err)) console.error(err);
-      })
-      .finally(() => setLoading(false));
-
-    return () => cancel.cancel();
+    let cancelled = false;
+    const load = async () => {
+      setLoading(true);
+      try {
+        const allRes = await axios.get('/courses');
+        if (cancelled) return;
+        setAllCourses(allRes.data?.data || []);
+        if (isStudent) {
+          const allMine = await fetchAllEnrollments();
+          if (cancelled) return;
+          setMyOrders(allMine.map(e => ({
+            id: e.id,
+            paymentStatus: 'SUCCESSFUL',
+            course: e.course,
+            progress: e.progress || 0,
+            lastActivityAt: e.lastAccessedAt || e.createdAt,
+            updatedAt: e.lastAccessedAt || e.createdAt,
+            totalLessons: e.totalLessons,
+          })));
+        } else {
+          setMyOrders([]);
+        }
+      } catch (err) {
+        if (!cancelled) console.error(err);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    load();
+    return () => { cancelled = true; };
   }, [role, apiBase]);
 
   // Enrolled courses from successful orders
@@ -329,6 +342,7 @@ export default function MyCourses({ role = 'STUDENT', apiBase }) {
         ...o.course,
         progress: o.progress || 0,
         lastActivityAt: o.lastActivityAt || o.updatedAt,
+        lessonsCount: o.totalLessons || o.course?.lessonsCount || 0,
         orderId: o.id,
       }));
   }, [myOrders]);

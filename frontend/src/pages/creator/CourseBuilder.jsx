@@ -567,11 +567,11 @@ export default function CourseBuilder() {
       }
 
       if (!isEdit && status === 'DRAFT') {
-        navigate(`/creator/course/${courseIdToUse}/edit`, { replace: true });
+        navigate(`/admin/course/${courseIdToUse}/edit`, { replace: true });
       } else if (!isEdit) {
-        navigate('/creator', { replace: true });
+        navigate('/admin', { replace: true });
       } else {
-        navigate('/creator', { replace: true });
+        navigate('/admin', { replace: true });
       }
     } catch (err) {
       if (err.response?.status === 401) {
@@ -598,7 +598,7 @@ export default function CourseBuilder() {
       {/* Page header */}
       <div className="mb-8 flex items-center gap-4">
         <Link
-          to="/creator"
+          to="/admin"
           className="text-sm text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -772,7 +772,7 @@ export default function CourseBuilder() {
       {/* Section 4: Publish Controls */}
       <div className="flex items-center justify-between gap-4 pt-2">
         <Link
-          to="/creator"
+          to="/admin"
           className="px-5 py-2.5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 rounded-xl text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5 transition-all"
         >
           Cancel

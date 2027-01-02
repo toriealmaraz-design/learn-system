@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { LayoutDashboard, BookOpen, Gamepad2, ShoppingBag, User, Brain, Sun, Moon, LogOut, Menu } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Gamepad2, User, Brain, Sun, Moon, LogOut, Menu } from 'lucide-react';
 import { morphThemeToggle } from '../utils/themeMorph';
 
 const GROUPS = [
   { title: 'Learn', items: [['/student', 'Dashboard', LayoutDashboard], ['/courses', 'Courses', BookOpen], ['/student/games', 'Games', Gamepad2], ['/nexa', 'Nexa AI', Brain]] },
-  { title: 'Account', items: [['/student/orders', 'Orders', ShoppingBag], ['/student/profile', 'Profile', User]] },
+  { title: 'Account', items: [['/student/profile', 'Profile', User]] },
 ];
 const TABS = GROUPS[0].items;
 

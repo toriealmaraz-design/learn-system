@@ -339,6 +339,7 @@ model Enrollment {
   accessGranted Boolean @default(false)
   progress    Int       @default(0) // Percentage
   streakCount Int       @default(0)
+  lastAccessedAt DateTime? // Last time the student opened or worked on this course
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 

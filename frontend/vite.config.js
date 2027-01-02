@@ -25,9 +25,13 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          // Keep all vendor code in one chunk to prevent module dedup issues
-          if (id.includes('node_modules')) return 'vendor';
-          return undefined;
+          if (!id.includes('node_modules')) return undefined;
+          if (id.includes('react-dom') || id.includes('react-router-dom') || id.includes('/react/')) return 'react-vendor';
+          if (id.includes('recharts')) return 'charts';
+          if (id.includes('framer-motion')) return 'motion';
+          if (id.includes('lucide-react')) return 'icons';
+          if (id.includes('axios')) return 'http';
+          return 'vendor';
         },
       },
     },

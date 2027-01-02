@@ -8,20 +8,31 @@ const { prisma } = require('../config/prisma');
 // ─── GET USER ENROLLMENTS ────────────────────────────
 async function getEnrollments(req, res) {
   try {
-    const enrollments = await prisma.enrollment.findMany({
-      where: { studentId: req.user.userId },
-      include: {
-        course: {
-          select: {
-            id: true, title: true, slug: true, coverImageUrl: true,
-            type: true, priceGhs: true, isBasic: true, hasOrderBump: true, orderBumpTitle: true,
-            creator: { select: { fullName: true } },
+    const pageNum = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const limitNum = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 50));
+    const skip = (pageNum - 1) * limitNum;
+
+    const where = { studentId: req.user.userId };
+
+    const [enrollments, total] = await Promise.all([
+      prisma.enrollment.findMany({
+        where,
+        skip,
+        take: limitNum,
+        include: {
+          course: {
+            select: {
+              id: true, title: true, slug: true, coverImageUrl: true,
+              type: true, priceGhs: true, isBasic: true, hasOrderBump: true, orderBumpTitle: true,
+              creator: { select: { fullName: true } },
+            },
           },
+          _count: { select: { lessonProgress: true } },
         },
-        _count: { select: { lessonProgress: true } },
-      },
-      orderBy: { createdAt: 'desc' },
-    });
+        orderBy: { lastAccessedAt: { sort: 'desc', nulls: 'last' } },
+      }),
+      prisma.enrollment.count({ where }),
+    ]);
 
     const data = enrollments.map(e => ({
       id: e.id,
@@ -30,6 +41,7 @@ async function getEnrollments(req, res) {
       progress: e.progress,
       streakCount: e.streakCount,
       accessGranted: e.accessGranted,
+      lastAccessedAt: e.lastAccessedAt,
       createdAt: e.createdAt,
       totalLessons: e._count.lessonProgress,
     }));
@@ -38,6 +50,13 @@ async function getEnrollments(req, res) {
       success: true,
       statusCode: 200,
       message: 'Enrollments retrieved.',
+      meta: {
+        totalItems: total,
+        itemCount: data.length,
+        itemsPerPage: limitNum,
+        totalPages: Math.ceil(total / limitNum),
+        currentPage: pageNum,
+      },
       data,
     });
   } catch (error) {
@@ -198,7 +217,7 @@ async function updateLessonProgress(req, res) {
 
     await prisma.enrollment.update({
       where: { id: enrollmentId },
-      data: { progress: overallProgress },
+      data: { progress: overallProgress, lastAccessedAt: new Date() },
     });
 
     return res.status(200).json({

@@ -22,6 +22,19 @@ import axios from 'axios';
 
 const API = '/api/v1';
 
+async function fetchAllEnrollments() {
+  const all = [];
+  let page = 1;
+  let totalPages = 1;
+  do {
+    const res = await axios.get('/enrollments', { params: { page, limit: 100 } });
+    all.push(...(res.data?.data || []));
+    totalPages = res.data?.meta?.totalPages || 1;
+    page += 1;
+  } while (page <= totalPages);
+  return all;
+}
+
 const TABS = [
   { id: 'enrollments', label: 'My Courses' },
   { id: 'reviews', label: 'Reviews' },
@@ -40,22 +53,29 @@ export default function StudentProfile() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const token = localStorage.getItem('nexuslearn_token');
-    axios.get('/enrollments', { headers: token ? { Authorization: `Bearer ${token}` } : {} })
-      .then(res => {
-        const list = res.data.data || [];
-        setEnrollments(list.map(e => ({
+    let cancelled = false;
+    const load = async () => {
+      setLoading(true);
+      try {
+        const all = await fetchAllEnrollments();
+        if (cancelled) return;
+        setEnrollments(all.map(e => ({
           id: e.id,
           courseId: e.courseId,
           course: e.course,
           progress: e.progress || 0,
           completedLessons: e.completedLessons || 0,
-          totalLessons: e.course?.modules?.reduce((s, m) => s + (m.lessons?.length || 0), 0) || 0,
+          totalLessons: e.totalLessons || e.course?.modules?.reduce((s, m) => s + (m.lessons?.length || 0), 0) || 0,
           paymentStatus: 'ENROLLED',
         })));
-      })
-      .catch(() => {})
-      .finally(() => setLoading(false));
+      } catch {
+        if (!cancelled) setEnrollments([]);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    load();
+    return () => { cancelled = true; };
   }, []);
 
   const purchasedCourseIds = enrollments.map(e => e.courseId);
@@ -176,7 +196,7 @@ function EnrollmentsTab({ enrollments }) {
       {enrollments.map(enrollment => {
         const progress = enrollment.totalLessons > 0
           ? Math.round((enrollment.completedLessons / enrollment.totalLessons) * 100)
-          : 0;
+          : (enrollment.progress || 0);
         return (
           <div key={enrollment.id} className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-4 flex gap-4">
             <div className="w-16 h-16 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
