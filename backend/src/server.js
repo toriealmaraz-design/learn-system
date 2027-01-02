@@ -59,6 +59,7 @@ app.use('/api/v1/enrollments', require('./routes/progressRoutes'));
 app.use('/api/v1/youtube', require('./routes/youtubeRoutes'));
 app.use('/api/v1/questions', require('./routes/questionRoutes'));
 app.use('/api/v1/storybooks', require('./routes/storybookRoutes'));
+app.use('/api/v1/latex-lessons', require('./routes/latexLessonRoutes'));
 app.use('/api/v1/nexa-chat', require('./routes/nexaChatRoutes'));
 
 // ─── 404 Handler ────────────────────────────────────────────

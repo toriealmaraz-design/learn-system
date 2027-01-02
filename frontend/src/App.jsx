@@ -6,7 +6,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation, Link, useNavigate 
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { CartProvider } from './context/CartContext';
-import { Layout, ClipboardList, BarChart3, Users, FolderOpen, LogOut, Link2, BookOpen, PlusCircle, DollarSign, ShoppingBag, User, Brain, Trophy, ShoppingCart, Sun, Moon, Gamepad2, RotateCw } from 'lucide-react';
+import { Layout, ClipboardList, BarChart3, Users, FolderOpen, LogOut, Link2, BookOpen, PlusCircle, DollarSign, ShoppingBag, User, Brain, Trophy, ShoppingCart, Sun, Moon, Gamepad2, RotateCw, FileText } from 'lucide-react';
 import { ToastProvider } from './components/common/Toast';
 import NexaWidget from './components/NexaWidget';
 import StudentShell from './components/StudentShell';
@@ -48,6 +48,8 @@ const StudentNexaHistory = lazy(() => import('./pages/student/NexaChatHistory'))
 const StudentArcade = lazy(() => import('./pages/student/Arcade'));
 const StudentStorybooks = lazy(() => import('./pages/student/Storybooks'));
 const AdminStorybooks = lazy(() => import('./pages/admin/Storybooks'));
+const StudentLatexLessons = lazy(() => import('./pages/student/LatexLessons'));
+const AdminLatexLessons = lazy(() => import('./pages/admin/LatexLessons'));
 
 // ─── Loading fallback ────────────────────────────────────────
 function PageLoader() {
@@ -158,6 +160,7 @@ function AdminLayout({ children }) {
     { href: '/admin/users', icon: Users, label: 'Users' },
     { href: '/admin/assets', icon: FolderOpen, label: 'Assets' },
     { href: '/admin/storybooks', icon: BookOpen, label: 'Storybooks' },
+    { href: '/admin/latex-lessons', icon: FileText, label: 'LaTeX' },
     { href: '/admin/nexa-settings', icon: Brain, label: 'Nexa' },
     { href: '/admin/ads', icon: ShoppingBag, label: 'Ads' },
     { href: '/profile', icon: User, label: 'Profile' },
@@ -270,6 +273,7 @@ export default function App() {
                 <Route path="/admin/users" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminUsers /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/assets" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminAssets /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/storybooks" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminStorybooks /></AdminLayout></ProtectedRoute>} />
+                <Route path="/admin/latex-lessons" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminLatexLessons /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/nexa-settings" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminNexaSettings /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/ads" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminAds /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/course/new" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><CourseBuilder /></AdminLayout></ProtectedRoute>} />
@@ -281,6 +285,7 @@ export default function App() {
                 <Route path="/student/nexa-history" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentNexaHistory /></StudentLayout></ProtectedRoute>} />
                 <Route path="/student/games" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentArcade /></StudentLayout></ProtectedRoute>} />
                 <Route path="/student/storybooks" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentStorybooks /></StudentLayout></ProtectedRoute>} />
+                <Route path="/student/latex-lessons" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentLatexLessons /></StudentLayout></ProtectedRoute>} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
               <NexaWidget />

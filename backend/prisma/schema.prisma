@@ -42,6 +42,7 @@ model User {
   answers         Answer[]
   announcements   Announcement[]
   nexaConversations NexaConversation[]
+  quizAttempts     QuizAttempt[]
 
   waitlists Waitlist[] @relation("WaitlistUser")
 
@@ -586,4 +587,42 @@ model Storybook {
   format        String?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
+}
+
+model LatexLesson {
+  id          String         @id @default(cuid())
+  title       String
+  latexSource String
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  questions   QuizQuestion[]
+  attempts    QuizAttempt[]
+}
+
+model QuizQuestion {
+  id            String      @id @default(cuid())
+  latexLessonId String
+  question      String
+  options       String      // JSON array of option strings
+  correctAnswer String
+  explanation   String?
+  createdAt     DateTime    @default(now())
+
+  lesson LatexLesson @relation(fields: [latexLessonId], references: [id], onDelete: Cascade)
+
+  @@map("quiz_questions")
+}
+
+model QuizAttempt {
+  id            String      @id @default(cuid())
+  userId        String
+  latexLessonId String
+  score         Int
+  total         Int
+  createdAt     DateTime    @default(now())
+
+  user   User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson LatexLesson @relation(fields: [latexLessonId], references: [id], onDelete: Cascade)
+
+  @@map("quiz_attempts")
 }
