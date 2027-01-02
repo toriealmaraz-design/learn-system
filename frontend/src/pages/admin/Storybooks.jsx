@@ -52,7 +52,7 @@ export default function AdminStorybooks() {
   }
 
   return (
-    <div className="max-w-4xl">
+    <div className="max-w-4xl animate-fade-in">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Storybooks</h1>
         <p className="text-slate-400 dark:text-white/40 text-sm mt-1">Upload storybooks for students.</p>
@@ -97,7 +97,9 @@ export default function AdminStorybooks() {
       </form>
 
       {loading ? (
-        <p className="text-slate-400 text-sm">Loading…</p>
+        <div className="space-y-2">
+          {[1,2,3].map(i => <div key={i} className="h-16 bg-slate-200 dark:bg-white/10 rounded-xl animate-pulse" />)}
+        </div>
       ) : (
         <div className="space-y-2">
           {items.map(item => (

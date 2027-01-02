@@ -34,7 +34,7 @@ export default function AdminCourses() {
   }
 
   return (
-    <div className="max-w-5xl">
+    <div className="max-w-5xl animate-fade-in">
       <div className="mb-6 flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Courses</h1>
@@ -49,7 +49,9 @@ export default function AdminCourses() {
       </div>
 
       {loading ? (
-        <p className="text-slate-400 text-sm">Loading…</p>
+        <div className="space-y-2">
+          {[1,2,3,4].map(i => <div key={i} className="h-14 bg-slate-200 dark:bg-white/10 rounded-xl animate-pulse" />)}
+        </div>
       ) : courses.length === 0 ? (
         <div className="text-center py-16">
           <BookOpen className="w-12 h-12 text-slate-900 dark:text-white/20 mx-auto mb-3" />

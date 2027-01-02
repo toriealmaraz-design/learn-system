@@ -8,6 +8,7 @@ export default function LatexLessons() {
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState(null);
   const [detail, setDetail] = useState(null);
+  const [detailLoading, setDetailLoading] = useState(false);
   const [answers, setAnswers] = useState({});
   const [result, setResult] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -23,11 +24,15 @@ export default function LatexLessons() {
     setSelected(item);
     setResult(null);
     setAnswers({});
+    setDetail(null);
+    setDetailLoading(true);
     try {
       const r = await api.get(`/latex-lessons/${item.id}`);
-      setDetail(r.data?.data);
+      setDetail(r.data?.data || null);
     } catch {
       setDetail(null);
+    } finally {
+      setDetailLoading(false);
     }
   }
 
@@ -44,11 +49,34 @@ export default function LatexLessons() {
     }
   }
 
-  if (loading) return <div className="max-w-4xl"><p className="text-slate-400 text-sm">Loading…</p></div>;
+  if (loading) return (
+    <div className="max-w-4xl space-y-2">
+      {[1,2,3].map(i => <div key={i} className="h-16 bg-slate-200 dark:bg-white/10 rounded-xl animate-pulse" />)}
+    </div>
+  );
+
+  if (selected && detailLoading) {
+    return (
+      <div className="max-w-4xl animate-fade-in">
+        <div className="h-6 w-40 bg-slate-200 dark:bg-white/10 rounded animate-pulse mb-4" />
+        <div className="h-8 w-2/3 bg-slate-200 dark:bg-white/10 rounded animate-pulse mb-2" />
+        <div className="h-40 bg-slate-200 dark:bg-white/10 rounded-xl animate-pulse" />
+      </div>
+    );
+  }
+
+  if (selected && !detail) {
+    return (
+      <div className="max-w-4xl animate-fade-in">
+        <button onClick={() => { setSelected(null); setDetail(null); }} className="text-sm text-purple-400 mb-4">← Back to lessons</button>
+        <p className="text-slate-400 text-sm">Could not load lesson.</p>
+      </div>
+    );
+  }
 
   if (selected && detail) {
     return (
-      <div className="max-w-4xl">
+      <div className="max-w-4xl animate-fade-in">
         <button onClick={() => { setSelected(null); setDetail(null); setResult(null); }} className="text-sm text-purple-400 mb-4">← Back to lessons</button>
         <div className="flex items-center justify-between mb-2">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{detail.title}</h1>
@@ -75,8 +103,8 @@ export default function LatexLessons() {
         ) : null}
 
         <div className="space-y-4">
-          {detail.questions.map((q, idx) => {
-            const res = result?.results?.find(r => r.questionId === q.id);
+          {(detail.questions || []).map((q, idx) => {
+            const res = result?.results?.find(r => r && r.questionId === q.id);
             return (
               <div key={q.id} className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/5 rounded-xl p-4">
                 <p className="font-medium text-slate-900 dark:text-white mb-3">{idx + 1}. {q.question}</p>
@@ -126,7 +154,7 @@ export default function LatexLessons() {
   }
 
   return (
-    <div className="max-w-4xl">
+    <div className="max-w-4xl animate-fade-in">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">LaTeX Lessons</h1>
         <p className="text-slate-400 dark:text-white/40 text-sm mt-1">Read the document and answer the questions.</p>

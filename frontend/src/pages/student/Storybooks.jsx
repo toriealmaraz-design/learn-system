@@ -19,7 +19,16 @@ export default function Storybooks() {
       .finally(() => setLoading(false));
   }, []);
 
-  function openReader(item) { setReader(item); }
+  function openReader(item) { if (item?.fileUrl) setReader(item); }
+
+  function tryShare(item) {
+    if (!item?.fileUrl) return;
+    if (navigator.share) {
+      navigator.share({ title: item.title, url: item.fileUrl }).catch(() => {});
+    } else {
+      window.open(item.fileUrl, '_blank');
+    }
+  }
   function closeReader() { setReader(null); }
 
   function hasTts() { return 'speechSynthesis' in window; }
@@ -34,7 +43,7 @@ export default function Storybooks() {
   function stopSpeech() { if (hasTts()) window.speechSynthesis.cancel(); }
 
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="max-w-6xl mx-auto animate-fade-in">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Storybooks</h1>
         <p className="text-slate-400 dark:text-white/40 text-sm mt-1">Read storybooks with pictures and words.</p>
@@ -56,7 +65,9 @@ export default function Storybooks() {
               key={item.id}
               type="button"
               onClick={() => openReader(item)}
-              onContextMenu={(e) => { e.preventDefault(); window.open(item.fileUrl, '_blank'); }}
+              onContextMenu={(e) => { e.preventDefault(); tryShare(item); }}
+              onTouchStart={() => { const t = setTimeout(() => tryShare(item), 600); item._t = t; }}
+              onTouchEnd={() => { if (item._t) clearTimeout(item._t); }}
               className="group bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden text-left hover:border-purple-500/40 transition-colors"
             >
               <div className="aspect-[3/4] bg-slate-50 dark:bg-[#0F172A] overflow-hidden">
@@ -98,6 +109,16 @@ function ReaderModal({ item, onClose, onSpeak, onStop }) {
   const isPdf = (item.format || '').toLowerCase() === 'pdf' || (item.fileUrl || '').toLowerCase().endsWith('.pdf');
   const isEpub = (item.format || '').toLowerCase() === 'epub' || (item.fileUrl || '').toLowerCase().endsWith('.epub');
 
+  if (!item?.fileUrl) {
+    return (
+      <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center">
+        <div className="bg-white dark:bg-[#1E293B] rounded-xl p-6">
+          <p className="text-slate-700 dark:text-white/70 mb-4">No file available for this book.</p>
+          <button onClick={onClose} className="px-4 py-2 bg-purple-600 text-white rounded-lg text-sm">Close</button>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="fixed inset-0 z-50 bg-black/90 flex flex-col">
       <div className="flex items-center justify-between px-4 py-3 bg-slate-900 text-white">
