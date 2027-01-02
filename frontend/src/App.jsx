@@ -48,6 +48,7 @@ const StudentNexaHistory = lazy(() => import('./pages/student/NexaChatHistory'))
 const StudentArcade = lazy(() => import('./pages/student/Arcade'));
 const StudentStorybooks = lazy(() => import('./pages/student/Storybooks'));
 const AdminStorybooks = lazy(() => import('./pages/admin/Storybooks'));
+const AdminCourses = lazy(() => import('./pages/admin/Courses'));
 const StudentLatexLessons = lazy(() => import('./pages/student/LatexLessons'));
 const AdminLatexLessons = lazy(() => import('./pages/admin/LatexLessons'));
 
@@ -155,6 +156,7 @@ function AdminLayout({ children }) {
   const navItems = [
     { href: '/admin', icon: Layout, label: 'Dashboard' },
     { href: '/admin/staging', icon: ClipboardList, label: 'Staging' },
+    { href: '/admin/courses', icon: BookOpen, label: 'Courses' },
     { href: '/admin/course/new', icon: PlusCircle, label: 'Create' },
     { href: '/admin/metrics', icon: BarChart3, label: 'Metrics' },
     { href: '/admin/users', icon: Users, label: 'Users' },
@@ -272,6 +274,7 @@ export default function App() {
                 <Route path="/admin/metrics" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminMetrics /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/users" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminUsers /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/assets" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminAssets /></AdminLayout></ProtectedRoute>} />
+                <Route path="/admin/courses" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminCourses /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/storybooks" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminStorybooks /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/latex-lessons" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminLatexLessons /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/nexa-settings" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminNexaSettings /></AdminLayout></ProtectedRoute>} />
