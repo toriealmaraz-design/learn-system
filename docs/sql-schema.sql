@@ -451,6 +451,19 @@ CREATE TABLE "advertisements" (
     CONSTRAINT "advertisements_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "Storybook" (
+    "id" TEXT NOT NULL,
+    "title" TEXT NOT NULL,
+    "coverImageUrl" TEXT,
+    "fileUrl" TEXT NOT NULL,
+    "format" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Storybook_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE UNIQUE INDEX "users_email_key" ON "users"("email");
 

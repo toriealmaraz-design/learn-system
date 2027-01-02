@@ -46,6 +46,8 @@ const StudentCertificate = lazy(() => import('./pages/student/Certificate'));
 const StudentReviews = lazy(() => import('./pages/student/CourseReviews'));
 const StudentNexaHistory = lazy(() => import('./pages/student/NexaChatHistory'));
 const StudentArcade = lazy(() => import('./pages/student/Arcade'));
+const StudentStorybooks = lazy(() => import('./pages/student/Storybooks'));
+const AdminStorybooks = lazy(() => import('./pages/admin/Storybooks'));
 
 // ─── Loading fallback ────────────────────────────────────────
 function PageLoader() {
@@ -155,6 +157,7 @@ function AdminLayout({ children }) {
     { href: '/admin/metrics', icon: BarChart3, label: 'Metrics' },
     { href: '/admin/users', icon: Users, label: 'Users' },
     { href: '/admin/assets', icon: FolderOpen, label: 'Assets' },
+    { href: '/admin/storybooks', icon: BookOpen, label: 'Storybooks' },
     { href: '/admin/nexa-settings', icon: Brain, label: 'Nexa' },
     { href: '/admin/ads', icon: ShoppingBag, label: 'Ads' },
     { href: '/profile', icon: User, label: 'Profile' },
@@ -266,6 +269,7 @@ export default function App() {
                 <Route path="/admin/metrics" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminMetrics /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/users" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminUsers /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/assets" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminAssets /></AdminLayout></ProtectedRoute>} />
+                <Route path="/admin/storybooks" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminStorybooks /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/nexa-settings" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminNexaSettings /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/ads" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><AdminAds /></AdminLayout></ProtectedRoute>} />
                 <Route path="/admin/course/new" element={<ProtectedRoute allowedRoles={['ADMIN']}><AdminLayout><CourseBuilder /></AdminLayout></ProtectedRoute>} />
@@ -276,6 +280,7 @@ export default function App() {
                 <Route path="/student/course/:courseId/review" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentReviews /></StudentLayout></ProtectedRoute>} />
                 <Route path="/student/nexa-history" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentNexaHistory /></StudentLayout></ProtectedRoute>} />
                 <Route path="/student/games" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentArcade /></StudentLayout></ProtectedRoute>} />
+                <Route path="/student/storybooks" element={<ProtectedRoute allowedRoles={['STUDENT']}><StudentLayout><StudentStorybooks /></StudentLayout></ProtectedRoute>} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
               <NexaWidget />

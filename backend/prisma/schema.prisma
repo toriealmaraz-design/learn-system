@@ -577,3 +577,13 @@ model Advertisement {
   updatedAt   DateTime @updatedAt
   @@map("advertisements")
 }
+
+model Storybook {
+  id            String   @id @default(cuid())
+  title         String
+  coverImageUrl String?
+  fileUrl       String
+  format        String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

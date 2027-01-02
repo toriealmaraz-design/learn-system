@@ -3,7 +3,7 @@ import { LayoutDashboard, BookOpen, Gamepad2, User, Brain, Sun, Moon, LogOut, Me
 import { morphThemeToggle } from '../utils/themeMorph';
 
 const GROUPS = [
-  { title: 'Learn', items: [['/student', 'Dashboard', LayoutDashboard], ['/courses', 'Courses', BookOpen], ['/student/games', 'Games', Gamepad2], ['/nexa', 'Nexa AI', Brain]] },
+  { title: 'Learn', items: [['/student', 'Dashboard', LayoutDashboard], ['/courses', 'Courses', BookOpen], ['/student/storybooks', 'Storybooks', BookOpen], ['/student/games', 'Games', Gamepad2], ['/nexa', 'Nexa AI', Brain]] },
   { title: 'Account', items: [['/student/profile', 'Profile', User]] },
 ];
 const TABS = GROUPS[0].items;
